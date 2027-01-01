@@ -47,3 +47,11 @@ Consultar siempre `docs/ESTADO_ACTUAL.md`; no confiar en un estado pegado en un 
 Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` y `docs/CHANGELOG.md`, registrar cualquier decisión en `docs/DECISIONES.md`, ejecutar pruebas y publicar un commit identificable en `main`. Verificar después los archivos y el commit desde GitHub.
 
 **Frase de reanudación:** “Continuar NIGHTLINE desde GitHub. Lee INICIO_NUEVO_CHAT.md, la arquitectura Unity/Android y la Biblia maestra completa; verifica main y sigue el siguiente trabajo pendiente sin alterar el canon.”
+
+
+## Última ronda registrada — Ronda 11
+
+- Revisar `docs/AUDITORIA_SYS04_SYS05.md` antes de programar tuning/garaje: hay dos listas de configuraciones diferentes y no deben fusionarse por suposición.
+- Diagnóstico: `NightlineLogBootstrap.cs` crea los logs; `NightlineLogCatalog.cs` permite listarlos y leerlos. La UI y exportación Android segura aún no existen.
+- La retención ahora agrupa las partes de cada sesión y conserva las 10 sesiones más recientes.
+- No afirmar que estas fuentes están compiladas o probadas: todavía no existe un proyecto Unity ejecutable.
