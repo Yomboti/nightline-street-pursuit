@@ -129,3 +129,9 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Interop: contrato ampliado con estructuras reales y límites de marshalling; no existe ABI, plugin ni P/Invoke.
 - El árbol no contiene fuentes históricos identificables de SYS-01 VehicleCore ni SYS-08/09; se mantienen requisitos y matrices sin inventar código perdido.
 - Sin Unity build, sin Android físico, sin APK. Biblia intacta.
+
+### Verificación final SYS-07 — Ronda 14
+
+- Run 53175862030, commit 357d3f253afd61054f8c32e9e6b1d90cf2055a9a: Debug SUCCESS y Release SUCCESS.
+- Casos añadidos: migrador adverso que excede 16 MiB (el original sigue legible por esquema antiguo) y corrupción de un byte con recuperación CRC desde .bak.
+- No confundir con durabilidad Android: todavía no hay fsync nativo ni prueba de corte de energía.
