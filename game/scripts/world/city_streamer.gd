@@ -1,6 +1,8 @@
 extends Node3D
 class_name NightlineCityStreamer
 
+const CityIdentity = preload("res://scripts/world/city_identity.gd")
+
 @export var player_path: NodePath = NodePath("../Car")
 @export_range(32.0, 256.0, 8.0) var sector_length: float = 64.0
 @export_range(1, 4, 1) var sectors_behind: int = 2
