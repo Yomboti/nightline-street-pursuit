@@ -1,5 +1,6 @@
 #include "nightline/police/PoliceSystem.h"
 #include <iostream>
+#include <limits>
 using namespace nightline::police;
 #define CHECK(x) do { if(!(x)){std::cerr<<"FAIL: "<<#x<<" line "<<__LINE__<<"\n";return 1;} } while(false)
 int main(){
@@ -13,6 +14,11 @@ int main(){
  r=p.update({false,false,false,1,1,20,false});CHECK(r.phase==Phase::Search&&!r.workshopAllowed);
  r=p.update({false,false,true,2,10,20,false});CHECK(r.phase==Phase::Search&&r.cooldownProgressSeconds==19.0);
  r=p.update({false,false,false,6,0,20,false});CHECK(r.workshopAllowed);
+ const auto beforeInvalid=p.phase();
+ r=p.update({false,false,false,std::numeric_limits<double>::quiet_NaN(),1,20,false});
+ CHECK(r.phase==beforeInvalid&&!r.arrestTriggered&&!r.workshopAllowed);
+ r=p.update({false,false,false,1,std::numeric_limits<double>::infinity(),20,false});
+ CHECK(r.phase==beforeInvalid&&!r.arrestTriggered);
  r=p.update({false,false,false,0,1,11.9,true});CHECK(!r.arrestTriggered);r=p.update({false,false,false,0,2.0,11.9,true});CHECK(!r.arrestTriggered);r=p.update({false,false,false,0,1.5,11.9,true});CHECK(r.arrestTriggered);
  const auto arrest=p.resolveArrest(100,1500,"GARAGE-TEST");CHECK(arrest.finePaid==100&&arrest.remainingCredits==0&&arrest.resultingHeat==Heat::H1&&arrest.safeGarageId=="GARAGE-TEST");
  std::cout<<"PoliceSystemTests: all checks passed\n";return 0;
