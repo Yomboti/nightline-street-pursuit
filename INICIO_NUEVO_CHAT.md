@@ -209,3 +209,5 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Render CI Vulkan Forward Mobile sobre llvmpipe software; 90 frames a 30 FPS. No interpretar sus tiempos como rendimiento del Xiaomi.
 - GDExtension #12 `53214677443` seguía en Build Linux GDExtension; no declarar carga aprobada hasta runtime smoke.
 - Mantener main, Biblia intacta, sin APK de distribución.
+
+- GDExtension smoke test ahora comprueba lifecycle de 64 instancias y ABI=1; workflow actualizado. Esperar CI antes de declarar aprobado.
