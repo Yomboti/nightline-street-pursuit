@@ -2,7 +2,11 @@
 
 ## Objetivo
 
-Mantener reglas críticas en C++20 portable y separar los adaptadores de Unreal Engine 5. El núcleo no depende de UObjects, actores, widgets, audio, renderizado, red ni APIs Android.
+Mantener reglas críticas en C++20 portable y separar el núcleo de cualquier motor. El núcleo no depende de UObjects, GameObjects, actores, componentes, widgets, audio, renderizado, red ni APIs Android.
+
+**Motor principal aprobado:** Unity 6.7 LTS + URP para Android.  
+**Alternativa en pausa:** Unreal Engine 5.  
+**Estado:** el núcleo portable existe; los adaptadores de motor todavía no están implementados.
 
 ## Módulos
 
@@ -14,24 +18,29 @@ Mantener reglas críticas en C++20 portable y separar los adaptadores de Unreal 
 
 ## Build unificado
 
-El target raíz core/CMakeLists.txt añade los tres submódulos y registra sus pruebas en un solo árbol CMake. La CI configura el directorio core una vez por configuración Debug/Release, compila los tres módulos y ejecuta todos los tests con CTest.
+El target raíz `core/CMakeLists.txt` añade los tres submódulos y registra sus pruebas en un solo árbol CMake. La CI configura el directorio core una vez por configuración Debug/Release, compila los tres módulos y ejecuta todos los tests con CTest.
 
-## Flujo de integración previsto
+## Adaptación prevista a Unity
 
-1. El adaptador UE5 recoge el estado del mundo y lo convierte en estructuras de datos simples.
-2. Invoca el módulo portable con datos explícitos y delta de simulación.
-3. El módulo devuelve decisiones; el adaptador las traduce a actores, animaciones, HUD, audio y eventos.
-4. Progresión y eventos coordinan cambios persistentes y solicitan SYS-07 guardar mediante una interfaz de aplicación.
-5. El adaptador de plataforma de SYS-07 implementa sincronización durable y rutas de almacenamiento Android.
+1. Los componentes C# de Unity recogen el estado de la escena y lo convierten en estructuras explícitas.
+2. Una capa de interoperabilidad conecta C# con el núcleo C++20. En Android se evaluará empaquetar el núcleo como plugin nativo; en Editor/otras plataformas se definirán las variantes correspondientes.
+3. El núcleo devuelve decisiones y resultados sin conocer escenas, GameObjects ni APIs Unity.
+4. Los adaptadores C# traducen resultados a tráfico visual, IA, HUD, audio, eventos y objetos de escena.
+5. El servicio de progresión coordina los eventos persistentes y solicita SYS-07 guardar.
+6. La capa de almacenamiento Unity/Android proporciona rutas y operaciones durables que el núcleo portable no puede garantizar por sí solo.
+
+No se debe introducir dependencia de Unity en `core/` ni convertir los módulos C++ en código de gameplay acoplado al motor.
 
 ## Reglas de dependencia
 
 - traffic y police no se llaman mutuamente.
-- save no conoce actores ni lógica de misión; recibe y devuelve estado serializable.
+- save no conoce escenas ni lógica de misión; recibe y devuelve estado serializable.
 - IDs y parámetros canónicos proceden de la Biblia.
 - Parámetros no definidos se inyectan desde adaptadores o quedan pendientes.
-- El build unificado verifica compilación y tests; no representa integración UE5.
+- El build unificado verifica compilación y tests; no representa integración Unity ni rendimiento Android.
 
 ## Estado de integración
 
-Los tres módulos tienen pruebas C++20 independientes y también compilan bajo el target raíz. Esto no prueba coordinación en tiempo real, presupuesto CPU/GPU, streaming del mundo abierto ni estabilidad en Android físico. Esas pruebas pertenecen a la fase de integración y perfilado en dispositivo.
+Los tres módulos tienen pruebas C++20 independientes y también compilan bajo el target raíz. Esto no prueba coordinación en tiempo real, interoperabilidad C#/C++, presupuesto CPU/GPU, streaming del mundo abierto ni estabilidad en Android físico. Esas pruebas pertenecen a la fase de integración y perfilado en dispositivo.
+
+La documentación anterior que nombraba adaptadores UE5 queda como historial del diseño previo; esta arquitectura engine-agnostic es la referencia vigente para nuevas integraciones.
