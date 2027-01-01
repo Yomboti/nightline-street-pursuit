@@ -19,20 +19,15 @@
 
 ## Estado de transición de motor
 
-- Documentado: decisión de motor y primera arquitectura Unity/Android en docs/ARQUITECTURA_UNITY_ANDROID.md.
-- Implementado: existe una fachada C ABI experimental para SYS-03 dentro del núcleo portable; todavía no existe proyecto Unity, adaptador C# ni P/Invoke.
-- Probado: las pruebas C++ existentes siguen siendo válidas para el núcleo portable; no son pruebas de Unity ni Android.
-- Integrado: ningún sistema está integrado en Unity ni probado en un dispositivo Android físico.
-- El prototipo Canvas/WebView sigue siendo legado y no representa el producto final.
-
-## Diagnóstico automático heredado de Unity
-
-- Fuente añadida: `Unity/Assets/Scripts/Diagnostics/NightlineLogBootstrap.cs`.
-- Diseñado para iniciar antes de la primera escena, crear un log por sesión en `Application.persistentDataPath/NIGHTLINE_Logs/` y capturar mensajes Unity, advertencias, errores, aserciones y excepciones con stack trace.
-- Incluye marcas de ciclo de vida y datos técnicos del dispositivo sin identificadores de cuenta.
-- No envía datos por red.
-- Estado: **fuente añadida, aún no compilada ni probada**; el proyecto Unity todavía no existe.
-- Pendiente: probar rotación/retención, acceso y exportación en Android; integrar captura de crash nativo mediante herramientas Android si se requiere.
+- **Motor activo:** Godot 4.8, proyecto en `game/`.
+- **Renderer:** Mobile/Vulkan configurado; compatibilidad, rendimiento y temperatura aún requieren prueba en Android físico.
+- **Unity 6.7 LTS + URP:** histórico; no continuar producción Unity.
+- **Unreal Engine 5:** pausado como alternativa futura.
+- **WebView/Canvas:** prototipo heredado, no arquitectura final.
+- **Conducción:** existe una primera implementación arcade provisional en `game/scripts/main.gd`, con aceleración, freno, reversa, dirección, drift, cámara chase y HUD táctil. No equivale al SYS-01 canónico ni reemplaza fuentes originales ausentes.
+- **Validación Godot:** CI run `53206275095` (commit `5956135e789281ecf52454b7e2f84efc52c71e16`) SUCCESS; importación y arranque headless completados.
+- **Diagnóstico Godot:** Autoload `NightlineLog` en `game/scripts/diagnostics/nightline_session_log.gd`; crea logs locales por sesión y registra inicio, plataforma, dispositivo, pausa/reanudación y cierre. CI de importación/arranque aprobada; falta verificar la escritura y ciclo de vida en Android real. No captura crashes nativos ni todos los errores internos del motor.
+- **Núcleo C++20:** se conserva independiente; todavía no hay GDExtension Android integrada.
 
 ## Estado técnico del núcleo portable
 
