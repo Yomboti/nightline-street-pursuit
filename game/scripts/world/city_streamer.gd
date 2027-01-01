@@ -61,6 +61,37 @@ func _update_stream(force: bool) -> void:
 	var visual := get_world_visual_stats()
 	NightlineLog.info("CITY_VISUAL sectors=%d buildings=%d windows=%d trees=%d lamps=%d props=%d" % [int(visual.sectors), int(visual.buildings), int(visual.windows), int(visual.trees), int(visual.street_lamps), int(visual.street_props)])
 
+func set_city_profile(next_city_id: String) -> bool:
+	# The narrative/world director can switch the active city without hardcoding
+	# global coordinates or inter-city distances while §21 remains unresolved.
+	if not CityIdentity.get_city_ids().has(next_city_id):
+		return false
+	if city_id == next_city_id:
+		return true
+	city_id = next_city_id
+	var indices: Array = _active_sectors.keys()
+	for sector_value in _active_sectors.values():
+		var old_sector := sector_value as Node3D
+		if old_sector != null:
+			old_sector.queue_free()
+	_active_sectors.clear()
+	for index_value in indices:
+		var index := int(index_value)
+		var sector := Node3D.new()
+		sector.set_script(load("res://scripts/world/city_sector.gd"))
+		sector.set("sector_index", index)
+		sector.set("sector_length", sector_length)
+		sector.set("world_seed", world_seed)
+		sector.set("city_id", city_id)
+		sector.name = "CitySector_%05d" % index
+		sector.position.z = float(index) * sector_length
+		add_child(sector)
+		_active_sectors[index] = sector
+	_created_sector_count += 1
+	_peak_active_sector_count = maxi(_peak_active_sector_count, _active_sectors.size())
+	NightlineLog.info("CITY_PROFILE changed=%s sectors=%d" % [city_id, _active_sectors.size()])
+	return true
+
 func get_world_visual_stats() -> Dictionary:
 	var totals := {"sectors": _active_sectors.size(), "buildings": 0, "windows": 0, "trees": 0, "street_lamps": 0, "street_props": 0}
 	for sector_value in _active_sectors.values():
