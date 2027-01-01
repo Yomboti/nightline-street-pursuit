@@ -210,3 +210,10 @@ Se añade `NightlineLogCatalog` como API de lectura para que una futura pantalla
 - No cargar automáticamente todos los logs en memoria. Leer el archivo seleccionado y considerar paginación/lectura por fragmentos si el tamaño real lo requiere.
 
 **Estado:** catálogo y endurecimiento de retención añadidos como fuentes; sin compilación Unity, pruebas de rutas Android, UI ni exportación real.
+
+## 14. Frontera C++/C# y guardado
+
+- El contrato preliminar de interoperabilidad se documenta en docs/CONTRATO_INTEROP_UNITY_CPP.md; no existe aún plugin nativo ni P/Invoke.
+- Los disparadores canónicos de autosave y sus condiciones se trazan en docs/SYS-07_AUTOSAVE_CONTRACT.md.
+- El servicio de guardado debe tomar snapshots coherentes, conservar errores visibles y usar almacenamiento Android durable; no declarar éxito solo por completar una llamada portable a flush.
+- La matriz de SYS-01 queda en docs/SYS-01_TRAZABILIDAD_CONDUCCION.md; no se inventan curvas físicas, tick rate ni cantidades de recarga ausentes de la Biblia.
