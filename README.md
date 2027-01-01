@@ -30,6 +30,10 @@ El repositorio conserva una implementación anterior basada en Canvas/WebView. S
 
 - `docs/Biblia del juego.txt` — documento maestro íntegro.
 - `docs/CONTINUIDAD.md` — historial acumulativo y punto de reanudación.
+- `INICIO_NUEVO_CHAT.md` — instrucciones para recuperar el contexto al abrir otra conversación.
+- `docs/ESTADO_ACTUAL.md` — estado verificado de documentación, código, pruebas y próximos trabajos.
+- `docs/DECISIONES.md` — seguimiento de las 16 decisiones pendientes de §21.
+- `docs/CHANGELOG.md` — historial acumulativo de rondas y cambios.
 - El código y los recursos se incorporarán por módulos, conservando identificadores estables y trazabilidad con la Biblia.
 
 ## Alcance de entregas
