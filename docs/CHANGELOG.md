@@ -146,3 +146,10 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - CI de seguimiento run `53176762180`: Debug SUCCESS y Release SUCCESS; configuración, compilación y CTest completados.
 - Actualizado `docs/CONTRATO_INTEROP_UNITY_CPP.md` para separar esta prueba experimental de la ABI de producción.
 - Limitaciones: SYS-02/SYS-03 parciales; SYS-07 sin fachada, sin P/Invoke, Unity, Android NDK/arm64, threading concurrente ni validación física. Sin APK. Biblia intacta.
+
+
+### Verificación de compatibilidad C11 — Ronda 15
+
+- Habilitado compilador C junto a C++ en el build del núcleo.
+- Añadido `core/interop/tests/CAbiHeaderSmoke.c` para compilar el encabezado público como C11.
+- CI run `53176928250`: Debug SUCCESS y Release SUCCESS; build y CTest completos.
