@@ -27,14 +27,14 @@ Esto describe la implementación actual del prototipo; no representa las seis ci
 - El workflow prepara una copia aislada del proyecto, retira únicamente el descriptor GDExtension de esa copia de captura, inicia Godot 4.8 con Xvfb y Vulkan Mesa/Lavapipe, graba una secuencia breve y extrae un PNG.
 - Artefacto esperado: `nightline-current-visual-capture`, con PNG, vídeo OGV y log.
 - Commit de creación: `550877d18e43cd2342531215d5b1a5cfdd0df3dc`.
-- Primera ejecución #1 `53214569719`: falló en preparación porque la ruta fija del ICD Lavapipe no existía; no llegó a renderizar ni produjo PNG. Corregido en commit `dd0470cda569aa0d9bf4cbefcc799df7035158bb` para descubrir el ICD dinámicamente. Segunda ejecución #2 `53214646877`: en curso al último chequeo; aún no hay captura auténtica confirmada.
+- Primera ejecución #1 `53214569719`: falló en preparación porque la ruta fija del ICD Lavapipe no existía; no llegó a renderizar ni produjo PNG. Corregido en commit `dd0470cda569aa0d9bf4cbefcc799df7035158bb` para descubrir el ICD dinámicamente. Segunda ejecución #2 `53214646877`: Godot sí renderizó 90 frames a 30 FPS en Vulkan/Lavapipe y produjo `project/nightline-current.ogv`, pero FFmpeg buscó el vídeo en el directorio de trabajo equivocado y el paso falló. Corregido en commit `8c10f20dad8a061f73cb5ae06aa09fcd0d325686`; tercera ejecución #3 `53214780589` en curso. Aún no hay PNG verificado.
 - La captura se hace desde el proyecto Godot real en CI; no genera APK ni cambia el proyecto del juego.
 
 ## CI y GDExtension
 
 - Core C++ run `53213817066` (#41): **SUCCESS**, build completo y CTest.
 - GDExtension run `53213817121` (#11): compiló la biblioteca, pero falló en el paso de importación del editor. El log muestra que el proceso Godot abortó con código 134 tras escanear el proyecto, verificar GDExtensions, importar `icon.svg` y cargar el layout del editor. No muestra una causa concluyente.
-- Corregido el workflow en commit `9447e383a402efa186478efbfc94bb2d516ffbd2`: ahora importa primero con el descriptor GDExtension temporalmente desactivado y luego restaura el descriptor para probar la carga en runtime. Esto permite separar el fallo del editor de la carga nativa. Ejecución de seguimiento pendiente de aparecer.
+- Corregido el workflow en commit `9447e383a402efa186478efbfc94bb2d516ffbd2`: ahora importa primero con el descriptor GDExtension temporalmente desactivado y luego restaura el descriptor para probar la carga en runtime. Esto permite separar el fallo del editor de la carga nativa. Seguimiento #12 `53214677443` en curso; todavía está compilando la GDExtension.
 - Run #8 `53213639231`: compilación y chequeo ELF sin símbolos sin resolver; Godot abortó durante importación headless.
 - No declarar carga GDExtension aprobada ni integración SYS-02/SYS-03.
 
