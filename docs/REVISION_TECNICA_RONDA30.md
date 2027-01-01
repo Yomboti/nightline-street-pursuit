@@ -23,8 +23,8 @@ vehicle_visual_factory.gd añade parachoques, paneles de capó y zaga, techo sep
 - Añade aserción para el inventario agregado de hitos regionales.
 - Godot validation #64, run 53219319780, commit 6aa273a1ba326b33227b9bc8c48be166969ee818: SUCCESS. Importación, arranque y smoke test completados.
 - Godot validation #61, run 53219237320, falló por CityIdentity no precargado en city_streamer.gd. Se corrigió en commit 6aa273a1ba326b33227b9bc8c48be166969ee818; el run #64 confirmó el arreglo.
-- Godot validation #65, run 53219356750, pendiente al redactar el informe: incorpora las aserciones finales del inventario agregado.
-- Capturas visuales #27/#28 y GDExtension pendientes; no se afirma aprobación hasta revisar sus resultados y, para la captura, inspeccionar el PNG.
+- Godot validation #65, run 53219356750: SUCCESS; incorpora las aserciones finales del inventario agregado y el ciclo de transición de las seis ciudades.
+- Captura visual #28, run 53219356867: SUCCESS; artefacto 18432564141 descargado e inspeccionado. Confirma la escena real, pero aún muestra coches y arquitectura low-poly/proxy, no arte final. Captura #30 del ajuste de ubicación de hitos pendiente. GDExtension Linux pendiente.
 
 ## Commits de código relevantes
 - 6fb32bc445feb1b41d8e968c70081e4eabab1736 — carrocería y cristales CAR-01..04.
@@ -34,6 +34,7 @@ vehicle_visual_factory.gd añade parachoques, paneles de capó y zaga, techo sep
 - 6aa273a1ba326b33227b9bc8c48be166969ee818 — preload corregido; validación #64 SUCCESS.
 - 318aaaf90f2f87c5e043edd80d6d27f3953e717d — inventario agregado de hitos.
 - 1b26253e67ce1b8f2f392b21c4c27ef052568f2a — aserciones finales de QA.
+- ff2fcbb5b12d36f37d856c431fb4ea2fe7c2d587 — ubicación de hitos en antepatios visibles y alternancia de lado.
 
 ## Límites / siguiente fase
 1. Construir un atlas de mundo que respete §21; no inventar conexiones ni distancias.
@@ -47,3 +48,11 @@ vehicle_visual_factory.gd añade parachoques, paneles de capó y zaga, techo sep
 - Se mantuvo main; no se creó rama.
 - No se generó APK de distribución ni se cambió la firma.
 - Las marcas/nombres reales de vehículos no se muestran dentro del juego; usar únicamente identidades ficticias.
+
+
+### Cierre de QA adicional — Ronda 30
+- Godot validation #65, run 53219356750, terminó SUCCESS. El smoke test comprobó el inventario agregado de hitos y el ciclo de transición por las seis ciudades.
+- Se ajustó la posición de los hitos regionales al antepatio peatonal junto a la calzada y se alterna el lado por índice de sector para mejorar su visibilidad desde la cámara y evitar repetirlos siempre en el mismo lado. Commit: ff2fcbb5b12d36f37d856c431fb4ea2fe7c2d587.
+- Godot validation #67, run 53219583939, terminó SUCCESS sobre ese cambio: importación, arranque, rechazo de errores de script y smoke test de mundo/vehículos.
+- Captura visual #28, run 53219356867, terminó SUCCESS y produjo artefacto 18432564141 (PNG/OGV/log). PNG inspeccionado: evidencia real del prototipo, pero sigue mostrando arquitectura y coches low-poly/proxy; no es arte final ni prueba de calidad Android. La nueva captura #30 del cambio de ubicación de hitos estaba en curso al actualizar este documento.
+- GDExtension Linux continúa como validación separada; no bloquea el avance de mundo/vehículos y no se afirma integración Android.
