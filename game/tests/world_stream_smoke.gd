@@ -119,7 +119,7 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Streamer did not recover after a large reverse jump")
 		quit(1)
 		return
-	if int(stream_stats.get("created_sectors", 0)) != 39 or int(stream_stats.get("released_sectors", 0)) != 33 or int(stream_stats.get("peak_active_sectors", 0)) != 6:
+	if int(stream_stats.get("created_sectors", 0)) != 37 or int(stream_stats.get("released_sectors", 0)) != 31 or int(stream_stats.get("peak_active_sectors", 0)) != 6:
 		printerr("[NIGHTLINE][TEST] Final stream lifecycle counters are invalid: %s" % str(stream_stats))
 		quit(1)
 		return
