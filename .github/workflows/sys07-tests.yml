@@ -1,0 +1,29 @@
+name: SYS-07 C++ tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'core/save/**'
+      - '.github/workflows/sys07-tests.yml'
+  pull_request:
+    paths:
+      - 'core/save/**'
+      - '.github/workflows/sys07-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [Debug, Release]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S core/save -B build/sys07 -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+      - name: Build
+        run: cmake --build build/sys07 --parallel 2
+      - name: Test
+        run: ctest --test-dir build/sys07 --output-on-failure
