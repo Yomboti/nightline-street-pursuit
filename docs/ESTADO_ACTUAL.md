@@ -32,20 +32,20 @@
 ## Estado técnico del núcleo portable
 
 ### SYS-02 — Tráfico civil
-- Implementado: reglas iniciales de capacidad, spawn frontal, señalización de carril, cues de cruce y protección en curva ciega.
-- Probado localmente: Debug y Release, CTest 1/1 independiente.
-- Parcial/pendiente: pooling real, IA de circulación, carriles, semáforos, pilotos espontáneos, adaptador Unity y perfilado Android.
+- Implementado en C++20: reglas iniciales de capacidad, spawn frontal, señalización de carril, cues de cruce y protección en curva ciega.
+- Probado en CI: Debug y Release, CTest aprobado; existe fachada C experimental parcial.
+- En Godot: cuatro vehículos ambientales de demostración, sin IA, no conectados a SYS-02.
+- Pendiente: GDExtension Android, pooling real, IA de circulación, carriles, semáforos, pilotos espontáneos y perfilado Android.
 
 ### SYS-03 — Policía / Heat
-- Implementado: tabla Heat 1–5, fases, enfriamiento, escondites, regla de taller, anti-spawn, bloqueo señalizado y condición de arresto.
-- Probado localmente: Debug y Release, CTest 1/1 independiente.
-- Parcial/pendiente: IA espacial, patrullas reales, cámaras, bloqueos, HUD y eventos narrativos. La fachada C ABI experimental está probada en CI, pero no integrada en Unity; faltan P/Invoke y perfilado Android.
+- Implementado en C++20: tabla Heat 1–5, fases, enfriamiento, escondites, regla de taller, anti-spawn, bloqueo señalizado y condición de arresto.
+- Probado en CI: Debug y Release; fachada C ABI experimental aprobada.
+- Pendiente: GDExtension Android, IA espacial, patrullas reales, cámaras, bloqueos, HUD y eventos narrativos.
 
 ### SYS-07 — Guardado
 - Implementado: núcleo C++20 portable, tres ranuras, CRC32, temporales, .bak, espejos y migración delegada.
-- Probado: round-trip, independencia de slots, ajustes separados, restauración fallida, persistencia de migración y corrupción simultánea de todos los respaldos.
-- CI anterior: run 53169563484, seis jobs (save/traffic/police × Debug/Release), todos success.
-- Pendiente: sincronización durable específica de plataforma, adaptador Unity/Android, autosave conectado y QA Android real.
+- Probado: round-trip, independencia de slots, ajustes separados, restauración fallida, persistencia de migración y recuperación de respaldos.
+- Pendiente: fachada C ABI completa, GDExtension/Android, sincronización durable, autosave conectado y QA Android real.
 
 ## Build integrado
 
@@ -67,14 +67,14 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 ## Próximos trabajos Godot
 
-1. Convertir la conducción arcade provisional en una base física estable y comprobable; no presentarla como SYS-01 hasta recuperar/implementar el contrato canónico completo.
-2. Mejorar el vehículo provisional con geometría/recursos reales, suspensión, ruedas, colisiones, materiales y cámara dinámica.
-3. Sustituir la calle repetitiva por un primer sector modular de ciudad con tráfico y streaming medible.
-4. Crear perfiles gráficos Android (alto, medio y bajo) sin recortar contenido jugable; perfilar Mobile/Vulkan en dispositivo físico.
-5. Añadir logger de sesión y catálogo de diagnóstico nativos en Godot.
-6. Diseñar GDExtension Android arm64 para conectar SYS-02/SYS-03/SYS-07 sin exponer STL; añadir pruebas ABI.
-7. Recuperar los fuentes originales SYS-01/08 antes de declarar integrados esos sistemas.
-8. Mantener las seis ciudades, campaña y sistemas completos según la Biblia; usar streaming por sectores, no reducir el mundo.
+1. Mejorar la conducción y crear pruebas de aceptación trazadas a SYS-01, sin fijar coeficientes ausentes ni sustituir las fuentes originales.
+2. Sustituir los coches ambientales por una integración real del núcleo SYS-02 cuando GDExtension Android esté lista.
+3. Ampliar el streaming a sectores con datos de distrito/ciudad definidos desde la Biblia, persistencia de IDs y métricas de memoria; el prototipo actual mantiene seis sectores activos.
+4. Crear perfiles gráficos Android (alto, medio y bajo) sin recortar contenido; medir Mobile/Vulkan en dispositivo físico.
+5. Diseñar y compilar GDExtension Android arm64 para SYS-02/SYS-03/SYS-07, con pruebas de ABI, ciclo de vida y errores.
+6. Recuperar los fuentes originales SYS-01/08/09 antes de declarar esos sistemas integrados.
+7. Construir las seis ciudades completas y conectadas, campaña y eventos conforme a la Biblia; el sector procedural actual es solo infraestructura de prueba.
+8. Verificar logger, controles y rendimiento en Android físico; no generar APK de distribución sin autorización.
 
 
 ## Ronda 11 — trabajo paralelo de diagnóstico y auditoría de sistemas
