@@ -154,3 +154,14 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - No declarar integración Android: sin descriptor GDExtension ni .so arm64. No APK de distribución ni Android físico.
 - Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta; §21 abierto.
 - Informe: `docs/REVISION_TECNICA_RONDA21.md`.
+
+
+## Continuidad — cierre Ronda 22 (estado parcial de CI nativa)
+
+- Rama: `main`; motor: Godot 4.8 Mobile/Vulkan.
+- Godot run #37 `53212987004`: SUCCESS; streaming ahora prueba saltos largos, retorno y frontera negativa exacta.
+- GDExtension scaffold Linux creado y fijado a godot-cpp 10.0.1-stable SHA `7d69bf214ce5f4bd2a75ce9047f606bdd536e679` (MIT, API 4.8). Run #1/#2 de GDExtension: núcleo C ABI compiló; SCons/carga aún pendientes de resultado.
+- La clase `NightlineNativeBridge` solo verifica la carga y ABI. No declarar SYS-02/SYS-03 integrados ni Android arm64.
+- Firma Android: el Gradle heredado usa `com.yomboti.nightline`, `versionCode=1`, `assembleDebug`; el proyecto Godot no tiene export preset Android. Inspeccionar APK instalado y certificado antes de elegir clave permanente.
+- No generar APK de distribución. No Android físico. Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta; §21 abierto.
+- Consultar `docs/REVISION_TECNICA_RONDA22.md`, `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md` y `docs/ANDROID_RELEASE_SIGNING.md`.
