@@ -11,6 +11,8 @@ public static class NightlineLogCatalog
 {
     private const string FolderName = "NIGHTLINE_Logs";
     private const string FilePrefix = "nightline_";
+    private const long DefaultReadLimitBytes = 512L * 1024L;
+    private const long MaximumReadLimitBytes = 5L * 1024L * 1024L;
 
     public static string GetLogDirectory()
     {
@@ -33,10 +35,19 @@ public static class NightlineLogCatalog
             .ToArray();
     }
 
-    public static string ReadLogFile(string path)
+    /// <summary>
+    /// Reads one log only when its size is within the caller's explicit bound.
+    /// The default keeps UI previews small; one complete rotated part can be
+    /// read by passing MaximumReadLimitBytes.
+    /// </summary>
+    public static string ReadLogFile(string path, long maximumBytes = DefaultReadLimitBytes)
     {
         if (string.IsNullOrWhiteSpace(path))
             throw new ArgumentException("A log file path is required.", nameof(path));
+
+        if (maximumBytes < 1 || maximumBytes > MaximumReadLimitBytes)
+            throw new ArgumentOutOfRangeException(nameof(maximumBytes),
+                "The read limit must be between 1 byte and 5 MiB.");
 
         string directory = Path.GetFullPath(GetLogDirectory());
         string fullPath = Path.GetFullPath(path);
@@ -50,8 +61,13 @@ public static class NightlineLogCatalog
             || !fileName.EndsWith(".log", StringComparison.Ordinal))
             throw new UnauthorizedAccessException("The requested file is not a NIGHTLINE log.");
 
-        if (!File.Exists(fullPath))
+        var file = new FileInfo(fullPath);
+        if (!file.Exists)
             throw new FileNotFoundException("The selected NIGHTLINE log does not exist.", fullPath);
+
+        if (file.Length > maximumBytes)
+            throw new InvalidOperationException(
+                "The selected log exceeds the read limit. Request a larger bounded read or inspect a smaller log part.");
 
         return File.ReadAllText(fullPath);
     }
