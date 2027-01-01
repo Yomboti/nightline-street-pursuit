@@ -52,13 +52,29 @@ jobs:
           chmod +x "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64"
           echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
 
-      - name: Import project and load native extension
+      - name: Import project without native extension, then load extension at runtime
         run: |
-          set -o pipefail
+          set -euo pipefail
           mkdir -p build/gdextension-validation
-          Godot_v4.8-stable_linux.x86_64 --headless --editor --path game --quit 2>&1 | tee build/gdextension-validation/import.log
-          Godot_v4.8-stable_linux.x86_64 --headless --path game --script res://tests/gdextension_smoke.gd 2>&1 | tee build/gdextension-validation/extension.log
-          grep -F "[NIGHTLINE][GDEXTENSION] Native bridge loaded; C ABI version=1" build/gdextension-validation/extension.log
+          mv game/nightline.gdextension build/gdextension-validation/nightline.gdextension.disabled
+          restore_extension() {
+            if [ -f build/gdextension-validation/nightline.gdextension.disabled ]; then
+              mv build/gdextension-validation/nightline.gdextension.disabled game/nightline.gdextension
+            fi
+          }
+          trap restore_extension EXIT
+          set +e
+          Godot_v4.8-stable_linux.x86_64 --headless --editor --path game --quit 2>&1 | tee build/gdextension-validation/import-without-extension.log
+          import_status=${PIPESTATUS[0]}
+          set -e
+          restore_extension
+          if [ "$import_status" -ne 0 ]; then
+            echo "Godot editor import failed even with GDExtension disabled" >&2
+            exit "$import_status"
+          fi
+          set -o pipefail
+          Godot_v4.8-stable_linux.x86_64 --headless --path game --script res://tests/gdextension_smoke.gd 2>&1 | tee build/gdextension-validation/extension-runtime.log
+          grep -F "[NIGHTLINE][GDEXTENSION] Native bridge loaded; C ABI version=1" build/gdextension-validation/extension-runtime.log
 
       - name: Upload validation logs
         if: always()
