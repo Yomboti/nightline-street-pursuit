@@ -217,3 +217,14 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Firma: el módulo Gradle heredado `com.yomboti.nightline` está en `versionCode=1` y compila `assembleDebug`; no es release Godot estable. El proyecto Godot aún no tiene export preset Android. No crear clave ni APK oficial hasta inspeccionar el certificado instalado.
 - Informe `docs/REVISION_TECNICA_RONDA22.md`; política de firma `docs/ANDROID_RELEASE_SIGNING.md`.
 - Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta; §21 sigue abierto.
+
+
+## Actualización Ronda 23 — 1 de enero de 2027
+
+- Godot run #39 `53213639203`: SUCCESS; incluye prueba de que moverse dentro del mismo sector no genera churn de streaming.
+- Diagnóstico de GDExtension: carga fallaba por símbolo indefinido `TrafficSystem::canSpawn`. Corregido enlace estático en SConstruct, orden interop→police→traffic, `--no-undefined` y chequeo `ldd -r`.
+- GDExtension run #8 `53213639231` estaba en SCons al corte. La carga todavía no se declara aprobada; runs anteriores fallaron y están documentados.
+- Workflow ampliado para compilar el núcleo CMake completo y ejecutar CTest; resultado de esa ampliación pendiente.
+- `.gitignore` actualizado para artefactos/cache de Godot y GDExtension.
+- No Android arm64, no preset Android, no firma de producción, no APK de distribución. Certificado del APK instalado pendiente.
+- Informe `docs/REVISION_TECNICA_RONDA23.md`; Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta; §21 abierto.
