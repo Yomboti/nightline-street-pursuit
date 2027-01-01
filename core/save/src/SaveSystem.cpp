@@ -96,12 +96,13 @@ SaveSystem::SaveSystem(std::filesystem::path root,std::uint32_t version,const Sa
 std::filesystem::path SaveSystem::slotPath(Slot s)const{return root_/("Slot_"+std::to_string(static_cast<unsigned>(s))+".sav");}
 std::uint32_t SaveSystem::crc32(const std::uint8_t*d,std::size_t n)noexcept{std::uint32_t c=0xffffffffU;for(std::size_t i=0;i<n;++i){c^=d[i];for(unsigned k=0;k<8;++k)c=(c>>1U)^(0xedb88320U&static_cast<std::uint32_t>(-static_cast<std::int32_t>(c&1U)));}return~c;}
 bool SaveSystem::save(Slot s,const ProgressionState&state,std::string*e)const{
- if(s!=Slot::Slot1&&s!=Slot::Slot2&&s!=Slot::Slot3){if(e)*e="Ranura de guardado no válida";return false;}
+ if(!validSlot(s)){if(e)*e="Ranura de guardado no válida";return false;}
+ if(!validState(state)){if(e)*e="El estado supera los límites del formato de guardado";return false;}
  std::error_code ec;std::filesystem::create_directories(root_,ec);if(ec){if(e)*e="No se pudo crear directorio de guardado";return false;}const auto b=encodeState(state,schemaVersion_,s);if(!atomicReplace(slotPath(s),b,e))return false;
  const auto mirror=root_/"Slot_Backup"/("Slot_"+std::to_string(static_cast<unsigned>(s))+".sav");if(!atomicReplace(mirror,b,e))return false;if(!atomicReplace(root_/"Slot_Backup.sav",b,e))return false;return true;
 }
 std::optional<LoadResult> SaveSystem::load(Slot s,std::string*e)const{
- if(s!=Slot::Slot1&&s!=Slot::Slot2&&s!=Slot::Slot3){if(e)*e="Ranura de guardado no válida";return std::nullopt;}
+ if(!validSlot(s)){if(e)*e="Ranura de guardado no válida";return std::nullopt;}
  const auto actual=slotPath(s),bak=std::filesystem::path(actual.string()+".bak"),mirror=root_/"Slot_Backup"/("Slot_"+std::to_string(static_cast<unsigned>(s))+".sav");
  for(const auto&p:{actual,bak,mirror,root_/"Slot_Backup.sav"}){auto b=readFile(p);if(b.empty())continue;std::uint32_t v=0;Slot stored=Slot::Slot1;ProgressionState state;if(!decodeState(b,v,stored,state)||stored!=s)continue;
   bool migrated=false;if(v!=schemaVersion_){if(!migrator_||!migrator_->migrate(v,schemaVersion_,state)){if(e)*e="Migración de guardado no disponible";return std::nullopt;}migrated=true;}
