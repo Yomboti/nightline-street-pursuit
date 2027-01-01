@@ -11,6 +11,8 @@ on:
 jobs:
   export-android:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -75,19 +77,28 @@ jobs:
           export DISPLAY=:99
           godot --headless --verbose --path game --export-debug "Android" "$GITHUB_WORKSPACE/build/nightline.apk" > build/export.log 2>&1
           ec=$?
-          tail -n 120 build/export.log
+          echo "codigo de salida de godot: $ec" >> build/export.log
+          tail -n 150 build/export.log
           ls -la build/
           exit $ec
 
-      - name: Subir diagnostico y log de exportacion
+      - name: Publicar diagnostico en la rama ci-diag
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: nightline-godot-diagnostico
-          path: |
-            build/diagnostico.txt
-            build/export.log
-          if-no-files-found: ignore
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -x
+          mkdir -p diag
+          cp build/diagnostico.txt diag/diagnostico.txt 2>/dev/null || echo "sin diagnostico" > diag/diagnostico.txt
+          cp build/export.log diag/export.log 2>/dev/null || echo "sin export.log" > diag/export.log
+          echo "run=${GITHUB_RUN_ID} conclusion_de_exportacion_segun_paso_anterior" > diag/RESULT.txt
+          cd diag
+          git init -q
+          git config user.email "actions@github.com"
+          git config user.name "nightline-ci"
+          git add -A
+          git commit -qm "diag run ${GITHUB_RUN_ID}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/ci-diag
 
       - name: Subir APK como artefacto
         if: success()
