@@ -30,6 +30,8 @@ jobs:
       - name: Instalar Android SDK
         run: |
           set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openjdk-17-jdk-headless xvfb
           SDKMANAGER="$(find $ANDROID_HOME/cmdline-tools -name sdkmanager | head -1)"
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmdline-tools;latest"
@@ -53,9 +55,18 @@ jobs:
             -storepass android -keypass android \
             -dname "CN=Android Debug,O=Android,C=US"
 
-      - name: Exportar APK Android
+      - name: Diagnostico y exportar APK Android
         run: |
-          godot --headless --path game --export-debug "Android" "$GITHUB_WORKSPACE/build/nightline.apk"
+          set -x
+          export XDG_DATA_HOME="$HOME/.local/share"
+          Xvfb :99 -screen 0 1024x768x24 >/dev/null 2>&1 &
+          export DISPLAY=:99
+          sleep 2
+          ls -la ~/.local/share/godot/export_templates/4.3.stable/ | head -25
+          java -version
+          echo "JAVA_HOME=$JAVA_HOME ANDROID_HOME=$ANDROID_HOME"
+          godot --headless --verbose --path game --export-debug "Android" "$GITHUB_WORKSPACE/build/nightline.apk"
+          ls -la build/
 
       - name: Subir APK como artefacto
         uses: actions/upload-artifact@v4
