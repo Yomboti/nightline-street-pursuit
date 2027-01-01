@@ -352,3 +352,10 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 ### Historia
 - EV-11..EV-15 están estructurados en chapter_03_story.gd con secuencia, condiciones, escenas, objetivos, pruebas, consecuencias y diálogos principales. Se preservan indicios #3/#4, prueba #3 y transición narrativa hacia Sierra Norte.
 - Todavía falta integrar escenas/cinemáticas y mecánicas runtime; el registro de contenido no se presenta como misiones terminadas.
+
+## Ronda 29 — estado de corrección
+- Corregida la inferencia de tipos de `x`/`z` en `game/scripts/content/vehicle_visual_factory.gd` mediante tipos explícitos `float`.
+- Commit publicado en `main`: `0089aad4af3afa890c05b98e1617d06b8d3e1000`.
+- El commit anterior tuvo fallo Godot y captura visual por el parse error del factory. El nuevo estado está pendiente de validación CI.
+- CAR-01..CAR-04 siguen siendo blockouts procedurales; no modelos finales. Seis perfiles urbanos regionales no equivalen todavía al mapa completo. EV-11..EV-15 están estructurados, pero no son misiones runtime completas.
+- GDExtension/Android físico y firma permanente de APK siguen pendientes. Biblia sin cambios.
