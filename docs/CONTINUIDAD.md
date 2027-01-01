@@ -58,3 +58,14 @@ Avances comunicados:
 - **Decisiones abiertas:** sin cerrar parámetros pendientes.
 - **Commit:** SHA y enlace.
 - **Siguiente paso:** tarea concreta y dependencias.
+
+## Ronda 03 — 1 de enero de 2027: continuidad y auditoría del repositorio
+
+- **Base revisada:** rama `main`; Biblia maestra, README y este registro.
+- **Biblia:** se confirmó el archivo íntegro `docs/Biblia del juego.txt` (4.257 líneas en la lectura de este corte). No se modificó.
+- **Requisitos:** continuidad de producción, preservación de canon, 16 decisiones pendientes de §21, rama única `main`.
+- **Cambios publicados:** `INICIO_NUEVO_CHAT.md`, `docs/ESTADO_ACTUAL.md`, `docs/DECISIONES.md`, `docs/CHANGELOG.md`.
+- **Auditoría técnica:** no se localizaron `CMakeLists.txt`, `include/nightline/*`, `src/*` ni `tests/*` de las rondas técnicas anteriores en las rutas esperadas. Los ZIP de rondas anteriores no están disponibles en el entorno actual.
+- **Estado:** infraestructura documental publicada; fuentes técnicos anteriores pendientes de recuperación e integración. No se ejecutó compilación ni pruebas de código en esta ronda.
+- **Decisiones:** las 16 decisiones de §21 permanecen pendientes; no se ha aprobado ninguna.
+- **Siguiente paso:** recuperar los ZIP/fuentes originales de rondas 01/02, compararlos con `main`, integrarlos sin sobrescribir contenido válido y repetir pruebas Debug/Release.
