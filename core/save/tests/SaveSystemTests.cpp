@@ -12,6 +12,10 @@ int main(){
  CHECK(!store.load(static_cast<Slot>(4),&slotError));
  CHECK(!slotError.empty());
  ProgressionState s;s.character={"Piloto","F","Voz-F","apariencia-v1"};s.completedEvents={"EV-01","EV-02"};s.narrativeVariables["VAR_REL_NATALIA"]="1";s.ownedVehicles.push_back({"CAR-01","motor=base","pintura=negra","config=1"});s.credits=1500;s.regionalReputation["LOC-MET"]=5;s.globalReputation=5;s.activeGreyCards={"TG-01"};s.collectibles={"COL-01"};s.hiddenWorkshops={"WS-01"};s.viewpoints={"VIEW-01"};s.personalRecords["EV-02"]=12345;s.currentCityId="LOC-MET";s.lastSafeGarageId="LOC-MET-02";
+ CHECK(!store.save(static_cast<Slot>(0),s));
+ CHECK(!store.load(static_cast<Slot>(4)));
+ ProgressionState oversized=s;oversized.character.name.assign(16U*1024U*1024U+1U,'x');
+ CHECK(!store.save(Slot::Slot3,oversized));
  CHECK(store.save(Slot::Slot1,s));auto loaded=store.load(Slot::Slot1);CHECK(loaded.has_value());CHECK(loaded->state.character.name=="Piloto");CHECK(loaded->state.credits==1500);CHECK(loaded->state.ownedVehicles.size()==1);CHECK(loaded->state.lastSafeGarageId=="LOC-MET-02");
  ProgressionState other=s;other.credits=900;CHECK(store.save(Slot::Slot2,other));auto l2=store.load(Slot::Slot2);CHECK(l2&&l2->state.credits==900);
  UserSettings settings{"subtitulos=grandes;daltonismo=alto"};CHECK(store.saveUserSettings(settings));auto sl=store.loadUserSettings();CHECK(sl&&sl->accessibilityPayload==settings.accessibilityPayload);
