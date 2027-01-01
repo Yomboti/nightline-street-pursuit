@@ -1,50 +1,45 @@
 # NIGHTLINE: STREET PURSUIT — Estado actual
 
 **Corte:** 2027-01-01  
-**Rama de trabajo:** `main`  
+**Rama:** `main`  
 **Fuente canónica:** [Biblia del juego.txt](Biblia%20del%20juego.txt)  
-**Blob SHA de la Biblia verificado en este corte:** `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`
+**SHA de la Biblia verificado:** `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`
 
 ## Dirección del proyecto
 
-- Juego de carreras arcade nocturno, mundo abierto de seis ciudades conectadas.
-- Plataforma prioritaria: Android.
-- Motor objetivo: Unreal Engine 5.
-- Campaña y mundo abierto diseñados para funcionar 100 % offline.
-- Núcleo portable C++ como base de ingeniería, con integración posterior en UE5.
-- La implementación Canvas/WebView anterior es legado/prototipo; no es el producto final.
+- Juego de carreras arcade nocturno, mundo abierto con seis ciudades completas conectadas.
+- Android como plataforma prioritaria; Unreal Engine 5 como motor objetivo.
+- Campaña y mundo abierto 100 % offline.
+- Núcleo C++ portable, con integración UE5 posterior.
+- El prototipo HTML/Canvas y WebView anterior es legado; no sustituye al producto UE5.
+
+## Estado técnico verificado
+
+### SYS-07 — Guardado y recuperación
+- **Implementado:** núcleo C++20 portable inicial en `core/save/`.
+- **Probado:** compilación y CTest 1/1 en Debug y Release en el entorno local.
+- **Integrado UE5/Android:** no.
+- **Pendiente:** sincronización durable de plataforma, conexión de autosave con gameplay, migraciones históricas y QA real en Android.
+- Detalles: [SYS-07_IMPLEMENTACION.md](SYS-07_IMPLEMENTACION.md).
+
+### SYS-01/02/03/08
+- Hay avances históricos comunicados en paquetes locales de rondas 01/02.
+- Esos fuentes no estaban presentes en las rutas esperadas del árbol GitHub inspeccionado en la ronda 03.
+- No declarar dichos módulos integrados en main hasta recuperar/importar los originales y verificarlos.
 
 ## Estado documental
 
-- Biblia maestra y Entregables A–J: documentados como completos en el propio documento.
-- 16 decisiones de la sección 21: pendientes de aprobación; no cerrar por inferencia.
-- README y registro de continuidad presentes.
-- Documentos de reanudación, estado, decisiones e historial creados en esta ronda.
+- Biblia maestra: conservada, no modificada.
+- Decisiones §21: 16 pendientes; ninguna cerrada por inferencia.
+- Continuidad: INICIO_NUEVO_CHAT.md, CONTINUIDAD.md, DECISIONES.md y CHANGELOG.md.
 
-## Estado técnico verificable en el repositorio
+## Siguiente trabajo
 
-**Importante:** en la inspección de `main` de este corte no se encontraron los fuentes C++ del paquete de las rondas 01/02 (`CMakeLists.txt`, `include/nightline/*`, `src/*`, `tests/*`). El registro anterior describe trabajo y pruebas comunicados en paquetes locales, pero esos paquetes no están disponibles en el entorno actual para recuperar sus fuentes. Por tanto:
+1. Mejorar SYS-07: pruebas de fallo en cada etapa, validación de ranuras y política de migración.
+2. Diseñar adaptador durable Android/UE5 y puntos de autosave sin acoplar SaveSystem a UI.
+3. Recuperar las fuentes exactas de rondas 01/02 y sincronizarlas sin reconstrucción especulativa.
+4. Continuar SYS-02/03 y luego SYS-04/05/06 según los contratos de la Biblia.
 
-- SYS-01/02/03/07/08: avances de rondas 01/02 registrados históricamente, pero fuentes no sincronizados/verificados en el árbol GitHub inspeccionado.
-- No declarar esos módulos como integrados en `main` hasta importar los archivos originales y comprobarlos.
-- No reconstruir ni sobrescribir código ausente basándose únicamente en resúmenes.
-- No hay en este corte una compilación nueva ni pruebas ejecutadas contra `main`.
+## Criterios
 
-## Próximo trabajo técnico
-
-1. Recuperar los ZIP originales de las rondas 01/02 o sus fuentes exactos.
-2. Comparar cada archivo con el árbol actual y sincronizar en `main` sin perder contenido existente.
-3. Repetir compilación C++20 y pruebas Debug/Release desde el contenido sincronizado.
-4. Continuar SYS-07 con el modelo de progreso exacto de la Biblia y persistencia/migración.
-5. Completar SYS-02/03 según sus reglas canónicas.
-6. Después abrir SYS-04/05/06, extrayendo contratos exactos de la Biblia.
-
-## Criterios de estado
-
-- **Documentado:** aparece en la Biblia o documentos del proyecto.
-- **Implementado:** existe código correspondiente en el repositorio.
-- **Probado:** existe resultado reproducible de pruebas sobre ese código.
-- **Integrado:** está conectado al flujo del juego/motor.
-- **Pendiente:** no existe todavía o depende de decisión/prueba externa.
-
-Nunca convertir “documentado” en “implementado” ni “compila” en “terminado”.
+Distinguir documentado, implementado, probado e integrado. Compilar no significa completar. No modificar la Biblia ni resolver §21 sin aprobación.
