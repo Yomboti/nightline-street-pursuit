@@ -247,3 +247,15 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - C++ compartido: runs #32–#34 Debug/Release SUCCESS, incluyendo `NightlineExtensionLinkSmoke`.
 - Aún no hay GDExtension Godot ni biblioteca Android arm64. Sin prueba Android física ni APK de distribución. Biblia intacta.
 - Informe: `docs/REVISION_TECNICA_RONDA21.md`.
+
+
+### Ronda 22 — GDExtension inicial, QA de streaming y firma Android
+
+- Godot smoke test ampliado con salto largo, retorno desde sectores lejanos y frontera exacta -64 m. Run #34 `53212821508` detectó una expectativa incorrecta de contadores por solapamiento de sectores; corregida y visible en historial. Run #37 `53212987004`: SUCCESS.
+- Fijado `godot-cpp` oficial `10.0.1-stable`, SHA `7d69bf214ce5f4bd2a75ce9047f606bdd536e679`, MIT, API 4.8.
+- Añadido scaffold GDExtension Linux x86_64: `core/godot_extension/`, descriptor `game/nightline.gdextension`, clase `NightlineNativeBridge` y prueba `game/tests/gdextension_smoke.gd`.
+- Añadido workflow `gdextension-validation.yml`; build CMake del núcleo C ABI pasó, compilación SCons y carga Godot pendientes al corte. No es integración de gameplay ni Android arm64.
+- Auditoría de firma: el módulo Gradle heredado usa `com.yomboti.nightline`, `versionCode=1` y workflow `assembleDebug`; Godot aún no tiene export preset Android ni paquete fijado.
+- Añadido `docs/ANDROID_RELEASE_SIGNING.md`: no crear clave ni distribuir hasta inspeccionar certificado instalado; misma identidad, certificado y versionCode creciente son requisitos.
+- `docs/SYS-07_AUTOSAVE_CONTRACT.md` corregido para reflejar que no está conectado a Godot.
+- Informe: `docs/REVISION_TECNICA_RONDA22.md`. Biblia intacta; sin APK de distribución ni prueba física Android.
