@@ -215,3 +215,10 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Runs posteriores #17/#18 se están revisando; no declarar su resultado hasta consultarlo.
 - El streaming actual demuestra técnica de sectores, no las seis ciudades completas ni la campaña. La Biblia no se modificó; SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368. No se generó APK de distribución ni se probó Android físico.
 - Informe: docs/REVISION_TECNICA_RONDA19.md.
+
+### Cierre de validación ampliada Ronda 19
+
+- Añadido `game/scripts/settings/nightline_graphics_profile.gd` como Autoload `NightlineGraphics`: Ultra 1.00, Alto 0.92, Equilibrado 0.82 y Rendimiento 0.72; escala 3D, no elimina contenido, y persiste en `user://nightline_graphics.cfg`.
+- `game/tests/world_stream_smoke.gd` comprueba ventana de seis sectores, avance con acelerador y cambio Alto → Equilibrado → Alto.
+- CI run `53207988460` (#24), commit `77f1e5d878aa201f60953a24d9f905c50d970ee4`: SUCCESS; importación, arranque, aserciones, streaming y perfiles aprobados.
+- Runs #20–#22 fallaron por problemas de autoload/consulta y ownership durante el test; se registraron y corrigieron. Run #24 pasó.
