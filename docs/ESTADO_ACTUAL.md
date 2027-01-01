@@ -137,9 +137,10 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 - Añadido `core/interop/` con interfaz C experimental versión 1 y handles opacos para tráfico (SYS-02) y policía (SYS-03).
 - La fachada expone operaciones iniciales de tráfico (spawn/add/deactivate/evaluate/count) y policía (update/arrest); usa DTOs con `struct_size`, tipos de ancho fijo, UTF-8 + longitud y códigos de estado.
-- Se rechazan Heat/capacidad inválidos, estructuras cortas, flags fuera de 0/1, UTF-8 inválido y punteros requeridos nulos. Las excepciones quedan contenidas en la frontera.
+- Se rechazan Heat/capacidad inválidos, estructuras cortas, flags fuera de 0/1, UTF-8 inválido y punteros requeridos nulos. Las excepciones quedan contenidas en la frontera. La cabecera pública también se comprueba con compilador C11.
 - Añadido `NightlineInteropTests` al CMake integrado.
-- CI run `53176762180`: Debug SUCCESS y Release SUCCESS para el árbol completo (SYS-02, SYS-03, SYS-07 y las fachadas experimentales).
+- CI run `53176762180`: Debug SUCCESS y Release SUCCESS para SYS-02/SYS-03/SYS-07 y las fachadas experimentales.
+- El proyecto CMake ahora habilita C y C++; `CAbiHeaderSmoke.c` compila el encabezado público como C11. CI run `53176928250`: Debug SUCCESS y Release SUCCESS, con CTest completo.
 - Estado: fachada C++ nativa implementada y probada en CI; no es plugin Android ni integración Unity. No P/Invoke, no NDK arm64, no prueba física.
 - SYS-02 y SYS-07 siguen sin fachada C ABI. No se fijó ABI de producción ni threading concurrente.
 - La Biblia no se modificó. Sin proyecto Unity, sin APK y sin build Android.
