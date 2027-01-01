@@ -107,11 +107,7 @@ func _run_smoke_test() -> void:
 			printerr("[NIGHTLINE][TEST] City %s has no building mesh" % city_id)
 			quit(1)
 			return
-		var tallest := 0.0
-		for building_index in range(city_buildings.multimesh.instance_count):
-			var building_transform: Transform3D = city_buildings.multimesh.get_instance_transform(building_index)
-			tallest = maxf(tallest, building_transform.basis.get_scale().y)
-		city_height_maxima[city_id] = tallest
+		city_height_maxima[city_id] = float(city_stats.get("building_height_max", 0.0))
 		city_sector.queue_free()
 		await process_frame
 	if float(city_height_maxima["LOC-MET"]) < 35.0 or float(city_height_maxima["LOC-VAL"]) > 16.0 or float(city_height_maxima["LOC-ANT"]) > 19.0:

@@ -265,3 +265,8 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - El coche jugable del prototipo pasa a usar CAR-01 en blanco hueso gastado. No se modifican estadísticas de conducción ni se afirma que los blockouts sean modelos finales.
 - QA incorpora una prueba de construcción de los cuatro blockouts. Pendiente de CI.
 - CAR-05..CAR-09 no se inventan en esta fase: deben implementarse con sus fichas exactas del mismo Entregable D.
+
+
+## Corrección QA adicional — medición de altura
+- El test no debe inferir la altura de los edificios a partir de la escala devuelta por MultiMesh (la representación transform puede normalizar la base). El sector ahora expone la altura máxima calculada durante la generación procedural y el test verifica ese dato de generación directamente.
+- Esta métrica comprueba que los perfiles regionales se aplican; no sustituye una inspección visual de las siluetas.

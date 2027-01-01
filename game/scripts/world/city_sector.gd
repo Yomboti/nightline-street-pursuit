@@ -15,11 +15,12 @@ func _ready() -> void:
 	_build_road()
 	_build_architecture()
 	_build_street_life()
-	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "city_id": city_id}
+	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "city_id": city_id, "building_height_max": _building_height_max}
 	NightlineLog.info("CITY_ART sector=%d buildings=18 windows=%d trees=8 lamps=8 props=%d" % [sector_index, _window_total, _prop_total])
 
 var _window_total := 0
 var _prop_total := 0
+var _building_height_max := 0.0
 
 func get_visual_stats() -> Dictionary:
 	return _visual_stats.duplicate()
@@ -119,6 +120,7 @@ func _build_architecture() -> void:
 		var row := int(i/2)
 		var w := rng.randf_range(float(profile.get("width_min",4.8)),float(profile.get("width_max",7.2)))
 		var h := rng.randf_range(float(profile.get("height_min",9.0)),float(profile.get("height_max",27.0)))
+		_building_height_max = maxf(_building_height_max, h)
 		var d := rng.randf_range(5.6,7.0)
 		var gap := rng.randf_range(3.2,5.0)
 		var z := 3.0+float(row)*7.0+rng.randf_range(-0.7,0.7)
