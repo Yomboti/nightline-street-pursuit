@@ -12,6 +12,6 @@ int main(){
  ProgressionState other=s;other.credits=900;CHECK(store.save(Slot::Slot2,other));auto l2=store.load(Slot::Slot2);CHECK(l2&&l2->state.credits==900);
  UserSettings settings{"subtitulos=grandes;daltonismo=alto"};CHECK(store.saveUserSettings(settings));auto sl=store.loadUserSettings();CHECK(sl&&sl->accessibilityPayload==settings.accessibilityPayload);
  CHECK(store.save(Slot::Slot1,s));{std::ofstream f(root/"Slot_1.sav",std::ios::binary|std::ios::trunc);f<<"corrupt";}std::filesystem::create_directory(root/"Slot_1.sav.restore.tmp",ec);CHECK(!store.load(Slot::Slot1));std::filesystem::remove_all(root/"Slot_1.sav.restore.tmp",ec);auto recovered=store.load(Slot::Slot1);CHECK(recovered&&recovered->recoveredFromBackup);CHECK(recovered->state.credits==1500);
- SaveSystem newer(root,2,new Migrator());auto migrated=newer.load(Slot::Slot1);CHECK(migrated&&migrated->migrated);CHECK(migrated->state.narrativeVariables["VAR_MIGRATED"]=="1");
+ SaveSystem newer(root,2,new Migrator());auto migrated=newer.load(Slot::Slot1);CHECK(migrated&&migrated->migrated);CHECK(migrated->state.narrativeVariables["VAR_MIGRATED"]=="1");SaveSystem migratedReader(root,2);auto persisted=migratedReader.load(Slot::Slot1);CHECK(persisted&&!persisted->migrated);CHECK(persisted->state.narrativeVariables["VAR_MIGRATED"]=="1");
  std::filesystem::remove_all(root,ec);std::cout<<"SaveSystemTests: all checks passed\n";return 0;
 }
