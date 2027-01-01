@@ -60,3 +60,5 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadida comprobación de persistencia: tras migrar, una segunda instancia sin `SaveMigrator` carga el archivo con el esquema nuevo y confirma que no necesita migrar de nuevo.
 - Commits: `d6c47b686fe09f97a7ccb25a3e440651576a50d5` (código) y `22ca708d546c5af1f733af90b43f9496ebdc05fc` (prueba).
 - CI `53168987049` está en ejecución; no se declara aprobado hasta confirmar Debug y Release.
+
+- **Resultado CI Ronda 06:** ejecución `53168987049` finalizada; Debug y Release completados con `success`.
