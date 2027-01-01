@@ -104,3 +104,6 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Esto prueba solo el núcleo C++ portable; no prueba P/Invoke, Unity, Android NDK ni dispositivo.
 - SYS-02/SYS-07 todavía no están expuestos por la fachada. No declarar plugin final ni ABI aprobada.
 - Mantener main, Biblia intacta, sin APK y sin Unity build hasta autorización/proyecto real.
+
+
+- La cabecera `NightlineInterop.h` también se compila como C11 mediante `CAbiHeaderSmoke.c`; CI run `53176928250`: Debug/Release SUCCESS.
