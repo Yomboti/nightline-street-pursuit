@@ -37,6 +37,16 @@ jobs:
           set -o pipefail
           "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --headless --path game --quit-after 8 2>&1 | tee build/validation/runtime.log
 
+      - name: Assert scene startup and reject script errors
+        run: |
+          set -euo pipefail
+          grep -F "[NIGHTLINE][BOOT] Godot 4.8 driving prototype ready" build/validation/runtime.log
+          grep -F "[NIGHTLINE][INPUT] Keyboard arrows/WASD and on-screen controls active" build/validation/runtime.log
+          if grep -E "SCRIPT ERROR:|ERROR: .*\.gd:" build/validation/runtime.log; then
+            echo "Godot script/runtime error detected" >&2
+            exit 1
+          fi
+
       - name: Upload validation logs
         if: always()
         uses: actions/upload-artifact@v4
