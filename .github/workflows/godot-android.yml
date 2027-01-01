@@ -29,33 +29,42 @@ jobs:
           cp /tmp/templates/templates/* ~/.local/share/godot/export_templates/4.3.stable/
           godot --version
 
-      - name: Instalar Android SDK
+      - name: Instalar JDK 17 y Android SDK requerido por Godot 4.3
         run: |
           set -e
           sudo apt-get update -qq
           sudo apt-get install -y -qq openjdk-17-jdk-headless xvfb
           SDKMANAGER="$(find $ANDROID_HOME/cmdline-tools -name sdkmanager | head -1)"
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmdline-tools;latest"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmake;3.10.2.4988404" "ndk;23.2.8568313"
 
-      - name: Configurar rutas del SDK en Godot
+      - name: Fijar Java 17 y crear keystore debug en la ruta estandar
         run: |
-          mkdir -p ~/.config/godot
-          cat > ~/.config/godot/editor_settings-4.3.tres <<EOF
-          [gd_resource type="EditorSettings" format=3 uid="uid://nightlineproofsettings"]
-
-          [resource]
-          export/android/java_sdk_path = "$JAVA_HOME"
-          export/android/android_sdk_path = "$ANDROID_HOME"
-          EOF
-
-      - name: Crear keystore debug
-        run: |
-          mkdir -p build
+          set -e
+          echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> "$GITHUB_ENV"
+          mkdir -p build ~/.android
           keytool -genkeypair -keystore build/debug.keystore -alias androiddebugkey \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass android -keypass android \
             -dname "CN=Android Debug,O=Android,C=US"
+          cp build/debug.keystore ~/.android/debug.keystore
+          ls -la build/debug.keystore ~/.android/debug.keystore
+
+      - name: Configurar rutas del SDK y keystore en Godot
+        run: |
+          set -e
+          mkdir -p ~/.config/godot
+          cat > ~/.config/godot/editor_settings-4.3.tres <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/debug_keystore = "$HOME/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_password = "android"
+          EOF
+          ls -la "/usr/lib/jvm/java-17-openjdk-amd64/bin/java" "$ANDROID_HOME/platform-tools" 2>&1 | head
 
       - name: Diagnosticar entorno de exportacion
         if: always()
@@ -63,10 +72,11 @@ jobs:
           set +e
           {
             echo "== Godot =="; godot --version 2>&1
-            echo "== Plantillas =="; ls -1 ~/.local/share/godot/export_templates/4.3.stable/ 2>&1
-            echo "== Java =="; java -version 2>&1; echo "JAVA_HOME=$JAVA_HOME"
-            echo "== Android SDK =="; echo "ANDROID_HOME=$ANDROID_HOME"; ls "$ANDROID_HOME/platforms" 2>&1
-            echo "== Proyecto =="; ls -1 game/ 2>&1; ls -1 game/scenes game/scripts 2>&1
+            echo "== Java activo =="; java -version 2>&1; echo "JAVA_HOME=$JAVA_HOME"
+            echo "== JDK 17 =="; ls -la /usr/lib/jvm/java-17-openjdk-amd64/bin/java 2>&1
+            echo "== Plantillas =="; ls -1 ~/.local/share/godot/export_templates/4.3.stable/ 2>&1 | grep android
+            echo "== Android SDK =="; echo "ANDROID_HOME=$ANDROID_HOME"; ls "$ANDROID_HOME/platforms" 2>&1 | grep android-34; ls -d "$ANDROID_HOME/ndk/23.2.8568313" "$ANDROID_HOME/cmake/3.10.2.4988404" 2>&1
+            echo "== Keystore =="; ls -la build/debug.keystore ~/.android/debug.keystore 2>&1
           } > build/diagnostico.txt 2>&1
           cat build/diagnostico.txt
 
@@ -87,11 +97,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -x
           mkdir -p diag
           cp build/diagnostico.txt diag/diagnostico.txt 2>/dev/null || echo "sin diagnostico" > diag/diagnostico.txt
           cp build/export.log diag/export.log 2>/dev/null || echo "sin export.log" > diag/export.log
-          echo "run=${GITHUB_RUN_ID} conclusion_de_exportacion_segun_paso_anterior" > diag/RESULT.txt
+          echo "run=${GITHUB_RUN_ID}" > diag/RESULT.txt
           cd diag
           git init -q
           git config user.email "actions@github.com"
