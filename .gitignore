@@ -6,3 +6,10 @@ app/build/
 local.properties
 keystore.properties
 *.keystore
+
+# Godot editor cache and generated native extension binaries/dependencies
+game/.godot/
+game/bin/
+core/godot_extension/godot-cpp/
+core/godot_extension/bin/
+core/godot_extension/.sconsign.dblite
