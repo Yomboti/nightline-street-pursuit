@@ -118,3 +118,12 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ### Verificación CI de Ronda 13
 
 - GitHub Actions run 53174861323: Debug SUCCESS y Release SUCCESS para SYS-02, SYS-03 y SYS-07 en el núcleo C++ portable.
+
+## 2027-01-01 — Ronda 14: SYS-07, SYS-08 e interoperabilidad
+
+- SYS-07: validación de identificadores de ranura, límites de payload y estado migrado; pruebas para ranuras inválidas, payload excesivo, migración bloqueada sin alterar datos antiguos y recuperación por CRC.
+- GitHub Actions run 53175708554: Debug SUCCESS y Release SUCCESS. La ejecución anterior 53175592566 falló por helper no usado; se corrigió reutilizando validSlot y la ejecución de seguimiento pasó.
+- SYS-08: creada matriz HUD/controles táctiles/accesibilidad basada en la Biblia; sin prefabs ni scripts Unity.
+- Contrato Unity/C++ ampliado con las estructuras actuales y los requisitos de transferencia para SYS-02/SYS-07; no hay ABI ni P/Invoke implementado.
+- Auditoría del árbol: no se localizaron fuentes históricas SYS-01 VehicleCore ni SYS-08/09; no se reconstruyen a partir de resúmenes.
+- Sin proyecto Unity ejecutable, sin prueba Android física, sin APK y sin cambios a la Biblia.
