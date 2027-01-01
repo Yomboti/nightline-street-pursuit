@@ -197,3 +197,12 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Núcleo C++ preparado para enlace en biblioteca compartida con PIC y target `NightlineExtensionLinkSmoke`; falta confirmar CI C++ de este target.
 - No hay todavía GDExtension Android ni prueba en dispositivo. La Biblia permanece intacta (SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`).
 - Informe: `docs/REVISION_TECNICA_RONDA20.md`.
+
+## Actualización Ronda 21 — 1 de enero de 2027
+
+- Prueba de determinismo procedural añadida: los sectores con mismo seed/índice deben reproducir los transforms de sus edificios.
+- Godot Actions #33 `53209895735`: SUCCESS tras corregir los fallos de la prueba inicial.
+- Núcleo C++ y enlace compartido: Actions #32–#34 Debug/Release SUCCESS.
+- godot-cpp oficial evaluado; API objetivo 4.8, pendiente fijar revisión inmutable y probarla antes de añadir dependencia.
+- No hay todavía GDExtension Android ni validación física. Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta.
+- Informe: `docs/REVISION_TECNICA_RONDA21.md`.
