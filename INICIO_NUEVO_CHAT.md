@@ -228,3 +228,8 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Se ampliaron en paralelo `main.tscn`, `main.gd`, `city_streamer.gd`, `nightline_graphics_profile.gd` y `world_stream_smoke.gd`.
 - Incluye render nocturno ajustado, faros/pilotos, detalle de ruedas, estadísticas agregadas y nuevas aserciones de QA.
 - Esperar resultado de CI antes de declarar validado el conjunto.
+
+
+### Segunda ampliación Ronda 27
+- Luces traseras dinámicas, inventario agregado `CITY_VISUAL` y pruebas de perfiles gráficos.
+- Esperar CI de este commit antes de marcarlo validado.

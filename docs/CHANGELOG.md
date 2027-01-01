@@ -292,3 +292,7 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ## 2027-01-01 — Ronda 27 (continuación)
 - Mejoras paralelas en escena, vehículo, tráfico ambiental, diagnóstico de streaming y API de perfiles gráficos.
 - Pruebas ampliadas para luces, detalles de vehículos e inventario agregado de seis sectores.
+
+
+## 2027-01-01 — Ronda 27 (segunda ampliación)
+- Luces traseras dinámicas, inventario visual agregado en logs y QA de perfiles gráficos.

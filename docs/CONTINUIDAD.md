@@ -321,3 +321,9 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Añadidos faros/pilotos emisivos y detalle de ruedas al coche y tráfico provisional.
 - Añadido agregado de estadísticas visuales de sectores y API de consulta de perfiles gráficos.
 - QA ampliado para el inventario de mundo activo y los detalles de iluminación/vehículos.
+
+
+### Ronda 27 — segunda ampliación
+- Añadido comportamiento de luces de freno y marcha atrás.
+- Añadido registro agregado del inventario visual cargado.
+- Ampliadas pruebas de consulta y escala de perfiles gráficos.

@@ -35,3 +35,11 @@ La captura anterior muestra un prototipo técnico de calidad visual insuficiente
 - `game/scripts/settings/nightline_graphics_profile.gd`: añadidos getters de perfiles disponibles y escala activa para UI/diagnóstico.
 - `game/tests/world_stream_smoke.gd`: comprueba luces del jugador, detalle mínimo de vehículos ambientales y un inventario agregado de 108 edificios, 48 farolas y 48 árboles para seis sectores activos.
 - La calidad visual final sigue pendiente de captura real y evaluación; los cambios de materiales/emisión no sustituyen modelos artísticos de producción ni pruebas físicas.
+
+
+## Segunda ampliación paralela — luces de freno y telemetría agregada
+
+- `main.gd`: los pilotos traseros del vehículo del jugador aumentan su emisión al frenar, usar freno de mano o circular marcha atrás.
+- `city_streamer.gd`: cada actualización de ventana registra inventario visual agregado (sectores, edificios, ventanas, árboles, farolas y mobiliario).
+- `world_stream_smoke.gd`: verifica descubrimiento de perfiles gráficos y escala activa, además de su cambio/restauración.
+- La ejecución CI correspondiente a estos últimos cambios está pendiente.

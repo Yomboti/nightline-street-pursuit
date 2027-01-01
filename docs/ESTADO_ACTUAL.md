@@ -282,3 +282,9 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Streaming: agregado de inventario visual de sectores activos; perfiles gráficos exponen lista y escala activa.
 - QA amplía comprobaciones de luces, detalle de tráfico y agregado de 108 edificios / 48 farolas / 48 árboles para seis sectores.
 - Estos cambios mejoran lectura visual pero no convierten placeholders en assets finales ni completan las seis ciudades.
+
+
+### Ronda 27 — segunda ampliación
+- Pilotos traseros dinámicos al frenar, usar freno de mano o circular marcha atrás.
+- Registro agregado `CITY_VISUAL` para inventario de sectores activos.
+- QA de perfiles gráficos ampliado con disponibilidad y escala activa.
