@@ -223,3 +223,10 @@ Se añade `NightlineLogCatalog` como API de lectura para que una futura pantalla
 La especificación de preproducción está en `docs/ESCENA_VERTICAL_UNITY.md`. Define una prueba técnica acotada en Vértice/LOC-MET, con vehículo ficticio temporal, materiales PBR, calle seca/mojada, faros, lluvia escalable, reflejos con fallback, perfiles Bajo/Medio/Alto/Ultra e instrumentación de CPU/GPU/memoria/temperatura/frame time.
 
 No es una escena Unity implementada ni añade contenido narrativo. No fija escala, kilómetros, distancia de streaming, FPS objetivo ni mínimos Android. Se exige medir en hardware real antes de expandir el mundo de seis ciudades.
+
+### Endurecimiento del diagnóstico — Ronda 13
+
+- `NightlineLogBootstrap` limita cada registro a 64 Ki caracteres antes de escribirlo, para que una sola excepción/stack trace no supere el tamaño nominal de una parte.
+- `NightlineLogCatalog` realiza una lectura realmente acotada a `maximumBytes + 1`; detecta si el archivo activo crece entre la comprobación de tamaño y la lectura.
+- La lectura compartida permite inspeccionar el log activo sin desbloquear el logger.
+- Sigue pendiente compilar y probar ambas fuentes en Unity Editor y Android físico.
