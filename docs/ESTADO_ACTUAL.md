@@ -261,3 +261,5 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Informe `docs/REVISION_TECNICA_RONDA26.md`. Biblia intacta; no APK release ni prueba física Android.
 
 - QA GDExtension ampliado a 64 instancias RefCounted con comprobación ABI=1; workflow actualizado para exigir el marcador. Commits `34da45c5c22802a0efe66a891fdb9359575e3765` y `a3bbfc358b4a313b41a6e7d7672d5da5a6a798de`; CI pendiente.
+
+- Godot validation #40 `53215046408`: SUCCESS (importación, arranque, escena y streaming). Visual Capture #4 `53215046428` en curso; GDExtension #13 `53215046555` y #14 `53215054209` en curso; #14 incluye la aserción de lifecycle 64 instancias. Ningún resultado GDExtension runtime aprobado aún.
