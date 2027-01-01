@@ -30,5 +30,12 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Sector window did not move with player: %s" % str(active.keys()))
 		quit(1)
 		return
-	print("[NIGHTLINE][TEST] City streaming smoke test passed: six sectors loaded and window advanced")
+	Input.action_press("ui_up")
+	await create_timer(0.5).timeout
+	Input.action_release("ui_up")
+	if car.position.z < 193.5:
+		printerr("[NIGHTLINE][TEST] Player vehicle did not move under throttle input")
+		quit(1)
+		return
+	print("[NIGHTLINE][TEST] City streaming and throttle movement passed")
 	quit(0)
