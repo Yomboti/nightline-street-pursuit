@@ -32,7 +32,8 @@ jobs:
       - name: Build portable C ABI library
         run: |
           cmake -S core -B build/core -DCMAKE_BUILD_TYPE=Debug
-          cmake --build build/core --target nightline_interop --parallel 2
+          cmake --build build/core --parallel 2
+          ctest --test-dir build/core --output-on-failure
 
       - name: Build Linux GDExtension
         run: |
