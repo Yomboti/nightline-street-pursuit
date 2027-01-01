@@ -21,12 +21,18 @@ var _touch := {"left": false, "right": false, "throttle": false, "brake": false,
 var _hud_speed: Label
 var _hud_status: Label
 var _elapsed := 0.0
+var _telemetry_timer := 0.0
+var _wheel_nodes: Array[MeshInstance3D] = []
+var _traffic: Array[Dictionary] = []
+var _body_visual: Node3D
 
 func _ready() -> void:
 	_car = get_node("../Car") as Node3D
 	_cam = get_node("../Camera3D") as Camera3D
 	_build_street()
 	_build_wheels()
+	_body_visual = _car.get_node("Body") as Node3D
+	_build_traffic()
 	_build_road_markings()
 	_build_headlights()
 	_build_touch_hud()
@@ -107,6 +113,55 @@ func _build_wheels() -> void:
 			wheel.rotation.z = PI * 0.5
 			wheel.position = Vector3(x, -0.12, z)
 			_car.add_child(wheel)
+			_wheel_nodes.append(wheel)
+
+func _build_traffic() -> void:
+	# Vehículos de ambiente provisionales: no sustituyen la IA SYS-02.
+	var palette: Array[Color] = [
+		Color(0.08, 0.32, 0.48), Color(0.48, 0.12, 0.18),
+		Color(0.28, 0.30, 0.34), Color(0.42, 0.34, 0.16)
+	]
+	var start_positions: Array[float] = [-16.0, -5.0, 8.0, 19.0]
+	for i in range(start_positions.size()):
+		var traffic_car := Node3D.new()
+		traffic_car.name = "AmbientTraffic_%02d" % i
+		var body := MeshInstance3D.new()
+		var body_mesh := BoxMesh.new()
+		body_mesh.size = Vector3(1.55, 0.48, 3.45)
+		body.mesh = body_mesh
+		var material := StandardMaterial3D.new()
+		material.albedo_color = palette[i]
+		material.metallic = 0.42
+		material.roughness = 0.34
+		body.material_override = material
+		traffic_car.add_child(body)
+		var cabin := MeshInstance3D.new()
+		var cabin_mesh := BoxMesh.new()
+		cabin_mesh.size = Vector3(1.28, 0.42, 1.55)
+		cabin.mesh = cabin_mesh
+		cabin.position = Vector3(0, 0.42, -0.12)
+		var glass := StandardMaterial3D.new()
+		glass.albedo_color = Color(0.025, 0.07, 0.12)
+		glass.metallic = 0.55
+		glass.roughness = 0.2
+		cabin.material_override = glass
+		traffic_car.add_child(cabin)
+		var tail_material := StandardMaterial3D.new()
+		tail_material.albedo_color = Color(1.0, 0.025, 0.01)
+		tail_material.emission_enabled = true
+		tail_material.emission = Color(1.0, 0.015, 0.005)
+		tail_material.emission_energy_multiplier = 1.6
+		for x in [-0.52, 0.52]:
+			var tail := MeshInstance3D.new()
+			var tail_mesh := BoxMesh.new()
+			tail_mesh.size = Vector3(0.22, 0.12, 0.06)
+			tail.mesh = tail_mesh
+			tail.material_override = tail_material
+			tail.position = Vector3(x, 0.02, -1.75)
+			traffic_car.add_child(tail)
+		get_parent().add_child(traffic_car)
+		traffic_car.position = Vector3(-1.75 if i % 2 == 0 else 1.75, 0.38, start_positions[i])
+		_traffic.append({"node": traffic_car, "speed": 7.0 + float(i % 3) * 1.8})
 
 func _build_road_markings() -> void:
 	var material := StandardMaterial3D.new()
@@ -189,6 +244,7 @@ func _set_touch(action: String, pressed: bool) -> void:
 
 func _process(delta: float) -> void:
 	_elapsed += delta
+	_telemetry_timer += delta
 	var throttle := Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_W) or _touch["throttle"]
 	var brake := Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S) or _touch["brake"]
 	var left := Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A) or _touch["left"]
@@ -210,6 +266,16 @@ func _process(delta: float) -> void:
 	var forward := Vector3(sin(_car.rotation.y), 0.0, cos(_car.rotation.y))
 	_car.position += forward * _speed * delta
 	_car.position.y = 0.4 + sin(_elapsed * 18.0) * 0.008 * speed_factor
+	if _body_visual != null:
+		_body_visual.rotation.z = lerpf(_body_visual.rotation.z, -_steer * 0.075 * speed_factor, delta * 5.0)
+		_body_visual.rotation.x = lerpf(_body_visual.rotation.x, -0.025 * speed_factor if throttle else 0.018 * speed_factor if brake else 0.0, delta * 3.5)
+	for wheel in _wheel_nodes:
+		wheel.rotation.x += _speed * delta / 0.36
+	for traffic_entry in _traffic:
+		var traffic_node: Node3D = traffic_entry["node"]
+		traffic_node.position.z -= float(traffic_entry["speed"]) * delta
+		if traffic_node.position.z < LOOP_START - 4.0:
+			traffic_node.position.z = LOOP_END + 8.0
 	_car.position.x = clampf(_car.position.x, -ROAD_HALF_WIDTH, ROAD_HALF_WIDTH)
 	if _car.position.z > LOOP_END:
 		_car.position.z = LOOP_START
@@ -220,4 +286,7 @@ func _process(delta: float) -> void:
 	_cam.look_at(_car.position + forward * 5.0 + Vector3.UP * 0.8, Vector3.UP)
 	_cam.fov = lerpf(_cam.fov, 68.0 + speed_factor * 13.0, delta * 2.8)
 	_hud_speed.text = "%03d  KM/H" % int(absf(_speed) * 3.6)
-	_hud_status.text = "DRIFT ACTIVO" if handbrake else "NIGHTLINE  /  TEST DRIVE"
+	_hud_status.text = "DRIFT ACTIVO" if handbrake else "TRÁFICO AMBIENTAL" if not _traffic.is_empty() else "NIGHTLINE  /  TEST DRIVE"
+	if _telemetry_timer >= 10.0:
+		_telemetry_timer = 0.0
+		NightlineLog.info("TELEMETRY speed_kmh=%d steer=%.2f drift=%s fps=%d" % [int(absf(_speed) * 3.6), _steer, str(handbrake), Engine.get_frames_per_second()])
