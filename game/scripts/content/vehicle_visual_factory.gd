@@ -39,6 +39,7 @@ static func configure_vehicle(vehicle: Node3D, vehicle_id: String) -> bool:
 	glass.roughness = 0.16
 	cabin.material_override = glass
 	_add_details(vehicle, vehicle_id, spec)
+	_add_wheels(vehicle, spec)
 	vehicle.set_meta("nightline_vehicle_id", vehicle_id)
 	return true
 
@@ -79,6 +80,46 @@ static func _add_details(vehicle: Node3D, vehicle_id: String, spec: Dictionary) 
 		_add_box(details,"Front_Lamp",Vector3(0.28,0.10,0.045),Vector3(x,0.12,float(spec.body.z)*0.5+0.035),_material(Color("#dcecff"),0.2,0.0,Color("#a8d9ff"),1.6))
 		if vehicle_id != "CAR-04":
 			_add_box(details,"Rear_Lamp",Vector3(0.32,0.10,0.045),Vector3(x,0.12,-float(spec.body.z)*0.5-0.035),_material(Color("#a51f24"),0.22,0.0,Color("#ff1710"),1.7))
+
+static func _add_wheels(vehicle: Node3D, spec: Dictionary) -> void:
+	var wheel_root := Node3D.new()
+	wheel_root.name = "WheelSet"
+	vehicle.add_child(wheel_root)
+	var tire_material := _material(Color("#101215"),0.92,0.02)
+	var rim_material := _material(Color("#737b82"),0.24,0.82)
+	var hub_material := _material(Color("#252b31"),0.22,0.74)
+	var tire := CylinderMesh.new()
+	tire.top_radius = 0.34
+	tire.bottom_radius = 0.34
+	tire.height = 0.22
+	tire.radial_segments = 16
+	var rim := CylinderMesh.new()
+	rim.top_radius = 0.235
+	rim.bottom_radius = 0.235
+	rim.height = 0.235
+	rim.radial_segments = 12
+	var hub := CylinderMesh.new()
+	hub.top_radius = 0.075
+	hub.bottom_radius = 0.075
+	hub.height = 0.25
+	hub.radial_segments = 12
+	var half_wheelbase := float(spec.wheelbase) * 0.5
+	for side in [-1.0, 1.0]:
+		for axle in [-1.0, 1.0]:
+			var z := axle * half_wheelbase
+			var x := side * (float(spec.body.x) * 0.5 + 0.015)
+			_add_cylinder(wheel_root,"Tire_%s_%s" % [str(side),str(axle)],tire,Vector3(x,-0.19,z),tire_material)
+			_add_cylinder(wheel_root,"Rim_%s_%s" % [str(side),str(axle)],rim,Vector3(x + side*0.012,-0.19,z),rim_material)
+			_add_cylinder(wheel_root,"Hub_%s_%s" % [str(side),str(axle)],hub,Vector3(x + side*0.022,-0.19,z),hub_material)
+
+static func _add_cylinder(parent: Node3D, label: String, mesh: CylinderMesh, position: Vector3, material: Material) -> void:
+	var node := MeshInstance3D.new()
+	node.name = label
+	node.mesh = mesh
+	node.position = position
+	node.rotation.z = PI * 0.5
+	node.material_override = material
+	parent.add_child(node)
 
 static func _material(color: Color, roughness: float, metallic: float, emission: Color = Color.BLACK, energy: float = 0.0) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()

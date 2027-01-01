@@ -105,7 +105,8 @@ func _run_smoke_test() -> void:
 			quit(1)
 			return
 		var details := vehicle_preview.get_node_or_null("CanonicalBodyDetails")
-		if details == null or details.get_child_count() < 8 or str(vehicle_preview.get_meta("nightline_vehicle_id")) != vehicle_id:
+		var wheel_set := vehicle_preview.get_node_or_null("WheelSet")
+		if details == null or details.get_child_count() < 8 or wheel_set == null or wheel_set.get_child_count() != 12 or str(vehicle_preview.get_meta("nightline_vehicle_id")) != vehicle_id:
 			printerr("[NIGHTLINE][TEST] Canonical vehicle details are incomplete: %s" % vehicle_id)
 			quit(1)
 			return
@@ -257,7 +258,7 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Could not restore high graphics profile and scale")
 		quit(1)
 		return
-	print("[NIGHTLINE][TEST] City streaming, deterministic sectors, traffic, throttle movement and graphics profiles passed")
+	print("[NIGHTLINE][TEST] City streaming, six city profiles, canonical vehicle blockouts and wheels, traffic, throttle movement and graphics profiles passed")
 	quit(0)
 
 func _make_test_sector(index: int) -> Node3D:
