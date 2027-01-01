@@ -90,6 +90,39 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Sector window did not recover after reverse travel")
 		quit(1)
 		return
+	# A long-distance teleport must replace the window directly, without accumulating sectors.
+	car.position.z = 64001.0
+	await process_frame
+	active = streamer.get("_active_sectors")
+	stream_stats = streamer.call("get_stream_stats")
+	if active.size() != 6 or not active.has(998) or not active.has(1003) or streamer.get_child_count() != 6:
+		printerr("[NIGHTLINE][TEST] Large forward jump left an invalid sector window: %s" % str(active.keys()))
+		quit(1)
+		return
+	if int(stream_stats.get("created_sectors", 0)) != 27 or int(stream_stats.get("released_sectors", 0)) != 21:
+		printerr("[NIGHTLINE][TEST] Large-jump lifecycle counters are invalid: %s" % str(stream_stats))
+		quit(1)
+		return
+	# floor() must map an exact negative boundary (-64 m) to sector -1.
+	car.position.z = -64.0
+	await process_frame
+	active = streamer.get("_active_sectors")
+	if active.size() != 6 or not active.has(-3) or not active.has(2) or streamer.get_child_count() != 6:
+		printerr("[NIGHTLINE][TEST] Exact negative sector boundary was mapped incorrectly: %s" % str(active.keys()))
+		quit(1)
+		return
+	car.position.z = 193.0
+	await process_frame
+	active = streamer.get("_active_sectors")
+	stream_stats = streamer.call("get_stream_stats")
+	if active.size() != 6 or not active.has(1) or not active.has(6) or streamer.get_child_count() != 6:
+		printerr("[NIGHTLINE][TEST] Streamer did not recover after a large reverse jump")
+		quit(1)
+		return
+	if int(stream_stats.get("created_sectors", 0)) != 39 or int(stream_stats.get("released_sectors", 0)) != 33 or int(stream_stats.get("peak_active_sectors", 0)) != 6:
+		printerr("[NIGHTLINE][TEST] Final stream lifecycle counters are invalid: %s" % str(stream_stats))
+		quit(1)
+		return
 	Input.action_press("ui_up")
 	await create_timer(0.5).timeout
 	Input.action_release("ui_up")
