@@ -72,3 +72,5 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Commit de build unificado `b9c3615`; commit de robustez SYS-02 `f6b0c95`. CI de este último pendiente de confirmación.
 
 - **Corrección de CI Ronda 08:** run `53169902379` falló en Debug y Release porque el guard de coordenadas no finitas no quedó incluido en el archivo publicado. Corregido en commit `1ca426c2db989befb0bd0e02f81b5afe6b04fc36`; CI run `53170009629` pendiente.
+
+- **Resultado de corrección SYS-02:** CI run `53170009629` finalizado con Debug y Release en `success`.
