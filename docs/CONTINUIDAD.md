@@ -90,3 +90,11 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 4. Diseñar la interoperabilidad C#/C++ para SYS-02, SYS-03 y SYS-07 sin acoplar el núcleo al motor.
 5. Recuperar fuentes originales SYS-01/08; no reemplazarlos con implementaciones especulativas.
 6. Continuar el desarrollo paralelo de sistemas respetando la Biblia.
+
+
+### Ronda 11 — diagnóstico y auditoría SYS-04/SYS-05 (1 de enero de 2027)
+- Corregida la retención de logs: ahora agrupa por sesión y conserva las 10 sesiones más recientes completas, incluidas todas sus partes.
+- Añadido `NightlineLogCatalog` como API local de solo lectura para listar archivos recientes y leer un log seleccionado con validación de ruta.
+- La pantalla de Diagnóstico, exportación y compartir mediante mecanismo Android seguro siguen pendientes.
+- Auditoría de Biblia: SYS-04 define cuatro ajustes guardados (Calle/Drift/Agarre/Recta), mientras SYS-05 define hasta tres configuraciones (Carrera/Drift/Persecución). La diferencia queda registrada; no se decide ni se implementa una equivalencia.
+- No hay proyecto Unity compilable, pruebas de Editor/Android ni APK. Biblia intacta; §21 sigue abierto.
