@@ -73,6 +73,15 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - No se modificó la Biblia ni se resolvió ninguna de las 16 decisiones de §21.
 - No se generó APK ni se inició el workflow manual de APK.
 
+### Ronda 10 — registro automático de diagnóstico
+- Añadido `Unity/Assets/Scripts/Diagnostics/NightlineLogBootstrap.cs`, inicializado antes de la primera escena.
+- El componente crea un archivo local por sesión bajo `Application.persistentDataPath/NIGHTLINE_Logs/`.
+- Captura Log/Warning/Error/Assert/Exception, stack traces, inicio/cierre normal y pausa/reanudación; incluye contexto técnico de dispositivo.
+- Logs segmentados en partes de hasta 5 MiB; no se transmiten por red.
+- Documentados límites: no garantiza captura de crashes nativos/forzados y aún no existe pantalla de exportación.
+- No existe proyecto Unity compilable todavía; el código no ha sido probado en Editor ni Android. No se afirma que el logger esté validado.
+- Biblia intacta; sin APK ni build de distribución.
+
 ## Próximos pasos
 
 1. Revisar el plan de arquitectura Unity/Android y sus riesgos antes de crear el proyecto.
