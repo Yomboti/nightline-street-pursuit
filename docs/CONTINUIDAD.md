@@ -193,3 +193,8 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Informe: `docs/REVISION_TECNICA_RONDA18.md`.
 - CI de logger pendiente de confirmación; el run anterior `53205400692` validó el estado previo de la escena, no estos cambios de diagnóstico.
 - Logger sin envío de datos; no captura crashes nativos ni errores internos que no se envíen a su API. Prueba Android física pendiente. Biblia intacta y §21 sigue abierto.
+
+### Verificación CI Ronda 18
+
+- Godot validation run `53206275095` (commit `5956135e789281ecf52454b7e2f84efc52c71e16`): SUCCESS; importación y arranque headless completados.
+- Artefacto `nightline-godot-validation-logs` ID `18427937424`, vence 2027-01-31. No equivale a prueba física Android.
