@@ -52,3 +52,10 @@ No se considera terminado. Es una primera implementación portable con pruebas l
 - Prueba de truncado del archivo principal y corrupción de todos los respaldos disponibles; el sistema debe devolver ausencia de guardado válido en vez de restaurar datos dañados.
 - CI ampliado para ejecutar SYS-07 junto con SYS-02 y SYS-03 en Debug y Release.
 - GitHub Actions run 53169563484: los seis jobs save/traffic/police × Debug/Release terminaron en success.
+
+## Validaciones adicionales — Ronda 14
+
+- `save` y `load` rechazan identificadores de ranura fuera de Slot 1–3 antes de acceder al sistema de archivos.
+- Pruebas nuevas: rechazo de ranuras inválidas; migración no disponible sin modificar la ranura de esquema antiguo; detección de corrupción CRC con recuperación desde respaldo.
+- Resultado de CI de esta ampliación: pendiente de ejecución GitHub Actions.
+- No se altera el formato binario ni se afirma persistencia durable Android.
