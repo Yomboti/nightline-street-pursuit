@@ -288,6 +288,6 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Inspeccionados `game/scenes/main.tscn`, `game/scripts/world/city_sector.gd`, `city_streamer.gd` y `main.gd` en `main`.
 - Confirmado el aspecto implementado por código: calle nocturna, carretera/aceras, edificios MultiMesh, ventanas cian emisivas, farolas cálidas, niebla, coche provisional, cámara chase, HUD táctil y cuatro vehículos ambientales. No hay todavía captura real verificada.
 - Añadido `.github/workflows/godot-visual-capture.yml` para iniciar el proyecto real Godot 4.8 en CI mediante Xvfb + Vulkan Mesa/Lavapipe y producir PNG/OGV/log como artefacto. Commit `550877d18e43cd2342531215d5b1a5cfdd0df3dc`; workflow pendiente de primera ejecución y revisión del artefacto.
-- Core C++ run `53213817066` (#41): SUCCESS. GDExtension run `53213817121` (#11) seguía compilando en la última consulta; no se declara carga aprobada.
+- Core C++ run `53213817066` (#41): SUCCESS. GDExtension run `53213817121` (#11) compiló la extensión pero el editor Godot abortó con código 134 durante importación headless; no se declara carga aprobada. Se aisló el flujo en commit `9447e383a402efa186478efbfc94bb2d516ffbd2` para importar sin descriptor y probar luego la carga en runtime; seguimiento #12 `53214677443` en curso.
 - Informe: `docs/REVISION_TECNICA_RONDA25.md`.
 - Biblia intacta; sin APK de distribución ni prueba Android física.
