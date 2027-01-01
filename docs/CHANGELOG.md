@@ -360,3 +360,7 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ### Historia
 - EV-11..EV-15 están estructurados en chapter_03_story.gd con secuencia, condiciones, escenas, objetivos, pruebas, consecuencias y diálogos principales. Se preservan indicios #3/#4, prueba #3 y transición narrativa hacia Sierra Norte.
 - Todavía falta integrar escenas/cinemáticas y mecánicas runtime; el registro de contenido no se presenta como misiones terminadas.
+
+## 2027-01-01 — Ronda 29: corrección Godot 4.8
+- Tipos explícitos `float` para las coordenadas longitudinales/laterales de las ruedas en `vehicle_visual_factory.gd`, evitando el error de inferencia detectado por Godot 4.8.
+- Registrado el fallo previo de validación y captura; el nuevo commit debe pasar CI antes de considerar resuelto el problema.
