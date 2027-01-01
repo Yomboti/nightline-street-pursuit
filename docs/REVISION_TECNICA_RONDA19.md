@@ -17,15 +17,25 @@
 - Se mueven en sentido contrario por carriles alternos y se reciclan dentro del tramo de prueba.
 - Es una demostración visual para validar escala, lectura nocturna y movimiento relativo; no es IA SYS-02, no toma decisiones, no colisiona ni representa tráfico completo.
 
-### 3. Diagnóstico y telemetría
+### 3. Mundo por sectores
+- Añadidos `game/scripts/world/city_sector.gd` y `city_streamer.gd`.
+- La escena principal mantiene una ventana acotada de seis sectores (dos detrás, el actual y tres por delante), crea sectores al avanzar y libera los que quedan fuera de ventana.
+- Los edificios se representan mediante `MultiMeshInstance3D`; los sectores incorporan calzada, aceras, ventanas emisivas, farolas y marcas viales.
+- El smoke test headless comprueba seis sectores al inicio, desplazamiento de ventana al mover el vehículo y avance con acelerador. Es una prueba técnica de streaming, no la construcción de las seis ciudades completas ni contenido canónico.
+
+### 4. Diagnóstico y telemetría
 - Cada diez segundos, el prototipo registra velocidad, dirección, estado de drift y FPS mediante `NightlineLog`.
 - Los datos se escriben localmente; no se envían por red.
 - La telemetría es de diagnóstico, no una medición de rendimiento certificada ni una captura completa de errores nativos.
 
-### 4. CI reforzada
+### 5. CI reforzada
 - El workflow ahora exige marcadores de inicio de escena e inicialización de entradas.
 - Rechaza errores GDScript/runtime detectados en el log.
-- Run de esta revisión: consultar el estado actual de GitHub Actions; no declarar éxito hasta que finalice.
+- CI Godot run `53207848018` (#14), commit `cec5c69`: SUCCESS; importación, arranque y aserciones de inicio/entrada pasaron.
+- CI Godot run `53207849138` (#15), commit `616676b`: SUCCESS; smoke test de streaming pasó.
+- CI Godot run `53207861968` (#16), commit `2a00a21`: SUCCESS; escena principal con streaming integrado pasó importación, arranque y smoke test.
+- Run #7 (`53207742079`) detectó errores de inferencia de tipos en entradas; se corrigieron con tipos `bool`. Run #11 también detectó indentación incorrecta, corregida en commit `cec5c69`. Los fallos quedan registrados, no ocultos.
+- CI #17/#18 sigue en curso al redactar esta actualización; no se presume su resultado.
 
 ## Límites
 - No se ha probado en Android físico.
@@ -43,6 +53,11 @@
 4. Preparar el proyecto GDExtension y una compilación Android arm64 del núcleo C++ antes de conectarlo a escenas.
 5. Implementar pruebas de conducción trazadas a SYS-01 sin inventar coeficientes ausentes.
 6. Verificar logger, controles y renderer en el teléfono objetivo cuando exista un APK de prueba autorizado.
+
+## Archivos de streaming
+- `game/scripts/world/city_sector.gd` — sector modular procedural.
+- `game/scripts/world/city_streamer.gd` — ventana de streaming acotada.
+- `game/tests/world_stream_smoke.gd` — prueba headless de carga/descarga y avance.
 
 ## Commits de código
 - `8bbc6991b6b901a2d7c3dabe6eb1fd523a4021ed` — tráfico ambiental provisional y feedback visual del vehículo.
