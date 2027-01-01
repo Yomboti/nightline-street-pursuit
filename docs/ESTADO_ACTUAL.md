@@ -241,3 +241,11 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Sin integración SYS-02/SYS-03 en gameplay, sin Android arm64 y sin prueba física. Biblia intacta; no APK de distribución.
 - Informe: `docs/REVISION_TECNICA_RONDA24.md`.
 
+
+
+## Ronda 25 — evidencia visual y estado de CI (1 de enero de 2027)
+
+- Escena actual verificada por código: calle nocturna, niebla, carretera/aceras, edificios MultiMesh, ventanas cian emisivas, farolas cálidas, coche provisional, cámara de seguimiento, HUD táctil y cuatro vehículos ambientales. Es un prototipo técnico, no el arte final ni las seis ciudades completas.
+- Añadido workflow `.github/workflows/godot-visual-capture.yml` para capturar el proyecto real en CI con Xvfb + Vulkan Mesa/Lavapipe y producir PNG/OGV/log. Primera ejecución y artefacto aún pendientes; no hay captura auténtica confirmada.
+- Core C++ run `53213817066` (#41): SUCCESS. GDExtension run `53213817121` (#11): seguía en compilación; carga no aprobada.
+- Informe: `docs/REVISION_TECNICA_RONDA25.md`. Biblia intacta; no APK de distribución ni prueba física Android.
