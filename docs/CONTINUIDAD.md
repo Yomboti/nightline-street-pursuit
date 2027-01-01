@@ -143,11 +143,11 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 
 ### Ronda 15 — fachada C ABI experimental SYS-03 (1 de enero de 2027)
 
-- Añadido `core/interop/` como módulo CMake portable que depende de `nightline_police` y no incluye Unity/JNI.
+- Añadido `core/interop/` como módulo CMake portable que depende de `nightline_police` y `nightline_traffic`, sin incluir Unity/JNI.
 - Añadida interfaz C `NightlineInterop.h`, implementación `NightlineInterop.cpp` y pruebas `NightlineInteropTests.cpp`.
-- SYS-03 ya puede crearse/destruirse mediante handle opaco, recibir situación y devolver fase/cooldown/taller/arresto; la resolución de arresto devuelve importes y Heat resultante.
+- SYS-03 puede crearse/destruirse mediante handle opaco, recibir situación y devolver fase/cooldown/taller/arresto; la resolución de arresto devuelve importes y Heat resultante. SYS-02 expone creación, validación de spawn, alta/baja, directivas y conteo activo.
 - DTOs versionados por tamaño, enteros de ancho fijo, booleanos uint8, textos UTF-8 con longitud y validación. Excepciones atrapadas en la frontera.
-- CI run `53176284133`: Debug y Release SUCCESS; configure, build y CTest completados en ambas configuraciones.
+- Primer CI de SYS-03 run `53176284133`: Debug/Release SUCCESS. La extensión SYS-02 falló en `53176699520` por include path no heredado; se corrigió enlazando `nightline_traffic`. CI run `53176762180`: Debug y Release SUCCESS; configure, build y CTest completados.
 - Es una fachada experimental parcial, no ABI final ni plugin integrado. No hay P/Invoke, Unity, NDK/arm64 ni prueba Android.
 - Pendiente: revisar estabilidad de ABI, añadir SYS-02, diseñar transferencia completa SYS-07, resolver threading/error diagnostics, probar C# y Android.
 - Biblia intacta; no se generó APK ni se ejecutó Unity.
