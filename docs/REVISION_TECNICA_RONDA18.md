@@ -18,7 +18,7 @@
 
 - La conducción arcade y el HUD táctil ya existían en `main`; siguen siendo una implementación provisional, no SYS-01 completo.
 - CI anterior: Godot validation run `53205400692`, commit `60bea27fb291f61e059dd5112d6cce7aab352ac7`, SUCCESS en descarga de Godot 4.8, importación y arranque headless.
-- Los commits de logger/autoload/instrumentación requieren una nueva ejecución de CI. No marcar el logger como validado hasta confirmar esa ejecución.
+- CI Godot run `53206275095` (run #5), commit `5956135e789281ecf52454b7e2f84efc52c71e16`: SUCCESS. Descarga Godot 4.8, importación/validación del proyecto y arranque headless de la escena completados; artefacto de logs `18427937424` disponible hasta 31 de enero de 2027. Esto valida sintaxis/importación y arranque headless, no escritura del logger en Android físico.
 - No se ha probado instalación, arranque, escritura de logs, controles, FPS, temperatura, memoria ni estabilidad en Android físico.
 - El logger es local y no transmite datos. Registra el ciclo de vida y los mensajes que se envíen explícitamente mediante su API; no captura por sí solo crashes nativos ni todos los errores internos del motor.
 - No se ha integrado el núcleo C++ mediante GDExtension.
@@ -34,6 +34,11 @@
 5. Definir y compilar una GDExtension Android arm64 para integrar SYS-02/SYS-03/SYS-07, respetando los contratos existentes.
 6. Preparar perfiles gráficos y pruebas físicas en el Xiaomi Mi 10T Pro objetivo; Vulkan/Mobile sigue sujeto a medición.
 7. Recuperar las fuentes originales SYS-01/08 antes de declarar esos sistemas integrados.
+
+## Verificación CI posterior
+
+- Run `53206275095`: SUCCESS; los seis pasos del job completaron correctamente, incluidos importación y lanzamiento headless.
+- Artefacto de logs: `nightline-godot-validation-logs`, ID `18427937424`, 1,297 bytes, expira el 31 de enero de 2027.
 
 ## Commits de esta ronda
 
