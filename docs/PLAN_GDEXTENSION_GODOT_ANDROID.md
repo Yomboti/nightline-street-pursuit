@@ -20,6 +20,15 @@ La ruta elegida es una GDExtension C++ que actúe como adaptador. La fachada C A
 - No se encontró aún un proyecto GDExtension, binding godot-cpp, descriptor .gdextension, build Android NDK ni artefactos .so para NIGHTLINE.
 - SYS-07 todavía no está expuesto por la fachada C ABI. No inventar ni simular esa API.
 
+## Evaluación de dependencia godot-cpp (1 de enero de 2027)
+
+- Se confirma en la documentación oficial Godot 4.8 que `godot-cpp` es el binding C++ oficial para GDExtension y que la selección de API se realiza con `api_version=4.x`; ya no se debe asumir que existe una rama separada por cada versión menor.
+- El repositorio oficial `godotengine/godot-cpp` documenta que la línea 10.x usa versionado independiente y puede dirigirse a Godot 4.3 o posterior mediante `api_version`.
+- Candidato técnico: repositorio oficial `https://github.com/godotengine/godot-cpp`, con API objetivo 4.8. El repositorio declara licencia MIT.
+- Aún no se fija commit/tag ni se incorpora submódulo: primero se debe probar una revisión concreta con Godot 4.8 en CI, comprobar SCons/C++20 y validar que el artefacto carga. El pin se registrará por SHA inmutable, junto con licencia y origen.
+- Regla de compatibilidad: apuntar a la API mínima necesaria; una extensión que requiere una API más nueva no debe asumirse compatible con motores anteriores. Para esta producción se valida explícitamente Godot 4.8.
+- Fuentes oficiales consultadas: Godot 4.8, “About godot-cpp” y “Getting started”; README del repositorio godotengine/godot-cpp.
+
 ## Arquitectura prevista
 
 1. Godot/GDScript: escenas, renderizado, física de presentación, HUD, audio, cámara, streaming y orquestación.
