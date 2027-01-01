@@ -158,3 +158,15 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Añadido `core/interop/tests/CAbiHeaderSmoke.c` y habilitado C + C++ en `core/CMakeLists.txt` para comprobar que el encabezado público es consumible como C11.
 - CI run `53176928250`: Debug y Release SUCCESS; configure, build y CTest completados en ambas configuraciones, incluyendo el objeto de smoke C11.
 - No representa carga dinámica, P/Invoke ni ABI Android validada.
+
+
+### Ronda 16 — auditoría completa y evidencia de Godot (1 de enero de 2027)
+
+- Verificado el árbol de `main` y las ramas reales. HEAD main `c71b390923dae92943cf9cba010ce3ce5777f9c1`; Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, sin cambios.
+- CI C++ run `53176928250` (#31): Debug y Release SUCCESS para el núcleo portable y fachada experimental; no cubre Unity ni Android físico.
+- Detectada rama experimental `godot-proof` con 12 commits y Godot 4.8. Runs #1–#9 fallaron; #10–#12 SUCCESS. Run #12 `53190116279` produjo APK Debug firmado (~53 MiB) y artefacto `nightline-godot-proof` (55,036,280 bytes, vence 2027-04-01).
+- La prueba demuestra exportación Android en GitHub Actions, no instalación/arranque en teléfono ni gameplay. No hubo dispositivo ADB; el prototipo solo desplaza escena/coche automáticamente, sin control de jugador ni sistemas conectados.
+- Godot queda como prueba de viabilidad; Unity 6.7 LTS + URP sigue siendo la dirección aprobada. No se fusiona ni cambia el motor por inferencia.
+- `ci-diag` recibe force-push de cada run y conserva solo el diagnóstico más reciente; los artefactos Actions deben usarse como evidencia por ejecución.
+- Confirmado que aún no existe proyecto Unity ejecutable ni P/Invoke. Logger no compilado. SYS-07 C ABI/durabilidad y fuentes históricos SYS-01/08/09 siguen pendientes. SYS-04/SYS-05 continúa sin resolver.
+- Detalle: `docs/REVISION_TECNICA_RONDA16.md`. Biblia intacta; §21 permanece abierto; sin APK de distribución generado en esta ronda.
