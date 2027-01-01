@@ -115,3 +115,8 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Añadidos docs/REVISION_TECNICA_RONDA13.md y docs/ESCENA_VERTICAL_UNITY.md.
 - El módulo Android del árbol es un prototipo heredado WebView/HTML; no sustituye Unity ni el producto nativo final.
 - CI C++ pendiente de resultado; no se ejecutó Unity Editor ni Android físico. Sin APK. Biblia intacta.
+
+### Verificación final de Ronda 13
+
+- GitHub Actions run 53174861323: jobs Debug y Release SUCCESS; workflow compila y ejecuta pruebas CTest de SYS-02, SYS-03 y SYS-07.
+- Esta aprobación solo cubre el núcleo C++ portable. Unity, Android físico, plugin nativo y APK siguen sin compilarse ni probarse.
