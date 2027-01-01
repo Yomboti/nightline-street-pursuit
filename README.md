@@ -50,7 +50,7 @@ Unreal Engine 5 queda pausado como alternativa futura. No se elimina su document
 - `core/save/` — núcleo C++20 portable de SYS-07 y pruebas.
 - `core/traffic/` — primera implementación portable SYS-02 y pruebas.
 - `core/police/` — primera implementación portable SYS-03 y pruebas.
-- `docs/ARQUITECTURA_CORE.md` — límites del núcleo portable y sus adaptadores de motor.
+- `docs/ARQUITECTURA_CORE.md` — límites del núcleo portable y sus adaptadores de motor.\n- `docs/CONTRATO_INTEROP_UNITY_CPP.md` — contrato propuesto C ABI/P/Invoke (no implementado).\n- `docs/SYS-01_TRAZABILIDAD_CONDUCCION.md` — trazabilidad de conducción contra la Biblia.\n- `docs/SYS-07_AUTOSAVE_CONTRACT.md` — disparadores y reglas del guardado automático.
 - `docs/SYS-02_IMPLEMENTACION.md` / `docs/SYS-03_IMPLEMENTACION.md` — alcance y límites de las implementaciones iniciales.
 
 ## Alcance de entregas
