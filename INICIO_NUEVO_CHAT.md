@@ -7,7 +7,7 @@ Este archivo es la puerta de entrada para retomar NIGHTLINE: STREET PURSUIT sin 
 Antes de modificar nada:
 
 1. Abrir el repositorio `Yomboti/nightline-street-pursuit`, rama `main`.
-2. Leer este archivo y después `docs/ESTADO_ACTUAL.md`, `docs/CONTINUIDAD.md`, `docs/DECISIONES.md`, `docs/CHANGELOG.md` y `el proyecto `game/` y la documentación de arquitectura/contratos históricos`.
+2. Leer este archivo y después `docs/ESTADO_ACTUAL.md`, `docs/CONTINUIDAD.md`, `docs/DECISIONES.md`, `docs/CHANGELOG.md` y `docs/REVISION_TECNICA_RONDA18.md`.
 3. Leer la Biblia completa: `docs/Biblia del juego.txt`. Es la fuente canónica y prevalece sobre cualquier resumen.
 4. Comprobar el árbol real de archivos y el último commit. No asumir que los archivos descritos en rondas antiguas siguen presentes.
 5. Continuar desde el siguiente trabajo pendiente documentado. No repetir ni borrar trabajo válido.
