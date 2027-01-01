@@ -288,3 +288,11 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Pilotos traseros dinámicos al frenar, usar freno de mano o circular marcha atrás.
 - Registro agregado `CITY_VISUAL` para inventario de sectores activos.
 - QA de perfiles gráficos ampliado con disponibilidad y escala activa.
+
+
+## Ronda 28 — producción de mundo, flota e historia
+- Añadidos perfiles de identidad visual para las seis ciudades y conectados al generador de sectores; Metrópolis continúa como perfil predeterminado.
+- Añadido catálogo de los nueve coches canónicos y sus conductores, sin inventar estadísticas o clases pendientes del Entregable D.
+- Añadido registro de los 40 eventos, distinguiendo EV-01..EV-10 detallados de EV-11..EV-40 definidos a nivel de esquema.
+- Informe: docs/REVISION_TECNICA_RONDA28.md. Biblia intacta; escala y ubicación mundial de §21 no fijadas.
+- CI posterior a la integración pendiente.

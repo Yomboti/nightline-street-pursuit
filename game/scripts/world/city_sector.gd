@@ -1,10 +1,13 @@
 extends Node3D
 class_name NightlineCitySector
 
+const CityIdentity = preload("res://scripts/world/city_identity.gd")
+
 @export var sector_index: int = 0
 @export var sector_length: float = 64.0
 @export var road_width: float = 8.0
 @export var world_seed: int = 9137
+@export var city_id: String = "LOC-MET"
 
 var _visual_stats: Dictionary = {}
 
@@ -89,7 +92,8 @@ func _build_road() -> void:
 func _build_architecture() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = world_seed + sector_index*7919
-	var palette: Array[Color] = [Color(0.20,0.23,0.29),Color(0.30,0.25,0.22),Color(0.18,0.27,0.31),Color(0.32,0.31,0.29),Color(0.22,0.20,0.28),Color(0.27,0.29,0.27)]
+	var profile := CityIdentity.get_profile(city_id)
+	var palette: Array = profile.get("palette", [Color(0.20,0.23,0.29),Color(0.30,0.25,0.22),Color(0.18,0.27,0.31)])
 	var mass_mesh := BoxMesh.new()
 	mass_mesh.size = Vector3.ONE
 	var masses: Array[Transform3D] = []
@@ -144,11 +148,13 @@ func _build_architecture() -> void:
 	building_node.multimesh = building_mm
 	building_node.material_override = _mat(Color.WHITE,0.84,0.1)
 	add_child(building_node)
-	_batch("Window_Glow",window_mesh,_mat(Color(0.32,0.68,0.92),0.28,0.15,Color(0.12,0.48,0.95),1.7),lit)
+	var window_color: Color = profile.get("window", Color(0.12,0.48,0.95))
+	_batch("Window_Glow",window_mesh,_mat(window_color,0.28,0.15,window_color,1.7),lit)
 	_batch("Window_Dark",window_mesh,_mat(Color(0.025,0.045,0.065),0.2,0.32),dark)
 	_batch("Facade_Pilasters",trim_mesh,_mat(Color(0.48,0.49,0.52),0.62,0.3),trim)
 	_batch("Rooftop_Equipment",roof_mesh,_mat(Color(0.12,0.14,0.17),0.75,0.28),roof)
-	var sign_colors: Array[Color] = [Color(0.0,0.72,0.92),Color(0.95,0.20,0.34),Color(0.95,0.58,0.12),Color(0.45,0.28,1.0)]
+	var accent: Color = profile.get("accent", Color(0.0,0.72,0.92))
+	var sign_colors: Array[Color] = [accent,Color(0.95,0.20,0.34),Color(0.95,0.58,0.12),Color(0.45,0.28,1.0)]
 	for k in range(sign_colors.size()):
 		var group: Array[Transform3D] = []
 		for i in range(signs.size()):

@@ -6,6 +6,7 @@ class_name NightlineCityStreamer
 @export_range(1, 4, 1) var sectors_behind: int = 2
 @export_range(2, 6, 1) var sectors_ahead: int = 3
 @export var world_seed: int = 9137
+@export_enum("LOC-MET", "LOC-COS", "LOC-IND", "LOC-SIE", "LOC-VAL", "LOC-ANT") var city_id: String = "LOC-MET"
 
 var _player: Node3D
 var _active_sectors: Dictionary = {}
@@ -43,6 +44,7 @@ func _update_stream(force: bool) -> void:
 			sector.set("sector_index", index)
 			sector.set("sector_length", sector_length)
 			sector.set("world_seed", world_seed)
+			sector.set("city_id", city_id)
 			sector.name = "CitySector_%05d" % index
 			sector.position.z = float(index) * sector_length
 			add_child(sector)

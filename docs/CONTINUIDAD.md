@@ -327,3 +327,11 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Añadido comportamiento de luces de freno y marcha atrás.
 - Añadido registro agregado del inventario visual cargado.
 - Ampliadas pruebas de consulta y escala de perfiles gráficos.
+
+
+## Ronda 28 — producción de mundo, flota e historia
+- Añadidos perfiles de identidad visual para las seis ciudades y conectados al generador de sectores; Metrópolis continúa como perfil predeterminado.
+- Añadido catálogo de los nueve coches canónicos y sus conductores, sin inventar estadísticas o clases pendientes del Entregable D.
+- Añadido registro de los 40 eventos, distinguiendo EV-01..EV-10 detallados de EV-11..EV-40 definidos a nivel de esquema.
+- Informe: docs/REVISION_TECNICA_RONDA28.md. Biblia intacta; escala y ubicación mundial de §21 no fijadas.
+- CI posterior a la integración pendiente.
