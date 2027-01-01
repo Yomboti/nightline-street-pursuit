@@ -29,8 +29,8 @@ La ejecución incluye los módulos C++ portables existentes y el nuevo objetivo 
 
 ## 4. Límites conocidos
 
-- La fachada solo cubre SYS-03.
-- SYS-02 necesita definir cómo devolver snapshots de tráfico sin exponer referencias o contenedores C++.
+- La fachada cubre operaciones iniciales de SYS-02 y SYS-03; SYS-07 todavía no está expuesto.
+- SYS-02 todavía necesita definir una API de snapshots/consulta de vehículos sin exponer referencias o contenedores C++.
 - SYS-07 necesita un DTO/transferencia completa para no truncar progreso, eventos, mapas, vehículos, configuraciones o variables narrativas.
 - No hay garantía de seguridad concurrente por handle; el llamador debe serializar el uso.
 - No se implementó API de mensaje de error, plugin Unity, carga dinámica, P/Invoke ni integración Android.
@@ -48,7 +48,7 @@ La ejecución incluye los módulos C++ portables existentes y el nuevo objetivo 
 ## 6. Siguiente trabajo
 
 1. Revisar la fachada con pruebas de marshalling C# cuando exista el proyecto Unity.
-2. Añadir SYS-02 con buffers de salida caller-owned o consultas indexadas, tras fijar ownership y límites.
+2. Completar snapshots/consulta de SYS-02 con buffers caller-owned o consultas indexadas, tras fijar ownership y límites.
 3. Diseñar SYS-07 por DTO completo/transferencia versionada y backend de almacenamiento durable Android.
 4. Mantener SYS-01 conducción separado: recuperar fuentes históricos si aparecen; no sustituirlos por física especulativa.
 5. Añadir pruebas de threading/ABI y validación Android arm64 antes de declarar integración.
