@@ -77,3 +77,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 ### Verificación de Ronda 13
 
 - CI C++ run 53174861323: Debug y Release SUCCESS para SYS-02/SYS-03/SYS-07. No confundir con integración Unity o prueba Android física.
+
+## Ronda 14 — punto de continuación
+
+- SYS-07 endurecido: slots 1–3, validación de payload, migración segura y recuperación por CRC. CI run 53175708554: Debug/Release SUCCESS.
+- SYS-08 trazado en docs/SYS-08_HUD_INPUT_TRAZABILIDAD.md; falta implementación Unity.
+- Contrato interop ampliado; aún sin C ABI, plugin ni P/Invoke.
+- SYS-01 VehicleCore y SYS-08/09 históricos no están en el árbol actual; no reconstruirlos sin recuperar fuentes.
+- Ver docs/REVISION_TECNICA_RONDA14.md.
+- Mantener main, Biblia intacta, sin builds ni APK hasta autorización y proyecto Unity real.
