@@ -213,3 +213,11 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Preparado el núcleo C++ para enlace compartido mediante `POSITION_INDEPENDENT_CODE` y añadido target `NightlineExtensionLinkSmoke`. La validación C++ de este nuevo target aún debe confirmarse.
 - No es una GDExtension ni una compilación Android; no hay binding godot-cpp, descriptor ni biblioteca arm64.
 - Informe: `docs/REVISION_TECNICA_RONDA20.md`. Biblia intacta; sin APK de distribución ni prueba física Android.
+
+## 2027-01-01 — Ronda 21: determinismo procedural y evaluación godot-cpp
+
+- Smoke test amplía QA para comparar las 18 transformaciones de edificios en dos sectores con mismo seed/índice; se comprueban origen y base con tolerancia aproximada.
+- Runs #29–#32 detectaron fallos reales en el test nuevo; se corrigieron la localización del MultiMesh y la aserción de transformaciones. Los fallos permanecen en historial.
+- Godot CI run `53209895735` (#33), commit `d645c310ba52e73044c2882daaba1c854fdc0138`: SUCCESS en importación, arranque y pruebas de streaming/determinismo.
+- Evaluado el binding oficial godot-cpp: licencia MIT y API objetivo 4.8 mediante `api_version=4.8`; aún no se fija SHA ni se añade dependencia hasta probar una revisión inmutable en CI.
+- Informe: `docs/REVISION_TECNICA_RONDA21.md`. Biblia intacta; no Android físico ni APK de distribución.
