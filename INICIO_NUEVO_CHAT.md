@@ -190,3 +190,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Sin APK de distribución. No modificar Biblia ni cerrar §21.
 - Leer `docs/REVISION_TECNICA_RONDA24.md` y `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md`.
 
+
+
+## Última actualización — Ronda 25
+
+- Leer `docs/REVISION_TECNICA_RONDA25.md`.
+- Se añadió `.github/workflows/godot-visual-capture.yml` para generar una captura auténtica del prototipo Godot 4.8 en CI (Xvfb/Vulkan Mesa); no compartir como captura hasta verificar el artefacto PNG.
+- La escena implementada es un prototipo nocturno con carretera, aceras, edificios, ventanas cian, farolas, niebla, coche provisional, tráfico ambiental y HUD táctil. No son las seis ciudades completas ni arte final.
+- Core C++ run `53213817066` (#41) SUCCESS; GDExtension run `53213817121` (#11) seguía pendiente en la última consulta.
+- Mantener `main`, Biblia intacta, sin APK de distribución.
