@@ -129,3 +129,9 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Gráficos: perfiles Ultra/Alto/Equilibrado/Rendimiento ajustan escala 3D, no contenido; persistencia y cambios probados.
 - CI: runs #14, #15, #16 y #24 SUCCESS; #24 valida streaming, acelerador y perfiles. Runs fallidos intermedios se documentan en Ronda 19.
 - Biblia intacta; no APK de distribución ni prueba física Android.
+
+
+### Integración nativa C++ — siguiente trabajo
+
+- Consultar `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md` antes de tocar interop. GDExtension/godot-cpp y biblioteca Android arm64 aún no están implementados; la C ABI existente solo cubre parcialmente SYS-02/SYS-03 y SYS-07 sigue pendiente.
+- Última validación Godot: run `53208079833` (#26), SUCCESS; el smoke test cubre streaming, cuatro vehículos ambientales, acelerador y perfiles gráficos. Run #25 falló por aserción desactualizada y fue corregido.
