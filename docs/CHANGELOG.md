@@ -94,3 +94,13 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadido `docs/AUDITORIA_SYS04_SYS05.md` con lectura literal de los nombres y funciones canónicas.
 - Hallazgo: SYS-04 tiene cuatro ajustes (Calle/Drift/Agarre/Recta) y SYS-05 hasta tres configuraciones (Carrera/Drift/Persecución). Se registra como ambigüedad no resuelta; no se unifican.
 - Sin proyecto Unity, compilación, pruebas Android ni APK. La Biblia permanece intacta.
+
+
+## 2027-01-01 — Ronda 12: lectura acotada de logs, contrato C++/Unity y trazabilidad SYS-01/SYS-07
+
+- Endurecido NightlineLogCatalog.ReadLogFile: lectura limitada por defecto a 512 KiB y máximo explícito de 5 MiB, evitando cargar archivos arbitrariamente grandes en memoria.
+- Añadido docs/CONTRATO_INTEROP_UNITY_CPP.md con propuesta de ABI C estable, DTOs, ownership, errores y división de responsabilidades.
+- Añadido docs/SYS-07_AUTOSAVE_CONTRACT.md con los disparadores obligatorios de guardado automático y restricciones manuales de la Biblia.
+- Añadido docs/SYS-01_TRAZABILIDAD_CONDUCCION.md con requisitos y coeficientes de superficies, drift, nitro, calor y recuperación.
+- Actualizadas arquitecturas Core/Unity, estado, continuidad e inicio de nuevo chat.
+- Fuentes documentales y C# añadidas; no hay proyecto Unity ni pruebas Unity/Android. Sin APK. Biblia no modificada.
