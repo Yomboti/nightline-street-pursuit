@@ -18,13 +18,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [save, traffic, police]
         build_type: [Debug, Release]
     steps:
       - uses: actions/checkout@v4
-      - name: Configure
-        run: cmake -S core/${{ matrix.module }} -B build/${{ matrix.module }} -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
-      - name: Build
-        run: cmake --build build/${{ matrix.module }} --parallel 2
-      - name: Test
-        run: ctest --test-dir build/${{ matrix.module }} --output-on-failure
+      - name: Configure all portable modules
+        run: cmake -S core -B build/core -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+      - name: Build all portable modules
+        run: cmake --build build/core --parallel 2
+      - name: Test all portable modules
+        run: ctest --test-dir build/core --output-on-failure

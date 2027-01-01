@@ -4,13 +4,17 @@
 
 Mantener reglas críticas en C++20 portable y separar los adaptadores de Unreal Engine 5. El núcleo no depende de UObjects, actores, widgets, audio, renderizado, red ni APIs Android.
 
-## Módulos iniciales
+## Módulos
 
 | Módulo | Responsabilidad | Entrada principal | Salida |
 |---|---|---|---|
 | SYS-02 core/traffic | Reglas civiles de tráfico y seguridad de aparición | Estado del jugador, vía, candidatos y directivas | Decisión de spawn, señalización y cues |
 | SYS-03 core/police | Heat, fase policial, enfriamiento y arresto | Visibilidad, escondite, velocidad y patrullas | Fase, permiso de taller y resultado de arresto |
 | SYS-07 core/save | Serialización, validación, respaldo y migración | Estado persistente y ranura | Resultado de guardado/carga |
+
+## Build unificado
+
+El target raíz core/CMakeLists.txt añade los tres submódulos y registra sus pruebas en un solo árbol CMake. La CI configura el directorio core una vez por configuración Debug/Release, compila los tres módulos y ejecuta todos los tests con CTest.
 
 ## Flujo de integración previsto
 
@@ -26,8 +30,8 @@ Mantener reglas críticas en C++20 portable y separar los adaptadores de Unreal 
 - save no conoce actores ni lógica de misión; recibe y devuelve estado serializable.
 - IDs y parámetros canónicos proceden de la Biblia.
 - Parámetros no definidos se inyectan desde adaptadores o quedan pendientes.
-- Los módulos actuales son bibliotecas CMake separadas. No existe todavía un target raíz que las una ni un adaptador UE5.
+- El build unificado verifica compilación y tests; no representa integración UE5.
 
 ## Estado de integración
 
-Los tres módulos tienen pruebas C++20 independientes. Esto no prueba coordinación en tiempo real, presupuesto CPU/GPU, streaming del mundo abierto ni estabilidad en Android físico. Esas pruebas pertenecen a la fase de integración y perfilado en dispositivo.
+Los tres módulos tienen pruebas C++20 independientes y también compilan bajo el target raíz. Esto no prueba coordinación en tiempo real, presupuesto CPU/GPU, streaming del mundo abierto ni estabilidad en Android físico. Esas pruebas pertenecen a la fase de integración y perfilado en dispositivo.
