@@ -96,3 +96,13 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - SYS-07: añadido mapa de disparadores de autosave (evento, compra/venta, cambio de configuración, coleccionable y salida de taller) y condiciones de guardado manual.
 - SYS-01: añadida matriz de trazabilidad de conducción, superficies, drift, nitro, calor y reset basada en la Biblia; no sustituye el fuente original ausente.
 - Sin proyecto Unity, compilación Unity ni pruebas Android. No se generó APK. Biblia intacta.
+
+## Ronda 13 — endurecimiento y preparación de producción
+
+- Logger: cada registro se limita a 64 Ki caracteres antes de escribir; evita que una sola excepción enorme exceda el tamaño nominal de parte.
+- Catálogo: lectura de archivo estrictamente limitada a 512 KiB por defecto / 5 MiB máximo, detectando crecimiento concurrente del log activo.
+- SYS-03: se validan entradas finitas para distancia de aparición y muestras temporales/velocidad; pruebas añadidas para NaN e infinito.
+- Auditoría: SYS-02 y SYS-03 son módulos parciales sin IA espacial completa. SYS-07 no garantiza durabilidad Android hasta implementar sincronización nativa y QA de interrupción.
+- Escena vertical: especificación técnica en docs/ESCENA_VERTICAL_UNITY.md; todavía no existe escena ni proyecto Unity ejecutable.
+- Android heredado: MainActivity.kt usa WebView y carga assets/index.html; se clasifica como prototipo antiguo, no como arquitectura final.
+- Resultado de CI de los cambios C++: pendiente de consultar. No Unity build, no pruebas Android físicas, no APK. Biblia intacta.
