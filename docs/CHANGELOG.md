@@ -132,3 +132,7 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 
 - GitHub Actions run 53175862030: Debug SUCCESS y Release SUCCESS.
 - Incluye prueba de migrador adverso fuera de límites, preservación del archivo antiguo y recuperación CRC desde .bak.
+
+### SYS-01 — Plan de aceptación
+
+- Añadido docs/SYS-01_PLAN_PRUEBAS_CONDUCCION.md para preparar las pruebas del futuro VehicleCore Unity/C++ sin inventar física ni reemplazar la fuente histórica ausente.
