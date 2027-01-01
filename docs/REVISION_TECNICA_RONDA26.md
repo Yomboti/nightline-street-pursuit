@@ -45,3 +45,11 @@
 - Workflow actualizado en commit `a3bbfc358b4a313b41a6e7d7672d5da5a6a798de` para exigir el nuevo marcador de ciclo de vida.
 - Esto amplía la prueba básica de ciclo de vida RefCounted; no demuestra todavía concurrencia, handles SYS-02/SYS-03 ni integración Android.
 - La ejecución que estaba compilando antes de estos commits no contiene este cambio; debe validarse en la ejecución posterior disparada por los nuevos commits.
+
+
+## CI posterior a la ampliación del smoke test
+
+- Godot validation #40, run `53215046408`: **SUCCESS**. Importación, arranque headless, aserciones de escena y QA de streaming pasan con el estado actual del proyecto. Esta suite no carga GDExtension.
+- Visual Capture #4, run `53215046428`: en curso en instalación de herramientas al último chequeo.
+- GDExtension #13 `53215046555` y #14 `53215054209`: en curso en preparación/checkout de dependencia al último chequeo. #14 corresponde al workflow actualizado que exige el nuevo marcador de lifecycle de 64 instancias.
+- Run #12 `53214677443` seguía en el paso de build de la extensión; no marcar como éxito ni fallo mientras esté en curso.
