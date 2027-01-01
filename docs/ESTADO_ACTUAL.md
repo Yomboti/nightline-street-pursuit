@@ -18,7 +18,6 @@
 
 ## Estado de la transición a Unity
 
-<badge-placeholder/>
 - Documentado: decisión de motor y primera arquitectura Unity/Android en docs/ARQUITECTURA_UNITY_ANDROID.md.
 - Implementado: todavía no existe proyecto Unity ni adaptador C#/C++.
 - Probado: las pruebas C++ existentes siguen siendo válidas para el núcleo portable; no son pruebas de Unity ni Android.
