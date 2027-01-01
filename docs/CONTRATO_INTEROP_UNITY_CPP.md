@@ -106,3 +106,8 @@ Los valores numéricos actuales de fase siguen el orden del enum C++: 0=Cooldown
 Pruebas incorporadas: versión ABI, creación/validación de Heat y capacidad de tráfico, actualización de fase, structs de tamaño insuficiente, flags booleanos inválidos, spawn/add/duplicados/desactivación/conteo, cues de tráfico, arresto y límites de créditos, UTF-8 inválido, punteros nulos y destrucción segura de handles nulos.
 
 **Límites importantes:** la fachada cubre parcialmente SYS-02 y SYS-03; no expone SYS-07 ni snapshots del vector de vehículos. No tiene función de consulta de mensaje de error, no define threading concurrente, no se ha compilado como biblioteca Android arm64, no se ha cargado desde C# y no se ha ejecutado en Unity Editor ni en un dispositivo. La exportación Windows aún no está validada. Mantener esta interfaz experimental hasta completar revisión de ABI, P/Invoke, NDK y pruebas de dispositivo.
+
+
+### Verificación adicional de cabecera C
+
+El build integrado habilita compilador C además de C++ y compila `core/interop/tests/CAbiHeaderSmoke.c` como C11. Esto verifica que el encabezado público no depende de sintaxis C++ al ser consumido por una capa C. CI run `53176928250`: Debug SUCCESS y Release SUCCESS, incluyendo el smoke test C11. Sigue sin ser prueba P/Invoke/Android.
