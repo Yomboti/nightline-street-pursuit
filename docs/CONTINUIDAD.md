@@ -20,4 +20,4 @@
 - **Cambio:** la migración ahora falla explícitamente si no puede persistir el nuevo esquema en el archivo principal. La actualización de espejos secundarios continúa como mejor esfuerzo después de guardar el principal.
 - **Prueba:** migrar un guardado v1 a v2 y cargarlo de nuevo con instancia sin migrador; confirma que el nuevo esquema quedó persistido.
 - **Commits:** `d6c47b686fe09f97a7ccb25a3e440651576a50d5` y `22ca708d546c5af1f733af90b43f9496ebdc05fc`.
-- **CI:** run `53168987049` en curso; no declarar aprobado todavía.
+- **CI:** run `53168987049` completado; Debug y Release `success` (https://github.com/Yomboti/nightline-street-pursuit/actions/runs/53168987049).
