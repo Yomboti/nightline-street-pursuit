@@ -62,3 +62,11 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 4. Implementar visión espacial, búsqueda y tácticas de patrulla en SYS-03.
 5. Definir adaptadores UE5 y persistencia durable Android.
 6. Recuperar fuentes originales SYS-01/08; no reemplazarlos con implementaciones especulativas.
+
+
+### Ronda 08 — build unificado y robustez de tráfico
+- Añadido core/CMakeLists.txt, que compone save, traffic y police en un único build CMake.
+- CI run 53169782147: build unificado Debug y Release aprobados.
+- SYS-02 ahora reutiliza slots desactivados y rechaza posiciones/vectores no finitos; se añade test de que el contenedor no crece al reciclar.
+- Pruebas locales integradas: Debug 3/3 y Release 3/3.
+- CI run 53169902379 para la corrección SYS-02 en curso en el momento de esta entrada.

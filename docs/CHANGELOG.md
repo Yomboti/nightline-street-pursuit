@@ -62,3 +62,11 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - CI `53168987049` está en ejecución; no se declara aprobado hasta confirmar Debug y Release.
 
 - **Resultado CI Ronda 06:** ejecución `53168987049` finalizada; Debug y Release completados con `success`.
+
+## 2027-01-01 — Ronda 08: build unificado y robustez del pool de tráfico
+
+- Añadido `core/CMakeLists.txt` para configurar, compilar y probar save, traffic y police desde un único árbol CMake.
+- CI run `53169782147`: Debug y Release del build unificado aprobados.
+- SYS-02: reutilización de slots inactivos para impedir crecimiento indefinido del vector de datos al reciclar tráfico; rechazo de entradas no finitas.
+- Pruebas locales integradas: 3/3 en Debug y 3/3 en Release.
+- Commit de build unificado `b9c3615`; commit de robustez SYS-02 `f6b0c95`. CI de este último pendiente de confirmación.
