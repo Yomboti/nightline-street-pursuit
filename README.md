@@ -63,3 +63,6 @@ Unreal Engine 5 queda pausado como alternativa futura. No se elimina su document
 No declarar el juego terminado por tener un prototipo compilable. Distinguir siempre entre implementado, probado, parcial e integrado. No generar APK ni publicar builds de distribución sin autorización expresa.
 
 - `docs/SYS-08_HUD_INPUT_TRAZABILIDAD.md` — requisitos HUD móvil, controles táctiles, editor de layout y accesibilidad (sin implementación Unity aún).
+
+- `docs/SYS-08_HUD_INPUT_TRAZABILIDAD.md` — requisitos HUD móvil y controles táctiles.
+- `docs/REVISION_TECNICA_RONDA14.md` — validación SYS-07, trazabilidad SYS-08 y estado de interop.
