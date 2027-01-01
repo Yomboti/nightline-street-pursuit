@@ -18,6 +18,16 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Required world/player nodes are missing")
 		quit(1)
 		return
+	var controller := scene.get_node_or_null("DrivingController")
+	if controller == null:
+		printerr("[NIGHTLINE][TEST] Driving controller is missing")
+		quit(1)
+		return
+	for traffic_index in range(4):
+		if controller.get_node_or_null("AmbientTraffic_%02d" % traffic_index) == null:
+			printerr("[NIGHTLINE][TEST] Ambient traffic vehicle %d is missing" % traffic_index)
+			quit(1)
+			return
 	var active: Dictionary = streamer.get("_active_sectors")
 	if active.size() != 6:
 		printerr("[NIGHTLINE][TEST] Expected six loaded sectors at startup, got %d" % active.size())
@@ -54,5 +64,5 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Could not restore high graphics profile")
 		quit(1)
 		return
-	print("[NIGHTLINE][TEST] City streaming, throttle movement and graphics profiles passed")
+	print("[NIGHTLINE][TEST] City streaming, traffic, throttle movement and graphics profiles passed")
 	quit(0)
