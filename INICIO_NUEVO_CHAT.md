@@ -55,3 +55,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Diagnóstico: `NightlineLogBootstrap.cs` crea los logs; `NightlineLogCatalog.cs` permite listarlos y leerlos. La UI y exportación Android segura aún no existen.
 - La retención ahora agrupa las partes de cada sesión y conserva las 10 sesiones más recientes.
 - No afirmar que estas fuentes están compiladas o probadas: todavía no existe un proyecto Unity ejecutable.
+
+
+## Última ronda — Ronda 12
+
+- NightlineLogCatalog.ReadLogFile(path, maximumBytes): vista limitada por defecto a 512 KiB; máximo permitido 5 MiB por archivo/parte.
+- Revisar docs/CONTRATO_INTEROP_UNITY_CPP.md antes de diseñar el plugin C ABI/P/Invoke. Es propuesta, no implementación.
+- Revisar docs/SYS-07_AUTOSAVE_CONTRACT.md antes de conectar disparadores de guardado.
+- Revisar docs/SYS-01_TRAZABILIDAD_CONDUCCION.md para mantener la conducción conforme a la Biblia; no reconstruye la fuente histórica SYS-01 que falta.
+- Mantener main, no crear ramas, no generar APK sin permiso, no modificar la Biblia.
