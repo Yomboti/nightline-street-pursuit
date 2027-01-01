@@ -1,0 +1,39 @@
+# Revisión técnica — Ronda 26
+
+**Fecha:** 1 de enero de 2027  
+**Rama:** `main`  
+**Motor:** Godot 4.8, Mobile/Vulkan  
+**Canon:** `docs/Biblia del juego.txt` intacta.
+
+## Resultado visual confirmado
+
+- Workflow: [Visual Capture #3](https://github.com/Yomboti/nightline-street-pursuit/actions/runs/53214780589).
+- Resultado: **SUCCESS**.
+- Artefacto: `nightline-current-visual-capture`, ID `18431627801`, 613,294 bytes, disponible hasta 2027-01-31 23:15 UTC.
+- Contiene `project/nightline-current.png` (1920×1080), `project/nightline-current.ogv` y `capture.log`.
+- PNG extraído y abierto para inspección. Es una captura auténtica del juego ejecutado desde el repositorio en Godot 4.8.
+- Log: Vulkan 1.4.318, renderer Forward Mobile, dispositivo software `llvmpipe (LLVM 20.1.0, 256 bits)`; Movie Maker grabó 90 frames a 30 FPS. GPU render reportado por software: media 67.72 ms/frame. **No usar este dato como rendimiento de Android ni como benchmark de hardware**, porque el renderer fue llvmpipe.
+- Imagen: vista trasera del coche rosa provisional, vehículo ambiental en primer plano, carretera, edificios oscuros con ventanas azules, farolas cálidas y controles táctiles.
+- Esto verifica el estado visual del prototipo, no las seis ciudades terminadas ni el arte final.
+
+## GDExtension / núcleo
+
+- Core C++ run `53213817066` (#41): SUCCESS en Debug/Release y CTest.
+- GDExtension run #11 `53213817121`: compiló el target, pero Godot abortó en la importación headless con código 134.
+- Seguimiento #12 `53214677443`: a la última consulta seguía en el paso Build Linux GDExtension; importación separada y runtime smoke aún no habían comenzado. No declarar carga aprobada.
+- Mantener análisis de la causa del aborto separado de la compilación C++ y de la carga runtime.
+
+## Trabajo paralelo siguiente
+
+1. Esperar resultado #12; si el build termina, revisar importación limpia sin descriptor y carga en runtime por separado.
+2. Conservar el workflow visual y añadir, en la siguiente mejora, capturas de movimiento o varios puntos de la grabación, sin simular contenido que el juego no tenga.
+3. Añadir QA de lifecycle y ABI incompatible cuando la carga básica pase.
+4. Continuar pruebas streaming y revisar el ciclo de vida de sectores.
+5. Preparar la ruta Android arm64 después de estabilizar Linux; no afirmar rendimiento móvil sin prueba física.
+
+## Protección del proyecto
+
+- No modificar la Biblia ni cerrar decisiones de §21 por inferencia.
+- No presentar prototipos de tráfico/conducción como sistemas canónicos completos.
+- No generar APK de distribución.
+- Firma Android sigue bloqueada hasta inspeccionar el certificado del APK instalado.
