@@ -1,18 +1,37 @@
-# NIGHTLINE: Street Pursuit
+# NIGHTLINE: STREET PURSUIT
 
-Juego de carreras callejeras arcade nocturno. Esta entrega web/Android-WebView contiene el juego jugable completo (Canvas pseudo-3D): Gran Premio, Drift, escape con Heat 1-5 y duelo por tarjeta gris, rivales con rubber-banding, policia, nitro, derrape, tuning de color/neon/aleron y mejoras de rendimiento.
+Proyecto de videojuego de carreras arcade nocturno, de mundo abierto, con campaña narrativa, persecuciones policiales y vehículos ficticios originales.
 
-## Web
-- `index.html` (raiz) — jugable en cualquier navegador / GitHub Pages.
+## Dirección oficial del proyecto
 
-## Android
-- Proyecto Gradle en `app/` (Kotlin + Compose, WebView a pantalla completa, paisaje).
-- El juego va empaquetado en `app/src/main/assets/index.html` (misma copia que la web).
-- Compilacion SOLO en GitHub Actions (`.github/workflows/build-apk.yml`): JDK 17, SDK del runner, wrapper Gradle 8.9 descargado en el workflow. Artefacto: `Nightline-debug-apk`.
-- Para recargar el juego en la APK: copiar el nuevo `index.html` a `app/src/main/assets/index.html` y volver a lanzar el workflow.
+- **Plataforma prioritaria:** Android.
+- **Motor objetivo:** Unreal Engine 5.
+- **Mundo:** seis ciudades completas conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra Norte, Valle del Desierto y Ciudad Antigua.
+- **Campaña y mundo abierto:** diseñados para funcionar sin conexión.
+- **Fuente canónica:** [Biblia del juego.txt](docs/Biblia%20del%20juego.txt).
+- **Continuidad entre sesiones:** [Registro de desarrollo](docs/CONTINUIDAD.md).
 
-## Perfiles de rendimiento
-ULTRA / ALTO / MEDIO / BAJO con autodeteccion + override manual en el menu: distancia de dibujado, rivales IA, trafico, particulas, niebla y escala interna. Escalado dinamico si cae el FPS. Overlay debug (FPS, perfil, particulas, Heat).
+## Regla de producción
 
-## Pendiente (declarado)
-No es el proyecto Unity 3D del prompt maestro: sin modelos 3D con paragolpes/faldones/vinilos por capas, sin ASTC/URP, sin persistencia entre instalaciones. La APK actual es debug sin firmar para pruebas.
+La Biblia maestra es la autoridad para narrativa, personajes, diálogos, ciudades, vehículos, eventos, sistemas y requisitos técnicos. Todo cambio de código o documentación debe respetarla. No se sustituyen escenas, datos ni identificadores por resúmenes. Las propuestas se marcan como propuestas y las decisiones pendientes de la sección 21 permanecen abiertas hasta recibir aprobación.
+
+Cada ronda de trabajo debe:
+1. Revisar la Biblia y el estado existente antes de modificar.
+2. Implementar y probar cambios en el ámbito acordado.
+3. Actualizar el registro de continuidad con archivos, sistemas, pruebas, pendientes y próximo paso.
+4. Publicar los cambios verificados en la rama `main`.
+5. Mantener la Biblia original dentro del repositorio y no editarla como si fuera un changelog.
+
+## Estado de transición
+
+El repositorio conserva una implementación anterior basada en Canvas/WebView. Se considera **prototipo heredado**, no la arquitectura final. La migración hacia el núcleo C++ independiente y la integración posterior con Unreal Engine 5 para Android son la dirección vigente. No se debe presentar la versión WebView como el juego UE5 terminado.
+
+## Estructura documental
+
+- `docs/Biblia del juego.txt` — documento maestro íntegro.
+- `docs/CONTINUIDAD.md` — historial acumulativo y punto de reanudación.
+- El código y los recursos se incorporarán por módulos, conservando identificadores estables y trazabilidad con la Biblia.
+
+## Alcance de entregas
+
+No declarar el juego terminado por tener un prototipo compilable. Distinguir siempre entre implementado, probado, parcial y pendiente. No generar APK ni publicar builds de distribución sin autorización expresa.
