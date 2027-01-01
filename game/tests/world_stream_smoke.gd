@@ -146,7 +146,7 @@ func _run_smoke_test() -> void:
 	var active: Dictionary = streamer.get("_active_sectors")
 	var initial_stats: Dictionary = streamer.call("get_stream_stats")
 	var world_visual_stats: Dictionary = streamer.call("get_world_visual_stats")
-	if int(world_visual_stats.get("sectors", 0)) != 6 or int(world_visual_stats.get("buildings", 0)) != 108 or int(world_visual_stats.get("street_lamps", 0)) != 48 or int(world_visual_stats.get("trees", 0)) != 48:
+	if int(world_visual_stats.get("sectors", 0)) != 6 or int(world_visual_stats.get("buildings", 0)) != 108 or int(world_visual_stats.get("street_lamps", 0)) != 48 or int(world_visual_stats.get("trees", 0)) != 48 or int(world_visual_stats.get("landmark_elements", 0)) < 18:
 		printerr("[NIGHTLINE][TEST] Active world visual inventory is incomplete: %s" % str(world_visual_stats))
 		quit(1)
 		return
@@ -256,6 +256,10 @@ func _run_smoke_test() -> void:
 		quit(1)
 		return
 	await process_frame
+	if str(streamer.call("get_active_city_id")) != "LOC-MET":
+		printerr("[NIGHTLINE][TEST] Active city identity was not restored after transition cycle")
+		quit(1)
+		return
 	Input.action_press("ui_up")
 	await create_timer(0.5).timeout
 	Input.action_release("ui_up")
