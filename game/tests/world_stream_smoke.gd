@@ -230,6 +230,32 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Final stream lifecycle counters are invalid: %s" % str(stream_stats))
 		quit(1)
 		return
+	# Runtime city-profile switching rebuilds the active window without changing global map coordinates.
+	if bool(streamer.call("set_city_profile", "LOC-UNKNOWN")):
+		printerr("[NIGHTLINE][TEST] Streamer accepted an unknown city profile")
+		quit(1)
+		return
+	for city_id in city_ids:
+		if not bool(streamer.call("set_city_profile", city_id)):
+			printerr("[NIGHTLINE][TEST] Streamer rejected canonical city profile: %s" % city_id)
+			quit(1)
+			return
+		await process_frame
+		var city_window: Dictionary = streamer.get("_active_sectors")
+		if city_window.size() != 6:
+			printerr("[NIGHTLINE][TEST] City transition changed active sector count: %s" % str(city_window.keys()))
+			quit(1)
+			return
+		for sector_value in city_window.values():
+			if str((sector_value as Node).get("city_id")) != city_id:
+				printerr("[NIGHTLINE][TEST] Mixed city profiles remained after transition to %s" % city_id)
+				quit(1)
+				return
+	if not bool(streamer.call("set_city_profile", "LOC-MET")):
+		printerr("[NIGHTLINE][TEST] Could not restore default city profile")
+		quit(1)
+		return
+	await process_frame
 	Input.action_press("ui_up")
 	await create_timer(0.5).timeout
 	Input.action_release("ui_up")
