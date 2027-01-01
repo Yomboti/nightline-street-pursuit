@@ -13,3 +13,8 @@ add_test(NAME NightlineInteropTests COMMAND NightlineInteropTests)
 add_library(NightlineCAbiHeaderSmoke OBJECT tests/CAbiHeaderSmoke.c)
 target_include_directories(NightlineCAbiHeaderSmoke PRIVATE include)
 set_target_properties(NightlineCAbiHeaderSmoke PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON)
+
+# Verifies that the portable static core can be linked into a shared object,
+# as required by the future GDExtension. This is not a Godot plugin build.
+add_library(NightlineExtensionLinkSmoke SHARED tests/SharedLinkSmoke.cpp)
+target_link_libraries(NightlineExtensionLinkSmoke PRIVATE nightline_interop)
