@@ -40,3 +40,10 @@
 - Pruebas de gameplay e integración UE5/Android.
 
 La cantidad exacta de segundos para declarar enfriamiento se toma de la tabla Heat; no se inventan radios de visión ni rutas.
+
+## Endurecimiento defensivo — Ronda 13
+
+- `maySpawnUnit` rechaza NaN e infinito; solo una distancia finita de al menos 220 m puede autorizar el spawn.
+- `update` rechaza muestras no finitas de tiempo desde pérdida visual, delta de tiempo o velocidad y conserva la fase/progreso actual sin disparar arresto ni permitir taller en esa actualización.
+- Se añadieron pruebas para entradas NaN e infinitas.
+- Los cambios están pendientes de resultado de CI; no se afirma compilación local en esta ronda.
