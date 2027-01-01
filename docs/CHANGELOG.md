@@ -127,3 +127,8 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Contrato Unity/C++ ampliado con las estructuras actuales y los requisitos de transferencia para SYS-02/SYS-07; no hay ABI ni P/Invoke implementado.
 - Auditoría del árbol: no se localizaron fuentes históricas SYS-01 VehicleCore ni SYS-08/09; no se reconstruyen a partir de resúmenes.
 - Sin proyecto Unity ejecutable, sin prueba Android física, sin APK y sin cambios a la Biblia.
+
+### Verificación final SYS-07 — Ronda 14
+
+- GitHub Actions run 53175862030: Debug SUCCESS y Release SUCCESS.
+- Incluye prueba de migrador adverso fuera de límites, preservación del archivo antiguo y recuperación CRC desde .bak.
