@@ -243,3 +243,14 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - `.gitignore` actualizado para excluir cachés y binarios generados de Godot/SCons.
 - Run GDExtension #8 `53213639231` pendiente al corte; runs previos fallaron por símbolo indefinido y no se presentan como éxito.
 - Informe: `docs/REVISION_TECNICA_RONDA23.md`.
+
+
+## 2027-01-01 — Ronda 24: auditoría de carga GDExtension
+
+- C++ CI run #41 `53213817066`: SUCCESS en Debug/Release y CTest.
+- GDExtension run #8 compiló y superó `ldd -r`, pero Godot abortó con código 134 durante la importación headless; causa aún no determinada.
+- GDExtension run #11 `53213817121` seguía en compilación SCons al último chequeo.
+- Corregido el plan de integración para reflejar el pin real de godot-cpp y separar build correcto de carga no validada.
+- Sin Android arm64, integración gameplay ni APK de distribución. Biblia intacta.
+- Informe: `docs/REVISION_TECNICA_RONDA24.md`.
+
