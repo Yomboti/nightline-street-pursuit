@@ -9,3 +9,7 @@ endif()
 add_executable(NightlineInteropTests tests/NightlineInteropTests.cpp)
 target_link_libraries(NightlineInteropTests PRIVATE nightline_interop)
 add_test(NAME NightlineInteropTests COMMAND NightlineInteropTests)
+
+add_library(NightlineCAbiHeaderSmoke OBJECT tests/CAbiHeaderSmoke.c)
+target_include_directories(NightlineCAbiHeaderSmoke PRIVATE include)
+set_target_properties(NightlineCAbiHeaderSmoke PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON)
