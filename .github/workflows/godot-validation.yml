@@ -1,0 +1,47 @@
+name: NIGHTLINE Godot validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'game/**'
+      - '.github/workflows/godot-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Godot 4.8
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+          unzip -q godot.zip -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64"
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --headless --version
+
+      - name: Import and validate project
+        run: |
+          set -o pipefail
+          mkdir -p build/validation
+          "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path game --quit 2>&1 | tee build/validation/import.log
+
+      - name: Launch main scene headlessly
+        run: |
+          set -o pipefail
+          "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --headless --path game --quit-after 8 2>&1 | tee build/validation/runtime.log
+
+      - name: Upload validation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightline-godot-validation-logs
+          path: build/validation/
+          if-no-files-found: warn
+          retention-days: 30
