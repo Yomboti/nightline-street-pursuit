@@ -5,21 +5,21 @@ Proyecto de videojuego de carreras arcade nocturno, de mundo abierto, con campa�
 ## Dirección oficial del proyecto
 
 - **Plataforma prioritaria:** Android.
-- **Motor principal aprobado:** Unity 6.7 LTS.
-- **Renderizado:** Universal Render Pipeline (URP), con calidad escalable por dispositivo.
-- **Motor alternativo en pausa:** Unreal Engine 5. Se conserva como opción futura; no se elimina el trabajo previo.
+- **Motor principal aprobado:** Godot 4.8 estable.
+- **Renderizado:** Mobile/Vulkan como perfil principal Android, con validación física y perfiles de calidad escalables.
+- **Motores anteriores:** Unity 6.7 LTS + URP queda como histórico; Unreal Engine 5 permanece pausado. Se conserva su documentación y trabajo previo.
 - **Mundo:** seis ciudades completas conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra Norte, Valle del Desierto y Ciudad Antigua.
 - **Campaña y mundo abierto:** diseñados para funcionar sin conexión.
 - **Núcleo de reglas:** C++20 portable, separado del motor; integración Unity mediante adaptadores, pendiente.
 - **Fuente canónica:** [Biblia del juego.txt](docs/Biblia%20del%20juego.txt).
-- **Arquitectura técnica Unity/Android:** [ARQUITECTURA_UNITY_ANDROID.md](docs/ARQUITECTURA_UNITY_ANDROID.md).
+- **Proyecto Godot:** `game/` (Godot 4.8, Mobile/Vulkan, escena 3D y conducción arcade provisional).
 - **Continuidad entre sesiones:** [Registro de desarrollo](docs/CONTINUIDAD.md).
 
 ## Regla de producción
 
 La Biblia maestra es la autoridad para narrativa, personajes, diálogos, ciudades, vehículos, eventos, sistemas y requisitos técnicos. Todo cambio de código o documentación debe respetarla. No se sustituyen escenas, datos ni identificadores por resúmenes. Las propuestas se marcan como propuestas y las decisiones pendientes de la sección 21 permanecen abiertas hasta recibir aprobación.
 
-La selección de Unity 6.7 LTS + URP es una decisión de tecnología de producción aprobada por el responsable del proyecto; no modifica el canon narrativo ni resuelve las 16 decisiones reservadas de §21.
+La selección de Godot 4.8 como motor principal es una decisión explícita del responsable del proyecto; no modifica el canon narrativo ni resuelve las 16 decisiones reservadas de §21.
 
 Cada ronda de trabajo debe:
 1. Revisar la Biblia y el estado existente antes de modificar.
@@ -30,11 +30,11 @@ Cada ronda de trabajo debe:
 
 ## Estado de transición
 
-El repositorio conserva una implementación anterior basada en Canvas/WebView. Se considera **prototipo heredado**, no la arquitectura final.
+El repositorio conserva una implementación anterior basada en Canvas/WebView y fuentes experimentales Unity. Se consideran **histórico/prototipo heredado**, no la arquitectura final. El proyecto de juego activo está en `game/` y usa Godot 4.8.
 
 El núcleo C++20 portable ya contiene implementaciones iniciales de SYS-02 (tráfico), SYS-03 (policía) y SYS-07 (guardado). Estos módulos no dependen de UE5 y se conservan. La integración con Unity todavía no está implementada ni probada.
 
-Unreal Engine 5 queda pausado como alternativa futura. No se elimina su documentación histórica ni se afirma que exista una migración de motor ya ejecutada.
+Unity 6.7 + URP queda como dirección histórica y Unreal Engine 5 sigue pausado. La primera base Godot está incorporada a `main`; aún no equivale a una versión completa del juego ni a una integración del núcleo C++.
 
 ## Estructura documental
 
