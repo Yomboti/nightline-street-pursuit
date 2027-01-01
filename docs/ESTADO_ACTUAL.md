@@ -25,8 +25,10 @@
 - **Unreal Engine 5:** pausado como alternativa futura.
 - **WebView/Canvas:** prototipo heredado, no arquitectura final.
 - **Conducción:** existe una primera implementación arcade provisional en `game/scripts/main.gd`, con aceleración, freno, reversa, dirección, drift, cámara chase y HUD táctil. No equivale al SYS-01 canónico ni reemplaza fuentes originales ausentes.
-- **Validación Godot:** CI run `53206275095` (commit `5956135e789281ecf52454b7e2f84efc52c71e16`) SUCCESS; importación y arranque headless completados.
-- **Diagnóstico Godot:** Autoload `NightlineLog` en `game/scripts/diagnostics/nightline_session_log.gd`; crea logs locales por sesión y registra inicio, plataforma, dispositivo, pausa/reanudación y cierre. CI de importación/arranque aprobada; falta verificar la escritura y ciclo de vida en Android real. No captura crashes nativos ni todos los errores internos del motor.
+- **Validación Godot:** CI run `53207988460` (#24, commit `77f1e5d878aa201f60953a24d9f905c50d970ee4`) SUCCESS; importación, arranque headless, streaming, avance con acelerador y perfiles gráficos comprobados. Las runs #7 y #20–#22 detectaron errores que fueron corregidos; consultar `docs/REVISION_TECNICA_RONDA19.md`.
+- **Diagnóstico Godot:** Autoload `NightlineLog` en `game/scripts/diagnostics/nightline_session_log.gd`; crea logs locales por sesión y registra inicio, plataforma, dispositivo, pausa/reanudación, telemetría y cierre. CI de importación/arranque aprobada; falta verificar escritura/ciclo de vida en Android real. No captura crashes nativos ni todos los errores internos del motor.
+- **Streaming:** `NightlineCityStreamer` mantiene seis sectores activos alrededor del jugador, generados con MultiMesh y liberados fuera de ventana. Smoke test headless aprobado; no son todavía las seis ciudades canónicas completas.
+- **Perfiles gráficos:** Autoload `NightlineGraphics` ofrece Ultra/Alto/Equilibrado/Rendimiento (escala 3D 1.00/0.92/0.82/0.72); no recorta contenido. Persistencia local y cambio de perfiles verificados en CI.
 - **Núcleo C++20:** se conserva independiente; todavía no hay GDExtension Android integrada.
 
 ## Estado técnico del núcleo portable
