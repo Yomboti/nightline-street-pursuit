@@ -1,0 +1,155 @@
+# NIGHTLINE — Arquitectura Unity 6.7 LTS + URP para Android
+
+**Estado:** dirección tecnológica aprobada; arquitectura preliminar documentada.  
+**Fecha:** 1 de enero de 2027.  
+**Motor principal:** Unity 6.7 LTS (línea 6000.7).  
+**Render pipeline:** Universal Render Pipeline (URP).  
+**Alternativa:** Unreal Engine 5 en pausa, conservada como opción futura.  
+**Canon:** docs/Biblia del juego.txt, sin modificaciones.
+
+## 1. Objetivo visual y de producto
+
+Crear NIGHTLINE como un juego de carreras arcade nocturno de mundo abierto, con una presentación visual realista y detallada en Android, sin reducir el mundo a una ciudad ni convertirlo en un prototipo WebView.
+
+La calidad debe escalar según el hardware. El objetivo no es forzar el máximo efecto gráfico en todos los móviles, sino preservar materiales, iluminación, siluetas, lectura de carretera, coches y atmósfera mientras se ajusta resolución, sombras, reflejos, efectos y densidad.
+
+La selección de Unity es una decisión de tecnología de producción. No modifica personajes, historia, ciudades, eventos, vehículos, sistemas ni decisiones pendientes de la Biblia.
+
+## 2. Por qué Unity 6.7 LTS + URP
+
+- Unity 6.7 LTS es la versión LTS disponible en la fecha de esta decisión.
+- URP permite un mismo proyecto con perfiles gráficos escalables para diferentes dispositivos.
+- La línea 6.7 incorpora avances de URP, incluidos Screen Space Reflections y Surface Cache GI; su uso se debe validar por dispositivo y no asumir como requisito mínimo universal.
+- HDRP no se selecciona como base Android.
+- No se adopta Unity 7 ni una versión Preview/Beta como base inicial de producción.
+
+Referencias oficiales consultadas:
+- Unity 6 releases: https://unity.com/releases/unity-6
+- Unity 6.7 LTS y características gráficas: https://discussions.unity.com/t/unity-6-7-lts-is-now-available/1743329/1
+- Estrategia de render pipelines: https://unity.com/topics/the-path-to-a-single-render-pipeline-in-unity-7
+- Comparación oficial de render pipelines: https://docs.unity.com/en-us/engine/6000.7/manual/render-pipelines/choose-a-render-pipeline/feature-comparison
+- Optimización de renderizado móvil: https://docs.unity.com/en-us/engine/6000.7/manual/analysis/mobile-performance-optimization/mobile-optimize-rendering
+
+## 3. Arquitectura general
+
+- Unity/C# será responsable de escenas, GameObjects, componentes, física integrada donde corresponda, presentación, UI, audio, carga de contenido y ciclo de vida Android.
+- C++20 portable seguirá conteniendo reglas de dominio y sistemas que puedan funcionar sin un motor.
+- La interoperabilidad C#/C++ se diseñará mediante una capa explícita y pequeña. En Android se evaluará compilar el núcleo como plugin nativo; no se da por implementado.
+- No introducir APIs Unity dentro de `core/`.
+- No reescribir los sistemas ya probados solo por cambiar de motor.
+- Los módulos actuales SYS-02, SYS-03 y SYS-07 son iniciales y parciales; no equivalen a IA, guardado o juego completo.
+
+## 4. Mundo abierto de seis ciudades
+
+Las seis ciudades canónicas siguen siendo obligatorias: Metrópolis, Costa Azul, Distrito Industrial, Sierra Norte, Valle del Desierto y Ciudad Antigua.
+
+La producción se organizará por sectores cargables y descargables, manteniendo la continuidad de las carreteras y la navegación entre ciudades. La tecnología concreta de streaming se validará con un prototipo; no se fija aún una escala, número de sectores, tamaño de celdas ni distancia de carga porque esos datos no deben inventarse y algunos dependen de decisiones pendientes de §21.
+
+Principios técnicos a evaluar:
+- Carga aditiva/asíncrona de escenas o contenido por sectores.
+- Addressables para catalogar y cargar contenido bajo demanda, si las pruebas confirman que encaja.
+- LOD Groups, culling, occlusion culling y niveles de detalle de materiales.
+- Mallas simplificadas y siluetas de edificios distantes.
+- Instancing y batching donde reduzcan coste real sin elevar excesivamente memoria.
+- Streaming de texturas y control de memoria.
+- Separación entre datos persistentes del mundo y objetos visuales temporales.
+
+No se construyen las seis ciudades completas antes de validar una sección vertical representativa.
+
+## 5. Objetivo de calidad visual
+
+### Vehículos
+
+- Modelos originales ficticios y proporciones fieles a la Biblia.
+- Materiales PBR para pintura, metal, cristal, goma, plásticos y superficies interiores.
+- Mapas normales y de rugosidad/especularidad donde aporten detalle visible.
+- Reflejos de entorno mediante probes y técnicas compatibles con el perfil.
+- LODs para carrocería, ruedas, interior y piezas pequeñas.
+- Faros, pilotos, frenos y luces auxiliares con iluminación y postprocesado medidos.
+- Daños y deformaciones solo según el diseño aprobado en la Biblia; no inventar una profundidad de daños.
+
+### Ciudad nocturna
+
+- Iluminación estática horneada cuando sea viable para edificios y arquitectura fija.
+- Luces dinámicas selectivas para faros, tráfico y elementos importantes.
+- Materiales de asfalto con variación, marcas viales, desgaste, charcos y respuesta especular.
+- Reflejos de alta calidad solo en perfiles que los soporten; fallback con reflection probes, cubemaps o materiales simplificados.
+- Niebla y atmósfera con técnicas de coste medido.
+- Postprocesado moderado, sin depender de filtros que oculten detalles o reduzcan legibilidad.
+
+### Lluvia y clima
+
+- Lluvia con partículas y efectos de pantalla escalables.
+- Superficies mojadas y charcos mediante materiales/shaders optimizados.
+- Reflejos de lluvia opcionales según GPU y presupuesto.
+- No usar simulación física de miles de gotas ni efectos volumétricos costosos como requisito global.
+
+## 6. Perfiles gráficos
+
+Los nombres son categorías de calidad, no promesas de FPS ni especificaciones finales.
+
+| Perfil | Intención |
+|---|---|
+| Bajo | Prioriza estabilidad, memoria y temperatura; reduce sombras, reflejos y efectos |
+| Medio | Equilibrio de calidad y rendimiento para hardware intermedio |
+| Alto | Más resolución, sombras y efectos cuando el dispositivo lo permita |
+| Ultra | Máxima calidad disponible en hardware Android potente, siempre sujeta a pruebas térmicas y sostenidas |
+
+Cada perfil debe controlar de forma coherente resolución interna, sombras, distancia de dibujado, LOD, densidad visual, reflejos, postprocesado, partículas y calidad de materiales.
+
+No fijar FPS objetivo, resolución mínima, memoria mínima ni lista final de dispositivos hasta medir una escena representativa en teléfonos reales.
+
+## 7. Rendimiento Android
+
+- Medir CPU, GPU, memoria RAM, ancho de banda, tamaño de contenido, carga de escenas y temperatura.
+- Controlar overdraw, draw calls, cantidad de cámaras y transparencias.
+- Evitar luces dinámicas numerosas y sombras dinámicas de gran alcance.
+- Usar SRP Batcher y batching/instancing cuando sean beneficiosos según el perfil.
+- Probar Vulkan y OpenGL ES de acuerdo con compatibilidad real de dispositivos; no fijar una API gráfica mínima antes de pruebas.
+- Observar rendimiento sostenido y thermal throttling, no solo FPS durante unos segundos.
+- La especificación mínima final de Android continúa pendiente según §21.
+
+El Xiaomi Mi 10T Pro con Snapdragon 865 puede servir como uno de los dispositivos de referencia iniciales indicado por el responsable del proyecto, pero no debe convertirse por sí solo en el mínimo oficial.
+
+## 8. Prototipo vertical obligatorio antes de escalar
+
+Primera escena técnica propuesta, no contenido canónico:
+1. Un tramo corto de calle nocturna.
+2. Un vehículo ficticio de prueba con carrocería, cristales, neumáticos y luces.
+3. Asfalto seco y mojado.
+4. Faros, iluminación urbana y sombras.
+5. Reflejos con fallback para GPU menos capaz.
+6. Lluvia escalable.
+7. Cámara de conducción y controles táctiles provisionales.
+8. Telemetría de CPU, GPU, memoria, FPS y temperatura.
+
+Criterio de salida: la escena debe mostrar el aspecto visual objetivo y mantener estabilidad térmica en los dispositivos de prueba antes de ampliar contenido. Los valores concretos se registrarán como mediciones, no se inventarán por adelantado.
+
+## 9. Orden de trabajo
+
+1. Verificar disponibilidad, instalación y compatibilidad de Unity 6.7 LTS y módulos Android en el entorno real de desarrollo.
+2. Crear proyecto URP mínimo, sin importar assets comerciales ni copiar IP.
+3. Construir la escena vertical y medirla.
+4. Validar calidad visual y escalado de perfiles.
+5. Definir el sistema de streaming de sectores.
+6. Integrar progresivamente C++20 mediante adaptadores C#.
+7. Conectar SYS-07 a almacenamiento durable Android.
+8. Completar sistemas de conducción, tráfico y policía.
+9. Expandir el mundo de seis ciudades y la campaña conforme a la Biblia.
+
+## 10. Límites y estado
+
+- [APROBADO] Unity 6.7 LTS + URP como dirección principal Android.
+- [APROBADO] UE5 pausado como alternativa futura, sin borrar sus avances.
+- [APROBADO] Mantener C++20 portable separado del motor.
+- [PENDIENTE] Crear proyecto Unity y fijar paquetes.
+- [PENDIENTE] Escena vertical, mediciones y pruebas físicas.
+- [PENDIENTE] Adaptadores C#/C++, plugin nativo y almacenamiento durable.
+- [PENDIENTE] Presupuestos de rendimiento, FPS, memoria y dispositivos mínimos.
+- [PENDIENTE] Diseño de streaming final.
+- Las 16 decisiones de la sección 21 de la Biblia siguen abiertas.
+- No se ha generado APK ni se ha ejecutado una compilación Unity en esta ronda.
+
+## 11. Regla de honestidad técnica
+
+Documentado no significa implementado. Implementado no significa probado. Probado en C++ no significa integrado en Unity. Integrado en Unity no significa validado en Android físico. Cada etapa se registrará por separado.
