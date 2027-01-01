@@ -87,3 +87,12 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - SYS-04/SYS-05: auditoría literal de la Biblia. Se detectó diferencia entre cuatro ajustes SYS-04 (Calle/Drift/Agarre/Recta) y tres configuraciones SYS-05 (Carrera/Drift/Persecución). No se fusionan ni se resuelve por suposición.
 - Unity: fuentes añadidas, todavía sin proyecto Unity compilable; no se han ejecutado pruebas de Editor ni Android.
 - Biblia intacta; 16 decisiones §21 siguen pendientes. No se generó APK.
+
+
+## Ronda 12 — trabajo paralelo de contratos y trazabilidad
+
+- Diagnóstico: NightlineLogCatalog.ReadLogFile limita la lectura por defecto a 512 KiB y permite solicitar hasta 5 MiB, el máximo de una parte del logger. Rechaza archivos mayores en vez de cargarlos sin límite.
+- Interoperabilidad: añadido contrato preliminar C ABI/P/Invoke para Unity ↔ C++ con reglas de tipos, memoria, errores, handles y responsabilidades por sistema. No existe bridge implementado.
+- SYS-07: añadido mapa de disparadores de autosave (evento, compra/venta, cambio de configuración, coleccionable y salida de taller) y condiciones de guardado manual.
+- SYS-01: añadida matriz de trazabilidad de conducción, superficies, drift, nitro, calor y reset basada en la Biblia; no sustituye el fuente original ausente.
+- Sin proyecto Unity, compilación Unity ni pruebas Android. No se generó APK. Biblia intacta.
