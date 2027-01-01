@@ -74,7 +74,7 @@ jobs:
           fi
           set -o pipefail
           Godot_v4.8-stable_linux.x86_64 --headless --path game --script res://tests/gdextension_smoke.gd 2>&1 | tee build/gdextension-validation/extension-runtime.log
-          grep -F "[NIGHTLINE][GDEXTENSION] Native bridge loaded; C ABI version=1" build/gdextension-validation/extension-runtime.log
+          grep -F "[NIGHTLINE][GDEXTENSION] Native bridge lifecycle passed: 64 instances created/released; C ABI version=1" build/gdextension-validation/extension-runtime.log
 
       - name: Upload validation logs
         if: always()
