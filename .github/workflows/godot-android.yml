@@ -115,7 +115,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/android
-          godot --headless --path game --export-debug "${EXPORT_PRESET}" "build/android/${APK_NAME}" 2>&1 | tee build/export.log
+          godot --headless --path game --export-debug "${EXPORT_PRESET}" "$GITHUB_WORKSPACE/build/android/${APK_NAME}" 2>&1 | tee build/export.log
           ls -lh "build/android/${APK_NAME}"
           test -s "build/android/${APK_NAME}"
 
@@ -152,3 +152,4 @@ jobs:
           name: nightline-godot-proof
           path: build/android/${{ env.APK_NAME }}
           if-no-files-found: error
+
