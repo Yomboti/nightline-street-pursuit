@@ -23,10 +23,20 @@ Este registro no reemplaza la sección 21 de la Biblia. Conserva su lista de 16 
 | 15 | Modelo de publicación (Play Asset Delivery) | [PENDIENTE] |
 | 16 | Especificaciones mínimas finales de Android, tras perfilado real | [PENDIENTE] |
 
+## Decisión técnica aprobada fuera de §21
+
+- **Motor principal Android:** Unity 6.7 LTS.
+- **Renderizado:** Universal Render Pipeline (URP), con perfiles de calidad escalables.
+- **Motor alternativo:** Unreal Engine 5 pausado; conservar documentación y avances existentes.
+- **Núcleo de reglas:** mantener C++20 portable y separado del motor.
+- **Fecha de confirmación:** 1 de enero de 2027.
+- **Estado:** [APROBADO por instrucción explícita del responsable].
+- **Alcance:** decisión de tecnología de producción. No modifica la Biblia ni resuelve/reinterpreta ninguna de las 16 decisiones anteriores de §21.
+
 ## Registro de aprobación
 
-Todavía no hay aprobaciones nuevas registradas en este archivo. Solo una confirmación explícita del responsable puede cambiar un elemento a [APROBADO]. Las propuestas técnicas o creativas deben seguir marcadas [PROPUESTA] hasta su aprobación.
+La decisión técnica anterior fue confirmada explícitamente. Las 16 decisiones de §21 continúan pendientes. Solo una confirmación explícita del responsable puede cambiar cada una a [APROBADO]. Las propuestas técnicas o creativas deben seguir marcadas [PROPUESTA] hasta su aprobación.
 
 ## Regla de resolución
 
-Para cada punto, registrar: opciones consideradas, impacto narrativo/técnico/comercial, recomendación razonada, decisión textual del responsable, fecha y commit. No resolver varios puntos por suposición ni inferir aprobación de un comentario general.
+Para cada punto de §21, registrar: opciones consideradas, impacto narrativo/técnico/comercial, recomendación razonada, decisión textual del responsable, fecha y commit. No resolver varios puntos por suposición ni inferir aprobación de un comentario general.
