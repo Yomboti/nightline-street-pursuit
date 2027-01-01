@@ -103,6 +103,9 @@ func get_world_visual_stats() -> Dictionary:
 			totals[key] = int(totals[key]) + int(stats.get(key, 0))
 	return totals
 
+func get_active_city_id() -> String:
+	return city_id
+
 func get_stream_stats() -> Dictionary:
 	return {
 		"center_sector": _last_center,
