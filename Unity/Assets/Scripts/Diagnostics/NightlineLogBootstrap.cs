@@ -142,21 +142,37 @@ internal sealed class NightlineLogBootstrap : MonoBehaviour
     {
         try
         {
-            var files = new DirectoryInfo(directory)
+            // A session may contain several rotated parts. Retain complete sessions,
+            // not an arbitrary number of individual files.
+            var sessions = new DirectoryInfo(directory)
                 .GetFiles(FilePrefix + "*.log")
-                .OrderByDescending(file => file.LastWriteTimeUtc)
+                .GroupBy(file => GetSessionKey(file.Name))
+                .OrderByDescending(group => group.Max(file => file.LastWriteTimeUtc))
                 .ToArray();
 
-            // Keep the newest session files; the current session is included.
-            foreach (FileInfo file in files.Skip(RetainedSessions * 4))
+            foreach (var oldSession in sessions.Skip(RetainedSessions))
             {
-                try { file.Delete(); } catch { }
+                foreach (FileInfo file in oldSession)
+                {
+                    try { file.Delete(); } catch { }
+                }
             }
         }
         catch
         {
             // Retention cleanup must never prevent game startup.
         }
+    }
+
+    private static string GetSessionKey(string fileName)
+    {
+        string stem = Path.GetFileNameWithoutExtension(fileName);
+        int partMarker = stem.LastIndexOf("_part", StringComparison.Ordinal);
+        if (partMarker <= 0 || partMarker + 5 >= stem.Length)
+            return stem;
+
+        string partNumber = stem.Substring(partMarker + 5);
+        return partNumber.All(char.IsDigit) ? stem.Substring(0, partMarker) : stem;
     }
 
     private static string Clean(string value)
