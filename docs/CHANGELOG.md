@@ -53,3 +53,10 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - CI Debug/Release de la revisión nueva está en ejecución; no se marca como aprobado hasta ver ambos trabajos en `success`.
 
 - **Resultado CI Ronda 05:** ejecución `53168904647` finalizada; `test (Debug)` y `test (Release)` completados con `success`.
+
+## 2027-01-01 — Ronda 06: persistencia de migraciones SYS-07
+
+- Corregido `SaveSystem::load`: si una migración se ejecuta pero no se puede persistir el nuevo esquema en el archivo principal, la carga devuelve error en vez de presentar la migración como guardada.
+- Añadida comprobación de persistencia: tras migrar, una segunda instancia sin `SaveMigrator` carga el archivo con el esquema nuevo y confirma que no necesita migrar de nuevo.
+- Commits: `d6c47b686fe09f97a7ccb25a3e440651576a50d5` (código) y `22ca708d546c5af1f733af90b43f9496ebdc05fc` (prueba).
+- CI `53168987049` está en ejecución; no se declara aprobado hasta confirmar Debug y Release.
