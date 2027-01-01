@@ -359,3 +359,7 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - El commit anterior tuvo fallo Godot y captura visual por el parse error del factory. El nuevo estado está pendiente de validación CI.
 - CAR-01..CAR-04 siguen siendo blockouts procedurales; no modelos finales. Seis perfiles urbanos regionales no equivalen todavía al mapa completo. EV-11..EV-15 están estructurados, pero no son misiones runtime completas.
 - GDExtension/Android físico y firma permanente de APK siguen pendientes. Biblia sin cambios.
+
+### Ronda 29 — segunda corrección QA
+- El log del commit `0089aad4af3afa890c05b98e1617d06b8d3e1000` confirmó que el parseo y arranque principal ya pasan; el fallo restante era una aserción `grep` desactualizada en el workflow de streaming, no un fallo del smoke test.
+- Actualizado `.github/workflows/godot-validation.yml` con el texto real emitido por la prueba. Commit: `dc179e1645e7fa5e6e4fa4bf3785eb5d31da05b1`. Pendiente nuevo CI.
