@@ -64,3 +64,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Revisar docs/SYS-07_AUTOSAVE_CONTRACT.md antes de conectar disparadores de guardado.
 - Revisar docs/SYS-01_TRAZABILIDAD_CONDUCCION.md para mantener la conducción conforme a la Biblia; no reconstruye la fuente histórica SYS-01 que falta.
 - Mantener main, no crear ramas, no generar APK sin permiso, no modificar la Biblia.
+
+## Última ronda registrada — Ronda 13
+
+- Revisar docs/REVISION_TECNICA_RONDA13.md para el resumen de endurecimiento y auditorías.
+- La especificación técnica de la primera escena vertical Unity está en docs/ESCENA_VERTICAL_UNITY.md; no existe todavía escena ni proyecto Unity compilado.
+- Logger: registro limitado a 64 Ki caracteres; catálogo con lectura acotada frente a crecimiento concurrente.
+- SYS-03: nuevas defensas frente a NaN/infinito; consultar CI antes de afirmar que los tests pasan.
+- El módulo Android antiguo usa WebView/HTML y queda como prototipo heredado. La dirección final sigue siendo Unity 6.7 LTS + URP.
+- Mantener main, no crear ramas, no generar APK, no modificar la Biblia.
