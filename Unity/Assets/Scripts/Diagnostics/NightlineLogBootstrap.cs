@@ -14,6 +14,8 @@ internal sealed class NightlineLogBootstrap : MonoBehaviour
     private const string FolderName = "NIGHTLINE_Logs";
     private const string FilePrefix = "nightline_";
     private const long MaxPartBytes = 5L * 1024L * 1024L;
+    // Bound one diagnostic record so a single huge stack trace cannot exceed a rotated part.
+    private const int MaxRecordCharacters = 64 * 1024;
     private const int RetainedSessions = 10;
 
     private static readonly object FileLock = new object();
@@ -108,7 +110,7 @@ internal sealed class NightlineLogBootstrap : MonoBehaviour
             try
             {
                 string line = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture)
-                    + " | " + level + " | " + category + " | " + Clean(message)
+                    + " | " + level + " | " + category + " | " + CleanBounded(message)
                     + Environment.NewLine;
 
                 byte[] bytes = Encoding.UTF8.GetBytes(line);
@@ -179,6 +181,14 @@ internal sealed class NightlineLogBootstrap : MonoBehaviour
     {
         if (string.IsNullOrEmpty(value)) return string.Empty;
         return value.Replace("\r", " ").Replace("\n", " ").Replace("|", "/");
+    }
+
+    private static string CleanBounded(string value)
+    {
+        if (string.IsNullOrEmpty(value)) return string.Empty;
+        if (value.Length > MaxRecordCharacters)
+            value = value.Substring(0, MaxRecordCharacters) + " ...[RECORD_TRUNCATED]";
+        return Clean(value);
     }
 
     private void OnApplicationPause(bool paused)
