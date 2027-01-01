@@ -1,6 +1,7 @@
 [gd_scene load_steps=13 format=3 uid="uid://nightlineproofmain"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/world/city_streamer.gd" id="2_streamer"]
 [ext_resource type="Script" path="res://scripts/world/city_streamer.gd" id="2_city_stream"]
 
 [sub_resource type="Environment" id="Environment_1"]
@@ -85,6 +86,14 @@ current = true
 fov = 70.0
 
 [node name="Buildings" type="Node3D" parent="."]
+
+[node name="CityStreamer" type="Node3D" parent="."]
+script = ExtResource("2_streamer")
+player_path = NodePath("../Car")
+sector_length = 64.0
+sectors_behind = 2
+sectors_ahead = 3
+world_seed = 9137
 
 [node name="CityStream" type="Node3D" parent="."]
 script = ExtResource("2_city_stream")
