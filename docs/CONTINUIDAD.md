@@ -291,3 +291,12 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Core C++ run `53213817066` (#41): SUCCESS. GDExtension run `53213817121` (#11) compiló la extensión pero el editor Godot abortó con código 134 durante importación headless; no se declara carga aprobada. Se aisló el flujo en commit `9447e383a402efa186478efbfc94bb2d516ffbd2` para importar sin descriptor y probar luego la carga en runtime; seguimiento #12 `53214677443` en curso compilando la GDExtension.
 - Informe: `docs/REVISION_TECNICA_RONDA25.md`.
 - Biblia intacta; sin APK de distribución ni prueba Android física.
+
+
+
+### Ronda 26 — primera captura auténtica verificada (1 de enero de 2027)
+- Visual Capture #3 `53214780589`: SUCCESS. Artefacto `nightline-current-visual-capture` ID `18431627801` (613,294 bytes) contiene PNG 1920×1080, OGV y log; expiración 2027-01-31.
+- PNG extraído y revisado. Captura real de Godot 4.8: coche rosa provisional, cámara trasera, vehículo ambiental, carretera, edificios oscuros/ventanas azules, farolas cálidas y HUD táctil.
+- Log confirma Vulkan Forward Mobile en llvmpipe software, 90 frames a 30 FPS. Media GPU reportada 67.72 ms/frame corresponde al renderer software de CI, no es benchmark Android.
+- GDExtension seguimiento #12 `53214677443` seguía en Build Linux GDExtension al último chequeo; importación/runtime aún pendientes.
+- Informe: `docs/REVISION_TECNICA_RONDA26.md`. Biblia intacta, sin APK de distribución ni prueba Android física.
