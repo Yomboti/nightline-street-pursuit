@@ -106,3 +106,12 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Añadido docs/SYS-07_AUTOSAVE_CONTRACT.md: mapa de los cinco grupos de disparadores canónicos y restricciones de guardado manual.
 - Añadido docs/SYS-01_TRAZABILIDAD_CONDUCCION.md: matriz de requisitos de conducción con coeficientes y umbrales de la Biblia.
 - Ningún bridge, autosave Unity o modelo físico se declara implementado. Biblia intacta; sin APK ni pruebas Android.
+
+### Ronda 13 — endurecimiento y trabajo paralelo (1 de enero de 2027)
+
+- Diagnóstico: límite de 64 Ki caracteres por registro para que un mensaje anormal no exceda 5 MiB por parte; catálogo de logs con lectura estrictamente acotada incluso si el archivo activo crece durante la apertura.
+- SYS-03: rechazo de NaN/infinito en distancia de spawn y muestras temporales/de velocidad; añadidas pruebas correspondientes.
+- Auditoría: SYS-02 sigue siendo un conjunto de reglas de spawn/cues, no IA de tráfico; SYS-03 sigue sin IA espacial; SYS-07 sigue sin sincronización durable Android y sin autosave conectado.
+- Añadidos docs/REVISION_TECNICA_RONDA13.md y docs/ESCENA_VERTICAL_UNITY.md.
+- El módulo Android del árbol es un prototipo heredado WebView/HTML; no sustituye Unity ni el producto nativo final.
+- CI C++ pendiente de resultado; no se ejecutó Unity Editor ni Android físico. Sin APK. Biblia intacta.
