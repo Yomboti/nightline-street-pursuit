@@ -53,3 +53,5 @@
 - Visual Capture #4, run `53215046428`: en curso en instalación de herramientas al último chequeo.
 - GDExtension #13 `53215046555` y #14 `53215054209`: en curso en preparación/checkout de dependencia al último chequeo. #14 corresponde al workflow actualizado que exige el nuevo marcador de lifecycle de 64 instancias.
 - Run #12 `53214677443` seguía en el paso de build de la extensión; no marcar como éxito ni fallo mientras esté en curso.
+
+- Workflow GDExtension actualizado para ejecutar SCons con `-j2` y evitar compilación serial innecesariamente lenta; commit `c6c690395b80242b38441424e34481a61c7978ea`. Nueva validación pendiente.
