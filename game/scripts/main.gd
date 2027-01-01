@@ -31,7 +31,9 @@ func _ready() -> void:
 	_build_headlights()
 	_build_touch_hud()
 	print("[NIGHTLINE][BOOT] Godot 4.8 driving prototype ready")
+	NightlineLog.info("Driving prototype scene ready")
 	print("[NIGHTLINE][INPUT] Keyboard arrows/WASD and on-screen controls active")
+	NightlineLog.info("Input initialized: keyboard and touch HUD")
 
 func _build_street() -> void:
 	var buildings: Node3D = get_node("../Buildings")
