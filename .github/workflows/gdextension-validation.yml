@@ -37,7 +37,7 @@ jobs:
 
       - name: Build Linux GDExtension
         run: |
-          scons -C core/godot_extension platform=linux target=template_debug arch=x86_64
+          scons -j2 -C core/godot_extension platform=linux target=template_debug arch=x86_64
           mkdir -p build/gdextension-validation
           if ldd -r game/bin/linux/libnightline_godot.linux.template_debug.x86_64.so 2>&1 | tee build/gdextension-validation/link-check.log | grep -E "undefined symbol|not found"; then
             echo "Unresolved native symbols detected" >&2
