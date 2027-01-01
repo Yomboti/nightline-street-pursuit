@@ -47,6 +47,12 @@ jobs:
             exit 1
           fi
 
+      - name: Test city sector streaming
+        run: |
+          set -o pipefail
+          "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --headless --path game --script res://tests/world_stream_smoke.gd 2>&1 | tee build/validation/world-stream.log
+          grep -F "[NIGHTLINE][TEST] City streaming smoke test passed" build/validation/world-stream.log
+
       - name: Upload validation logs
         if: always()
         uses: actions/upload-artifact@v4
