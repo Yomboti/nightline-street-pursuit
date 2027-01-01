@@ -1,0 +1,59 @@
+# Ronda 14 — validación del guardado y trazabilidad HUD/interop
+
+**Fecha:** 1 de enero de 2027  
+**Rama:** main  
+**Biblia:** sin modificaciones; SHA conocido `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`.
+
+## 1. SYS-07 — límites y validación de datos
+
+Se endureció la entrada del sistema de guardado:
+- Solo acepta Slot 1, Slot 2 y Slot 3; identificadores fuera del rango se rechazan antes de acceder a archivos.
+- Se validan tamaños de strings, cantidades de elementos, mapas y colecciones antes de serializar.
+- Se valida el estado producido por un migrador antes de escribir el nuevo esquema.
+- Los ajustes globales también se limitan al tamaño máximo del formato.
+
+Pruebas añadidas/ampliadas:
+- Rechazo de ranuras inválidas en save/load.
+- Rechazo de payload de personaje por encima del máximo de 16 MiB.
+- Migración no disponible: el lector nuevo falla sin modificar el guardado antiguo, que sigue siendo legible por la versión anterior.
+- Corrupción de un byte del contenido con CRC incorrecto y recuperación desde .bak.
+- Se mantienen los casos previos de independencia de ranuras, recuperación y migración persistida.
+
+### Incidencia de CI y corrección
+
+La ejecución `53175592566` falló en Debug y Release porque la primera modificación dejó sin uso el helper `validSlot`, y `-Werror` convirtió el warning en error. La corrección posterior reutilizó el helper compartido; se añadió además validación del payload antes de serializar.
+
+Ejecución de seguimiento `53175708554`: Debug SUCCESS; Release todavía en curso al redactar este registro. No se declara la matriz completa aprobada hasta que termine Release.
+
+## 2. SYS-08 — HUD y entrada móvil
+
+Se añadió `docs/SYS-08_HUD_INPUT_TRAZABILIDAD.md` a partir del texto literal de la Biblia. Incluye:
+- distribución de minimapa, Heat, posición, contador, pausa, velocímetro, marcha, nitro, integridad, radio y aviso térmico;
+- tres modos táctiles: flechas, volante flotante e inclinación con calibración;
+- editor de controles con límites de tamaño y opacidad definidos por la Biblia;
+- relación con SYS-01, SYS-02, SYS-03, SYS-07, SYS-09 y SYS-10;
+- mando Bluetooth marcado pendiente §21.
+
+No se crearon Canvas, prefabs, Input Actions ni scripts Unity. La matriz no es implementación.
+
+## 3. Interoperabilidad Unity/C++
+
+Se amplió `docs/CONTRATO_INTEROP_UNITY_CPP.md` con las estructuras reales existentes en los headers C++ y dos límites concretos:
+- SYS-02 mantiene colección de vehículos dentro del objeto; el bridge no puede exponer referencias C++ y debe decidir snapshots o buffers caller-owned.
+- SYS-07 contiene mapas, vectores y strings; requiere DTO versionado completo o formato de transferencia, sin truncar variables narrativas ni configuraciones.
+
+No se creó todavía ABI ni P/Invoke porque el proyecto Unity no existe y no hay un destino real donde probar carga de biblioteca y marshalling.
+
+## 4. Recuperación de fuentes históricas
+
+El árbol completo de `main` no contiene fuentes anteriores identificables de SYS-01 VehicleCore ni SYS-08/09 HUD & Input. La Biblia contiene requisitos completos, pero no sustituye el código fuente perdido. No se reconstruyen ni se inventan implementaciones antiguas. Se mantienen la matriz SYS-01 y la nueva matriz SYS-08 como trazabilidad.
+
+## 5. Estado técnico
+
+- SYS-07: código C++ actualizado; CI de seguimiento parcial al redactar; no durabilidad Android.
+- SYS-08: trazabilidad documental completa contra la Biblia; sin implementación.
+- Interop: contrato ampliado; sin plugin, C ABI o P/Invoke.
+- Unity: sin proyecto ejecutable ni escena implementada.
+- Android físico: sin pruebas.
+- APK: no generado.
+- Biblia: intacta.
