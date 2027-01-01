@@ -23,9 +23,18 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Driving controller is missing")
 		quit(1)
 		return
+	if scene.get_node_or_null("Car/FrontLighting/LeftHeadlamp") == null or scene.get_node_or_null("Car/LeftTailLamp") == null:
+		printerr("[NIGHTLINE][TEST] Player vehicle lighting meshes are missing")
+		quit(1)
+		return
 	for traffic_index in range(4):
-		if controller.get_node_or_null("AmbientTraffic_%02d" % traffic_index) == null:
+		var traffic_car := controller.get_node_or_null("AmbientTraffic_%02d" % traffic_index)
+		if traffic_car == null:
 			printerr("[NIGHTLINE][TEST] Ambient traffic vehicle %d is missing" % traffic_index)
+			quit(1)
+			return
+		if traffic_car.get_child_count() < 8:
+			printerr("[NIGHTLINE][TEST] Ambient traffic vehicle %d has incomplete visual details" % traffic_index)
 			quit(1)
 			return
 	# The same seed/index must reproduce every procedural building transform.
@@ -61,6 +70,11 @@ func _run_smoke_test() -> void:
 	await process_frame
 	var active: Dictionary = streamer.get("_active_sectors")
 	var initial_stats: Dictionary = streamer.call("get_stream_stats")
+	var world_visual_stats: Dictionary = streamer.call("get_world_visual_stats")
+	if int(world_visual_stats.get("sectors", 0)) != 6 or int(world_visual_stats.get("buildings", 0)) != 108 or int(world_visual_stats.get("street_lamps", 0)) != 48 or int(world_visual_stats.get("trees", 0)) != 48:
+		printerr("[NIGHTLINE][TEST] Active world visual inventory is incomplete: %s" % str(world_visual_stats))
+		quit(1)
+		return
 	var stream_stats: Dictionary = initial_stats
 	car.position.z = 1.0
 	await process_frame

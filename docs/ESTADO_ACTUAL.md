@@ -274,3 +274,11 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Elementos repetidos agrupados mediante MultiMesh; se añade `get_visual_stats()` y QA de inventario visual mínimo.
 - Es una primera mejora de bloque urbano, no seis ciudades completas. Topología, distritos, perfiles visuales específicos, carreteras regionales, intersecciones, puentes, túneles, hitos y assets artísticos siguen pendientes.
 - Biblia intacta (SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`). Sin APK de distribución.
+
+
+### Ronda 27 — ampliación paralela de vehículo y render
+- Escena: glow moderado, ACES, ajustes de contraste/saturación, niebla suavizada, faros y pilotos emisivos, underglow revisado y cámara con clipping más amplio.
+- Conducción: centros metálicos de rueda, ruedas y faros en tráfico ambiental provisional.
+- Streaming: agregado de inventario visual de sectores activos; perfiles gráficos exponen lista y escala activa.
+- QA amplía comprobaciones de luces, detalle de tráfico y agregado de 108 edificios / 48 farolas / 48 árboles para seis sectores.
+- Estos cambios mejoran lectura visual pero no convierten placeholders en assets finales ni completan las seis ciudades.

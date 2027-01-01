@@ -314,3 +314,10 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Los elementos repetidos se agrupan con MultiMesh; semilla/índice deterministas. QA de inventario visual añadido.
 - Esta mejora cubre un bloque urbano base, no seis ciudades completas ni el atlas geográfico. La topología y perfiles de cada ciudad se desarrollarán conforme a la Biblia.
 - Biblia intacta. Sin APK de distribución.
+
+
+### Ronda 27 — trabajo paralelo
+- Mejorada la iluminación y postprocesado de la escena principal con glow moderado, tonemapping ACES, contraste/saturación y niebla ajustados.
+- Añadidos faros/pilotos emisivos y detalle de ruedas al coche y tráfico provisional.
+- Añadido agregado de estadísticas visuales de sectores y API de consulta de perfiles gráficos.
+- QA ampliado para el inventario de mundo activo y los detalles de iluminación/vehículos.

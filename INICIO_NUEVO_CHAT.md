@@ -222,3 +222,9 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Primera mejora: bloque urbano procedural enriquecido en `game/scripts/world/city_sector.gd`, con arquitectura variada, fachadas/ventanas, rótulos, azoteas, mobiliario, árboles, farolas, aceras y señalización. QA visual ampliado.
 - No confundir esta capa con seis ciudades completas. Aún faltan atlas, topología, carreteras regionales, barrios diferenciados, hitos, interiores e intersecciones.
 - Mantener Godot 4.8 Mobile/Vulkan, solo `main`, Biblia intacta y sin APK de distribución sin permiso.
+
+
+### Continuación Ronda 27
+- Se ampliaron en paralelo `main.tscn`, `main.gd`, `city_streamer.gd`, `nightline_graphics_profile.gd` y `world_stream_smoke.gd`.
+- Incluye render nocturno ajustado, faros/pilotos, detalle de ruedas, estadísticas agregadas y nuevas aserciones de QA.
+- Esperar resultado de CI antes de declarar validado el conjunto.

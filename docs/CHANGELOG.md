@@ -287,3 +287,8 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadidos ventanas, rótulos, azoteas, aceras, bordillos, mobiliario urbano, árboles y farolas.
 - Añadida telemetría de inventario visual y aserciones de QA.
 - No representa todavía las seis ciudades completas; no se altera el canon.
+
+
+## 2027-01-01 — Ronda 27 (continuación)
+- Mejoras paralelas en escena, vehículo, tráfico ambiental, diagnóstico de streaming y API de perfiles gráficos.
+- Pruebas ampliadas para luces, detalles de vehículos e inventario agregado de seis sectores.

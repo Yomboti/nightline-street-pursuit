@@ -25,3 +25,13 @@ La captura anterior muestra un prototipo técnico de calidad visual insuficiente
 - Captura visual posterior pendiente de inspección.
 - Biblia intacta; SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`.
 - Sin APK de distribución.
+
+
+## Ampliación paralela — vehículo, iluminación y diagnóstico del mundo
+
+- `game/scenes/main.tscn`: reforzada la respuesta nocturna con glow moderado, tonemapping ACES, contraste/saturación ajustados y niebla menos densa; añadidas piezas emisivas físicas para faros delanteros y pilotos traseros; ajustado el underglow y el rango de cámara.
+- `game/scripts/main.gd`: añadidos centros metálicos a las ruedas del jugador y ruedas/faros delanteros a los cuatro vehículos de tráfico ambiental. Siguen siendo vehículos placeholder, no modelos finales ni IA SYS-02.
+- `game/scripts/world/city_streamer.gd`: nuevo agregado `get_world_visual_stats()` para contar el contenido de todos los sectores activos.
+- `game/scripts/settings/nightline_graphics_profile.gd`: añadidos getters de perfiles disponibles y escala activa para UI/diagnóstico.
+- `game/tests/world_stream_smoke.gd`: comprueba luces del jugador, detalle mínimo de vehículos ambientales y un inventario agregado de 108 edificios, 48 farolas y 48 árboles para seis sectores activos.
+- La calidad visual final sigue pendiente de captura real y evaluación; los cambios de materiales/emisión no sustituyen modelos artísticos de producción ni pruebas físicas.
