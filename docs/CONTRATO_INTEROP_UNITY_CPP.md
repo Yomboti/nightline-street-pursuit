@@ -66,3 +66,17 @@ No exponer ProgressionState directamente: contiene STL y mapas. Diseñar un DTO 
 - Plataforma de Editor y arquitecturas Android adicionales.
 - Integración CMake/NDK con Unity y empaquetado del plugin.
 - No existe todavía proyecto Unity, plugin nativo, P/Invoke ni prueba Android.
+
+## 8. Estado de interfaces reales del núcleo
+
+La inspección de los encabezados actuales confirma las estructuras que deben mapearse, sin exponerlas directamente por P/Invoke:
+
+- SYS-02: `TrafficProfile`, `PlayerFrame`, `SpawnCandidate`, `TrafficDirective`, `TrafficResponse` y `TrafficVehicle`.
+- SYS-03: `Heat`, `HeatProfile`, `Situation`, `UpdateResult` y `ArrestResult`.
+- SYS-07: `Slot`, `ProgressionState`, `VehicleState`, `UserSettings` y `LoadResult`.
+
+Antes de definir la ABI final, hay que resolver dos asuntos de diseño:
+1. SYS-02 mantiene un vector de vehículos dentro del objeto; el bridge debe decidir si expone snapshots por consulta o buffers caller-owned, sin entregar referencias C++.
+2. SYS-07 contiene mapas, vectores y strings; requiere un DTO versionado completo o serialización de transferencia. La capa de transferencia debe cubrir todos los campos enumerados por la Biblia y no puede truncar silenciosamente configuraciones o variables narrativas.
+
+No se crea una ABI de producción hasta que exista un proyecto Unity real donde probar C# P/Invoke y la carga de biblioteca nativa.
