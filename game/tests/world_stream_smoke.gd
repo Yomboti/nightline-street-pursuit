@@ -167,6 +167,10 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Graphics profile autoload is missing")
 		quit(1)
 		return
+	if not graphics.call("get_available_profiles").has("ultra") or absf(float(graphics.call("get_active_scale")) - 0.92) > 0.01:
+		printerr("[NIGHTLINE][TEST] Graphics profile discovery or active scale is invalid")
+		quit(1)
+		return
 	if str(graphics.call("get_active_profile")) != "high":
 		printerr("[NIGHTLINE][TEST] Default graphics profile is not high")
 		quit(1)
@@ -175,8 +179,8 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Balanced resolution profile was not applied")
 		quit(1)
 		return
-	if not bool(graphics.call("set_profile", "high")):
-		printerr("[NIGHTLINE][TEST] Could not restore high graphics profile")
+	if not bool(graphics.call("set_profile", "high")) or absf(float(graphics.call("get_active_scale")) - 0.92) > 0.01:
+		printerr("[NIGHTLINE][TEST] Could not restore high graphics profile and scale")
 		quit(1)
 		return
 	print("[NIGHTLINE][TEST] City streaming, deterministic sectors, traffic, throttle movement and graphics profiles passed")

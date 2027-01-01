@@ -56,6 +56,8 @@ func _update_stream(force: bool) -> void:
 			old_sector.queue_free()
 	_peak_active_sector_count = maxi(_peak_active_sector_count, _active_sectors.size())
 	NightlineLog.info("CITY_STREAM center=%d active=%d created=%d released=%d peak=%d" % [center, _active_sectors.size(), _created_sector_count, _released_sector_count, _peak_active_sector_count])
+	var visual := get_world_visual_stats()
+	NightlineLog.info("CITY_VISUAL sectors=%d buildings=%d windows=%d trees=%d lamps=%d props=%d" % [int(visual.sectors), int(visual.buildings), int(visual.windows), int(visual.trees), int(visual.street_lamps), int(visual.street_props)])
 
 func get_world_visual_stats() -> Dictionary:
 	var totals := {"sectors": _active_sectors.size(), "buildings": 0, "windows": 0, "trees": 0, "street_lamps": 0, "street_props": 0}

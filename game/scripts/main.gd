@@ -26,6 +26,7 @@ var _telemetry_timer := 0.0
 var _wheel_nodes: Array[MeshInstance3D] = []
 var _traffic: Array[Dictionary] = []
 var _body_visual: Node3D
+var _tail_lights: Array[MeshInstance3D] = []
 
 func _ready() -> void:
 	_car = get_node("../Car") as Node3D
@@ -34,6 +35,7 @@ func _ready() -> void:
 	_body_visual = _car.get_node("Body") as Node3D
 	_build_traffic()
 	_build_headlights()
+	_collect_tail_lights()
 	_build_touch_hud()
 	print("[NIGHTLINE][BOOT] Godot 4.8 driving prototype ready")
 	NightlineLog.info("Driving prototype scene ready")
@@ -158,6 +160,18 @@ func _build_headlights() -> void:
 		light.rotation.y = PI
 		_car.add_child(light)
 
+func _collect_tail_lights() -> void:
+	for lamp_name in ["LeftTailLamp", "RightTailLamp"]:
+		var lamp := _car.get_node_or_null(lamp_name) as MeshInstance3D
+		if lamp != null:
+			_tail_lights.append(lamp)
+
+func _set_brake_lights(active: bool) -> void:
+	for lamp in _tail_lights:
+		var material := lamp.material_override as StandardMaterial3D
+		if material != null:
+			material.emission_energy_multiplier = 3.4 if active else 1.8
+
 func _build_touch_hud() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "DrivingHUD"
@@ -219,6 +233,7 @@ func _process(delta: float) -> void:
 	var left: bool = Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A) or _touch["left"]
 	var right: bool = Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D) or _touch["right"]
 	var handbrake: bool = _touch["handbrake"] or Input.is_key_pressed(KEY_SPACE)
+	_set_brake_lights(brake or handbrake or (_speed < -0.1 and not throttle))
 	if throttle:
 		_speed = move_toward(_speed, MAX_SPEED, ACCELERATION * delta)
 	elif brake:
