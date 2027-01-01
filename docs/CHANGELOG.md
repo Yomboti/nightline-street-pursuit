@@ -221,3 +221,14 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Godot CI run `53209895735` (#33), commit `d645c310ba52e73044c2882daaba1c854fdc0138`: SUCCESS en importación, arranque y pruebas de streaming/determinismo.
 - Evaluado el binding oficial godot-cpp: licencia MIT y API objetivo 4.8 mediante `api_version=4.8`; aún no se fija SHA ni se añade dependencia hasta probar una revisión inmutable en CI.
 - Informe: `docs/REVISION_TECNICA_RONDA21.md`. Biblia intacta; no Android físico ni APK de distribución.
+
+
+## 2027-01-01 — Ronda 22: QA de streaming, scaffold GDExtension y auditoría de firma
+
+- Smoke test cubre salto largo, reemplazo de ventana, retorno y frontera exacta negativa -64 m; run #34 detectó contadores esperados incorrectos y run #37 `53212987004` SUCCESS tras corregirlos.
+- Fijado godot-cpp `10.0.1-stable` SHA `7d69bf214ce5f4bd2a75ce9047f606bdd536e679`, MIT, API Godot 4.8.
+- Creado scaffold Linux GDExtension: SConstruct, `NightlineNativeBridge`, descriptor y smoke test de ABI.
+- Añadido workflow CI de GDExtension; build CMake del núcleo C ABI aprobado, compilación SCons y carga Godot pendientes al corte.
+- Auditada la firma Android: Gradle antiguo produce `assembleDebug`; el proyecto Godot no tiene export preset Android. Añadida política de firma estable y bloqueo hasta verificar el certificado instalado.
+- No APK de distribución ni prueba física Android. Biblia intacta.
+- Informe: `docs/REVISION_TECNICA_RONDA22.md`.
