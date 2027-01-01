@@ -39,7 +39,8 @@ Unreal Engine 5 queda pausado como alternativa futura. No se elimina su document
 ## Estructura documental
 
 - `docs/Biblia del juego.txt` — documento maestro íntegro.
-- `docs/ARQUITECTURA_UNITY_ANDROID.md` — dirección de motor, renderizado, mundo abierto y plan de validación Android.
+- `docs/ARQUITECTURA_UNITY_ANDROID.md` — dirección de motor, renderizado, mundo abierto, diagnóstico automático y plan de validación Android.
+- `Unity/Assets/Scripts/Diagnostics/NightlineLogBootstrap.cs` — logger automático de sesión Unity (fuente añadida; pendiente de compilación y prueba).
 - `docs/CONTINUIDAD.md` — historial acumulativo y punto de reanudación.
 - `INICIO_NUEVO_CHAT.md` — instrucciones para recuperar el contexto al abrir otra conversación.
 - `docs/ESTADO_ACTUAL.md` — estado verificado de documentación, código, pruebas y próximos trabajos.
