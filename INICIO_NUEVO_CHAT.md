@@ -144,3 +144,13 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Próximo: confirmar build compartido; seleccionar revisión godot-cpp compatible con Godot 4.8 y registrar licencia; después crear GDExtension mínima desktop.
 - No APK de distribución, no Android físico. Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta. §21 sigue pendiente.
 - Informe: `docs/REVISION_TECNICA_RONDA20.md`.
+
+## Continuidad — cierre Ronda 21
+
+- Rama de trabajo: `main`; motor: Godot 4.8 Mobile/Vulkan.
+- Godot CI run #33 `53209895735`: SUCCESS; smoke test incluye streaming bidireccional, tráfico placeholder, entrada de acelerador, perfiles gráficos y determinismo de generación de edificios.
+- C++ CI #32–#34: Debug y Release SUCCESS, incluido target de enlace compartido.
+- Siguiente: fijar SHA godot-cpp tras validación API 4.8; implementar GDExtension desktop mínima con carga real y lifecycle.
+- No declarar integración Android: sin descriptor GDExtension ni .so arm64. No APK de distribución ni Android físico.
+- Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta; §21 abierto.
+- Informe: `docs/REVISION_TECNICA_RONDA21.md`.
