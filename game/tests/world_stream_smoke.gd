@@ -56,6 +56,7 @@ func _run_smoke_test() -> void:
 	await process_frame
 	var active: Dictionary = streamer.get("_active_sectors")
 	var initial_stats: Dictionary = streamer.call("get_stream_stats")
+	var stream_stats: Dictionary = initial_stats
 	car.position.z = 1.0
 	await process_frame
 	stream_stats = streamer.call("get_stream_stats")
@@ -78,7 +79,7 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Sector window did not move forward with player: %s" % str(active.keys()))
 		quit(1)
 		return
-	var stream_stats: Dictionary = streamer.call("get_stream_stats")
+	stream_stats = streamer.call("get_stream_stats")
 	if int(stream_stats.get("created_sectors", 0)) != 9 or int(stream_stats.get("released_sectors", 0)) != 3 or int(stream_stats.get("peak_active_sectors", 0)) != 6:
 		printerr("[NIGHTLINE][TEST] Forward stream lifecycle counters are invalid: %s" % str(stream_stats))
 		quit(1)
