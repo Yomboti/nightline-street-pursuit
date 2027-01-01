@@ -19,7 +19,7 @@
 ## Estado de la transición a Unity
 
 - Documentado: decisión de motor y primera arquitectura Unity/Android en docs/ARQUITECTURA_UNITY_ANDROID.md.
-- Implementado: todavía no existe proyecto Unity ni adaptador C#/C++.
+- Implementado: existe una fachada C ABI experimental para SYS-03 dentro del núcleo portable; todavía no existe proyecto Unity, adaptador C# ni P/Invoke.
 - Probado: las pruebas C++ existentes siguen siendo válidas para el núcleo portable; no son pruebas de Unity ni Android.
 - Integrado: ningún sistema está integrado en Unity ni probado en un dispositivo Android físico.
 - El prototipo Canvas/WebView sigue siendo legado y no representa el producto final.
@@ -43,7 +43,7 @@
 ### SYS-03 — Policía / Heat
 - Implementado: tabla Heat 1–5, fases, enfriamiento, escondites, regla de taller, anti-spawn, bloqueo señalizado y condición de arresto.
 - Probado localmente: Debug y Release, CTest 1/1 independiente.
-- Parcial/pendiente: IA espacial, patrullas reales, cámaras, bloqueos, HUD, eventos narrativos, adaptador Unity y perfilado Android.
+- Parcial/pendiente: IA espacial, patrullas reales, cámaras, bloqueos, HUD y eventos narrativos. La fachada C ABI experimental está probada en CI, pero no integrada en Unity; faltan P/Invoke y perfilado Android.
 
 ### SYS-07 — Guardado
 - Implementado: núcleo C++20 portable, tres ranuras, CRC32, temporales, .bak, espejos y migración delegada.
@@ -53,8 +53,8 @@
 
 ## Build integrado
 
-- core/CMakeLists.txt añade save, traffic y police.
-- Build local conjunto Debug y Release: 3/3 pruebas aprobadas en cada configuración.
+- core/CMakeLists.txt añade save, traffic, police e interop experimental SYS-03.
+- Build CI conjunto Debug y Release: 4/4 pruebas aprobadas en cada configuración (run 53176284133).
 - CI run 53169782147 del build unificado: Debug y Release success.
 - Corrección SYS-02 de reutilización de slots: CI run 53169902379 detectó que faltaba publicar el guard de coordenadas NaN. Corregido en commit 1ca426c; CI run 53170009629 finalizado: Debug y Release success.
 
@@ -74,9 +74,10 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 1. Revisar docs/ARQUITECTURA_UNITY_ANDROID.md y aprobar los criterios técnicos de prototipo.
 2. Crear una escena vertical de prueba en Unity 6.7 LTS + URP con una calle nocturna y un vehículo.
 3. Medir CPU, GPU, memoria, temperatura, FPS y estabilidad en Android real.
-4. Diseñar adaptadores C#/C++ y servicio de almacenamiento durable.
-5. Completar pooling/IA de tráfico y comportamiento policial espacial.
-6. Recuperar los fuentes originales SYS-01/08 y cualquier trabajo previo pendiente.
+4. Integrar y probar la fachada SYS-03 mediante P/Invoke cuando exista el proyecto Unity; diseñar SYS-02 y SYS-07 sin exponer STL.
+5. Implementar servicio de almacenamiento durable Android y pruebas de interrupción.
+6. Completar pooling/IA de tráfico y comportamiento policial espacial.
+7. Recuperar los fuentes originales SYS-01/08 y cualquier trabajo previo pendiente; el plan SYS-01 QA no sustituye VehicleCore.
 
 
 ## Ronda 11 — trabajo paralelo de diagnóstico y auditoría de sistemas
