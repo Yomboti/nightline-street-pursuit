@@ -1,0 +1,49 @@
+name: NIGHTLINE Godot Proof (Android)
+
+on:
+  push:
+    branches: [godot-proof]
+    paths:
+      - 'game/**'
+      - '.github/workflows/godot-android.yml'
+  workflow_dispatch:
+
+jobs:
+  export-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Godot 4.3
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.stable
+          use-dotnet: false
+          include-templates: true
+
+      - name: Instalar Android SDK (JDK 17 ya viene en el runner)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openjdk-17-jdk
+          SDKMANAGER="$(find $ANDROID_HOME/cmdline-tools -name sdkmanager | head -1)"
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Crear keystore debug
+        run: |
+          keytool -genkeypair -keystore build/debug.keystore -alias androiddebugkey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass android -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" 2>/dev/null || true
+
+      - name: Exportar APK Android
+        run: |
+          mkdir -p build
+          godot --headless --path game --export-debug "Android" "$GITHUB_WORKSPACE/build/nightline.apk"
+
+      - name: Subir APK como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightline-godot-proof
+          path: build/nightline.apk
+          if-no-files-found: error
