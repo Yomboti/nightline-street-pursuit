@@ -27,6 +27,8 @@ func _ready() -> void:
 	_cam = get_node("../Camera3D") as Camera3D
 	_build_street()
 	_build_wheels()
+	_build_road_markings()
+	_build_headlights()
 	_build_touch_hud()
 	print("[NIGHTLINE][BOOT] Godot 4.8 driving prototype ready")
 	print("[NIGHTLINE][INPUT] Keyboard arrows/WASD and on-screen controls active")
@@ -103,6 +105,33 @@ func _build_wheels() -> void:
 			wheel.rotation.z = PI * 0.5
 			wheel.position = Vector3(x, -0.12, z)
 			_car.add_child(wheel)
+
+func _build_road_markings() -> void:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.55, 0.62, 0.72)
+	material.emission_enabled = true
+	material.emission = Color(0.12, 0.18, 0.28)
+	material.emission_energy_multiplier = 0.35
+	for z in range(-22, 31, 6):
+		var dash := MeshInstance3D.new()
+		var mesh := BoxMesh.new()
+		mesh.size = Vector3(0.075, 0.025, 1.7)
+		dash.mesh = mesh
+		dash.material_override = material
+		dash.position = Vector3(0, 0.12, float(z) + 4.0)
+		get_parent().add_child(dash)
+
+func _build_headlights() -> void:
+	for x in [-0.58, 0.58]:
+		var light := SpotLight3D.new()
+		light.light_color = Color(0.72, 0.88, 1.0)
+		light.light_energy = 2.2
+		light.spot_range = 25.0
+		light.spot_angle = 34.0
+		light.shadow_enabled = false
+		light.position = Vector3(x, 0.2, 2.05)
+		light.rotation.y = PI
+		_car.add_child(light)
 
 func _build_touch_hud() -> void:
 	var layer := CanvasLayer.new()
