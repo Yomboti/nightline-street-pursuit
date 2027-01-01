@@ -10,10 +10,10 @@ Documento acumulativo y punto de reanudación. La Biblia maestra conserva la aut
 - No inventar datos o decisiones que la Biblia deje pendientes.
 - Distinguir documentado, implementado, probado, parcial e integrado.
 - No generar APK/builds de distribución sin autorización.
-- Motor principal aprobado: Unity 6.7 LTS + URP para Android.
+- Motor principal aprobado: Godot 4.8 para Android; renderer Mobile/Vulkan en evaluación.
 - Unreal Engine 5 queda en pausa como alternativa futura; conservar sus avances y documentación.
 - El núcleo C++20 debe permanecer portable y separado del motor.
-- No afirmar integración Unity hasta que exista y se pruebe el adaptador correspondiente.
+- No afirmar integración Godot/C++ hasta que exista y se pruebe GDExtension/frontera Android.
 
 ## Referencia canónica
 
@@ -170,3 +170,15 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - `ci-diag` recibe force-push de cada run y conserva solo el diagnóstico más reciente; los artefactos Actions deben usarse como evidencia por ejecución.
 - Confirmado que aún no existe proyecto Unity ejecutable ni P/Invoke. Logger no compilado. SYS-07 C ABI/durabilidad y fuentes históricos SYS-01/08/09 siguen pendientes. SYS-04/SYS-05 continúa sin resolver.
 - Detalle: `docs/REVISION_TECNICA_RONDA16.md`. Biblia intacta; §21 permanece abierto; sin APK de distribución generado en esta ronda.
+
+
+### Ronda 17 — cambio explícito de motor y conducción inicial (1 de enero de 2027)
+
+- El responsable decidió: “Entonces lo vamos a hacer con eso”. Godot 4.8 queda aprobado como motor principal de NIGHTLINE. Unity 6.7 + URP queda como dirección histórica; UE5 continúa pausado.
+- Se trasladó la base del proyecto Godot desde el laboratorio `godot-proof` al árbol de producción `main`, sin fusionar la rama experimental ni reescribir el historial.
+- `game/project.godot` usa Mobile/Vulkan. Se añadieron escena principal, icono y preset Android.
+- `game/scripts/main.gd` ya no mueve el coche automáticamente: incluye conducción arcade provisional, reversa, freno, drift/freno de mano, dirección, cámara chase, HUD, controles táctiles, faros y marcas de carril.
+- La física provisional no reemplaza SYS-01; los fuentes originales siguen pendientes de recuperación.
+- Workflow de validación headless creado en `.github/workflows/godot-validation.yml`; no genera APK automáticamente. Debe confirmarse el resultado del run.
+- No se modificó la Biblia. SHA verificado: `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`. Las 16 decisiones §21 siguen abiertas.
+- No se ha probado todavía en un dispositivo Android físico. No declarar jugabilidad validada, calidad final ni rendimiento medido.
