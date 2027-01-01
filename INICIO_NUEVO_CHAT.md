@@ -7,7 +7,7 @@ Este archivo es la puerta de entrada para retomar NIGHTLINE: STREET PURSUIT sin 
 Antes de modificar nada:
 
 1. Abrir el repositorio `Yomboti/nightline-street-pursuit`, rama `main`.
-2. Leer este archivo y después `docs/ESTADO_ACTUAL.md`, `docs/CONTINUIDAD.md`, `docs/DECISIONES.md`, `docs/CHANGELOG.md` y `docs/REVISION_TECNICA_RONDA18.md`.
+2. Leer este archivo y después `docs/ESTADO_ACTUAL.md`, `docs/CONTINUIDAD.md`, `docs/DECISIONES.md`, `docs/CHANGELOG.md` y `docs/REVISION_TECNICA_RONDA18.md`, `docs/REVISION_TECNICA_RONDA19.md`.
 3. Leer la Biblia completa: `docs/Biblia del juego.txt`. Es la fuente canónica y prevalece sobre cualquier resumen.
 4. Comprobar el árbol real de archivos y el último commit. No asumir que los archivos descritos en rondas antiguas siguen presentes.
 5. Continuar desde el siguiente trabajo pendiente documentado. No repetir ni borrar trabajo válido.
@@ -33,14 +33,14 @@ Antes de modificar nada:
 - Android como plataforma prioritaria.
 - Campaña y mundo abierto offline.
 - Motor principal Godot 4.8 Mobile/Vulkan; Unity histórico y UE5 pausado.
-- Núcleo C++20 portable y adaptadores Unity posteriores.
+- Núcleo C++20 portable e integración futura con Godot mediante GDExtension/frontera nativa Android.
 - 40 eventos principales EV-01 a EV-40, 8 capítulos, 5 actos.
 - IDs estables: CHAR, CAR, LOC, CH, EV, SC, DIA, SYS y ART.
 - No copiar marcas, vehículos ni propiedad intelectual comercial.
 
 ## Estado del último corte
 
-Consultar siempre `docs/ESTADO_ACTUAL.md`; no confiar en un estado pegado en un chat. En el corte inicial de este sistema se detectó que las fuentes C++ de las rondas 01/02 no estaban presentes en el árbol inspeccionado de GitHub. Los ZIP locales antiguos no estaban disponibles en el entorno de trabajo. Recuperarlos antes de continuar esos módulos.
+Consultar siempre `docs/ESTADO_ACTUAL.md` y verificar el HEAD real de `main`. Ronda 19 añadió conducción provisional con deriva/contactos, tráfico ambiental de demostración, telemetría local y streaming procedural de seis sectores; CI Godot runs #14–#16 pasaron importación, arranque y smoke test. Esto no valida Android físico ni convierte el prototipo en SYS-01/SYS-02 completos. Consultar `docs/REVISION_TECNICA_RONDA19.md` para commits, límites y fallos corregidos. Las fuentes históricas SYS-01/08/09 siguen pendientes de recuperación.
 
 ## Al cerrar cada ronda
 
@@ -49,7 +49,7 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 **Frase de reanudación:** “Continuar NIGHTLINE desde GitHub. Lee INICIO_NUEVO_CHAT.md, el estado Godot y la Biblia maestra completa; verifica main y sigue el siguiente trabajo pendiente sin alterar el canon.”
 
 
-## Última ronda registrada — Ronda 11
+## Historial de rondas anteriores (referencias históricas; no usar como estado actual) — Ronda 11
 
 - Revisar `docs/AUDITORIA_SYS04_SYS05.md` antes de programar tuning/garaje: hay dos listas de configuraciones diferentes y no deben fusionarse por suposición.
 - Diagnóstico: `NightlineLogBootstrap.cs` crea los logs; `NightlineLogCatalog.cs` permite listarlos y leerlos. La UI y exportación Android segura aún no existen.
@@ -119,3 +119,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - `ci-diag` es sobrescrita con force-push por cada ejecución Godot; no tratarla como historial permanente.
 - `main` no contiene un proyecto Unity ejecutable todavía. El logger Unity sigue sin compilar/probar.
 - Mantener la Biblia intacta, §21 abierto, sin APK/build de distribución sin autorización y sin ramas nuevas.
+
+
+## Última ronda — Ronda 19
+
+- Conducción: feedback visual y deriva lateral provisional; no es SYS-01 final.
+- Tráfico: cuatro vehículos de demostración, no IA SYS-02.
+- Mundo: `NightlineCityStreamer` mantiene seis sectores modulares alrededor del jugador y descarga los lejanos.
+- CI: runs #14, #15 y #16 SUCCESS; revisar también runs posteriores antes de asumir estado definitivo.
+- Biblia intacta; no APK de distribución ni prueba física Android.
