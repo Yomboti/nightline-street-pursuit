@@ -189,3 +189,11 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Plan de integración C++: docs/PLAN_GDEXTENSION_GODOT_ANDROID.md. Aún no existe GDExtension, binding godot-cpp ni biblioteca Android arm64; SYS-07 carece de fachada C ABI.
 - No se ha probado en Android físico, no hay mediciones térmicas/FPS sostenidos y no se ha generado APK de distribución.
 - Biblia intacta: SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368. Las 16 decisiones §21 siguen pendientes.
+
+## Actualización Ronda 20 — 1 de enero de 2027
+
+- Streaming bidireccional instrumentado con contadores de creación/liberación/pico; smoke test headless ampliado para ida, vuelta y coordenadas negativas.
+- Godot CI run `53208469197` (#28): SUCCESS.
+- Núcleo C++ preparado para enlace en biblioteca compartida con PIC y target `NightlineExtensionLinkSmoke`; falta confirmar CI C++ de este target.
+- No hay todavía GDExtension Android ni prueba en dispositivo. La Biblia permanece intacta (SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`).
+- Informe: `docs/REVISION_TECNICA_RONDA20.md`.
