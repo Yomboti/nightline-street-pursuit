@@ -107,3 +107,15 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 
 - La cabecera `NightlineInterop.h` también se compila como C11 mediante `CAbiHeaderSmoke.c`; CI run `53176928250`: Debug/Release SUCCESS.
+
+
+## Auditoría Ronda 16 — evidencia Godot y estado real
+
+- Leer `docs/REVISION_TECNICA_RONDA16.md` antes de continuar.
+- `main` HEAD auditado: `c71b390923dae92943cf9cba010ce3ce5777f9c1`; la Biblia conserva SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`.
+- Se detectó `godot-proof` (12 commits sobre main): Godot 4.8 exportó correctamente un APK Debug Android en GitHub Actions en las ejecuciones #10–#12. Run #12: `53190116279`; artefacto `nightline-godot-proof` disponible hasta el 1 de abril de 2027.
+- Esto prueba exportación en nube, no instalación/arranque en Android físico ni jugabilidad. El prototipo mueve coche/escena automáticamente y aún no tiene controles ni sistemas de juego.
+- Godot sigue siendo experimento; Unity 6.7 LTS + URP continúa como motor de producción aprobado. No fusionar `godot-proof` ni cambiar el motor por inferencia.
+- `ci-diag` es sobrescrita con force-push por cada ejecución Godot; no tratarla como historial permanente.
+- `main` no contiene un proyecto Unity ejecutable todavía. El logger Unity sigue sin compilar/probar.
+- Mantener la Biblia intacta, §21 abierto, sin APK/build de distribución sin autorización y sin ramas nuevas.
