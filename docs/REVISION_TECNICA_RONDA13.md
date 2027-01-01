@@ -78,3 +78,9 @@ La dirección de producción continúa siendo Unity 6.7 LTS + URP. No se crea un
 - **C++ CI:** pendiente de resultado tras el push de los cambios.
 - **APK:** no generado.
 - **Biblia:** sin modificar.
+
+## 8. Resultado de integración continua
+
+GitHub Actions **Core C++ tests**, ejecución `53174861323` (commit de cambios SYS-03 `5739d75f0d54da1f76d02fbc509b65a1a427691e`): **Debug SUCCESS y Release SUCCESS**. El workflow compila y ejecuta CTest para todos los módulos portables de `core/` (SYS-02, SYS-03 y SYS-07).
+
+Esto valida los módulos C++ en los runners de CI. No valida Unity, el plugin C ABI, Android físico ni rendimiento gráfico.
