@@ -1,7 +1,5 @@
 name: Build NIGHTLINE APK
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 jobs:
   build:
