@@ -153,3 +153,12 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Habilitado compilador C junto a C++ en el build del núcleo.
 - Añadido `core/interop/tests/CAbiHeaderSmoke.c` para compilar el encabezado público como C11.
 - CI run `53176928250`: Debug SUCCESS y Release SUCCESS; build y CTest completos.
+
+
+## Ronda 16 — auditoría de ramas, CI y prueba Godot
+
+- Se verificó el HEAD y árbol completo de `main`, y se comparó con `godot-proof` y `ci-diag`.
+- Se documentaron las pruebas C++ aprobadas y el resultado real de Godot 4.8: exportación APK Debug Android firmada en GitHub Actions (runs #10–#12; run #12 `53190116279`).
+- Se separó explícitamente exportación exitosa de instalación, runtime y jugabilidad, todavía no probados en dispositivo.
+- Se mantiene Unity 6.7 LTS + URP como motor aprobado; no se fusiona Godot ni se modifica la Biblia.
+- Informe: `docs/REVISION_TECNICA_RONDA16.md`.
