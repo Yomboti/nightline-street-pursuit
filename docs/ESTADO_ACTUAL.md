@@ -246,6 +246,6 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 ## Ronda 25 — evidencia visual y estado de CI (1 de enero de 2027)
 
 - Escena actual verificada por código: calle nocturna, niebla, carretera/aceras, edificios MultiMesh, ventanas cian emisivas, farolas cálidas, coche provisional, cámara de seguimiento, HUD táctil y cuatro vehículos ambientales. Es un prototipo técnico, no el arte final ni las seis ciudades completas.
-- Añadido workflow `.github/workflows/godot-visual-capture.yml` para capturar el proyecto real en CI con Xvfb + Vulkan Mesa/Lavapipe y producir PNG/OGV/log. Primera ejecución y artefacto aún pendientes; no hay captura auténtica confirmada.
-- Core C++ run `53213817066` (#41): SUCCESS. GDExtension run `53213817121` (#11): seguía en compilación; carga no aprobada.
+- Añadido workflow `.github/workflows/godot-visual-capture.yml` para capturar el proyecto real en CI con Xvfb + Vulkan Mesa/Lavapipe y producir PNG/OGV/log. La primera ejecución falló por ruta fija del ICD; la segunda `53214646877` estaba instalando herramientas. No hay captura auténtica confirmada.
+- Core C++ run `53213817066` (#41): SUCCESS. GDExtension run `53213817121` (#11): compilación SUCCESS, pero el editor Godot abortó durante importación headless con código 134. Workflow separado en importación sin descriptor y prueba de carga runtime; seguimiento #12 `53214677443` en curso.
 - Informe: `docs/REVISION_TECNICA_RONDA25.md`. Biblia intacta; no APK de distribución ni prueba física Android.
