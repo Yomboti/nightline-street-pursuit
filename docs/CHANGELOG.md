@@ -173,3 +173,10 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadido workflow headless de validación; no exporta APK automáticamente.
 - Física aún provisional; no es SYS-01 ni está integrada con C++.
 - Sin prueba Android física ni mediciones de rendimiento. Biblia intacta.
+
+
+## 2027-01-01 — Ronda 18: transición Godot y diagnóstico local
+- Se alineó la documentación principal con Godot 4.8 como motor de producción.
+- Añadido logger local por sesión en Godot y conectado al arranque de la escena de conducción.
+- Añadido informe `docs/REVISION_TECNICA_RONDA18.md`.
+- Validación headless de la nueva instrumentación pendiente; no se afirma prueba Android física. Biblia intacta.
