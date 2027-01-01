@@ -95,3 +95,11 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 ### SYS-01 — preparación de QA
 
 - Consultar docs/SYS-01_PLAN_PRUEBAS_CONDUCCION.md para matriz de aceptación del futuro VehicleCore; es trazabilidad/QA, no código de conducción implementado.
+
+## Ronda 15 — interop experimental SYS-03
+
+- Revisar `docs/REVISION_TECNICA_RONDA15.md` y `docs/CONTRATO_INTEROP_UNITY_CPP.md`.
+- Existe una fachada C experimental en `core/interop/` para SYS-03, con handle opaco y DTOs versionados por tamaño.
+- CI run `53176284133`: Debug/Release SUCCESS. Esto prueba solo el núcleo C++ portable; no prueba P/Invoke, Unity, Android NDK ni dispositivo.
+- SYS-02/SYS-07 todavía no están expuestos por la fachada. No declarar plugin final ni ABI aprobada.
+- Mantener main, Biblia intacta, sin APK y sin Unity build hasta autorización/proyecto real.
