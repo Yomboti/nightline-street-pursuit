@@ -1,0 +1,49 @@
+# Revisión técnica — Ronda 19
+
+**Fecha:** 1 de enero de 2027  
+**Motor:** Godot 4.8 — renderer Mobile/Vulkan  
+**Rama:** `main`  
+**Biblia:** SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, sin modificaciones.
+
+## Trabajo paralelo realizado
+
+### 1. Vehículo y feedback visual
+- Se añadieron inclinación visual de carrocería al girar y cabeceo sutil al acelerar/frenar.
+- Se añadió rotación visual de ruedas proporcional a la velocidad provisional.
+- No se cambiaron ni se declararon coeficientes canónicos SYS-01; el modelo sigue siendo un prototipo de manejo.
+
+### 2. Tráfico ambiental
+- Se añadieron cuatro vehículos de ambiente con siluetas, cabinas y luces traseras emisivas.
+- Se mueven en sentido contrario por carriles alternos y se reciclan dentro del tramo de prueba.
+- Es una demostración visual para validar escala, lectura nocturna y movimiento relativo; no es IA SYS-02, no toma decisiones, no colisiona ni representa tráfico completo.
+
+### 3. Diagnóstico y telemetría
+- Cada diez segundos, el prototipo registra velocidad, dirección, estado de drift y FPS mediante `NightlineLog`.
+- Los datos se escriben localmente; no se envían por red.
+- La telemetría es de diagnóstico, no una medición de rendimiento certificada ni una captura completa de errores nativos.
+
+### 4. CI reforzada
+- El workflow ahora exige marcadores de inicio de escena e inicialización de entradas.
+- Rechaza errores GDScript/runtime detectados en el log.
+- Run de esta revisión: consultar el estado actual de GitHub Actions; no declarar éxito hasta que finalice.
+
+## Límites
+- No se ha probado en Android físico.
+- No hay mediciones reales de GPU, memoria, temperatura, FPS sostenidos o consumo.
+- Los coches ambientales no son SYS-02.
+- El manejo no es SYS-01 final y no reemplaza las fuentes originales ausentes.
+- No se integró aún el núcleo C++ mediante GDExtension.
+- No se generó APK de distribución.
+- Se mantiene el mundo de seis ciudades de la Biblia; el tramo actual es solo una escena técnica.
+
+## Próximos trabajos
+1. Ejecutar y revisar CI reforzada; corregir cualquier error de script.
+2. Separar el tráfico ambiental de una futura implementación SYS-02 real con el núcleo C++.
+3. Diseñar sectores de ciudad cargables y descargables con IDs y límites de memoria medibles, sin definir contenido narrativo fuera de la Biblia.
+4. Preparar el proyecto GDExtension y una compilación Android arm64 del núcleo C++ antes de conectarlo a escenas.
+5. Implementar pruebas de conducción trazadas a SYS-01 sin inventar coeficientes ausentes.
+6. Verificar logger, controles y renderer en el teléfono objetivo cuando exista un APK de prueba autorizado.
+
+## Commits de código
+- `8bbc6991b6b901a2d7c3dabe6eb1fd523a4021ed` — tráfico ambiental provisional y feedback visual del vehículo.
+- `ff795f96a90df690edc2a3727054afeaa38cf7e6` — aserciones adicionales en CI Godot.
