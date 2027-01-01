@@ -135,3 +135,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 - Consultar `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md` antes de tocar interop. GDExtension/godot-cpp y biblioteca Android arm64 aún no están implementados; la C ABI existente solo cubre parcialmente SYS-02/SYS-03 y SYS-07 sigue pendiente.
 - Última validación Godot: run `53208079833` (#26), SUCCESS; el smoke test cubre streaming, cuatro vehículos ambientales, acelerador y perfiles gráficos. Run #25 falló por aserción desactualizada y fue corregido.
+
+## Estado de continuidad — Ronda 20
+
+- Rama de trabajo: `main`; motor aprobado: Godot 4.8 Mobile/Vulkan.
+- Última prueba Godot confirmada: run `53208469197` (#28), SUCCESS, con streaming bidireccional y contadores de ciclo de vida.
+- C++: PIC habilitado en módulos portables y target compartido `NightlineExtensionLinkSmoke` añadido; comprobar CI C++ antes de considerarlo validado.
+- Próximo: confirmar build compartido; seleccionar revisión godot-cpp compatible con Godot 4.8 y registrar licencia; después crear GDExtension mínima desktop.
+- No APK de distribución, no Android físico. Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta. §21 sigue pendiente.
+- Informe: `docs/REVISION_TECNICA_RONDA20.md`.
