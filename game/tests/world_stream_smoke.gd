@@ -65,6 +65,26 @@ func _run_smoke_test() -> void:
 			printerr("[NIGHTLINE][TEST] Procedural sector generation is not deterministic at instance %d" % instance_index)
 			quit(1)
 			return
+	# Canonical vehicle blockouts must preserve each model's distinct proportions and signature details.
+	var VehicleVisualFactory = load("res://scripts/content/vehicle_visual_factory.gd")
+	for vehicle_id in ["CAR-01", "CAR-02", "CAR-03", "CAR-04"]:
+		var vehicle_preview := Node3D.new()
+		var body_preview := MeshInstance3D.new()
+		body_preview.name = "Body"
+		vehicle_preview.add_child(body_preview)
+		var cabin_preview := MeshInstance3D.new()
+		cabin_preview.name = "Cabin"
+		vehicle_preview.add_child(cabin_preview)
+		if not bool(VehicleVisualFactory.configure_vehicle(vehicle_preview, vehicle_id)):
+			printerr("[NIGHTLINE][TEST] Canonical vehicle blockout failed: %s" % vehicle_id)
+			quit(1)
+			return
+		var details := vehicle_preview.get_node_or_null("CanonicalBodyDetails")
+		if details == null or details.get_child_count() < 8 or str(vehicle_preview.get_meta("nightline_vehicle_id")) != vehicle_id:
+			printerr("[NIGHTLINE][TEST] Canonical vehicle details are incomplete: %s" % vehicle_id)
+			quit(1)
+			return
+		vehicle_preview.free()
 	# Each canonical city must produce a distinct architectural height band and matching road material.
 	var city_ids := ["LOC-MET", "LOC-COS", "LOC-IND", "LOC-SIE", "LOC-VAL", "LOC-ANT"]
 	var city_height_maxima: Dictionary = {}

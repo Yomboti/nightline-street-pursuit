@@ -1,0 +1,102 @@
+extends RefCounted
+class_name NightlineVehicleVisualFactory
+
+# Procedural blockout models follow the canonical silhouette notes in Bible Vol. 7.
+# They are original low-poly production proxies, not final art assets.
+const SPECS := {
+	"CAR-01": {"name":"Kovak M4 Usado","shape":"hatchback_3door","body":Vector3(1.72,0.52,3.65),"cabin":Vector3(1.42,0.50,1.75),"cabin_z":-0.22,"color":Color("#d7d2c4"),"roughness":0.28,"metallic":0.12,"spoiler":0.0,"vents":0,"wheelbase":2.56},
+	"CAR-02": {"name":"Vanta R6","shape":"precision_coupe","body":Vector3(1.92,0.42,4.35),"cabin":Vector3(1.52,0.43,1.82),"cabin_z":-0.12,"color":Color("#25272b"),"roughness":0.19,"metallic":0.62,"spoiler":0.12,"vents":0,"wheelbase":2.72},
+	"CAR-03": {"name":"Kairo S","shape":"street_drift_coupe","body":Vector3(1.84,0.48,3.92),"cabin":Vector3(1.48,0.46,1.72),"cabin_z":-0.18,"color":Color("#8e3e33"),"roughness":0.14,"metallic":0.28,"spoiler":0.42,"vents":2,"wheelbase":2.58},
+	"CAR-04": {"name":"Bastion XR","shape":"industrial_muscle_coupe","body":Vector3(2.02,0.58,4.55),"cabin":Vector3(1.62,0.46,1.88),"cabin_z":-0.18,"color":Color("#45484a"),"roughness":0.18,"metallic":0.58,"spoiler":0.0,"vents":1,"wheelbase":2.88}
+}
+
+static func get_spec(vehicle_id: String) -> Dictionary:
+	return SPECS.get(vehicle_id, {}).duplicate(true)
+
+static func configure_vehicle(vehicle: Node3D, vehicle_id: String) -> bool:
+	if not SPECS.has(vehicle_id):
+		return false
+	var spec: Dictionary = SPECS[vehicle_id]
+	var body := vehicle.get_node_or_null("Body") as MeshInstance3D
+	var cabin := vehicle.get_node_or_null("Cabin") as MeshInstance3D
+	if body == null or cabin == null:
+		return false
+	var body_mesh := BoxMesh.new()
+	body_mesh.size = spec.body
+	body.mesh = body_mesh
+	var paint := StandardMaterial3D.new()
+	paint.albedo_color = spec.color
+	paint.roughness = float(spec.roughness)
+	paint.metallic = float(spec.metallic)
+	body.material_override = paint
+	var cabin_mesh := BoxMesh.new()
+	cabin_mesh.size = spec.cabin
+	cabin.mesh = cabin_mesh
+	cabin.position = Vector3(0, float(spec.cabin.y) * 0.5 + float(spec.body.y) * 0.5 - 0.02, float(spec.cabin_z))
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color("#101a23")
+	glass.metallic = 0.72
+	glass.roughness = 0.16
+	cabin.material_override = glass
+	_add_details(vehicle, vehicle_id, spec)
+	vehicle.set_meta("nightline_vehicle_id", vehicle_id)
+	return true
+
+static func _add_details(vehicle: Node3D, vehicle_id: String, spec: Dictionary) -> void:
+	var details := Node3D.new()
+	details.name = "CanonicalBodyDetails"
+	vehicle.add_child(details)
+	var trim := _material(Color("#11151a"),0.42,0.68)
+	var chrome := _material(Color("#8d969d"),0.24,0.86)
+	var accent := _material(Color("#292d33"),0.35,0.42)
+	# Lower front splitter and continuous side sills.
+	_add_box(details,"Front_Splitter",Vector3(float(spec.body.x)*0.94,0.07,0.24),Vector3(0,0.08,float(spec.body.z)*0.5),trim)
+	for side in [-1.0,1.0]:
+		_add_box(details,"Side_Sill",Vector3(0.09,0.13,float(spec.body.z)*0.68),Vector3(side*(float(spec.body.x)*0.5+0.015),-0.18,0),accent)
+	# Model-specific design cues from the canon.
+	match vehicle_id:
+		"CAR-01":
+			_add_box(details,"Narrow_Grille",Vector3(0.72,0.12,0.035),Vector3(0,0.03,float(spec.body.z)*0.5+0.02),trim)
+			_add_box(details,"Rear_Hatch_Lip",Vector3(1.18,0.07,0.12),Vector3(0,0.34,-float(spec.body.z)*0.47),accent)
+			_add_box(details,"Single_Exhaust",Vector3(0.09,0.08,0.22),Vector3(-0.48,-0.17,-float(spec.body.z)*0.5),chrome)
+		"CAR-02":
+			_add_box(details,"Wide_Low_Intake",Vector3(1.02,0.12,0.04),Vector3(0,-0.03,float(spec.body.z)*0.5+0.02),trim)
+			_add_box(details,"Ducktail",Vector3(1.22,0.09,0.24),Vector3(0,0.31,-float(spec.body.z)*0.46),accent)
+			_add_box(details,"Rear_Diffuser",Vector3(1.32,0.12,0.22),Vector3(0,-0.19,-float(spec.body.z)*0.47),trim)
+		"CAR-03":
+			for x in [-0.34,0.34]:
+				_add_box(details,"Hood_Vent",Vector3(0.22,0.025,0.38),Vector3(x,0.285,float(spec.body.z)*0.18),trim)
+			_add_box(details,"Drift_Wing",Vector3(1.34,0.08,0.12),Vector3(0,0.57,-float(spec.body.z)*0.40),accent)
+			_add_box(details,"Tow_Hook",Vector3(0.08,0.12,0.16),Vector3(0,-0.16,-float(spec.body.z)*0.54),chrome)
+		"CAR-04":
+			_add_box(details,"Wide_Grille",Vector3(1.18,0.22,0.05),Vector3(0,0.02,float(spec.body.z)*0.5+0.025),trim)
+			_add_box(details,"Raised_Hood",Vector3(0.72,0.10,1.1),Vector3(0,0.32,float(spec.body.z)*0.16),accent)
+			for x in [-0.66,-0.22,0.22,0.66]:
+				_add_box(details,"Square_Exhaust",Vector3(0.12,0.12,0.28),Vector3(x,-0.17,-float(spec.body.z)*0.5),chrome)
+			for x in [-0.68,0.68]:
+				_add_box(details,"Vertical_Tail_Stack",Vector3(0.13,0.32,0.04),Vector3(x,0.05,-float(spec.body.z)*0.5-0.025),_material(Color("#d72c28"),0.3,0.0,Color("#e02a20"),1.8))
+	for x in [-0.58,0.58]:
+		_add_box(details,"Front_Lamp",Vector3(0.28,0.10,0.045),Vector3(x,0.12,float(spec.body.z)*0.5+0.035),_material(Color("#dcecff"),0.2,0.0,Color("#a8d9ff"),1.6))
+		if vehicle_id != "CAR-04":
+			_add_box(details,"Rear_Lamp",Vector3(0.32,0.10,0.045),Vector3(x,0.12,-float(spec.body.z)*0.5-0.035),_material(Color("#a51f24"),0.22,0.0,Color("#ff1710"),1.7))
+
+static func _material(color: Color, roughness: float, metallic: float, emission: Color = Color.BLACK, energy: float = 0.0) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = roughness
+	material.metallic = metallic
+	if energy > 0.0:
+		material.emission_enabled = true
+		material.emission = emission
+		material.emission_energy_multiplier = energy
+	return material
+
+static func _add_box(parent: Node3D, label: String, size: Vector3, position: Vector3, material: Material) -> void:
+	var mesh_node := MeshInstance3D.new()
+	mesh_node.name = label
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	mesh_node.mesh = mesh
+	mesh_node.position = position
+	mesh_node.material_override = material
+	parent.add_child(mesh_node)

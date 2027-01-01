@@ -3,6 +3,9 @@ extends Node
 # NIGHTLINE — primer prototipo de conducción controlable.
 # La física es provisional y está aislada para sustituirse por SYS-01
 # cuando se recuperen e integren sus fuentes originales.
+const VehicleVisualFactory = preload("res://scripts/content/vehicle_visual_factory.gd")
+const PLAYER_VEHICLE_ID := "CAR-01"
+
 const MAX_SPEED := 42.0
 const REVERSE_SPEED := 10.0
 const ACCELERATION := 19.0
@@ -30,6 +33,7 @@ var _tail_lights: Array[MeshInstance3D] = []
 
 func _ready() -> void:
 	_car = get_node("../Car") as Node3D
+	VehicleVisualFactory.configure_vehicle(_car, PLAYER_VEHICLE_ID)
 	_cam = get_node("../Camera3D") as Camera3D
 	_build_wheels()
 	_body_visual = _car.get_node("Body") as Node3D
