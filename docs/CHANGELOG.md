@@ -368,3 +368,28 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ## 2027-01-01 — Ronda 29 (ajuste de CI)
 - Sincronizada la aserción de salida del workflow Godot con el mensaje ampliado del smoke test de mundo; la prueba ya informaba éxito, pero el `grep` buscaba una cadena antigua.
 - Commit `dc179e1645e7fa5e6e4fa4bf3785eb5d31da05b1`; CI de seguimiento pendiente.
+
+
+## Ronda 30 — producción visual del mundo y vehículos (1 de enero de 2027)
+
+### Mundo abierto / seis ciudades
+- game/scripts/world/city_sector.gd incorpora conjuntos de hitos visuales regionales por perfil: pórtico/señal luminosa (Metrópolis), faro/contenedor (Costa Azul), depósito/tuberías (Distrito Industrial), afloramientos de roca y guardarraíl (Sierra Norte), dunas/cubierta de sombra (Valle del Desierto) y arco/fuente de piedra (Ciudad Antigua).
+- Cada sector registra landmark_elements junto a edificios, ventanas, árboles, farolas y mobiliario. city_streamer.gd agrega el inventario regional y permite set_city_profile() para reconstruir la ventana activa de seis sectores al cambiar de ciudad. El cambio de perfil no establece coordenadas, distancias, fronteras ni rutas globales; §21 sigue abierto.
+- El streamer expone get_active_city_id() para QA y sistemas de dirección de mundo.
+
+### Vehículos
+- vehicle_visual_factory.gd amplía CAR-01..CAR-04 con parachoques delantero/trasero, paneles de capó y zaga, techo, cristales laterales, parabrisas y luneta separados, manteniendo los rasgos canónicos ya existentes y el conjunto de 12 componentes de rueda.
+- Son blockouts 3D de producción temprana, no modelos finales ni materiales/animaciones terminados. No se añadieron marcas ni nombres comerciales reales.
+- CAR-05..CAR-09 siguen sin ampliarse hasta completar la revisión de sus fichas canónicas del Entregable D.
+
+### QA y evidencia
+- world_stream_smoke.gd comprueba la construcción de detalles/cristales de los cuatro coches, al menos tres elementos de hito por perfil regional, el inventario de hitos y el ciclo de cambio por las seis identidades, rechazando IDs desconocidos y restaurando Metrópolis al final.
+- Godot validation run 53219319780 (#64), sobre commit 6aa273a1ba326b33227b9bc8c48be166969ee818: SUCCESS. Incluye importación, arranque y smoke test que recorre los seis perfiles y reconstruye la ventana activa.
+- El run 53219237320 (#61) falló por un error real de integración: faltaba precargar CityIdentity en city_streamer.gd. Se corrigió en 6aa273a1ba326b33227b9bc8c48be166969ee818; run #64 pasó. El fallo queda documentado.
+- Run 53219356750 (#65) valida la agregación de landmark_elements y la aserción adicional de inventario; estaba en curso al redactar este registro. Capturas visuales #27/#28 y validación GDExtension siguen pendientes de inspección final; no declarar captura aprobada hasta abrir el artefacto.
+
+### Límites explícitos
+- El prototipo todavía no es un mundo abierto de seis ciudades físicamente conectadas. Hay sectores repetibles, perfiles regionales y cambio programático de identidad, pero faltan atlas, red vial regional, intersecciones, hitos a escala de ciudad, barrios, interiores y transiciones de viaje reales.
+- El cambio de perfil es una herramienta técnica para el futuro director del mundo, no una solución definitiva de geografía o streaming interurbano.
+- No hay validación de rendimiento en el Xiaomi Mi 10T Pro ni prueba Android física. No generar APK de distribución.
+- La Biblia permanece intacta; SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368. Mantener main, Godot 4.8 Mobile/Vulkan y la regla de coches inspirados en diseños alemanes/americanos con identidad ficticia dentro del juego.
