@@ -37,6 +37,7 @@ jobs:
       - name: Build Linux GDExtension
         run: |
           scons -C core/godot_extension platform=linux target=template_debug arch=x86_64
+          ldd -r game/bin/linux/libnightline_godot.linux.template_debug.x86_64.so
 
       - name: Download Godot 4.8
         run: |
