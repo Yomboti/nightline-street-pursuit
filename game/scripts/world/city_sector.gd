@@ -15,7 +15,8 @@ func _ready() -> void:
 	_build_road()
 	_build_architecture()
 	_build_street_life()
-	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "city_id": city_id, "building_height_max": _building_height_max}
+	_build_city_landmark()
+	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "landmark_elements": _landmark_total, "city_id": city_id, "building_height_max": _building_height_max}
 	NightlineLog.info("CITY_ART sector=%d buildings=18 windows=%d trees=8 lamps=8 props=%d" % [sector_index, _window_total, _prop_total])
 
 var _window_total := 0
@@ -165,6 +166,102 @@ func _build_architecture() -> void:
 		for i in range(signs.size()):
 			if i%sign_colors.size()==k: group.append(signs[i])
 		_batch("Storefront_Sign_%d"%k,sign_mesh,_mat(sign_colors[k],0.3,0.15,sign_colors[k],2.4),group)
+
+var _landmark_total := 0
+
+func _build_city_landmark() -> void:
+	# Each streamed sector gets a small, city-specific landmark cluster.
+	# These are visual identity cues, not claims about the unresolved global map layout.
+	var landmark := Node3D.new()
+	landmark.name = "CityIdentityLandmark"
+	landmark.set_meta("city_id", city_id)
+	add_child(landmark)
+	var side := 1.0
+	var x := side * 10.5
+	var z := sector_length * 0.5
+	var stone := _mat(Color("#82796d"),0.82,0.08)
+	var dark_metal := _mat(Color("#252d33"),0.38,0.72)
+	var accent: Color = CityIdentity.get_profile(city_id).get("accent", Color("#36a9c4"))
+	var glow := _mat(accent,0.28,0.18,accent,2.2)
+	match city_id:
+		"LOC-MET":
+			_landmark_box(landmark,"Neon_Pylon_Left",Vector3(0.34,8.0,0.42),Vector3(x-1.8,4.0,z),dark_metal)
+			_landmark_box(landmark,"Neon_Pylon_Right",Vector3(0.34,8.0,0.42),Vector3(x+1.8,4.0,z),dark_metal)
+			_landmark_box(landmark,"Neon_Crown",Vector3(4.0,0.24,0.5),Vector3(x,7.8,z),glow)
+			_landmark_box(landmark,"Digital_Sign",Vector3(2.8,1.1,0.12),Vector3(x,6.5,z+0.28),_mat(Color("#102c3c"),0.25,0.3,accent,1.5))
+		"LOC-COS":
+			var tower := CylinderMesh.new()
+			tower.top_radius = 0.48
+			tower.bottom_radius = 0.72
+			tower.height = 7.0
+			_landmark_cylinder(landmark,"Harbor_Lighthouse",tower,Vector3(x,3.5,z),stone)
+			var lantern := CylinderMesh.new()
+			lantern.top_radius = 0.58
+			lantern.bottom_radius = 0.58
+			lantern.height = 0.85
+			_landmark_cylinder(landmark,"Lighthouse_Lantern",lantern,Vector3(x,7.25,z),glow)
+			_landmark_box(landmark,"Harbor_Container",Vector3(3.0,1.5,1.5),Vector3(x+2.8,0.8,z+1.0),_mat(Color("#315c67"),0.72,0.36))
+		"LOC-IND":
+			var tank := CylinderMesh.new()
+			tank.top_radius = 1.25
+			tank.bottom_radius = 1.25
+			tank.height = 3.8
+			_landmark_cylinder(landmark,"Process_Tank",tank,Vector3(x,1.9,z),dark_metal)
+			_landmark_cylinder(landmark,"Tank_Rim",_cylinder_mesh(1.34,1.34,0.18),Vector3(x,3.75,z),glow)
+			_landmark_box(landmark,"Pipe_Rack",Vector3(4.5,0.18,0.18),Vector3(x+2.3,2.4,z),dark_metal)
+			_landmark_box(landmark,"Pipe_Support",Vector3(0.18,2.6,0.18),Vector3(x+0.5,1.3,z),dark_metal)
+		"LOC-SIE":
+			_landmark_sphere(landmark,"Granite_Outcrop_A",Vector3(x,0.8,z),Vector3(2.3,1.5,1.8),_mat(Color("#626d73"),0.98))
+			_landmark_sphere(landmark,"Granite_Outcrop_B",Vector3(x+1.7,0.65,z+1.1),Vector3(1.6,1.2,1.4),_mat(Color("#7b8589"),0.98))
+			_landmark_box(landmark,"Pass_Guardrail",Vector3(4.8,0.18,0.22),Vector3(x,1.25,z-1.5),dark_metal)
+		"LOC-VAL":
+			_landmark_sphere(landmark,"Sand_Dune_A",Vector3(x,0.28,z),Vector3(3.2,0.52,2.2),_mat(Color("#b78b5e"),1.0))
+			_landmark_sphere(landmark,"Sand_Dune_B",Vector3(x+2.2,0.22,z+1.1),Vector3(2.3,0.40,1.7),_mat(Color("#d0a36b"),1.0))
+			_landmark_box(landmark,"Shade_Canopy",Vector3(4.2,0.12,2.5),Vector3(x,3.0,z),_mat(Color("#74543c"),0.88))
+			_landmark_box(landmark,"Canopy_Post",Vector3(0.12,3.0,0.12),Vector3(x-1.8,1.5,z),dark_metal)
+		"LOC-ANT":
+			_landmark_box(landmark,"Stone_Arch_Left",Vector3(0.65,4.2,0.75),Vector3(x-1.8,2.1,z),stone)
+			_landmark_box(landmark,"Stone_Arch_Right",Vector3(0.65,4.2,0.75),Vector3(x+1.8,2.1,z),stone)
+			_landmark_box(landmark,"Stone_Arch_Lintel",Vector3(4.2,0.75,0.85),Vector3(x,4.15,z),stone)
+			_landmark_cylinder(landmark,"Old_Fountain",_cylinder_mesh(1.0,0.78,0.55),Vector3(x,0.28,z+2.1),_mat(Color("#777d7b"),0.35,0.48))
+	_landmark_total = landmark.get_child_count()
+
+func _cylinder_mesh(top_radius: float, bottom_radius: float, height: float) -> CylinderMesh:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = top_radius
+	mesh.bottom_radius = bottom_radius
+	mesh.height = height
+	return mesh
+
+func _landmark_box(parent: Node3D, label: String, size: Vector3, position: Vector3, material: Material) -> void:
+	var node := MeshInstance3D.new()
+	node.name = label
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	node.mesh = mesh
+	node.position = position
+	node.material_override = material
+	parent.add_child(node)
+
+func _landmark_cylinder(parent: Node3D, label: String, mesh: CylinderMesh, position: Vector3, material: Material) -> void:
+	var node := MeshInstance3D.new()
+	node.name = label
+	node.mesh = mesh
+	node.position = position
+	node.material_override = material
+	parent.add_child(node)
+
+func _landmark_sphere(parent: Node3D, label: String, position: Vector3, scale: Vector3, material: Material) -> void:
+	var node := MeshInstance3D.new()
+	node.name = label
+	var mesh := SphereMesh.new()
+	mesh.radius = 1.0
+	mesh.height = 2.0
+	node.mesh = mesh
+	node.position = position
+	node.scale = scale
+	node.material_override = material
+	parent.add_child(node)
 
 func _build_street_life() -> void:
 	var bollard_mesh := CylinderMesh.new()
