@@ -165,3 +165,15 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Firma Android: el Gradle heredado usa `com.yomboti.nightline`, `versionCode=1`, `assembleDebug`; el proyecto Godot no tiene export preset Android. Inspeccionar APK instalado y certificado antes de elegir clave permanente.
 - No generar APK de distribución. No Android físico. Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta; §21 abierto.
 - Consultar `docs/REVISION_TECNICA_RONDA22.md`, `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md` y `docs/ANDROID_RELEASE_SIGNING.md`.
+
+
+## Continuidad — Ronda 23
+
+- Rama `main`, Godot 4.8 Mobile/Vulkan.
+- Godot run #39 `53213639203`: SUCCESS; QA streaming ahora también comprueba que desplazarse dentro de un mismo sector no recrea sectores.
+- La GDExtension falló al cargar por símbolo indefinido de `TrafficSystem::canSpawn`. SConstruct ahora enlaza explícitamente `nightline_interop`, `nightline_police`, `nightline_traffic`, exige `--no-undefined`; workflow hace `ldd -r`.
+- GDExtension run #8 `53213639231` seguía en compilación SCons al cierre; no asumir carga aprobada. Revisar la ejecución antes de continuar.
+- Workflow GDExtension ahora compila todo el núcleo y ejecuta CTest. Resultado pendiente.
+- `.gitignore` excluye `game/.godot`, `game/bin`, checkout de godot-cpp y artefactos SCons.
+- Sin Android arm64, sin export preset, sin clave release y sin APK de distribución. Comprobar certificado del APK instalado antes de decidir firma.
+- Consultar `docs/REVISION_TECNICA_RONDA23.md`, `docs/ANDROID_RELEASE_SIGNING.md`, `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md`. Biblia intacta, §21 abierto.
