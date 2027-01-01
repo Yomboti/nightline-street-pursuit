@@ -17,7 +17,7 @@
 - Núcleo C++20 portable, sin dependencia de Unity ni UE5.
 - La Biblia es la autoridad; las 16 decisiones de §21 siguen pendientes.
 
-## Estado de la transición a Unity
+## Estado de transición de motor
 
 - Documentado: decisión de motor y primera arquitectura Unity/Android en docs/ARQUITECTURA_UNITY_ANDROID.md.
 - Implementado: existe una fachada C ABI experimental para SYS-03 dentro del núcleo portable; todavía no existe proyecto Unity, adaptador C# ni P/Invoke.
@@ -25,7 +25,7 @@
 - Integrado: ningún sistema está integrado en Unity ni probado en un dispositivo Android físico.
 - El prototipo Canvas/WebView sigue siendo legado y no representa el producto final.
 
-## Diagnóstico automático Unity
+## Diagnóstico automático heredado de Unity
 
 - Fuente añadida: `Unity/Assets/Scripts/Diagnostics/NightlineLogBootstrap.cs`.
 - Diseñado para iniciar antes de la primera escena, crear un log por sesión en `Application.persistentDataPath/NIGHTLINE_Logs/` y capturar mensajes Unity, advertencias, errores, aserciones y excepciones con stack trace.
@@ -70,15 +70,16 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - No se modificó la Biblia ni se cerró ninguna decisión §21.
 - No se creó proyecto Unity, no se ejecutó Unity Editor ni se generó APK en esta ronda.
 
-## Próximos trabajos
+## Próximos trabajos Godot
 
-1. Revisar docs/ARQUITECTURA_UNITY_ANDROID.md y aprobar los criterios técnicos de prototipo.
-2. Crear una escena vertical de prueba en Unity 6.7 LTS + URP con una calle nocturna y un vehículo.
-3. Medir CPU, GPU, memoria, temperatura, FPS y estabilidad en Android real.
-4. Integrar y probar la fachada SYS-03 mediante P/Invoke cuando exista el proyecto Unity; diseñar SYS-02 y SYS-07 sin exponer STL.
-5. Implementar servicio de almacenamiento durable Android y pruebas de interrupción.
-6. Completar pooling/IA de tráfico y comportamiento policial espacial.
-7. Recuperar los fuentes originales SYS-01/08 y cualquier trabajo previo pendiente; el plan SYS-01 QA no sustituye VehicleCore.
+1. Convertir la conducción arcade provisional en una base física estable y comprobable; no presentarla como SYS-01 hasta recuperar/implementar el contrato canónico completo.
+2. Mejorar el vehículo provisional con geometría/recursos reales, suspensión, ruedas, colisiones, materiales y cámara dinámica.
+3. Sustituir la calle repetitiva por un primer sector modular de ciudad con tráfico y streaming medible.
+4. Crear perfiles gráficos Android (alto, medio y bajo) sin recortar contenido jugable; perfilar Mobile/Vulkan en dispositivo físico.
+5. Añadir logger de sesión y catálogo de diagnóstico nativos en Godot.
+6. Diseñar GDExtension Android arm64 para conectar SYS-02/SYS-03/SYS-07 sin exponer STL; añadir pruebas ABI.
+7. Recuperar los fuentes originales SYS-01/08 antes de declarar integrados esos sistemas.
+8. Mantener las seis ciudades, campaña y sistemas completos según la Biblia; usar streaming por sectores, no reducir el mundo.
 
 
 ## Ronda 11 — trabajo paralelo de diagnóstico y auditoría de sistemas
