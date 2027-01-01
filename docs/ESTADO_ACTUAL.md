@@ -144,3 +144,16 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Estado: fachada C++ nativa implementada y probada en CI; no es plugin Android ni integración Unity. No P/Invoke, no NDK arm64, no prueba física.
 - SYS-02 y SYS-07 siguen sin fachada C ABI. No se fijó ABI de producción ni threading concurrente.
 - La Biblia no se modificó. Sin proyecto Unity, sin APK y sin build Android.
+
+
+## Auditoría Ronda 16 — verificación de todo el repositorio y experimento Godot
+
+- HEAD de `main`: `c71b390923dae92943cf9cba010ce3ce5777f9c1`; árbol recursivo 105 entradas, sin truncamiento.
+- Biblia intacta: SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`.
+- CI C++ #31, run `53176928250`, commit de código `1ae72483bbe9799cd57f44d31c025c1aa74bcd62`: Debug/Release SUCCESS; no equivale a Unity/Android físico.
+- Hallazgo nuevo: rama aislada `godot-proof`, HEAD `f7300323b9a1fc8aef6e4d11536b54e2e8c0d3c6`; Godot 4.8 exportó APK Debug firmado en GitHub Actions. Runs #10–#12 SUCCESS; run #12 `53190116279`; APK ~53 MiB; artefacto ZIP 55,036,280 bytes, vence 2027-04-01.
+- El prototipo Godot no ha sido instalado/ejecutado en Android físico; el log ADB indica que no hay daemon/dispositivo. La escena aún es demostración automática, no conducción controlable.
+- Esta prueba no cambia la decisión aprobada Unity 6.7 LTS + URP. No fusionar ramas ni sustituir motor sin aprobación expresa.
+- Confirmadas ausencias: proyecto Unity ejecutable, adaptador C#/P/Invoke, plugin Android, fuentes históricos SYS-01/08/09. Logger Unity no compilado ni probado.
+- Se confirma pendiente la contradicción SYS-04/SYS-05 y las 16 decisiones §21.
+- Informe completo: `docs/REVISION_TECNICA_RONDA16.md`.
