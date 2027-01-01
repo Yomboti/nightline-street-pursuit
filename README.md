@@ -67,3 +67,6 @@ No declarar el juego terminado por tener un prototipo compilable. Distinguir sie
 - `docs/SYS-01_PLAN_PRUEBAS_CONDUCCION.md` — plan de aceptación para el futuro VehicleCore, sin inventar parámetros físicos.
 
 - `docs/REVISION_TECNICA_RONDA14.md` — validación SYS-07, trazabilidad SYS-08 y estado de interop.
+
+- `core/interop/` — fachada C ABI experimental para SYS-03, con pruebas C++; aún no integrada en Unity/Android ni ABI final.
+- `docs/REVISION_TECNICA_RONDA15.md` — registro de la primera frontera C ABI experimental y su CI.
