@@ -10,7 +10,10 @@ Documento acumulativo y punto de reanudación. La Biblia maestra conserva la aut
 - No inventar datos o decisiones que la Biblia deje pendientes.
 - Distinguir documentado, implementado, probado, parcial e integrado.
 - No generar APK/builds de distribución sin autorización.
-- Arquitectura final: núcleo C++ portable y adaptadores Unreal Engine 5 para Android; Canvas/WebView es legado.
+- Motor principal aprobado: Unity 6.7 LTS + URP para Android.
+- Unreal Engine 5 queda en pausa como alternativa futura; conservar sus avances y documentación.
+- El núcleo C++20 debe permanecer portable y separado del motor.
+- No afirmar integración Unity hasta que exista y se pruebe el adaptador correspondiente.
 
 ## Referencia canónica
 
@@ -30,10 +33,10 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Detectada ausencia de fuentes originales de rondas anteriores.
 
 ### Ronda 04 — SYS-07 guardado inicial
-- Añadido núcleo C++20 core/save: tres ranuras, CRC32, escritura temporal, rotación .bak, espejos, recuperación, migrador delegado y ajustes separados.
+- Añadido núcleo C++20 core/save: tres ranuras, CRC32, escritura temporal, espejos, recuperación, migrador delegado y ajustes separados.
 - Pruebas locales Debug/Release aprobadas.
 - Workflow APK cambiado a manual para evitar builds automáticos por push.
-- Pendiente: durabilidad de plataforma, integración UE5 y QA Android.
+- Pendiente: durabilidad de plataforma, integración de motor y QA Android.
 
 ### Ronda 05 — recuperación de respaldo
 - Corregido load() para no reportar recuperación si falla restaurar el respaldo.
@@ -41,7 +44,7 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - CI run 53168904647: Debug y Release success.
 
 ### Ronda 06 — persistencia de migración
-- Corregido load() para no declarar migración completada si no se persiste el esquema nuevo en el archivo principal.
+- Corregido load() para no declarar migración completada si no se persiste el esquema nuevo.
 - Añadida prueba de recarga con instancia sin migrador.
 - CI run 53168987049: Debug y Release success.
 
@@ -52,23 +55,29 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - SYS-07 añade caso de archivo truncado y corrupción simultánea de .bak, espejo por ranura y espejo global.
 - Pruebas locales: SYS-02 Debug/Release 1/1; SYS-03 Debug/Release 1/1. Prueba ampliada SYS-07 aprobada en CI remoto.
 - Workflow ampliado a tres módulos × Debug/Release; run 53169563484 completado con los seis jobs en success.
-- Ningún módulo está integrado todavía en UE5 ni probado en Android físico.
-
-## Próximos pasos
-
-1. Confirmar CI de los seis jobs.
-2. Añadir más pruebas de fallos de escritura/recuperación en SYS-07.
-3. Implementar pooling real y comportamiento de carriles en SYS-02.
-4. Implementar visión espacial, búsqueda y tácticas de patrulla en SYS-03.
-5. Definir adaptadores UE5 y persistencia durable Android.
-6. Recuperar fuentes originales SYS-01/08; no reemplazarlos con implementaciones especulativas.
-
+- Ningún módulo está integrado todavía en motor ni probado en Android físico.
 
 ### Ronda 08 — build unificado y robustez de tráfico
 - Añadido core/CMakeLists.txt, que compone save, traffic y police en un único build CMake.
 - CI run 53169782147: build unificado Debug y Release aprobados.
 - SYS-02 ahora reutiliza slots desactivados y rechaza posiciones/vectores no finitos; se añade test de que el contenedor no crece al reciclar.
 - Pruebas locales integradas: Debug 3/3 y Release 3/3.
-- CI run 53169902379 para la corrección SYS-02 en curso en el momento de esta entrada.
+- CI run 53169902379 falló en ambos modos por un guard NaN ausente en el archivo remoto; corregido en 1ca426c.
+- CI run 53170009629 finalizó con Debug y Release success. El fallo queda registrado, no ocultado.
 
-- Ronda 08: el primer CI de hardening SYS-02 (run 53169902379) falló en ambos modos por un guard NaN ausente en el archivo remoto. Se publicó la corrección en 1ca426c; run 53170009629 finalizó con Debug y Release success. El fallo queda registrado, no ocultado.
+### Ronda 09 — cambio de dirección tecnológica a Unity
+- Decisión explícita del responsable: enfocar el desarrollo Android en Unity 6.7 LTS + URP; dejar Unreal Engine 5 pausado como última alternativa, sin borrar sus avances.
+- La documentación de producción se actualiza para que Unity sea el motor principal y el núcleo C++20 siga siendo independiente del motor.
+- Añadida la arquitectura inicial Unity/Android: renderizado escalable, construcción de mundo abierto por sectores, materiales PBR, iluminación nocturna, reflejos por niveles de compatibilidad, lluvia/efectos y plan de validación.
+- No se ha creado todavía un proyecto Unity, no hay adaptadores C#/C++ implementados y no se ha ejecutado el Editor, una compilación Unity ni una prueba Android.
+- No se modificó la Biblia ni se resolvió ninguna de las 16 decisiones de §21.
+- No se generó APK ni se inició el workflow manual de APK.
+
+## Próximos pasos
+
+1. Revisar el plan de arquitectura Unity/Android y sus riesgos antes de crear el proyecto.
+2. Preparar un prototipo técnico pequeño de una escena nocturna representativa: calle, coche, faros, materiales, reflejos y lluvia; no crear aún las seis ciudades completas.
+3. Definir y medir perfiles gráficos en Android real antes de fijar especificaciones mínimas o presupuestos definitivos.
+4. Diseñar la interoperabilidad C#/C++ para SYS-02, SYS-03 y SYS-07 sin acoplar el núcleo al motor.
+5. Recuperar fuentes originales SYS-01/08; no reemplazarlos con implementaciones especulativas.
+6. Continuar el desarrollo paralelo de sistemas respetando la Biblia.
