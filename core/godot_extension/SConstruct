@@ -13,8 +13,13 @@ env = SConscript("godot-cpp/SConstruct", {
 
 env.Append(CPPPATH=["src", "../interop/include"])
 env.Append(CXXFLAGS=["-std=c++20"])
-env.Append(LIBPATH=["../../build/core/interop"])
-env.Append(LIBS=["nightline_interop"])
+env.Append(LIBPATH=[
+    "../../build/core/interop",
+    "../../build/core/police",
+    "../../build/core/traffic",
+])
+# Static archives must be linked in dependency order: interop uses police and traffic.
+env.Append(LIBS=["nightline_interop", "nightline_police", "nightline_traffic"])
 
 sources = Glob("src/*.cpp")
 suffix = env["suffix"].replace(".dev", "").replace(".universal", "")
