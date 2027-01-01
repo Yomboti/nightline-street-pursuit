@@ -204,3 +204,12 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Smoke test ampliado: streaming de seis sectores, cuatro vehículos ambientales, movimiento del jugador y perfiles gráficos persistentes.
 - CI Godot run `53208079833` (#26): SUCCESS. Run #25 falló por un marcador de salida desactualizado, corregido en el workflow.
 - Añadido `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md`; la GDExtension todavía no está implementada. No APK de distribución ni prueba Android física.
+
+## 2027-01-01 — Ronda 20: streaming bidireccional y preintegración C++
+
+- Añadidos contadores de sectores creados/liberados/pico activo y API `get_stream_stats()` al streamer Godot.
+- Ampliado el smoke test para avance, retroceso a sectores negativos y recuperación hacia delante; se comprueban seis sectores activos y contadores de ciclo de vida.
+- Godot CI run `53208469197` (#28): SUCCESS con la prueba ampliada.
+- Preparado el núcleo C++ para enlace compartido mediante `POSITION_INDEPENDENT_CODE` y añadido target `NightlineExtensionLinkSmoke`. La validación C++ de este nuevo target aún debe confirmarse.
+- No es una GDExtension ni una compilación Android; no hay binding godot-cpp, descriptor ni biblioteca arm64.
+- Informe: `docs/REVISION_TECNICA_RONDA20.md`. Biblia intacta; sin APK de distribución ni prueba física Android.
