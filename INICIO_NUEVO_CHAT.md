@@ -91,3 +91,7 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 - SYS-07: GitHub Actions run 53175862030, Debug y Release SUCCESS; incluye migrador adverso fuera de límites y recuperación CRC.
 - La durabilidad nativa Android, autosave integrado y pruebas de interrupción siguen pendientes.
+
+### SYS-01 — preparación de QA
+
+- Consultar docs/SYS-01_PLAN_PRUEBAS_CONDUCCION.md para matriz de aceptación del futuro VehicleCore; es trazabilidad/QA, no código de conducción implementado.
