@@ -176,8 +176,9 @@ func _build_city_landmark() -> void:
 	landmark.name = "CityIdentityLandmark"
 	landmark.set_meta("city_id", city_id)
 	add_child(landmark)
-	var side := 1.0
-	var x := side * 10.5
+	var side := 1.0 if posmod(sector_index, 2) == 0 else -1.0
+	# Keep the landmark in the pedestrian forecourt, visible from the road and clear of traffic.
+	var x := side * 7.2
 	var z := sector_length * 0.5
 	var stone := _mat(Color("#82796d"),0.82,0.08)
 	var dark_metal := _mat(Color("#252d33"),0.38,0.72)
