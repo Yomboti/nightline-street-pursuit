@@ -278,3 +278,5 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - GDExtension smoke test ampliado a 64 instancias, ABI=1 y liberación de referencias; CI exige el marcador de lifecycle. Validación pendiente.
 
 - Godot validation #40 `53215046408`: SUCCESS (importación, arranque, escena y streaming). Visual Capture #4 `53215046428` en curso; GDExtension #13 `53215046555` y #14 `53215054209` en curso; #14 incluye la aserción de lifecycle 64 instancias. Ningún resultado GDExtension runtime aprobado aún.
+
+- Workflow GDExtension actualizado para ejecutar SCons con `-j2` y evitar compilación serial innecesariamente lenta; commit `c6c690395b80242b38441424e34481a61c7978ea`. Nueva validación pendiente.
