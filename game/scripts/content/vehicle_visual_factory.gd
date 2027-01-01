@@ -39,9 +39,32 @@ static func configure_vehicle(vehicle: Node3D, vehicle_id: String) -> bool:
 	glass.roughness = 0.16
 	cabin.material_override = glass
 	_add_details(vehicle, vehicle_id, spec)
+	_add_cabin_glazing(vehicle, spec)
 	_add_wheels(vehicle, spec)
 	vehicle.set_meta("nightline_vehicle_id", vehicle_id)
 	return true
+
+static func _add_cabin_glazing(vehicle: Node3D, spec: Dictionary) -> void:
+	var cabin := vehicle.get_node_or_null("Cabin") as MeshInstance3D
+	if cabin == null:
+		return
+	var glazing := Node3D.new()
+	glazing.name = "Cabin_Glazing_And_Trim"
+	vehicle.add_child(glazing)
+	var glass := _material(Color("#101a23"),0.16,0.68)
+	var body_color: Color = spec.color
+	var roof := _material(body_color.lightened(0.08),0.24,float(spec.metallic))
+	var cabin_width := float(spec.cabin.x)
+	var cabin_height := float(spec.cabin.y)
+	var cabin_length := float(spec.cabin.z)
+	var cabin_y := float(spec.cabin.y) * 0.5 + float(spec.body.y) * 0.5 - 0.02
+	var cabin_z := float(spec.cabin_z)
+	_add_box(glazing,"Roof_Panel",Vector3(cabin_width*0.88,0.075,cabin_length*0.58),Vector3(0,cabin_y+cabin_height*0.48,cabin_z-0.02),roof)
+	for side in [-1.0,1.0]:
+		_add_box(glazing,"Side_Glass_Front",Vector3(0.025,cabin_height*0.48,cabin_length*0.34),Vector3(side*(cabin_width*0.5+0.012),cabin_y+0.015,cabin_z+cabin_length*0.22),glass)
+		_add_box(glazing,"Side_Glass_Rear",Vector3(0.025,cabin_height*0.40,cabin_length*0.25),Vector3(side*(cabin_width*0.5+0.012),cabin_y-0.015,cabin_z-cabin_length*0.25),glass)
+	_add_box(glazing,"Front_Windshield",Vector3(cabin_width*0.82,cabin_height*0.68,0.035),Vector3(0,cabin_y+0.015,cabin_z+cabin_length*0.5+0.012),glass)
+	_add_box(glazing,"Rear_Windshield",Vector3(cabin_width*0.78,cabin_height*0.60,0.035),Vector3(0,cabin_y-0.005,cabin_z-cabin_length*0.5-0.012),glass)
 
 static func _add_details(vehicle: Node3D, vehicle_id: String, spec: Dictionary) -> void:
 	var details := Node3D.new()
@@ -50,6 +73,12 @@ static func _add_details(vehicle: Node3D, vehicle_id: String, spec: Dictionary) 
 	var trim := _material(Color("#11151a"),0.42,0.68)
 	var chrome := _material(Color("#8d969d"),0.24,0.86)
 	var accent := _material(Color("#292d33"),0.35,0.42)
+	# Shared front/rear fascia, hood and rear deck give each silhouette more volume.
+	var paint: StandardMaterial3D = _material(spec.color, float(spec.roughness), float(spec.metallic))
+	_add_box(details,"Front_Bumper",Vector3(float(spec.body.x)*0.92,0.16,0.20),Vector3(0,-0.12,float(spec.body.z)*0.5+0.055),accent)
+	_add_box(details,"Rear_Bumper",Vector3(float(spec.body.x)*0.92,0.16,0.20),Vector3(0,-0.12,-float(spec.body.z)*0.5-0.055),accent)
+	_add_box(details,"Hood_Sculpt",Vector3(float(spec.body.x)*0.76,0.035,float(spec.body.z)*0.28),Vector3(0,0.275,float(spec.body.z)*0.29),paint)
+	_add_box(details,"Rear_Deck_Sculpt",Vector3(float(spec.body.x)*0.70,0.035,float(spec.body.z)*0.18),Vector3(0,0.275,-float(spec.body.z)*0.34),paint)
 	# Lower front splitter and continuous side sills.
 	_add_box(details,"Front_Splitter",Vector3(float(spec.body.x)*0.94,0.07,0.24),Vector3(0,0.08,float(spec.body.z)*0.5),trim)
 	for side in [-1.0,1.0]:
