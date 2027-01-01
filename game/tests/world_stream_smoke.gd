@@ -106,6 +106,10 @@ func _run_smoke_test() -> void:
 			return
 		var details := vehicle_preview.get_node_or_null("CanonicalBodyDetails")
 		var wheel_set := vehicle_preview.get_node_or_null("WheelSet")
+		if not (body_preview.mesh is ArrayMesh) or (body_preview.mesh as ArrayMesh).get_surface_count() != 1:
+			printerr("[NIGHTLINE][TEST] Vehicle body shell is not a generated tapered mesh: %s" % vehicle_id)
+			quit(1)
+			return
 		if details == null or details.get_child_count() < 12 or vehicle_preview.get_node_or_null("Cabin_Glazing_And_Trim") == null or wheel_set == null or wheel_set.get_child_count() != 12 or str(vehicle_preview.get_meta("nightline_vehicle_id")) != vehicle_id:
 			printerr("[NIGHTLINE][TEST] Canonical vehicle details are incomplete: %s" % vehicle_id)
 			quit(1)
