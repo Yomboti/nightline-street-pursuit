@@ -170,3 +170,22 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Estado de validación: workflow creado; resultado remoto pendiente de consultar. No se afirma aún que GDScript compile o que el juego arranque correctamente.
 - Aún no probado: instalación/arranque en Android físico, controles táctiles en teléfono, FPS sostenidos, GPU, memoria, temperatura, input real, audio, colisiones ni física completa.
 - Siguiente: corregir errores de CI, estabilizar conducción/cámara, implementar colisiones y superficie, añadir perfiles gráficos, instrumentación de logs y preparar primera prueba Android solo cuando se autorice.
+
+
+## Ronda 18 — motor Godot y logger
+
+- Godot 4.8 es el motor principal; Unity queda histórico y Unreal Engine 5 pausado.
+- Añadido Autoload NightlineLog con registro local de sesión, ciclo de vida y telemetría explícita.
+- CI run 53206275095: SUCCESS en importación y arranque headless. No es prueba Android física.
+
+## Ronda 19 — conducción, streaming y perfiles
+
+- Conducción arcade provisional: deriva lateral, inclinación/cabeceo visual, rotación de ruedas, contacto con tráfico y límites de calzada. No es SYS-01 final.
+- Cuatro vehículos ambientales de prueba; no son IA SYS-02.
+- Streaming modular: seis sectores cargados alrededor del jugador, edificios MultiMesh, calzada, aceras, ventanas emisivas, farolas y marcas viales.
+- Perfiles de escala 3D persistentes: Ultra 1.00, Alto 0.92, Equilibrado 0.82 y Rendimiento 0.72. No reducen contenido.
+- Smoke test headless comprueba seis sectores, presencia de cuatro vehículos, movimiento con acelerador y cambios de perfil.
+- CI Godot run 53207988460 (#24) SUCCESS y run 53208079833 (#26) SUCCESS. El run #25 falló por aserción CI desactualizada y fue corregido.
+- Plan de integración C++: docs/PLAN_GDEXTENSION_GODOT_ANDROID.md. Aún no existe GDExtension, binding godot-cpp ni biblioteca Android arm64; SYS-07 carece de fachada C ABI.
+- No se ha probado en Android físico, no hay mediciones térmicas/FPS sostenidos y no se ha generado APK de distribución.
+- Biblia intacta: SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368. Las 16 decisiones §21 siguen pendientes.
