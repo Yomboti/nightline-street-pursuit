@@ -254,3 +254,13 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Sin Android arm64, integración gameplay ni APK de distribución. Biblia intacta.
 - Informe: `docs/REVISION_TECNICA_RONDA24.md`.
 
+
+
+## 2027-01-01 — Ronda 25: captura visual auténtica y trabajo paralelo
+
+- Añadido `.github/workflows/godot-visual-capture.yml`: intenta ejecutar el proyecto Godot 4.8 real en CI con Xvfb y Vulkan Mesa/Lavapipe, grabar OGV y extraer PNG, publicando también el log.
+- El workflow aún no tiene una ejecución confirmada; no existe todavía una captura auténtica verificada para mostrar.
+- Auditoría de escena: carretera de 8 m, sectores de 64 m, aceras, edificios MultiMesh, ventanas cian emisivas, farolas cálidas, niebla, coche provisional, cámara chase, HUD táctil y cuatro vehículos ambientales.
+- Core C++ run `53213817066` (#41): SUCCESS. GDExtension run `53213817121` (#11): seguía en build en la última consulta.
+- Informe: `docs/REVISION_TECNICA_RONDA25.md`; commit de workflow `550877d18e43cd2342531215d5b1a5cfdd0df3dc`.
+- Sin cambios a la Biblia, sin APK de distribución y sin prueba física Android.
