@@ -126,3 +126,8 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - GitHub Actions run 53175862030, commit 357d3f253afd61054f8c32e9e6b1d90cf2055a9a: Debug SUCCESS y Release SUCCESS.
 - Incluye rechazo de migrador que genera payload fuera de límites, preservación del guardado anterior y recuperación por CRC inválido desde .bak.
 - Este resultado cubre el núcleo C++ portable, no Unity ni Android físico.
+
+### Trabajo paralelo SYS-01 — Ronda 14
+
+- Añadido docs/SYS-01_PLAN_PRUEBAS_CONDUCCION.md con casos de aceptación para clases/tracciones, superficies, transmisión, frenada, drift, nitro, calor, colisiones, reset y asistencias.
+- El plan no es implementación de física ni reemplaza el fuente histórico SYS-01 ausente.
