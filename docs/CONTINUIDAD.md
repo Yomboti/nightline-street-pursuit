@@ -391,3 +391,12 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 ### Historia
 - EV-11..EV-15 están estructurados en chapter_03_story.gd con secuencia, condiciones, escenas, objetivos, pruebas, consecuencias y diálogos principales. Se preservan indicios #3/#4, prueba #3 y transición narrativa hacia Sierra Norte.
 - Todavía falta integrar escenas/cinemáticas y mecánicas runtime; el registro de contenido no se presenta como misiones terminadas.
+
+## Ronda 29 — corrección de compilación y recuperación de QA
+- Verificado que la rama activa es `main`; no se creó ninguna rama.
+- La validación Godot del commit anterior `fcb59336fa164d355737847731ecb973e2e2975f` falló al compilar `vehicle_visual_factory.gd`: Godot 4.8 no podía inferir el tipo de las variables locales `x` y `z` en el posicionamiento de ruedas.
+- Corregido con declaraciones explícitas `float` en ambos cálculos. Commit de corrección: `0089aad4af3afa890c05b98e1617d06b8d3e1000`.
+- La captura visual del mismo commit también falló: el error de compilación dejó el vehículo sin configurar y el proceso de extracción PNG no obtuvo fotogramas. No se considera evidencia visual válida.
+- La validación GDExtension seguía en curso al revisar el estado. Hay que verificar todos los workflows del commit de corrección antes de cerrar QA.
+- Los errores secundarios de `configure_vehicle` y `position` eran consecuencia de la carga fallida del script; deben reevaluarse tras corregir el parse error.
+- Biblia intacta; no se generó APK de distribución ni se probó Android físico.
