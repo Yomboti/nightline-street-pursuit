@@ -106,3 +106,8 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Escena vertical: especificación técnica en docs/ESCENA_VERTICAL_UNITY.md; todavía no existe escena ni proyecto Unity ejecutable.
 - Android heredado: MainActivity.kt usa WebView y carga assets/index.html; se clasifica como prototipo antiguo, no como arquitectura final.
 - Resultado de CI de los cambios C++: pendiente de consultar. No Unity build, no pruebas Android físicas, no APK. Biblia intacta.
+
+### Verificación CI Ronda 13
+
+- GitHub Actions Core C++ tests, run 53174861323: Debug SUCCESS y Release SUCCESS para los módulos C++ portables del árbol core (SYS-02, SYS-03 y SYS-07).
+- La ejecución no representa compilación Unity, plugin C ABI, integración Android ni prueba física.
