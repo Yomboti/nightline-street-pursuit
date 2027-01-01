@@ -44,3 +44,8 @@ No se debe introducir dependencia de Unity en `core/` ni convertir los módulos 
 Los tres módulos tienen pruebas C++20 independientes y también compilan bajo el target raíz. Esto no prueba coordinación en tiempo real, interoperabilidad C#/C++, presupuesto CPU/GPU, streaming del mundo abierto ni estabilidad en Android físico. Esas pruebas pertenecen a la fase de integración y perfilado en dispositivo.
 
 La documentación anterior que nombraba adaptadores UE5 queda como historial del diseño previo; esta arquitectura engine-agnostic es la referencia vigente para nuevas integraciones.
+
+
+## Contrato de interoperabilidad Unity
+
+El diseño de la frontera C ABI, los contratos preliminares por SYS-02/03/07, reglas de memoria/errores y plan de validación están registrados en docs/CONTRATO_INTEROP_UNITY_CPP.md. Es un diseño propuesto, no un bridge implementado. No exponer STL ni excepciones C++ por P/Invoke.
