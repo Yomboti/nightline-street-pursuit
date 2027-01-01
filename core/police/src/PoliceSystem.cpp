@@ -1,5 +1,6 @@
 #include "nightline/police/PoliceSystem.h"
 #include <algorithm>
+#include <cmath>
 namespace nightline::police {
 PoliceSystem::PoliceSystem(Heat heat) noexcept:heat_(heat){}
 HeatProfile PoliceSystem::profile(Heat heat) noexcept {
@@ -9,9 +10,12 @@ HeatProfile PoliceSystem::profile(Heat heat) noexcept {
  }
  return {2,20,false,false};
 }
-bool PoliceSystem::maySpawnUnit(double distance) const noexcept { return distance>=220.0; }
+bool PoliceSystem::maySpawnUnit(double distance) const noexcept { return std::isfinite(distance)&&distance>=220.0; }
 bool PoliceSystem::barricadeHasReadableGap(bool signalled) const noexcept { return signalled; }
 UpdateResult PoliceSystem::update(const Situation& s) noexcept {
+ // Reject invalid adapter data without advancing timers or triggering an arrest.
+ if(!std::isfinite(s.secondsSinceVisual)||!std::isfinite(s.deltaSeconds)||!std::isfinite(s.playerSpeedKmh))
+  return {phase_,cooldownProgress_,false,false};
  const auto p=profile(heat_); const bool visual=s.directVisual||s.recentCameraTrigger; bool arrested=false;
  if(visual){phase_=Phase::Pursuit;cooldownProgress_=0.0;}
  else if(s.secondsSinceVisual>0.0){phase_=Phase::Search;cooldownProgress_+=std::max(0.0,s.deltaSeconds)*(s.hideout?1.8:1.0);if(cooldownProgress_>=static_cast<double>(p.cooldownSeconds))phase_=Phase::Cooldown;}
