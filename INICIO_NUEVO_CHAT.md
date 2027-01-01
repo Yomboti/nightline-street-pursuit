@@ -126,5 +126,6 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Conducción: feedback visual y deriva lateral provisional; no es SYS-01 final.
 - Tráfico: cuatro vehículos de demostración, no IA SYS-02.
 - Mundo: `NightlineCityStreamer` mantiene seis sectores modulares alrededor del jugador y descarga los lejanos.
-- CI: runs #14, #15 y #16 SUCCESS; revisar también runs posteriores antes de asumir estado definitivo.
+- Gráficos: perfiles Ultra/Alto/Equilibrado/Rendimiento ajustan escala 3D, no contenido; persistencia y cambios probados.
+- CI: runs #14, #15, #16 y #24 SUCCESS; #24 valida streaming, acelerador y perfiles. Runs fallidos intermedios se documentan en Ronda 19.
 - Biblia intacta; no APK de distribución ni prueba física Android.
