@@ -232,3 +232,14 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Auditada la firma Android: Gradle antiguo produce `assembleDebug`; el proyecto Godot no tiene export preset Android. Añadida política de firma estable y bloqueo hasta verificar el certificado instalado.
 - No APK de distribución ni prueba física Android. Biblia intacta.
 - Informe: `docs/REVISION_TECNICA_RONDA22.md`.
+
+
+## 2027-01-01 — Ronda 23: corrección de enlace GDExtension y QA streaming
+
+- Corregido enlace de bibliotecas estáticas interop/police/traffic y añadido `--no-undefined` para detectar fallos de enlace.
+- Añadida comprobación `ldd -r` al workflow GDExtension.
+- Ampliada prueba streaming para asegurar que moverse dentro del mismo sector no reconstruye la ventana; Godot run #39 `53213639203`: SUCCESS.
+- Workflow GDExtension actualizado para compilar todo el núcleo CMake y ejecutar CTest antes de construir el plugin.
+- `.gitignore` actualizado para excluir cachés y binarios generados de Godot/SCons.
+- Run GDExtension #8 `53213639231` pendiente al corte; runs previos fallaron por símbolo indefinido y no se presentan como éxito.
+- Informe: `docs/REVISION_TECNICA_RONDA23.md`.
