@@ -75,3 +75,12 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Actualizado README, arquitectura del núcleo, continuidad, estado actual e instrucciones de reanudación.
 - La Biblia no se modificó; las 16 decisiones de §21 siguen pendientes.
 - No se creó un proyecto Unity, no se ejecutó el Editor, no se compilaron APKs y no se realizó una prueba Android.
+
+
+## 2027-01-01 — Ronda 10: logger automático Unity
+- Añadido `Unity/Assets/Scripts/Diagnostics/NightlineLogBootstrap.cs`.
+- Arranque automático antes de la primera escena; archivo local por sesión en `persistentDataPath/NIGHTLINE_Logs`.
+- Captura de niveles Unity, excepciones/stack trace, inicio/cierre y ciclo de pausa/reanudación.
+- Segmentación prevista de 5 MiB por archivo y política inicial de retención.
+- Añadida documentación de privacidad, límites de crash nativo y pruebas de integración pendientes.
+- No se ha compilado ni ejecutado Unity: el proyecto todavía no existe. No se generó APK.
