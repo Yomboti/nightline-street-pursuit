@@ -59,3 +59,9 @@ No se considera terminado. Es una primera implementación portable con pruebas l
 - Pruebas nuevas: rechazo de ranuras inválidas; migración no disponible sin modificar la ranura de esquema antiguo; detección de corrupción CRC con recuperación desde respaldo.
 - Resultado de CI de esta ampliación: pendiente de ejecución GitHub Actions.
 - No se altera el formato binario ni se afirma persistencia durable Android.
+
+### Resultado de Ronda 14
+
+- CI GitHub Actions run `53175708554`: Debug SUCCESS y Release SUCCESS.
+- Cobertura añadida: ranuras inválidas, payload excesivo, migración no disponible sin alterar el esquema antiguo y recuperación ante CRC inválido.
+- Esto valida el núcleo portable en CI, no persistencia durable ni almacenamiento Android.
