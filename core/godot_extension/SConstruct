@@ -20,6 +20,8 @@ env.Append(LIBPATH=[
 ])
 # Static archives must be linked in dependency order: interop uses police and traffic.
 env.Append(LIBS=["nightline_interop", "nightline_police", "nightline_traffic"])
+if env["platform"] == "linux":
+    env.Append(LINKFLAGS=["-Wl,--no-undefined"])
 
 sources = Glob("src/*.cpp")
 suffix = env["suffix"].replace(".dev", "").replace(".universal", "")
