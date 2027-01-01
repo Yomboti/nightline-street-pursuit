@@ -151,3 +151,10 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Es una fachada experimental parcial, no ABI final ni plugin integrado. No hay P/Invoke, Unity, NDK/arm64 ni prueba Android.
 - Pendiente: revisar estabilidad de ABI, añadir SYS-02, diseñar transferencia completa SYS-07, resolver threading/error diagnostics, probar C# y Android.
 - Biblia intacta; no se generó APK ni se ejecutó Unity.
+
+
+### Verificación C11 de la ABI — Ronda 15
+
+- Añadido `core/interop/tests/CAbiHeaderSmoke.c` y habilitado C + C++ en `core/CMakeLists.txt` para comprobar que el encabezado público es consumible como C11.
+- CI run `53176928250`: Debug y Release SUCCESS; configure, build y CTest completados en ambas configuraciones, incluyendo el objeto de smoke C11.
+- No representa carga dinámica, P/Invoke ni ABI Android validada.
