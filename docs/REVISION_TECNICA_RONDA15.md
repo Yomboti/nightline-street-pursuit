@@ -67,3 +67,11 @@ La primera ejecución de esta ampliación, run `53176699520`, falló en Debug y 
 CI de seguimiento `53176762180`: **Debug SUCCESS y Release SUCCESS**, con configure, build y CTest completados en ambas configuraciones. La corrección y la ampliación quedan registradas; no se oculta el fallo inicial.
 
 El bridge ahora cubre operaciones iniciales de SYS-02/SYS-03, pero no devuelve snapshots de vehículos ni implementa IA espacial, no expone SYS-07 y sigue sin Unity/P/Invoke/Android.
+
+
+## 8. Compatibilidad del encabezado C
+
+- Se habilitó C además de C++ en `core/CMakeLists.txt`.
+- Se añadió `core/interop/tests/CAbiHeaderSmoke.c`, que incluye la cabecera pública y compila como C11.
+- CI run `53176928250`: **Debug SUCCESS y Release SUCCESS**, con build y CTest completados en ambas configuraciones.
+- Esta comprobación confirma compatibilidad sintáctica C11 del encabezado, no el enlace de una aplicación C, ni P/Invoke, ni Android arm64.
