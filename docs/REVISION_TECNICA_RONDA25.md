@@ -27,21 +27,22 @@ Esto describe la implementación actual del prototipo; no representa las seis ci
 - El workflow prepara una copia aislada del proyecto, retira únicamente el descriptor GDExtension de esa copia de captura, inicia Godot 4.8 con Xvfb y Vulkan Mesa/Lavapipe, graba una secuencia breve y extrae un PNG.
 - Artefacto esperado: `nightline-current-visual-capture`, con PNG, vídeo OGV y log.
 - Commit de creación: `550877d18e43cd2342531215d5b1a5cfdd0df3dc`.
-- **Estado:** el workflow acaba de añadirse; todavía no hay ejecución ni captura auténtica confirmada. No presentar la imagen hasta verificar que el job terminó y que el PNG existe.
+- Primera ejecución #1 `53214569719`: falló en preparación porque la ruta fija del ICD Lavapipe no existía; no llegó a renderizar ni produjo PNG. Corregido en commit `dd0470cda569aa0d9bf4cbefcc799df7035158bb` para descubrir el ICD dinámicamente. Segunda ejecución #2 `53214646877`: en curso al último chequeo; aún no hay captura auténtica confirmada.
 - La captura se hace desde el proyecto Godot real en CI; no genera APK ni cambia el proyecto del juego.
 
 ## CI y GDExtension
 
 - Core C++ run `53213817066` (#41): **SUCCESS**, build completo y CTest.
-- GDExtension run `53213817121` (#11): en la última consulta continuaba en `Build Linux GDExtension`; no hay resultado final.
-- Run #8 `53213639231`: SCons/ELF sin símbolos sin resolver, pero Godot abortó con código 134 durante importación headless. No atribuir causa sin evidencia.
+- GDExtension run `53213817121` (#11): compiló la biblioteca, pero falló en el paso de importación del editor. El log muestra que el proceso Godot abortó con código 134 tras escanear el proyecto, verificar GDExtensions, importar `icon.svg` y cargar el layout del editor. No muestra una causa concluyente.
+- Corregido el workflow en commit `9447e383a402efa186478efbfc94bb2d516ffbd2`: ahora importa primero con el descriptor GDExtension temporalmente desactivado y luego restaura el descriptor para probar la carga en runtime. Esto permite separar el fallo del editor de la carga nativa. Ejecución de seguimiento pendiente de aparecer.
+- Run #8 `53213639231`: compilación y chequeo ELF sin símbolos sin resolver; Godot abortó durante importación headless.
 - No declarar carga GDExtension aprobada ni integración SYS-02/SYS-03.
 
 ## Próximos trabajos paralelos
 
-1. Verificar que aparece y ejecutar el workflow de captura; corregir problemas Xvfb/Vulkan/encoder si falla.
+1. Verificar la segunda ejecución del workflow de captura; corregir problemas Xvfb/Vulkan/encoder si falla.
 2. Descargar y revisar el artefacto PNG real antes de compartirlo.
-3. Revisar logs del run #11 y aislar el aborto del editor/importación Godot.
+3. Verificar el workflow GDExtension actualizado: importación sin extensión y carga nativa en runtime; revisar logs por separado.
 4. Añadir QA de lifecycle y ABI incompatible una vez que la extensión cargue.
 5. Seguir ampliando pruebas de streaming y memoria.
 6. Conectar SYS-02/SYS-03 solo mediante handles opacos y después de validar GDExtension.
