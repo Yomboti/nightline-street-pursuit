@@ -264,3 +264,13 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Core C++ run `53213817066` (#41): SUCCESS. GDExtension run `53213817121` (#11): compilación SUCCESS, pero el editor Godot abortó con código 134 durante importación headless. El workflow se separó en importación sin descriptor y carga en runtime; seguimiento #12 `53214677443` en curso.
 - Informe: `docs/REVISION_TECNICA_RONDA25.md`; commit de workflow `550877d18e43cd2342531215d5b1a5cfdd0df3dc`.
 - Sin cambios a la Biblia, sin APK de distribución y sin prueba física Android.
+
+
+
+## 2027-01-01 — Ronda 26: primera captura auténtica verificada
+
+- Visual Capture #3 `53214780589` SUCCESS; artefacto `nightline-current-visual-capture` ID `18431627801` contiene PNG 1920×1080, vídeo OGV y log.
+- PNG extraído e inspeccionado: captura real del prototipo Godot 4.8 desde CI, con coche provisional, tráfico ambiental, calle nocturna y HUD táctil.
+- Render ejecutado con Vulkan Forward Mobile sobre llvmpipe software; 90 frames a 30 FPS. Los tiempos no son benchmark Android.
+- GDExtension #12 `53214677443` seguía en compilación; carga runtime pendiente.
+- Informe: `docs/REVISION_TECNICA_RONDA26.md`.
