@@ -36,7 +36,7 @@
 - core/CMakeLists.txt añade save, traffic y police.
 - Build local conjunto Debug y Release: 3/3 pruebas aprobadas en cada configuración.
 - CI run 53169782147 del build unificado: Debug y Release success.
-- Corrección posterior SYS-02 de reutilización de slots y rechazo de NaN: CI run 53169902379 pendiente.
+- Corrección SYS-02 de reutilización de slots: CI run 53169902379 detectó que faltaba publicar el guard de coordenadas NaN. El guard quedó corregido en commit 1ca426c; CI run 53170009629 pendiente.
 - La nueva CI unificada ejecutará dos jobs, Debug y Release, con los tres módulos en el mismo árbol CMake.
 
 ## Fuentes históricos

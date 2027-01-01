@@ -70,3 +70,5 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - SYS-02 ahora reutiliza slots desactivados y rechaza posiciones/vectores no finitos; se añade test de que el contenedor no crece al reciclar.
 - Pruebas locales integradas: Debug 3/3 y Release 3/3.
 - CI run 53169902379 para la corrección SYS-02 en curso en el momento de esta entrada.
+
+- Ronda 08: el primer CI de hardening SYS-02 (run 53169902379) falló en ambos modos por un guard NaN ausente en el archivo remoto. Se publicó la corrección en 1ca426c; run 53170009629 está en curso. El fallo queda registrado, no ocultado.
