@@ -45,3 +45,10 @@ La Biblia nombra un respaldo espejo global `Slot_Backup`. Para impedir que el re
 ## Criterio de aceptación
 
 No se considera terminado. Es una primera implementación portable con pruebas locales. Para cerrarlo debe integrarse con ProgressionAndWorldState y MissionDirector, recibir el adaptador durable de plataforma y superar QA Android real: Force Close durante guardado, corrupción forzada y migración sin pérdida de coches ni créditos.
+
+
+## Cobertura añadida en Ronda 07
+
+- Prueba de truncado del archivo principal y corrupción de todos los respaldos disponibles; el sistema debe devolver ausencia de guardado válido en vez de restaurar datos dañados.
+- CI ampliado para ejecutar SYS-07 junto con SYS-02 y SYS-03 en Debug y Release.
+- La prueba ampliada se considera verificada solo cuando termine la ejecución remota de los seis jobs.

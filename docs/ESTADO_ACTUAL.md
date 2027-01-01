@@ -1,49 +1,59 @@
 # NIGHTLINE: STREET PURSUIT — Estado actual
 
-**Corte:** 2027-01-01  
-**Rama:** `main`  
-**Fuente canónica:** [Biblia del juego.txt](Biblia%20del%20juego.txt)  
-**SHA de la Biblia verificado:** `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`
+**Corte:** 1 de enero de 2027  
+**Rama:** main  
+**Fuente canónica:** Biblia del juego.txt  
+**SHA de la Biblia:** 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368
 
-## Dirección del proyecto
+## Dirección
 
-- Juego de carreras arcade nocturno, mundo abierto con seis ciudades completas conectadas.
-- Android como plataforma prioritaria; Unreal Engine 5 como motor objetivo.
-- Campaña y mundo abierto 100 % offline.
-- Núcleo C++ portable, con integración UE5 posterior.
-- El prototipo HTML/Canvas y WebView anterior es legado; no sustituye al producto UE5.
+- Mundo abierto grande con seis ciudades completas conectadas.
+- Android prioritario; Unreal Engine 5 como motor objetivo.
+- Campaña y mundo abierto offline.
+- Núcleo C++20 portable, con adaptadores UE5 posteriores.
+- La Biblia es la autoridad; las 16 decisiones de §21 siguen pendientes.
 
-## Estado técnico verificado
+## Estado técnico
 
-### SYS-07 — Guardado y recuperación
-- **Implementado:** núcleo C++20 portable inicial en `core/save/`.
-- **Probado:** compilación y CTest 1/1 en Debug y Release en el entorno local.
-- **Integrado UE5/Android:** no.
-- **Pendiente:** sincronización durable de plataforma, conexión de autosave con gameplay, migraciones históricas y QA real en Android.
-- Detalles: [SYS-07_IMPLEMENTACION.md](SYS-07_IMPLEMENTACION.md).
+### SYS-02 — Tráfico civil
+- Implementado: reglas iniciales de capacidad, spawn frontal, señalización de carril, cues de cruce y protección en curva ciega.
+- Probado: C++20 Debug y Release, CTest 1/1 en cada configuración.
+- Parcial/pendiente: pooling real, IA de circulación, carriles, semáforos, pilotos espontáneos, integración UE5 y perfilado Android.
+- Documento: docs/SYS-02_IMPLEMENTACION.md.
 
-### SYS-01/02/03/08
-- Hay avances históricos comunicados en paquetes locales de rondas 01/02.
-- Esos fuentes no estaban presentes en las rutas esperadas del árbol GitHub inspeccionado en la ronda 03.
-- No declarar dichos módulos integrados en main hasta recuperar/importar los originales y verificarlos.
+### SYS-03 — Policía / Heat
+- Implementado: tabla Heat 1–5, fases, enfriamiento, escondites, regla de taller, anti-spawn, bloqueo señalizado y condición de arresto.
+- Probado: C++20 Debug y Release, CTest 1/1 en cada configuración.
+- Parcial/pendiente: IA espacial, patrullas reales, cámaras, bloqueos, HUD, eventos narrativos e integración UE5.
+- Documento: docs/SYS-03_IMPLEMENTACION.md.
 
-### Automatización
-- CI de SYS-07 configurado para Debug y Release; la corrección de restauración (run `53168904647`) pasó Debug y Release. La revisión posterior de persistencia de migraciones (run `53168987049`, commit `d6c47b6`) está en ejecución.
-- Workflow de APK cambiado a ejecución manual; no se iniciarán nuevas compilaciones APK automáticamente por cada push.
+### SYS-07 — Guardado
+- Implementado: núcleo C++20 portable, tres ranuras, CRC32, temporales, .bak, espejos, recuperación y migración delegada.
+- Probado: round-trip, independencia de slots, ajustes separados, restauración fallida, persistencia de migración y corrupción de respaldo.
+- CI previo: Debug/Release aprobados en runs 53168502003, 53168904647 y 53168987049. La nueva matriz de tres módulos queda pendiente.
+- Pendiente: sincronización durable de plataforma, integración UE5, autosave conectado y QA Android real.
+- Documento: docs/SYS-07_IMPLEMENTACION.md.
 
-## Estado documental
+### SYS-01 / SYS-08 y fuentes históricos
+- Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales no se encontraron en el árbol auditado.
+- No reconstruirlos de memoria ni declarar integración. Recuperar los ZIP/fuentes originales antes de importarlos.
 
-- Biblia maestra: conservada, no modificada.
-- Decisiones §21: 16 pendientes; ninguna cerrada por inferencia.
-- Continuidad: INICIO_NUEVO_CHAT.md, CONTINUIDAD.md, DECISIONES.md y CHANGELOG.md.
+## Arquitectura
 
-## Siguiente trabajo
+- Contratos y límites: docs/ARQUITECTURA_CORE.md.
+- traffic, police y save son bibliotecas CMake separadas.
+- Ninguna está integrada todavía en Unreal Engine 5.
 
-1. Completar y verificar CI de la prueba de restauración fallida; después ampliar pruebas de corrupción, migración y fallos de escritura.
-2. Diseñar adaptador durable Android/UE5 y puntos de autosave sin acoplar SaveSystem a UI.
-3. Recuperar las fuentes exactas de rondas 01/02 y sincronizarlas sin reconstrucción especulativa.
-4. Continuar SYS-02/03 y luego SYS-04/05/06 según los contratos de la Biblia.
+## Automatización y entregas
 
-## Criterios
+- .github/workflows/sys07-tests.yml se amplía a matriz save, traffic, police × Debug/Release.
+- El workflow APK permanece manual (workflow_dispatch); no iniciar builds APK sin autorización.
+- No se modificó la Biblia ni se cerró ninguna decisión §21.
 
-Distinguir documentado, implementado, probado e integrado. Compilar no significa completar. No modificar la Biblia ni resolver §21 sin aprobación.
+## Próximos trabajos
+
+1. Confirmar la nueva CI de seis jobs.
+2. Ampliar pruebas SYS-07 de cada ruta de recuperación y fallos de escritura.
+3. Completar pooling/IA de tráfico y comportamiento policial espacial.
+4. Diseñar adaptadores UE5 y el servicio durable Android.
+5. Recuperar los fuentes originales SYS-01/08 y cualquier trabajo previo pendiente.

@@ -1,23 +1,64 @@
-[object Object]
+# NIGHTLINE: STREET PURSUIT — Registro de continuidad
 
-## Ronda 05 — 1 de enero de 2027: fallo de restauración de respaldo SYS-07
+Documento acumulativo y punto de reanudación. La Biblia maestra conserva la autoridad y no se reemplaza por este resumen.
 
-- **Base revisada:** `main`, commits Ronda 04; CI previo `53168502003` completado con Debug y Release en `success`.
-- **Canon consultado:** sección SYS-07 de `docs/Biblia del juego.txt`: ante corrupción del archivo actual, restaurar `.bak` y notificar recuperación. Biblia sin cambios.
-- **Problema detectado:** `load()` ignoraba el valor de retorno de `restore()`. Podía devolver `LoadResult` con `recoveredFromBackup=true` aunque la copia a la ranura activa no se hubiese realizado.
-- **Cambio:** ahora `load()` devuelve `std::nullopt` con error explícito si el respaldo es válido pero la restauración falla. No afirma una recuperación inexistente.
-- **Prueba añadida:** fuerza un fallo al crear/escribir el temporal de restauración, verifica fallo explícito y luego elimina el bloqueo para verificar recuperación correcta.
-- **Commits:** código `90e62d68c7eaeb13eb3c9c7df600fc94a6308f94`; test `88d2223128c1c3c181f807023940ca240bfbb0ba`.
-- **CI remoto:** run `53168904647` completado; Debug y Release `success` (https://github.com/Yomboti/nightline-street-pursuit/actions/runs/53168904647).
-- **Estado:** cambio publicado en `main`; prueba remota pendiente. No integrado UE5/Android; durabilidad ante pérdida de energía y autosaves siguen pendientes.
-- **Siguiente paso:** confirmar ambos trabajos CI; corregir cualquier fallo; ampliar tests de checksum/truncado, ID de ranura incorrecto y persistencia de migraciones.
+## Reglas permanentes
 
+- Fuente canónica: docs/Biblia del juego.txt. No modificarla al registrar avances.
+- Trabajar en main; no crear ramas.
+- Mantener IDs CHAR, CAR, LOC, CH, EV, SC, DIA, SYS y ART estables.
+- No inventar datos o decisiones que la Biblia deje pendientes.
+- Distinguir documentado, implementado, probado, parcial e integrado.
+- No generar APK/builds de distribución sin autorización.
+- Arquitectura final: núcleo C++ portable y adaptadores Unreal Engine 5 para Android; Canvas/WebView es legado.
 
-## Ronda 06 — 1 de enero de 2027: persistencia de migraciones SYS-07
+## Referencia canónica
 
-- **Base revisada:** commits Ronda 05; CI Ronda 05 `53168904647` aprobado en Debug y Release.
-- **Problema:** `load()` ignoraba el resultado de la escritura del archivo principal al actualizar un guardado migrado; podía devolver el estado migrado sin haberlo persistido.
-- **Cambio:** la migración ahora falla explícitamente si no puede persistir el nuevo esquema en el archivo principal. La actualización de espejos secundarios continúa como mejor esfuerzo después de guardar el principal.
-- **Prueba:** migrar un guardado v1 a v2 y cargarlo de nuevo con instancia sin migrador; confirma que el nuevo esquema quedó persistido.
-- **Commits:** `d6c47b686fe09f97a7ccb25a3e440651576a50d5` y `22ca708d546c5af1f733af90b43f9496ebdc05fc`.
-- **CI:** run `53168987049` completado; Debug y Release `success` (https://github.com/Yomboti/nightline-street-pursuit/actions/runs/53168987049).
+Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra Norte, Valle del Desierto y Ciudad Antigua. Campaña/mundo abierto offline. 40 eventos principales, ocho capítulos y cinco actos. Biblia sin cambios; SHA verificado 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368.
+
+## Registro histórico
+
+### Rondas 01–02 — avances técnicos comunicados anteriormente
+- Se comunicaron paquetes locales con trabajo parcial SYS-01/02/03/07/08 y pruebas C++20.
+- En la auditoría del repositorio no se encontraron las fuentes originales en las rutas esperadas.
+- No reconstruir esos fuentes a partir de resúmenes; recuperar ZIP o archivos originales antes de integrarlos.
+- Los parámetros históricos de pruebas no se convierten en canon; prevalece la Biblia.
+
+### Ronda 03 — continuidad y auditoría
+- Publicados archivos de continuidad, estado y decisiones.
+- Confirmada la Biblia íntegra y sus 16 decisiones pendientes.
+- Detectada ausencia de fuentes originales de rondas anteriores.
+
+### Ronda 04 — SYS-07 guardado inicial
+- Añadido núcleo C++20 core/save: tres ranuras, CRC32, escritura temporal, rotación .bak, espejos, recuperación, migrador delegado y ajustes separados.
+- Pruebas locales Debug/Release aprobadas.
+- Workflow APK cambiado a manual para evitar builds automáticos por push.
+- Pendiente: durabilidad de plataforma, integración UE5 y QA Android.
+
+### Ronda 05 — recuperación de respaldo
+- Corregido load() para no reportar recuperación si falla restaurar el respaldo.
+- Añadida prueba de fallo inducido del temporal de restauración.
+- CI run 53168904647: Debug y Release success.
+
+### Ronda 06 — persistencia de migración
+- Corregido load() para no declarar migración completada si no se persiste el esquema nuevo en el archivo principal.
+- Añadida prueba de recarga con instancia sin migrador.
+- CI run 53168987049: Debug y Release success.
+
+### Ronda 07 — SYS-02, SYS-03 y ampliación de SYS-07
+- Añadidos módulos C++20 core/traffic y core/police, cada uno con biblioteca, API y pruebas independientes.
+- SYS-02 cubre capacidad 12–22, umbrales de aparición 90/160 m, protección conservadora del semiplano frontal, señalización previa, cues de cruce y bloqueo de frenazo brusco en curva ciega durante carrera.
+- SYS-03 cubre tabla Heat 1–5, fases persecución/búsqueda/enfriamiento, enfriamiento ×1,8 en escondites, acceso al taller, anti-spawn 220 m, bloqueo con hueco señalizado y condición de arresto.
+- SYS-07 añade caso de archivo truncado y corrupción simultánea de .bak, espejo por ranura y espejo global.
+- Pruebas locales: SYS-02 Debug/Release 1/1; SYS-03 Debug/Release 1/1. Prueba ampliada SYS-07 pendiente de matriz remota.
+- Workflow ampliado a tres módulos × Debug/Release.
+- Ningún módulo está integrado todavía en UE5 ni probado en Android físico.
+
+## Próximos pasos
+
+1. Confirmar CI de los seis jobs.
+2. Añadir más pruebas de fallos de escritura/recuperación en SYS-07.
+3. Implementar pooling real y comportamiento de carriles en SYS-02.
+4. Implementar visión espacial, búsqueda y tácticas de patrulla en SYS-03.
+5. Definir adaptadores UE5 y persistencia durable Android.
+6. Recuperar fuentes originales SYS-01/08; no reemplazarlos con implementaciones especulativas.

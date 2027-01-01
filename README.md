@@ -36,6 +36,10 @@ El repositorio conserva una implementación anterior basada en Canvas/WebView. S
 - `docs/CHANGELOG.md` — historial acumulativo de rondas y cambios.
 - `docs/SYS-07_IMPLEMENTACION.md` — contrato, implementación y límites del sistema de guardado.
 - `core/save/` — núcleo C++20 portable de SYS-07 y pruebas.
+- `core/traffic/` — primera implementación portable SYS-02 y pruebas.
+- `core/police/` — primera implementación portable SYS-03 y pruebas.
+- `docs/ARQUITECTURA_CORE.md` — límites y flujo previsto entre núcleo portable y adaptadores UE5.
+- `docs/SYS-02_IMPLEMENTACION.md` / `docs/SYS-03_IMPLEMENTACION.md` — alcance y límites de las implementaciones iniciales.
 - El código y los recursos se incorporarán por módulos, conservando identificadores estables y trazabilidad con la Biblia.
 
 ## Alcance de entregas
