@@ -28,7 +28,13 @@
 - Los datos se escriben localmente; no se envían por red.
 - La telemetría es de diagnóstico, no una medición de rendimiento certificada ni una captura completa de errores nativos.
 
-### 5. CI reforzada
+### 5. Perfiles gráficos Android
+- Añadido `game/scripts/settings/nightline_graphics_profile.gd` como Autoload `NightlineGraphics`.
+- Perfiles configurables: Ultra (1.00), Alto (0.92), Equilibrado (0.82) y Rendimiento (0.72). Ajustan escala 3D; no eliminan contenido, ciudades, tráfico ni distancia lógica.
+- La selección se guarda en `user://nightline_graphics.cfg`.
+- El smoke test cambia Alto → Equilibrado → Alto y comprueba el factor de escala.
+
+### 6. CI reforzada
 - El workflow ahora exige marcadores de inicio de escena e inicialización de entradas.
 - Rechaza errores GDScript/runtime detectados en el log.
 - CI Godot run `53207848018` (#14), commit `cec5c69`: SUCCESS; importación, arranque y aserciones de inicio/entrada pasaron.
@@ -53,6 +59,10 @@
 4. Preparar el proyecto GDExtension y una compilación Android arm64 del núcleo C++ antes de conectarlo a escenas.
 5. Implementar pruebas de conducción trazadas a SYS-01 sin inventar coeficientes ausentes.
 6. Verificar logger, controles y renderer en el teléfono objetivo cuando exista un APK de prueba autorizado.
+
+## Archivos de streaming y perfiles
+- `game/scripts/settings/nightline_graphics_profile.gd` — perfiles de escala 3D persistentes.
+- `game/tests/world_stream_smoke.gd` — prueba headless de streaming, movimiento y perfiles.
 
 ## Archivos de streaming
 - `game/scripts/world/city_sector.gd` — sector modular procedural.
