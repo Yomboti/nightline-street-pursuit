@@ -69,6 +69,26 @@ public static class NightlineLogCatalog
             throw new InvalidOperationException(
                 "The selected log exceeds the read limit. Request a larger bounded read or inspect a smaller log part.");
 
-        return File.ReadAllText(fullPath);
+        // Read at most maximumBytes + 1 even if the active log grows after the
+        // initial FileInfo check. This closes the size-check/read race.
+        byte[] buffer = new byte[checked((int)maximumBytes + 1)];
+        int total = 0;
+        using (var stream = new FileStream(fullPath, FileMode.Open, FileAccess.Read,
+            FileShare.ReadWrite | FileShare.Delete))
+        {
+            while (total < buffer.Length)
+            {
+                int read = stream.Read(buffer, total, buffer.Length - total);
+                if (read <= 0) break;
+                total += read;
+            }
+        }
+
+        if (total > maximumBytes)
+            throw new InvalidOperationException(
+                "The selected log grew beyond the read limit while it was being opened.");
+
+        int offset = total >= 3 && buffer[0] == 0xEF && buffer[1] == 0xBB && buffer[2] == 0xBF ? 3 : 0;
+        return new System.Text.UTF8Encoding(false, false).GetString(buffer, offset, total - offset);
     }
 }
