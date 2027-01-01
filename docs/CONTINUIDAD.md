@@ -212,7 +212,8 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - CI run 53207849138 (#15): SUCCESS; smoke test de streaming.
 - CI run 53207861968 (#16): SUCCESS; streaming integrado en escena principal.
 - Run #7 53207742079 detectó parse errors reales; se corrigieron. Los fallos se conservaron en historial.
-- Runs posteriores #17/#18 se están revisando; no declarar su resultado hasta consultarlo.
+- La validación ampliada terminó en CI run `53207988460` (#24), SUCCESS. El run #25 falló solo por una aserción de texto desactualizada; se corrigió y el run #26 `53208079833` terminó SUCCESS, incluyendo cuatro vehículos ambientales, streaming, acelerador y perfiles gráficos.
+- Se detectó y corrigió el ownership de los vehículos ambientales durante el `_ready`; el test también dejó de referenciar el Autoload como identificador estático.
 - El streaming actual demuestra técnica de sectores, no las seis ciudades completas ni la campaña. La Biblia no se modificó; SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368. No se generó APK de distribución ni se probó Android físico.
 - Informe: docs/REVISION_TECNICA_RONDA19.md.
 
@@ -222,3 +223,8 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - `game/tests/world_stream_smoke.gd` comprueba ventana de seis sectores, avance con acelerador y cambio Alto → Equilibrado → Alto.
 - CI run `53207988460` (#24), commit `77f1e5d878aa201f60953a24d9f905c50d970ee4`: SUCCESS; importación, arranque, aserciones, streaming y perfiles aprobados.
 - Runs #20–#22 fallaron por problemas de autoload/consulta y ownership durante el test; se registraron y corrigieron. Run #24 pasó.
+
+### Integración C++ Godot — siguiente fase
+
+- Añadido `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md` con arquitectura GDExtension, C ABI existente SYS-02/SYS-03, requisitos de ABI/threading y build Android arm64.
+- Es un plan, no una integración: no existe aún binding godot-cpp, descriptor `.gdextension` ni biblioteca Android `.so`. SYS-07 aún no tiene fachada C ABI.
