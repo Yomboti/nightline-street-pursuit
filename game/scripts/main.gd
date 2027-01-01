@@ -10,13 +10,14 @@ const BRAKING := 34.0
 const DRAG := 7.5
 const STEERING_RATE := 1.55
 const ROAD_HALF_WIDTH := 3.45
-const LOOP_START := -20.0
-const LOOP_END := 24.0
 
 var _car: Node3D
 var _cam: Camera3D
 var _speed := 0.0
+var _lateral_speed := 0.0
 var _steer := 0.0
+var _traffic_hit_cooldowns: Dictionary = {}
+var _edge_warning_cooldown := 0.0
 var _touch := {"left": false, "right": false, "throttle": false, "brake": false, "handbrake": false}
 var _hud_speed: Label
 var _hud_status: Label
@@ -29,73 +30,15 @@ var _body_visual: Node3D
 func _ready() -> void:
 	_car = get_node("../Car") as Node3D
 	_cam = get_node("../Camera3D") as Camera3D
-	_build_street()
-	_build_wheels()
+		_build_wheels()
 	_body_visual = _car.get_node("Body") as Node3D
 	_build_traffic()
-	_build_road_markings()
-	_build_headlights()
+		_build_headlights()
 	_build_touch_hud()
 	print("[NIGHTLINE][BOOT] Godot 4.8 driving prototype ready")
 	NightlineLog.info("Driving prototype scene ready")
 	print("[NIGHTLINE][INPUT] Keyboard arrows/WASD and on-screen controls active")
 	NightlineLog.info("Input initialized: keyboard and touch HUD")
-
-func _build_street() -> void:
-	var buildings: Node3D = get_node("../Buildings")
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 1337
-	var neon_colors: Array[Color] = [
-		Color(1.0, 0.0, 0.5), Color(0.0, 0.9, 1.0),
-		Color(1.0, 0.7, 0.0), Color(0.5, 0.2, 1.0)
-	]
-	for i in range(-14, 15):
-		for side in [-1.0, 1.0]:
-			if rng.randf() < 0.12:
-				continue
-			var height := rng.randf_range(4.0, 12.0)
-			var width := rng.randf_range(2.5, 4.0)
-			var depth := rng.randf_range(2.5, 4.0)
-			var building := MeshInstance3D.new()
-			var mesh := BoxMesh.new()
-			mesh.size = Vector3(width, height, depth)
-			building.mesh = mesh
-			var material := StandardMaterial3D.new()
-			material.albedo_color = Color(0.035, 0.035, 0.075)
-			material.roughness = 0.82
-			building.material_override = material
-			building.position = Vector3(side * rng.randf_range(6.5, 9.0), height * 0.5, float(i) * 4.0 + rng.randf_range(-1.0, 1.0))
-			buildings.add_child(building)
-			var window_material := StandardMaterial3D.new()
-			var window_color: Color = neon_colors[rng.randi_range(0, neon_colors.size() - 1)]
-			window_material.albedo_color = window_color
-			window_material.emission_enabled = true
-			window_material.emission = window_color
-			window_material.emission_energy_multiplier = 1.35
-			for w in range(3):
-				if rng.randf() < 0.35:
-					continue
-				var window_mesh := MeshInstance3D.new()
-				var window_box := BoxMesh.new()
-				window_box.size = Vector3(0.5, 0.6, 0.08)
-				window_mesh.mesh = window_box
-				window_mesh.material_override = window_material
-				window_mesh.position = Vector3(building.position.x - side * (width * 0.5 + 0.05), rng.randf_range(1.2, maxf(1.3, height - 0.8)), building.position.z + rng.randf_range(-depth * 0.3, depth * 0.3))
-				buildings.add_child(window_mesh)
-		if i % 3 == 0:
-			for side2 in [-1.0, 1.0]:
-				var pole := MeshInstance3D.new()
-				var pole_mesh := BoxMesh.new()
-				pole_mesh.size = Vector3(0.12, 3.2, 0.12)
-				pole.mesh = pole_mesh
-				pole.position = Vector3(side2 * 4.6, 1.6, float(i) * 4.0)
-				buildings.add_child(pole)
-				var lamp := OmniLight3D.new()
-				lamp.light_color = Color(1.0, 0.72, 0.38)
-				lamp.light_energy = 0.55
-				lamp.omni_range = 6.5
-				lamp.position = Vector3(side2 * 4.6, 3.2, float(i) * 4.0)
-				buildings.add_child(lamp)
 
 func _build_wheels() -> void:
 	var wheel_material := StandardMaterial3D.new()
@@ -162,21 +105,6 @@ func _build_traffic() -> void:
 		get_parent().add_child(traffic_car)
 		traffic_car.position = Vector3(-1.75 if i % 2 == 0 else 1.75, 0.38, start_positions[i])
 		_traffic.append({"node": traffic_car, "speed": 7.0 + float(i % 3) * 1.8})
-
-func _build_road_markings() -> void:
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.55, 0.62, 0.72)
-	material.emission_enabled = true
-	material.emission = Color(0.12, 0.18, 0.28)
-	material.emission_energy_multiplier = 0.35
-	for z in range(-22, 31, 6):
-		var dash := MeshInstance3D.new()
-		var mesh := BoxMesh.new()
-		mesh.size = Vector3(0.075, 0.025, 1.7)
-		dash.mesh = mesh
-		dash.material_override = material
-		dash.position = Vector3(0, 0.12, float(z) + 4.0)
-		get_parent().add_child(dash)
 
 func _build_headlights() -> void:
 	for x in [-0.58, 0.58]:
@@ -245,11 +173,12 @@ func _set_touch(action: String, pressed: bool) -> void:
 func _process(delta: float) -> void:
 	_elapsed += delta
 	_telemetry_timer += delta
-	var throttle: bool = Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_W) or _touch["throttle"]
-	var brake: bool = Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S) or _touch["brake"]
-	var left: bool = Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A) or _touch["left"]
-	var right: bool = Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D) or _touch["right"]
-	var handbrake: bool = _touch["handbrake"] or Input.is_key_pressed(KEY_SPACE)
+	_edge_warning_cooldown = maxf(0.0, _edge_warning_cooldown - delta)
+	var throttle := Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_W) or _touch["throttle"]
+	var brake := Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S) or _touch["brake"]
+	var left := Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A) or _touch["left"]
+	var right := Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D) or _touch["right"]
+	var handbrake := _touch["handbrake"] or Input.is_key_pressed(KEY_SPACE)
 	if throttle:
 		_speed = move_toward(_speed, MAX_SPEED, ACCELERATION * delta)
 	elif brake:
@@ -258,29 +187,46 @@ func _process(delta: float) -> void:
 		_speed = move_toward(_speed, 0.0, DRAG * delta)
 	if handbrake:
 		_speed = move_toward(_speed, 0.0, 12.0 * delta)
+
 	var steer_input := float(right) - float(left)
-	var grip := 0.48 if handbrake else 1.0
+	var grip := 0.42 if handbrake else 1.0
 	_steer = move_toward(_steer, steer_input, delta * 4.5)
 	var speed_factor := clampf(absf(_speed) / MAX_SPEED, 0.0, 1.0)
 	_car.rotation.y += _steer * STEERING_RATE * speed_factor * grip * delta * signf(_speed if absf(_speed) > 0.1 else 1.0)
+	var lateral_target := steer_input * absf(_speed) * (0.36 if handbrake else 0.075)
+	_lateral_speed = move_toward(_lateral_speed, lateral_target, delta * (8.0 if handbrake else 19.0))
 	var forward := Vector3(sin(_car.rotation.y), 0.0, cos(_car.rotation.y))
-	_car.position += forward * _speed * delta
+	var right_vector := Vector3(cos(_car.rotation.y), 0.0, -sin(_car.rotation.y))
+	_car.position += (forward * _speed + right_vector * _lateral_speed) * delta
 	_car.position.y = 0.4 + sin(_elapsed * 18.0) * 0.008 * speed_factor
 	if _body_visual != null:
-		_body_visual.rotation.z = lerpf(_body_visual.rotation.z, -_steer * 0.075 * speed_factor, delta * 5.0)
-		_body_visual.rotation.x = lerpf(_body_visual.rotation.x, -0.025 * speed_factor if throttle else 0.018 * speed_factor if brake else 0.0, delta * 3.5)
+		_body_visual.rotation.z = lerpf(_body_visual.rotation.z, -_steer * (0.11 if handbrake else 0.055) * speed_factor, delta * 5.0)
+		_body_visual.rotation.x = lerpf(_body_visual.rotation.x, -0.035 * speed_factor if throttle else 0.025 * speed_factor if brake else 0.0, delta * 3.5)
 	for wheel in _wheel_nodes:
 		wheel.rotation.x += _speed * delta / 0.36
-	for traffic_entry in _traffic:
+
+	for i in range(_traffic.size()):
+		var traffic_entry: Dictionary = _traffic[i]
 		var traffic_node: Node3D = traffic_entry["node"]
 		traffic_node.position.z -= float(traffic_entry["speed"]) * delta
-		if traffic_node.position.z < LOOP_START - 4.0:
-			traffic_node.position.z = LOOP_END + 8.0
-	_car.position.x = clampf(_car.position.x, -ROAD_HALF_WIDTH, ROAD_HALF_WIDTH)
-	if _car.position.z > LOOP_END:
-		_car.position.z = LOOP_START
-	elif _car.position.z < LOOP_START:
-		_car.position.z = LOOP_END
+		if traffic_node.position.z < _car.position.z - 30.0:
+			traffic_node.position.z = _car.position.z + 72.0 + float(i) * 11.0
+		_traffic_hit_cooldowns[i] = maxf(0.0, float(_traffic_hit_cooldowns.get(i, 0.0)) - delta)
+		var separation := _car.global_position.distance_to(traffic_node.global_position)
+		if separation < 2.15 and _traffic_hit_cooldowns[i] <= 0.0:
+			_speed *= 0.48
+			_lateral_speed += 4.5 if _car.position.x <= traffic_node.position.x else -4.5
+			_traffic_hit_cooldowns[i] = 1.25
+			NightlineLog.warning("TRAFFIC_CONTACT vehicle=%d speed_kmh=%d" % [i, int(absf(_speed) * 3.6)])
+
+	if absf(_car.position.x) > ROAD_HALF_WIDTH:
+		_car.position.x = clampf(_car.position.x, -ROAD_HALF_WIDTH, ROAD_HALF_WIDTH)
+		_speed *= 0.86
+		_lateral_speed *= -0.22
+		if _edge_warning_cooldown <= 0.0:
+			NightlineLog.warning("ROAD_EDGE_CONTACT")
+			_edge_warning_cooldown = 1.5
+
 	var target := _car.position + Vector3(0.0, 3.1, -7.8).rotated(Vector3.UP, _car.rotation.y)
 	_cam.position = _cam.position.lerp(target, clampf(delta * 5.0, 0.0, 1.0))
 	_cam.look_at(_car.position + forward * 5.0 + Vector3.UP * 0.8, Vector3.UP)
@@ -289,4 +235,4 @@ func _process(delta: float) -> void:
 	_hud_status.text = "DRIFT ACTIVO" if handbrake else "TRÁFICO AMBIENTAL" if not _traffic.is_empty() else "NIGHTLINE  /  TEST DRIVE"
 	if _telemetry_timer >= 10.0:
 		_telemetry_timer = 0.0
-		NightlineLog.info("TELEMETRY speed_kmh=%d steer=%.2f drift=%s fps=%d" % [int(absf(_speed) * 3.6), _steer, str(handbrake), Engine.get_frames_per_second()])
+		NightlineLog.info("TELEMETRY speed_kmh=%d lateral=%.2f steer=%.2f drift=%s fps=%d" % [int(absf(_speed) * 3.6), _lateral_speed, _steer, str(handbrake), Engine.get_frames_per_second()])
