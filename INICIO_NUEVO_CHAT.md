@@ -23,6 +23,7 @@ Antes de modificar nada:
 - Motor principal aprobado para Android: Unity 6.7 LTS + URP.
 - Unreal Engine 5 queda pausado como alternativa futura; conservar sus avances y documentos.
 - Mantener el núcleo C++20 independiente del motor y crear adaptadores Unity separados.
+- El logger `Unity/Assets/Scripts/Diagnostics/NightlineLogBootstrap.cs` debe iniciarse antes de la primera escena; verificarlo en Editor y Android, no afirmar que está probado hasta ejecutar esas pruebas.
 - No generar APK ni builds de distribución sin autorización expresa.
 - No afirmar que se modificó GitHub, que una prueba pasó o que un archivo existe sin comprobarlo.
 
