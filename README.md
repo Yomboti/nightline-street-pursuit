@@ -55,6 +55,8 @@ Unreal Engine 5 queda pausado como alternativa futura. No se elimina su document
 - `docs/SYS-01_TRAZABILIDAD_CONDUCCION.md` — trazabilidad de conducción contra la Biblia.
 - `docs/SYS-07_AUTOSAVE_CONTRACT.md` — disparadores y reglas del guardado automático.
 - `docs/SYS-02_IMPLEMENTACION.md` / `docs/SYS-03_IMPLEMENTACION.md` — alcance y límites de las implementaciones iniciales.
+- `docs/ESCENA_VERTICAL_UNITY.md` — especificación de la primera escena técnica Unity.
+- `docs/REVISION_TECNICA_RONDA13.md` — auditoría y endurecimiento de la ronda 13.
 
 ## Alcance de entregas
 
