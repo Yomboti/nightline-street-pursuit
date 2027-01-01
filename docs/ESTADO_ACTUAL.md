@@ -24,6 +24,15 @@
 - Integrado: ningún sistema está integrado en Unity ni probado en un dispositivo Android físico.
 - El prototipo Canvas/WebView sigue siendo legado y no representa el producto final.
 
+## Diagnóstico automático Unity
+
+- Fuente añadida: `Unity/Assets/Scripts/Diagnostics/NightlineLogBootstrap.cs`.
+- Diseñado para iniciar antes de la primera escena, crear un log por sesión en `Application.persistentDataPath/NIGHTLINE_Logs/` y capturar mensajes Unity, advertencias, errores, aserciones y excepciones con stack trace.
+- Incluye marcas de ciclo de vida y datos técnicos del dispositivo sin identificadores de cuenta.
+- No envía datos por red.
+- Estado: **fuente añadida, aún no compilada ni probada**; el proyecto Unity todavía no existe.
+- Pendiente: probar rotación/retención, acceso y exportación en Android; integrar captura de crash nativo mediante herramientas Android si se requiere.
+
 ## Estado técnico del núcleo portable
 
 ### SYS-02 — Tráfico civil
