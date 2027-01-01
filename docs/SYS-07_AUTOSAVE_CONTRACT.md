@@ -1,6 +1,6 @@
 # SYS-07 — Contrato de disparadores de guardado automático
 
-**Estado:** mapa de integración documental; no implementado en Unity.
+**Estado:** mapa de integración documental; aún no conectado al proyecto Godot ni a la GDExtension.
 **Fuente canónica:** Biblia, SYS-07.
 
 ## Disparadores exigidos por la Biblia
