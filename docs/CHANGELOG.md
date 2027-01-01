@@ -84,3 +84,13 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Segmentación prevista de 5 MiB por archivo y política inicial de retención.
 - Añadida documentación de privacidad, límites de crash nativo y pruebas de integración pendientes.
 - No se ha compilado ni ejecutado Unity: el proyecto todavía no existe. No se generó APK.
+
+
+## 2027-01-01 — Ronda 11: retención de logs, catálogo de diagnóstico y auditoría de tuning/garaje
+
+- Corregida la retención: el logger conserva 10 sesiones completas, agrupando las partes rotadas por su identificador de sesión; ya no trata cada archivo como una sesión independiente.
+- Añadido `Unity/Assets/Scripts/Diagnostics/NightlineLogCatalog.cs`: listado acotado de logs recientes y lectura de un archivo con validación de directorio/nombre.
+- Documentada la futura pantalla de Diagnóstico y la necesidad de compartir mediante mecanismo Android seguro, no rutas file://.
+- Añadido `docs/AUDITORIA_SYS04_SYS05.md` con lectura literal de los nombres y funciones canónicas.
+- Hallazgo: SYS-04 tiene cuatro ajustes (Calle/Drift/Agarre/Recta) y SYS-05 hasta tres configuraciones (Carrera/Drift/Persecución). Se registra como ambigüedad no resuelta; no se unifican.
+- Sin proyecto Unity, compilación, pruebas Android ni APK. La Biblia permanece intacta.
