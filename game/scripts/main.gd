@@ -30,10 +30,10 @@ var _body_visual: Node3D
 func _ready() -> void:
 	_car = get_node("../Car") as Node3D
 	_cam = get_node("../Camera3D") as Camera3D
-		_build_wheels()
+	_build_wheels()
 	_body_visual = _car.get_node("Body") as Node3D
 	_build_traffic()
-		_build_headlights()
+	_build_headlights()
 	_build_touch_hud()
 	print("[NIGHTLINE][BOOT] Godot 4.8 driving prototype ready")
 	NightlineLog.info("Driving prototype scene ready")
@@ -174,11 +174,11 @@ func _process(delta: float) -> void:
 	_elapsed += delta
 	_telemetry_timer += delta
 	_edge_warning_cooldown = maxf(0.0, _edge_warning_cooldown - delta)
-	var throttle := Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_W) or _touch["throttle"]
-	var brake := Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S) or _touch["brake"]
-	var left := Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A) or _touch["left"]
-	var right := Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D) or _touch["right"]
-	var handbrake := _touch["handbrake"] or Input.is_key_pressed(KEY_SPACE)
+	var throttle: bool = Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_W) or _touch["throttle"]
+	var brake: bool = Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S) or _touch["brake"]
+	var left: bool = Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A) or _touch["left"]
+	var right: bool = Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D) or _touch["right"]
+	var handbrake: bool = _touch["handbrake"] or Input.is_key_pressed(KEY_SPACE)
 	if throttle:
 		_speed = move_toward(_speed, MAX_SPEED, ACCELERATION * delta)
 	elif brake:
