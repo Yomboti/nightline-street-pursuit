@@ -86,3 +86,8 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - SYS-01 VehicleCore y SYS-08/09 históricos no están en el árbol actual; no reconstruirlos sin recuperar fuentes.
 - Ver docs/REVISION_TECNICA_RONDA14.md.
 - Mantener main, Biblia intacta, sin builds ni APK hasta autorización y proyecto Unity real.
+
+### Verificación final Ronda 14
+
+- SYS-07: GitHub Actions run 53175862030, Debug y Release SUCCESS; incluye migrador adverso fuera de límites y recuperación CRC.
+- La durabilidad nativa Android, autosave integrado y pruebas de interrupción siguen pendientes.
