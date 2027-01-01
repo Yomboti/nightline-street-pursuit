@@ -217,3 +217,9 @@ Se añade `NightlineLogCatalog` como API de lectura para que una futura pantalla
 - Los disparadores canónicos de autosave y sus condiciones se trazan en docs/SYS-07_AUTOSAVE_CONTRACT.md.
 - El servicio de guardado debe tomar snapshots coherentes, conservar errores visibles y usar almacenamiento Android durable; no declarar éxito solo por completar una llamada portable a flush.
 - La matriz de SYS-01 queda en docs/SYS-01_TRAZABILIDAD_CONDUCCION.md; no se inventan curvas físicas, tick rate ni cantidades de recarga ausentes de la Biblia.
+
+## 15. Especificación de la primera escena vertical
+
+La especificación de preproducción está en `docs/ESCENA_VERTICAL_UNITY.md`. Define una prueba técnica acotada en Vértice/LOC-MET, con vehículo ficticio temporal, materiales PBR, calle seca/mojada, faros, lluvia escalable, reflejos con fallback, perfiles Bajo/Medio/Alto/Ultra e instrumentación de CPU/GPU/memoria/temperatura/frame time.
+
+No es una escena Unity implementada ni añade contenido narrativo. No fija escala, kilómetros, distancia de streaming, FPS objetivo ni mínimos Android. Se exige medir en hardware real antes de expandir el mundo de seis ciudades.
