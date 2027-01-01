@@ -26,7 +26,7 @@ const EVENTS := {
 		"title":"Contenedor 44","day":16,"time":"23:45","city":"LOC-IND","location":"Patio de contenedores Este, vía ferroviaria y rampa Sur",
 		"characters":["CHAR-01","CHAR-02","CHAR-05","NPC-IND-TRK"],"vehicle":"CAR-01","mission_type":"pursuit",
 		"objective":"Perseguir el furgón escoltado, aislarlo del sedán negro y detenerlo en la rampa Sur antes de la autopista.",
-		"unlock_after":"EV-11","scene_before":"SC-12-01","scene_after":"SC-12-02","reward_cr":0,"reward_rep":0,
+		"unlock_after":"EV-11","scene_before":"SC-12-01","scene_after":"SC-12-02","reward_cr":null,"reward_rep":null,
 		"evidence":"PRUEBA #3 — manifiesto de importación adulterado, serie BL-M04 / Contenedor 44.",
 		"dialogue":[
 			{"id":"DIA-12-01-01","speaker":"VALERIA","channel":"radio","text":"Mira esto. Me pediste que mirara el código BL-M04 porque decías que eran piezas. Un bloque de aluminio pesa ciento cuarenta kilos. La guía que salió del Contenedor 44 declara cuatro toneladas con el mismo número de serie."},

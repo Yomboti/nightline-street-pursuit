@@ -75,3 +75,9 @@ Añadido `game/scripts/content/campaign_registry.gd` con EV-01..EV-40 y sus asoc
 ## Integración de contenido de campaña
 - `NightlineCampaignRegistry.get_full_event()` combina la ficha de campaña con el contenido narrativo detallado de CH-03 cuando existe, sin alterar el esquema de los eventos aún no desarrollados.
 - QA comprueba que EV-11 se resuelve desde el registro general y expone sus diálogos de capítulo.
+
+
+## Fichas técnicas iniciales verificadas
+- CAR-01..CAR-04 incorporan clase, índice, tracción, transmisión, motor ficticio, potencia/par/peso y estadísticas base transcritos del Vol. 7 / Entregable D.
+- CAR-01 figura como propuesta de nombre (no se convierte en canon); CAR-02..CAR-04 conservan sus nombres canónicos.
+- EV-12 deja sus recompensas como no especificadas en el registro, en vez de asumir cero.
