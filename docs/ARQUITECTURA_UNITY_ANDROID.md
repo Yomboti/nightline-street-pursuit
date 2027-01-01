@@ -230,3 +230,9 @@ No es una escena Unity implementada ni añade contenido narrativo. No fija escal
 - `NightlineLogCatalog` realiza una lectura realmente acotada a `maximumBytes + 1`; detecta si el archivo activo crece entre la comprobación de tamaño y la lectura.
 - La lectura compartida permite inspeccionar el log activo sin desbloquear el logger.
 - Sigue pendiente compilar y probar ambas fuentes en Unity Editor y Android físico.
+
+## 16. Trazabilidad de HUD y entrada móvil
+
+La matriz de requisitos SYS-08 se encuentra en `docs/SYS-08_HUD_INPUT_TRAZABILIDAD.md`. Desglosa las zonas HUD, minimapa, Heat, velocidad/marcha/nitro, los tres modos de dirección táctil, editor de layout, límites de accesibilidad y dependencia de SYS-07.
+
+Esta matriz no representa prefabs, Canvas, Input Actions ni scripts Unity implementados. El soporte oficial de mando Bluetooth permanece pendiente de §21.
