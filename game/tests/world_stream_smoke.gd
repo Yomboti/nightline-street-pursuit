@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Chapter03Story = preload("res://scripts/content/chapter_03_story.gd")
+
 func _initialize() -> void:
 	call_deferred("_run_smoke_test")
 
@@ -63,6 +65,23 @@ func _run_smoke_test() -> void:
 		var transform_b: Transform3D = buildings_b.multimesh.get_instance_transform(instance_index)
 		if not transform_a.origin.is_equal_approx(transform_b.origin) or not transform_a.basis.is_equal_approx(transform_b.basis):
 			printerr("[NIGHTLINE][TEST] Procedural sector generation is not deterministic at instance %d" % instance_index)
+			quit(1)
+			return
+	# Chapter 03 narrative content must preserve all five events and their unlock chain.
+	var chapter_events := Chapter03Story.get_events_in_order()
+	if chapter_events.size() != 5:
+		printerr("[NIGHTLINE][TEST] Chapter 03 event registry is incomplete")
+		quit(1)
+		return
+	var expected_ids := ["EV-11", "EV-12", "EV-13", "EV-14", "EV-15"]
+	for event_index in range(expected_ids.size()):
+		var event_data: Dictionary = chapter_events[event_index]
+		if str(event_data.get("id", expected_ids[event_index])) != expected_ids[event_index] or str(event_data.get("city", "")) != "LOC-IND" or (event_index > 0 and str(event_data.get("unlock_after", "")) != expected_ids[event_index - 1]):
+			printerr("[NIGHTLINE][TEST] Chapter 03 event order/unlock chain is invalid at %s" % expected_ids[event_index])
+			quit(1)
+			return
+		if (event_data.get("dialogue", []) as Array).is_empty():
+			printerr("[NIGHTLINE][TEST] Chapter 03 event has no authored dialogue: %s" % expected_ids[event_index])
 			quit(1)
 			return
 	# Canonical vehicle blockouts must preserve each model's distinct proportions and signature details.
