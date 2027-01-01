@@ -50,8 +50,8 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - SYS-02 cubre capacidad 12–22, umbrales de aparición 90/160 m, protección conservadora del semiplano frontal, señalización previa, cues de cruce y bloqueo de frenazo brusco en curva ciega durante carrera.
 - SYS-03 cubre tabla Heat 1–5, fases persecución/búsqueda/enfriamiento, enfriamiento ×1,8 en escondites, acceso al taller, anti-spawn 220 m, bloqueo con hueco señalizado y condición de arresto.
 - SYS-07 añade caso de archivo truncado y corrupción simultánea de .bak, espejo por ranura y espejo global.
-- Pruebas locales: SYS-02 Debug/Release 1/1; SYS-03 Debug/Release 1/1. Prueba ampliada SYS-07 pendiente de matriz remota.
-- Workflow ampliado a tres módulos × Debug/Release.
+- Pruebas locales: SYS-02 Debug/Release 1/1; SYS-03 Debug/Release 1/1. Prueba ampliada SYS-07 aprobada en CI remoto.
+- Workflow ampliado a tres módulos × Debug/Release; run 53169563484 completado con los seis jobs en success.
 - Ningún módulo está integrado todavía en UE5 ni probado en Android físico.
 
 ## Próximos pasos

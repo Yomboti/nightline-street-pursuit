@@ -30,7 +30,7 @@
 ### SYS-07 — Guardado
 - Implementado: núcleo C++20 portable, tres ranuras, CRC32, temporales, .bak, espejos, recuperación y migración delegada.
 - Probado: round-trip, independencia de slots, ajustes separados, restauración fallida, persistencia de migración y corrupción de respaldo.
-- CI previo: Debug/Release aprobados en runs 53168502003, 53168904647 y 53168987049. La nueva matriz de tres módulos queda pendiente.
+- CI previo: Debug/Release aprobados en runs 53168502003, 53168904647 y 53168987049. La matriz de tres módulos pasó: run 53169563484, los seis jobs save/traffic/police × Debug/Release en success.
 - Pendiente: sincronización durable de plataforma, integración UE5, autosave conectado y QA Android real.
 - Documento: docs/SYS-07_IMPLEMENTACION.md.
 

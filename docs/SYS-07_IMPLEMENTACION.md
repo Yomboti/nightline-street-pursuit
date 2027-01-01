@@ -51,4 +51,4 @@ No se considera terminado. Es una primera implementación portable con pruebas l
 
 - Prueba de truncado del archivo principal y corrupción de todos los respaldos disponibles; el sistema debe devolver ausencia de guardado válido en vez de restaurar datos dañados.
 - CI ampliado para ejecutar SYS-07 junto con SYS-02 y SYS-03 en Debug y Release.
-- La prueba ampliada se considera verificada solo cuando termine la ejecución remota de los seis jobs.
+- GitHub Actions run 53169563484: los seis jobs save/traffic/police × Debug/Release terminaron en success.
