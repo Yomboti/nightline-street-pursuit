@@ -55,6 +55,18 @@ func _run_smoke_test() -> void:
 	sector_b.queue_free()
 	await process_frame
 	var active: Dictionary = streamer.get("_active_sectors")
+	var initial_stats: Dictionary = streamer.call("get_stream_stats")
+	car.position.z = 1.0
+	await process_frame
+	stream_stats = streamer.call("get_stream_stats")
+	if int(stream_stats.get("created_sectors", 0)) != 6 or int(stream_stats.get("released_sectors", 0)) != 0 or int(stream_stats.get("active_sectors", 0)) != 6:
+		printerr("[NIGHTLINE][TEST] Moving inside the same sector caused unnecessary streaming churn: %s" % str(stream_stats))
+		quit(1)
+		return
+	if int(initial_stats.get("created_sectors", 0)) != 6:
+		printerr("[NIGHTLINE][TEST] Initial sector creation count is invalid: %s" % str(initial_stats))
+		quit(1)
+		return
 	if active.size() != 6:
 		printerr("[NIGHTLINE][TEST] Expected six loaded sectors at startup, got %d" % active.size())
 		quit(1)
