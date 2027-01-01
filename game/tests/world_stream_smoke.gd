@@ -106,7 +106,7 @@ func _run_smoke_test() -> void:
 			return
 		var details := vehicle_preview.get_node_or_null("CanonicalBodyDetails")
 		var wheel_set := vehicle_preview.get_node_or_null("WheelSet")
-		if details == null or details.get_child_count() < 8 or wheel_set == null or wheel_set.get_child_count() != 12 or str(vehicle_preview.get_meta("nightline_vehicle_id")) != vehicle_id:
+		if details == null or details.get_child_count() < 12 or vehicle_preview.get_node_or_null("Cabin_Glazing_And_Trim") == null or wheel_set == null or wheel_set.get_child_count() != 12 or str(vehicle_preview.get_meta("nightline_vehicle_id")) != vehicle_id:
 			printerr("[NIGHTLINE][TEST] Canonical vehicle details are incomplete: %s" % vehicle_id)
 			quit(1)
 			return
@@ -124,7 +124,7 @@ func _run_smoke_test() -> void:
 		root.add_child(city_sector)
 		await process_frame
 		var city_stats: Dictionary = city_sector.call("get_visual_stats")
-		if str(city_stats.get("city_id", "")) != city_id or int(city_stats.get("buildings", 0)) != 18:
+		if str(city_stats.get("city_id", "")) != city_id or int(city_stats.get("buildings", 0)) != 18 or int(city_stats.get("landmark_elements", 0)) < 3 or city_sector.get_node_or_null("CityIdentityLandmark") == null:
 			printerr("[NIGHTLINE][TEST] City profile failed to build for %s: %s" % [city_id, str(city_stats)])
 			quit(1)
 			return
