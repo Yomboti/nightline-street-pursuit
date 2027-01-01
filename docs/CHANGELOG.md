@@ -364,3 +364,7 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ## 2027-01-01 — Ronda 29: corrección Godot 4.8
 - Tipos explícitos `float` para las coordenadas longitudinales/laterales de las ruedas en `vehicle_visual_factory.gd`, evitando el error de inferencia detectado por Godot 4.8.
 - Registrado el fallo previo de validación y captura; el nuevo commit debe pasar CI antes de considerar resuelto el problema.
+
+## 2027-01-01 — Ronda 29 (ajuste de CI)
+- Sincronizada la aserción de salida del workflow Godot con el mensaje ampliado del smoke test de mundo; la prueba ya informaba éxito, pero el `grep` buscaba una cadena antigua.
+- Commit `dc179e1645e7fa5e6e4fa4bf3785eb5d31da05b1`; CI de seguimiento pendiente.
