@@ -34,6 +34,8 @@ El repositorio conserva una implementación anterior basada en Canvas/WebView. S
 - `docs/ESTADO_ACTUAL.md` — estado verificado de documentación, código, pruebas y próximos trabajos.
 - `docs/DECISIONES.md` — seguimiento de las 16 decisiones pendientes de §21.
 - `docs/CHANGELOG.md` — historial acumulativo de rondas y cambios.
+- `docs/SYS-07_IMPLEMENTACION.md` — contrato, implementación y límites del sistema de guardado.
+- `core/save/` — núcleo C++20 portable de SYS-07 y pruebas.
 - El código y los recursos se incorporarán por módulos, conservando identificadores estables y trazabilidad con la Biblia.
 
 ## Alcance de entregas
