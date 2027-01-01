@@ -206,3 +206,14 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - godot-cpp oficial evaluado; API objetivo 4.8, pendiente fijar revisión inmutable y probarla antes de añadir dependencia.
 - No hay todavía GDExtension Android ni validación física. Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta.
 - Informe: `docs/REVISION_TECNICA_RONDA21.md`.
+
+
+## Actualización Ronda 22 — 1 de enero de 2027
+
+- QA streaming ampliado a saltos largos y frontera negativa exacta -64 m; Godot run #37 `53212987004`: SUCCESS. Run #34 falló por expectativa de contadores y se corrigió.
+- Fijado `godot-cpp` 10.0.1-stable SHA `7d69bf214ce5f4bd2a75ce9047f606bdd536e679`, MIT, API 4.8.
+- Scaffold GDExtension Linux x86_64 creado: clase `NightlineNativeBridge`, descriptor Linux y prueba de ABI. CI CMake del núcleo pasó; compilación SCons/carga pendientes al corte.
+- No hay todavía integración SYS-02/SYS-03 en gameplay, GDExtension Android arm64, ni fachada C ABI SYS-07.
+- Firma: el módulo Gradle heredado `com.yomboti.nightline` está en `versionCode=1` y compila `assembleDebug`; no es release Godot estable. El proyecto Godot aún no tiene export preset Android. No crear clave ni APK oficial hasta inspeccionar el certificado instalado.
+- Informe `docs/REVISION_TECNICA_RONDA22.md`; política de firma `docs/ANDROID_RELEASE_SIGNING.md`.
+- Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta; §21 sigue abierto.
