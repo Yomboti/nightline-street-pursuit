@@ -1,0 +1,58 @@
+name: NIGHTLINE visual capture
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'game/**'
+      - '.github/workflows/godot-visual-capture.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture-linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install software rendering and capture tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb mesa-vulkan-drivers vulkan-tools ffmpeg
+
+      - name: Download Godot 4.8
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+          unzip -q godot.zip -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64"
+
+      - name: Prepare isolated visual-capture project
+        run: |
+          mkdir -p build/nightline-visual-capture
+          cp -a game/. build/nightline-visual-capture/project/
+          rm -f build/nightline-visual-capture/project/nightline.gdextension
+          test -f /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          vulkaninfo --summary
+
+      - name: Render the current playable prototype
+        run: |
+          set -euo pipefail
+          cd build/nightline-visual-capture
+          xvfb-run -a -s "-screen 0 1280x720x24" env VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --path project --rendering-method mobile --rendering-driver vulkan --resolution 1280x720 --write-movie nightline-current.ogv --fixed-fps 30 --quit-after 90 2>&1 | tee capture.log
+          ffmpeg -y -sseof -0.1 -i nightline-current.ogv -frames:v 1 -update 1 nightline-current.png
+          test -s nightline-current.png
+
+      - name: Upload authentic gameplay capture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightline-current-visual-capture
+          path: |
+            build/nightline-visual-capture/nightline-current.png
+            build/nightline-visual-capture/nightline-current.ogv
+            build/nightline-visual-capture/capture.log
+          if-no-files-found: warn
+          retention-days: 30
