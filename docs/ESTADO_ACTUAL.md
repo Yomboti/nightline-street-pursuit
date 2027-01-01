@@ -120,3 +120,9 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Interop: docs/CONTRATO_INTEROP_UNITY_CPP.md ampliado; sin C ABI, plugin ni P/Invoke.
 - Fuentes históricas SYS-01 VehicleCore y SYS-08/09 no localizadas en el árbol actual.
 - No Unity build, no Android físico, no APK. Biblia sin cambios.
+
+### Verificación adicional Ronda 14
+
+- GitHub Actions run 53175862030, commit 357d3f253afd61054f8c32e9e6b1d90cf2055a9a: Debug SUCCESS y Release SUCCESS.
+- Incluye rechazo de migrador que genera payload fuera de límites, preservación del guardado anterior y recuperación por CRC inválido desde .bak.
+- Este resultado cubre el núcleo C++ portable, no Unity ni Android físico.
