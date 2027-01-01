@@ -228,3 +228,12 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 
 - Añadido `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md` con arquitectura GDExtension, C ABI existente SYS-02/SYS-03, requisitos de ABI/threading y build Android arm64.
 - Es un plan, no una integración: no existe aún binding godot-cpp, descriptor `.gdextension` ni biblioteca Android `.so`. SYS-07 aún no tiene fachada C ABI.
+
+### Ronda 20 — streaming y preparación nativa
+
+- `city_streamer.gd` expone estadísticas de ciclo de vida: centro, sectores activos, creados, liberados y pico activo. El logger registra los contadores en cada cambio de ventana.
+- El smoke test comprueba streaming hacia delante, retroceso a coordenadas negativas y regreso hacia delante, manteniendo seis sectores activos.
+- Godot CI run `53208469197` (#28): SUCCESS en importación, arranque y test de streaming ampliado.
+- CMake del núcleo activa `POSITION_INDEPENDENT_CODE` para las bibliotecas estáticas y se añade `NightlineExtensionLinkSmoke`, una prueba de enlace compartido que aún requiere CI C++ confirmado.
+- No se declara GDExtension: falta godot-cpp fijado, descriptor, entry point y biblioteca Android arm64. SYS-07 sigue sin C ABI.
+- No Android físico, no APK de distribución; Biblia intacta y §21 sin cambios.
