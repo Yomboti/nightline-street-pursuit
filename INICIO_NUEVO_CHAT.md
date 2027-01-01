@@ -199,3 +199,13 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - La escena implementada es un prototipo nocturno con carretera, aceras, edificios, ventanas cian, farolas, niebla, coche provisional, tráfico ambiental y HUD táctil. No son las seis ciudades completas ni arte final.
 - Core C++ run `53213817066` (#41) SUCCESS; GDExtension run #11 compiló pero Godot abortó al importar con el editor (código 134). Seguimiento #12 `53214677443` prueba importación sin descriptor y carga en runtime. Captura visual #2 `53214646877` pendiente.
 - Mantener `main`, Biblia intacta, sin APK de distribución.
+
+
+
+## Última actualización — Ronda 26
+
+- Leer `docs/REVISION_TECNICA_RONDA26.md`.
+- Primera captura auténtica conseguida: Visual Capture #3 `53214780589` SUCCESS; artefacto ID `18431627801` con PNG 1920×1080, OGV y log. PNG inspeccionado. No es arte conceptual.
+- Render CI Vulkan Forward Mobile sobre llvmpipe software; 90 frames a 30 FPS. No interpretar sus tiempos como rendimiento del Xiaomi.
+- GDExtension #12 `53214677443` seguía en Build Linux GDExtension; no declarar carga aprobada hasta runtime smoke.
+- Mantener main, Biblia intacta, sin APK de distribución.
