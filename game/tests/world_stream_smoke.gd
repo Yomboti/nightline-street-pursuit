@@ -1,5 +1,6 @@
 extends SceneTree
 
+const NightlineCampaignRegistry = preload("res://scripts/content/campaign_registry.gd")
 const Chapter03Story = preload("res://scripts/content/chapter_03_story.gd")
 
 func _initialize() -> void:
@@ -67,6 +68,11 @@ func _run_smoke_test() -> void:
 			printerr("[NIGHTLINE][TEST] Procedural sector generation is not deterministic at instance %d" % instance_index)
 			quit(1)
 			return
+	var full_ev11 := NightlineCampaignRegistry.get_full_event("EV-11")
+	if not full_ev11.has("story_detail") or (full_ev11["story_detail"].get("dialogue", []) as Array).is_empty():
+		printerr("[NIGHTLINE][TEST] Campaign registry is not exposing authored Chapter 03 content")
+		quit(1)
+		return
 	# Chapter 03 narrative content must preserve all five events and their unlock chain.
 	var chapter_events := Chapter03Story.get_events_in_order()
 	if chapter_events.size() != 5:

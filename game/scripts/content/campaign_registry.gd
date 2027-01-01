@@ -1,6 +1,8 @@
 extends RefCounted
 class_name NightlineCampaignRegistry
 
+const Chapter03Story = preload("res://scripts/content/chapter_03_story.gd")
+
 # Registro de producción de los 40 eventos de la Fase 0.
 # EV-01..EV-10 tienen desarrollo narrativo detallado en la Biblia disponible.
 # EV-11..EV-40 conservan el alcance del esquema maestro; sus escenas y diálogos
@@ -60,3 +62,14 @@ static func get_events_for_city(city_id: String) -> Array[Dictionary]:
 		if row[3] == city_id:
 			result.append({"id":row[0],"title":row[1],"chapter":row[2],"city":row[3],"type":row[4],"detail_status":row[5]})
 	return result
+
+
+static func get_full_event(event_id: String) -> Dictionary:
+	var base := get_event(event_id)
+	if base.is_empty():
+		return {}
+	var chapter_detail := Chapter03Story.get_event(event_id)
+	if not chapter_detail.is_empty():
+		base["story_detail"] = chapter_detail
+		base["detail_status"] = "authored_data"
+	return base
