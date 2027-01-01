@@ -182,3 +182,14 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Workflow de validación headless creado en `.github/workflows/godot-validation.yml`; no genera APK automáticamente. Debe confirmarse el resultado del run.
 - No se modificó la Biblia. SHA verificado: `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`. Las 16 decisiones §21 siguen abiertas.
 - No se ha probado todavía en un dispositivo Android físico. No declarar jugabilidad validada, calidad final ni rendimiento medido.
+
+
+## Ronda 18 — logger Godot y transición de motor
+
+- Godot 4.8 queda como motor principal de producción; Unity 6.7 + URP queda como histórico y UE5 sigue pausado.
+- Actualizados README, INICIO_NUEVO_CHAT y ESTADO_ACTUAL para retirar instrucciones contradictorias de Unity.
+- Añadido `game/scripts/diagnostics/nightline_session_log.gd` como Autoload `NightlineLog`: registro local por sesión, datos técnicos básicos, pausa/reanudación y cierre.
+- La escena de conducción registra el arranque y la inicialización de entradas.
+- Informe: `docs/REVISION_TECNICA_RONDA18.md`.
+- CI de logger pendiente de confirmación; el run anterior `53205400692` validó el estado previo de la escena, no estos cambios de diagnóstico.
+- Logger sin envío de datos; no captura crashes nativos ni errores internos que no se envíen a su API. Prueba Android física pendiente. Biblia intacta y §21 sigue abierto.
