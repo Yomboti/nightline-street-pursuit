@@ -215,3 +215,10 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Godot validation #40 `53215046408`: SUCCESS (importación, arranque, escena y streaming). Visual Capture #4 `53215046428` en curso; GDExtension #13 `53215046555` y #14 `53215054209` en curso; #14 incluye la aserción de lifecycle 64 instancias. Ningún resultado GDExtension runtime aprobado aún.
 
 - Workflow GDExtension actualizado para ejecutar SCons con `-j2` y evitar compilación serial innecesariamente lenta; commit `c6c690395b80242b38441424e34481a61c7978ea`. Nueva validación pendiente.
+
+
+## Última continuidad — Ronda 27
+- Prioridad: elevar la calidad visual y construir el mundo abierto real; la captura anterior era un prototipo técnico insuficiente.
+- Primera mejora: bloque urbano procedural enriquecido en `game/scripts/world/city_sector.gd`, con arquitectura variada, fachadas/ventanas, rótulos, azoteas, mobiliario, árboles, farolas, aceras y señalización. QA visual ampliado.
+- No confundir esta capa con seis ciudades completas. Aún faltan atlas, topología, carreteras regionales, barrios diferenciados, hitos, interiores e intersecciones.
+- Mantener Godot 4.8 Mobile/Vulkan, solo `main`, Biblia intacta y sin APK de distribución sin permiso.

@@ -306,3 +306,11 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Godot validation #40 `53215046408`: SUCCESS (importación, arranque, escena y streaming). Visual Capture #4 `53215046428` en curso; GDExtension #13 `53215046555` y #14 `53215054209` en curso; #14 incluye la aserción de lifecycle 64 instancias. Ningún resultado GDExtension runtime aprobado aún.
 
 - Workflow GDExtension actualizado para ejecutar SCons con `-j2` y evitar compilación serial innecesariamente lenta; commit `c6c690395b80242b38441424e34481a61c7978ea`. Nueva validación pendiente.
+
+
+### Ronda 27 — elevar la calidad visual y construir mundo urbano (1 de enero de 2027)
+- Se acepta el diagnóstico: la captura anterior era un prototipo técnico de calidad insuficiente.
+- Rehecha la capa procedural: edificios de siluetas variadas, ventanas ancladas, pilastras, rótulos emisivos, azoteas, aceras, bordillos, líneas viales, mobiliario, farolas y árboles.
+- Los elementos repetidos se agrupan con MultiMesh; semilla/índice deterministas. QA de inventario visual añadido.
+- Esta mejora cubre un bloque urbano base, no seis ciudades completas ni el atlas geográfico. La topología y perfiles de cada ciudad se desarrollarán conforme a la Biblia.
+- Biblia intacta. Sin APK de distribución.

@@ -40,6 +40,11 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Procedural sector MultiMesh is missing")
 		quit(1)
 		return
+	var art_stats: Dictionary = sector_a.call("get_visual_stats")
+	if int(art_stats.get("buildings", 0)) != 18 or int(art_stats.get("windows", 0)) < 100 or int(art_stats.get("trees", 0)) != 8 or int(art_stats.get("street_lamps", 0)) != 8 or int(art_stats.get("street_props", 0)) < 16:
+		printerr("[NIGHTLINE][TEST] Urban visual composition is incomplete: %s" % str(art_stats))
+		quit(1)
+		return
 	if buildings_a.multimesh.instance_count != buildings_b.multimesh.instance_count:
 		printerr("[NIGHTLINE][TEST] Procedural sector instance counts differ")
 		quit(1)

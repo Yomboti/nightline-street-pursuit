@@ -265,3 +265,12 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Godot validation #40 `53215046408`: SUCCESS (importación, arranque, escena y streaming). Visual Capture #4 `53215046428` en curso; GDExtension #13 `53215046555` y #14 `53215054209` en curso; #14 incluye la aserción de lifecycle 64 instancias. Ningún resultado GDExtension runtime aprobado aún.
 
 - Workflow GDExtension actualizado para ejecutar SCons con `-j2` y evitar compilación serial innecesariamente lenta; commit `c6c690395b80242b38441424e34481a61c7978ea`. Nueva validación pendiente.
+
+
+## Ronda 27 — prioridad de calidad visual y mundo urbano (1 de enero de 2027)
+
+- Se reconoce que el prototipo visual anterior no representa un mundo abierto terminado ni calidad de producción.
+- `game/scripts/world/city_sector.gd` amplía la composición: edificios con variación determinista, ventanas ancladas a fachadas, pilastras, rótulos, equipos de azotea, aceras, bordillos, señalización, bolardos, bancos, papeleras, farolas y árboles.
+- Elementos repetidos agrupados mediante MultiMesh; se añade `get_visual_stats()` y QA de inventario visual mínimo.
+- Es una primera mejora de bloque urbano, no seis ciudades completas. Topología, distritos, perfiles visuales específicos, carreteras regionales, intersecciones, puentes, túneles, hitos y assets artísticos siguen pendientes.
+- Biblia intacta (SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`). Sin APK de distribución.

@@ -280,3 +280,10 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Godot validation #40 `53215046408`: SUCCESS (importación, arranque, escena y streaming). Visual Capture #4 `53215046428` en curso; GDExtension #13 `53215046555` y #14 `53215054209` en curso; #14 incluye la aserción de lifecycle 64 instancias. Ningún resultado GDExtension runtime aprobado aún.
 
 - Workflow GDExtension actualizado para ejecutar SCons con `-j2` y evitar compilación serial innecesariamente lenta; commit `c6c690395b80242b38441424e34481a61c7978ea`. Nueva validación pendiente.
+
+
+## 2027-01-01 — Ronda 27: mejora de bloque urbano
+- Sustituida la composición de edificios genéricos por un bloque procedural con variación arquitectónica y fachada detallada.
+- Añadidos ventanas, rótulos, azoteas, aceras, bordillos, mobiliario urbano, árboles y farolas.
+- Añadida telemetría de inventario visual y aserciones de QA.
+- No representa todavía las seis ciudades completas; no se altera el canon.
