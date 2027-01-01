@@ -249,3 +249,13 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Añadido workflow `.github/workflows/godot-visual-capture.yml` para capturar el proyecto real en CI con Xvfb + Vulkan Mesa/Lavapipe y producir PNG/OGV/log. La primera ejecución falló por ruta fija del ICD. La segunda `53214646877` renderizó 90 frames en Vulkan/Lavapipe pero FFmpeg falló por buscar el vídeo en la carpeta equivocada; corregido en commit `8c10f20dad8a061f73cb5ae06aa09fcd0d325686`. Tercera ejecución `53214780589` en curso; PNG aún no verificado.
 - Core C++ run `53213817066` (#41): SUCCESS. GDExtension run `53213817121` (#11): compilación SUCCESS, pero el editor Godot abortó durante importación headless con código 134. Workflow separado en importación sin descriptor y prueba de carga runtime; seguimiento #12 `53214677443` en curso.
 - Informe: `docs/REVISION_TECNICA_RONDA25.md`. Biblia intacta; no APK de distribución ni prueba física Android.
+
+
+
+## Ronda 26 — captura auténtica conseguida (1 de enero de 2027)
+
+- Visual Capture #3 `53214780589`: SUCCESS. Artefacto `nightline-current-visual-capture` (ID `18431627801`) incluye PNG 1920×1080, OGV y log; PNG descargado y revisado.
+- La imagen muestra el prototipo Godot real: coche provisional, otro vehículo ambiental, calle nocturna, edificios, ventanas azules, farolas y controles táctiles.
+- Renderer de CI: Vulkan Forward Mobile sobre llvmpipe software. Grabación 90 frames a 30 FPS. El tiempo GPU de llvmpipe no representa el rendimiento del teléfono.
+- GDExtension seguimiento #12 `53214677443` aún estaba compilando al último chequeo; no se declara carga aprobada.
+- Informe `docs/REVISION_TECNICA_RONDA26.md`. Biblia intacta; no APK release ni prueba física Android.
