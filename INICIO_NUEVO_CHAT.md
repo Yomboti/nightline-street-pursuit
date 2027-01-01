@@ -73,3 +73,7 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - SYS-03: nuevas defensas frente a NaN/infinito; consultar CI antes de afirmar que los tests pasan.
 - El módulo Android antiguo usa WebView/HTML y queda como prototipo heredado. La dirección final sigue siendo Unity 6.7 LTS + URP.
 - Mantener main, no crear ramas, no generar APK, no modificar la Biblia.
+
+### Verificación de Ronda 13
+
+- CI C++ run 53174861323: Debug y Release SUCCESS para SYS-02/SYS-03/SYS-07. No confundir con integración Unity o prueba Android física.
