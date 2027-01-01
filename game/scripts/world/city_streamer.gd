@@ -10,6 +10,9 @@ class_name NightlineCityStreamer
 var _player: Node3D
 var _active_sectors: Dictionary = {}
 var _last_center: int = 2147483647
+var _created_sector_count: int = 0
+var _released_sector_count: int = 0
+var _peak_active_sector_count: int = 0
 
 func _ready() -> void:
 	_player = get_node_or_null(player_path) as Node3D
@@ -44,9 +47,21 @@ func _update_stream(force: bool) -> void:
 			sector.position.z = float(index) * sector_length
 			add_child(sector)
 			_active_sectors[index] = sector
+			_created_sector_count += 1
 	for key in _active_sectors.keys():
 		if not wanted.has(key):
 			var old_sector: Node3D = _active_sectors[key]
 			_active_sectors.erase(key)
+			_released_sector_count += 1
 			old_sector.queue_free()
-	NightlineLog.info("CITY_STREAM center=%d active=%d" % [center, _active_sectors.size()])
+	_peak_active_sector_count = maxi(_peak_active_sector_count, _active_sectors.size())
+	NightlineLog.info("CITY_STREAM center=%d active=%d created=%d released=%d peak=%d" % [center, _active_sectors.size(), _created_sector_count, _released_sector_count, _peak_active_sector_count])
+
+func get_stream_stats() -> Dictionary:
+	return {
+		"center_sector": _last_center,
+		"active_sectors": _active_sectors.size(),
+		"created_sectors": _created_sector_count,
+		"released_sectors": _released_sector_count,
+		"peak_active_sectors": _peak_active_sector_count
+	}
