@@ -136,3 +136,12 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ### SYS-01 — Plan de aceptación
 
 - Añadido docs/SYS-01_PLAN_PRUEBAS_CONDUCCION.md para preparar las pruebas del futuro VehicleCore Unity/C++ sin inventar física ni reemplazar la fuente histórica ausente.
+
+## 2027-01-01 — Ronda 15: primera frontera C ABI experimental para SYS-03
+
+- Añadido módulo `core/interop` y conectado a `core/CMakeLists.txt`.
+- Implementada fachada C experimental para SYS-03 con handle opaco, DTOs `struct_size`, códigos de estado, validación UTF-8 y contención de excepciones.
+- Añadidas pruebas de versión ABI, Heat, ciclo de vida, tamaños de DTO, flags, arresto, créditos, UTF-8 y argumentos inválidos.
+- CI run `53176284133`: Debug SUCCESS y Release SUCCESS; configuración, compilación y pruebas CTest completadas.
+- Actualizado `docs/CONTRATO_INTEROP_UNITY_CPP.md` para separar esta prueba experimental de la ABI de producción.
+- Limitaciones: solo SYS-03; sin SYS-02/SYS-07, P/Invoke, Unity, Android NDK/arm64, threading concurrente ni validación física. Sin APK. Biblia intacta.
