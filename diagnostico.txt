@@ -1,0 +1,18 @@
+== Godot ==
+4.8.stable.official.6b1d9928d
+== Java ==
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+JAVA_HOME=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+== Plantillas ==
+android_debug.apk
+android_release.apk
+android_source.zip
+== SDK ==
+ANDROID_SDK_DIR=/usr/local/lib/android/sdk
+android-35
+android-35-ext14
+android-35-ext15
+== Keystore ==
+-rw-r--r-- 1 runner runner 2682 Jan  1 19:47 /home/runner/.local/share/godot/debug.keystore
