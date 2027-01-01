@@ -61,3 +61,9 @@ El árbol completo de `main` no contiene fuentes anteriores identificables de SY
 ### Resultado final de CI
 
 La ejecución de seguimiento `53175708554` terminó con **Debug SUCCESS y Release SUCCESS** para los módulos C++ portables de `core/`. La incidencia de la ejecución anterior queda corregida.
+
+## 6. Seguimiento adicional de SYS-07
+
+Se añadió una prueba adversa de migrador que intenta producir un nombre de personaje por encima del máximo del formato. La carga debe fallar antes de serializar el esquema nuevo, y la versión anterior debe seguir pudiendo leer el guardado original. También se cubre corrupción de un byte con CRC inválido y recuperación desde `.bak`.
+
+GitHub Actions run `53175862030`, commit `357d3f253afd61054f8c32e9e6b1d90cf2055a9a`: **Debug SUCCESS y Release SUCCESS**. La ejecución incluye el test adverso de migración y la recuperación CRC.
