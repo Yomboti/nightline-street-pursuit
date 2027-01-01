@@ -17,6 +17,7 @@ window/handheld/orientation=4
 
 [autoload]
 NightlineLog="*res://scripts/diagnostics/nightline_session_log.gd"
+NightlineGraphics="*res://scripts/settings/nightline_graphics_profile.gd"
 
 [rendering]
 renderer/rendering_method="mobile"
