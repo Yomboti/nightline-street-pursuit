@@ -9,8 +9,9 @@
 
 - Mundo abierto grande con seis ciudades completas conectadas.
 - Android prioritario.
-- **Motor principal:** Unity 6.7 LTS.
-- **Renderizado:** Universal Render Pipeline (URP), escalable por dispositivo.
+- **Motor principal:** Godot 4.8 estable.
+- **Renderizador principal:** Mobile (Vulkan), sujeto a validación física y perfiles escalables.
+- **Unity 6.7 LTS + URP:** dirección anterior sustituida por aprobación explícita; conservar fuentes y documentos como histórico.
 - **Unreal Engine 5:** pausado como alternativa futura; no se elimina el trabajo previo.
 - Campaña y mundo abierto offline.
 - Núcleo C++20 portable, sin dependencia de Unity ni UE5.
@@ -157,3 +158,17 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Confirmadas ausencias: proyecto Unity ejecutable, adaptador C#/P/Invoke, plugin Android, fuentes históricos SYS-01/08/09. Logger Unity no compilado ni probado.
 - Se confirma pendiente la contradicción SYS-04/SYS-05 y las 16 decisiones §21.
 - Informe completo: `docs/REVISION_TECNICA_RONDA16.md`.
+
+
+## Ronda 17 — cambio aprobado a Godot y primera base jugable
+
+- El responsable aprobó explícitamente Godot 4.8 como motor principal de NIGHTLINE. Unity deja de ser la ruta de producción; UE5 permanece pausado.
+- Se incorporó el proyecto Godot al árbol de `main`: `game/project.godot`, escena principal, icono y preset Android. La Biblia permanece intacta (SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`).
+- El proyecto usa renderer Mobile/Vulkan como objetivo gráfico principal para Android moderno; compatibilidad real, estabilidad térmica y rendimiento aún requieren pruebas en dispositivo.
+- Se sustituyó el avance automático por un controlador arcade provisional: aceleración, frenado, reversa, dirección, freno de mano/drift, cámara chase y HUD de velocidad.
+- Se añadieron controles táctiles en pantalla y entradas de teclado para pruebas de escritorio; marcas viales y faros delanteros.
+- La física es un prototipo independiente, no el SYS-01 histórico. No se inventa ni se declara recuperada la fuente original VehicleCore.
+- Añadido workflow `.github/workflows/godot-validation.yml`: importa el proyecto y ejecuta la escena headless; guarda logs como artefacto. No exporta APK automáticamente.
+- Estado de validación: workflow creado; resultado remoto pendiente de consultar. No se afirma aún que GDScript compile o que el juego arranque correctamente.
+- Aún no probado: instalación/arranque en Android físico, controles táctiles en teléfono, FPS sostenidos, GPU, memoria, temperatura, input real, audio, colisiones ni física completa.
+- Siguiente: corregir errores de CI, estabilizar conducción/cámara, implementar colisiones y superficie, añadir perfiles gráficos, instrumentación de logs y preparar primera prueba Android solo cuando se autorice.
