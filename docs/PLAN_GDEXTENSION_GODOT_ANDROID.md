@@ -1,6 +1,6 @@
 # Plan de integración nativa — Godot 4.8 / Android
 
-**Estado (Ronda 24):** scaffold GDExtension Linux compilado y con dependencias ELF resueltas en el run #8, pero Godot abortó con core dump durante la importación headless. El run #11 está en curso; la carga y ABI siguen sin aprobar. Android aún no integrado.
+**Estado (Ronda 25):** scaffold GDExtension Linux compila y pasa el chequeo ELF. Run #11 compiló, pero el proceso del editor Godot abortó con código 134 durante importación headless; el log no aporta causa concluyente. Workflow actualizado en commit `9447e383a402efa186478efbfc94bb2d516ffbd2` para importar con descriptor temporalmente desactivado y probar después la carga nativa en runtime. Ejecución de seguimiento pendiente. La carga y ABI siguen sin aprobar; Android aún no integrado.
 **Motor:** Godot 4.8, renderer Mobile/Vulkan.
 **Rama:** main.
 
