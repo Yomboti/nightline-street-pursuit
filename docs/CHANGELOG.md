@@ -104,3 +104,13 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadido docs/SYS-01_TRAZABILIDAD_CONDUCCION.md con requisitos y coeficientes de superficies, drift, nitro, calor y recuperación.
 - Actualizadas arquitecturas Core/Unity, estado, continuidad e inicio de nuevo chat.
 - Fuentes documentales y C# añadidas; no hay proyecto Unity ni pruebas Unity/Android. Sin APK. Biblia no modificada.
+
+## 2027-01-01 — Ronda 13: hardening de diagnóstico, SYS-03 y preparación Unity
+
+- NightlineLogBootstrap limita cada registro a 64 Ki caracteres para impedir que un stack trace aislado genere una parte mayor que el límite nominal de 5 MiB.
+- NightlineLogCatalog ahora limita también la lectura real a maximumBytes + 1 y detecta crecimiento concurrente del archivo activo.
+- SYS-03 rechaza distancias no finitas y muestras NaN/infinitas de tiempo/velocidad sin avanzar timers ni provocar arrestos.
+- Añadidas pruebas de entradas no finitas para SYS-03; resultado CI pendiente.
+- Añadidos docs/REVISION_TECNICA_RONDA13.md y docs/ESCENA_VERTICAL_UNITY.md.
+- Confirmado en el árbol que el módulo Android existente es un prototipo heredado basado en WebView; no es el juego Unity ni la aplicación nativa final.
+- No se ejecutó Unity, no se generó APK y no se modificó la Biblia.
