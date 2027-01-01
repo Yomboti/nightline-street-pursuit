@@ -140,3 +140,14 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 
 - Añadido docs/SYS-01_PLAN_PRUEBAS_CONDUCCION.md: matriz de casos por superficie/tracción, drift, nitro, térmica, colisión y recuperación, todo trazado a Biblia.
 - No reconstruye VehicleCore ni define parámetros internos ausentes.
+
+### Ronda 15 — fachada C ABI experimental SYS-03 (1 de enero de 2027)
+
+- Añadido `core/interop/` como módulo CMake portable que depende de `nightline_police` y no incluye Unity/JNI.
+- Añadida interfaz C `NightlineInterop.h`, implementación `NightlineInterop.cpp` y pruebas `NightlineInteropTests.cpp`.
+- SYS-03 ya puede crearse/destruirse mediante handle opaco, recibir situación y devolver fase/cooldown/taller/arresto; la resolución de arresto devuelve importes y Heat resultante.
+- DTOs versionados por tamaño, enteros de ancho fijo, booleanos uint8, textos UTF-8 con longitud y validación. Excepciones atrapadas en la frontera.
+- CI run `53176284133`: Debug y Release SUCCESS; configure, build y CTest completados en ambas configuraciones.
+- Es una fachada experimental parcial, no ABI final ni plugin integrado. No hay P/Invoke, Unity, NDK/arm64 ni prueba Android.
+- Pendiente: revisar estabilidad de ABI, añadir SYS-02, diseñar transferencia completa SYS-07, resolver threading/error diagnostics, probar C# y Android.
+- Biblia intacta; no se generó APK ni se ejecutó Unity.
