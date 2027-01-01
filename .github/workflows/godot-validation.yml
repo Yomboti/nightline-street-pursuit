@@ -51,7 +51,7 @@ jobs:
         run: |
           set -o pipefail
           "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --headless --path game --script res://tests/world_stream_smoke.gd 2>&1 | tee build/validation/world-stream.log
-          grep -F "[NIGHTLINE][TEST] City streaming, deterministic sectors, traffic, throttle movement and graphics profiles passed" build/validation/world-stream.log
+          grep -F "[NIGHTLINE][TEST] City streaming, six city profiles, canonical vehicle blockouts and wheels, traffic, throttle movement and graphics profiles passed" build/validation/world-stream.log
 
       - name: Upload validation logs
         if: always()
