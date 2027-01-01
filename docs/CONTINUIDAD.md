@@ -120,3 +120,12 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 
 - GitHub Actions run 53174861323: jobs Debug y Release SUCCESS; workflow compila y ejecuta pruebas CTest de SYS-02, SYS-03 y SYS-07.
 - Esta aprobación solo cubre el núcleo C++ portable. Unity, Android físico, plugin nativo y APK siguen sin compilarse ni probarse.
+
+### Ronda 14 — SYS-07, SYS-08 e interoperabilidad (1 de enero de 2027)
+
+- SYS-07: rechazo de ranuras fuera de 1–3, validación de límites de strings/colecciones/mapas, validación del estado producido por migración y límite de ajustes globales. Pruebas añadidas para ranuras inválidas, payload excesivo, migración no disponible sin modificar el esquema antiguo y recuperación por CRC.
+- CI run 53175708554: Debug SUCCESS y Release SUCCESS. La primera ejecución 53175592566 falló por helper validSlot sin uso; se corrigió y el seguimiento pasó.
+- SYS-08: docs/SYS-08_HUD_INPUT_TRAZABILIDAD.md recoge HUD, tres modos táctiles, editor de layout, accesibilidad y mando Bluetooth pendiente §21.
+- Interop: contrato ampliado con estructuras reales y límites de marshalling; no existe ABI, plugin ni P/Invoke.
+- El árbol no contiene fuentes históricos identificables de SYS-01 VehicleCore ni SYS-08/09; se mantienen requisitos y matrices sin inventar código perdido.
+- Sin Unity build, sin Android físico, sin APK. Biblia intacta.
