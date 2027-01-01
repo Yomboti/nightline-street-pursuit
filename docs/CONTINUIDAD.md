@@ -304,3 +304,5 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - QA GDExtension ampliado: `gdextension_smoke.gd` crea 64 `NightlineNativeBridge`, valida ABI=1 y libera referencias; workflow exige el marcador. Commits `34da45c5c22802a0efe66a891fdb9359575e3765` y `a3bbfc358b4a313b41a6e7d7672d5da5a6a798de`. Pendiente ejecución de validación de esos commits.
 
 - Godot validation #40 `53215046408`: SUCCESS (importación, arranque, escena y streaming). Visual Capture #4 `53215046428` en curso; GDExtension #13 `53215046555` y #14 `53215054209` en curso; #14 incluye la aserción de lifecycle 64 instancias. Ningún resultado GDExtension runtime aprobado aún.
+
+- Workflow GDExtension actualizado para ejecutar SCons con `-j2` y evitar compilación serial innecesariamente lenta; commit `c6c690395b80242b38441424e34481a61c7978ea`. Nueva validación pendiente.
