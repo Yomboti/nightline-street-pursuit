@@ -37,5 +37,17 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Player vehicle did not move under throttle input")
 		quit(1)
 		return
-	print("[NIGHTLINE][TEST] City streaming and throttle movement passed")
+	if NightlineGraphics.get_active_profile() != "high":
+		printerr("[NIGHTLINE][TEST] Default graphics profile is not high")
+		quit(1)
+		return
+	if not NightlineGraphics.set_profile("balanced") or absf(get_root().scaling_3d_scale - 0.82) > 0.01:
+		printerr("[NIGHTLINE][TEST] Balanced resolution profile was not applied")
+		quit(1)
+		return
+	if not NightlineGraphics.set_profile("high"):
+		printerr("[NIGHTLINE][TEST] Could not restore high graphics profile")
+		quit(1)
+		return
+	print("[NIGHTLINE][TEST] City streaming, throttle movement and graphics profiles passed")
 	quit(0)
