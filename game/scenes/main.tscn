@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://nightlineproofmain"]
+[gd_scene load_steps=17 format=3 uid="uid://nightlineproofmain"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/world/city_streamer.gd" id="2_city_stream"]
@@ -11,7 +11,15 @@ ambient_light_color = Color(0.25, 0.2, 0.5, 1)
 ambient_light_energy = 0.6
 fog_enabled = true
 fog_light_color = Color(0.05, 0.02, 0.12, 1)
-fog_density = 0.015
+fog_density = 0.008
+glow_enabled = true
+glow_intensity = 0.72
+glow_strength = 0.9
+glow_bloom = 0.12
+tonemap_mode = 2
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 1.12
 
 [sub_resource type="StandardMaterial3D" id="Mat_road"]
 albedo_color = Color(0.08, 0.08, 0.11, 1)
@@ -48,7 +56,25 @@ size = Vector3(1.8, 0.5, 4.2)
 size = Vector3(1.5, 0.45, 2.0)
 
 [sub_resource type="BoxMesh" id="BoxMesh_neon"]
-size = Vector3(1.9, 0.06, 4.3)
+size = Vector3(1.9, 0.035, 3.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_lamp"]
+albedo_color = Color(0.72, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.55, 0.82, 1, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_tail"]
+albedo_color = Color(0.8, 0.015, 0.025, 1)
+emission_enabled = true
+emission = Color(1, 0.005, 0.008, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_lamp"]
+size = Vector3(0.42, 0.12, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tail"]
+size = Vector3(0.38, 0.12, 0.045)
 
 [node name="Main" type="Node3D"]
 
@@ -75,14 +101,39 @@ mesh = SubResource("BoxMesh_cabin")
 surface_material_override/0 = SubResource("Mat_glass")
 
 [node name="Neon" type="MeshInstance3D" parent="Car"]
-position = Vector3(0, 0.08, 0)
+position = Vector3(0, -0.23, 0)
 mesh = SubResource("BoxMesh_neon")
 surface_material_override/0 = SubResource("Mat_neon")
+
+[node name="FrontLighting" type="Node3D" parent="Car"]
+position = Vector3(0, 0.03, 2.12)
+
+[node name="LeftHeadlamp" type="MeshInstance3D" parent="Car/FrontLighting"]
+position = Vector3(-0.58, 0, 0)
+mesh = SubResource("BoxMesh_lamp")
+material_override = SubResource("Mat_lamp")
+
+[node name="RightHeadlamp" type="MeshInstance3D" parent="Car/FrontLighting"]
+position = Vector3(0.58, 0, 0)
+mesh = SubResource("BoxMesh_lamp")
+material_override = SubResource("Mat_lamp")
+
+[node name="LeftTailLamp" type="MeshInstance3D" parent="Car"]
+position = Vector3(-0.58, 0.05, -2.12)
+mesh = SubResource("BoxMesh_tail")
+material_override = SubResource("Mat_tail")
+
+[node name="RightTailLamp" type="MeshInstance3D" parent="Car"]
+position = Vector3(0.58, 0.05, -2.12)
+mesh = SubResource("BoxMesh_tail")
+material_override = SubResource("Mat_tail")
 
 [node name="Camera3D" type="Camera3D" parent="."]
 position = Vector3(0, 3.2, -7.5)
 current = true
 fov = 70.0
+near = 0.12
+far = 420.0
 
 [node name="Buildings" type="Node3D" parent="."]
 

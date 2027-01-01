@@ -23,6 +23,12 @@ func _ready() -> void:
 func get_active_profile() -> String:
 	return _active_profile
 
+func get_available_profiles() -> PackedStringArray:
+	return PackedStringArray(PROFILES.keys())
+
+func get_active_scale() -> float:
+	return float(PROFILES[_active_profile])
+
 func get_profile_scale(profile_name: String) -> float:
 	if not PROFILES.has(profile_name):
 		return -1.0

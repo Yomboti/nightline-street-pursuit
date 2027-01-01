@@ -56,6 +56,18 @@ func _build_wheels() -> void:
 			wheel.rotation.z = PI * 0.5
 			wheel.position = Vector3(x, -0.12, z)
 			_car.add_child(wheel)
+			var rim := MeshInstance3D.new()
+			var rim_mesh := CylinderMesh.new()
+			rim_mesh.top_radius = 0.17
+			rim_mesh.bottom_radius = 0.17
+			rim_mesh.height = 0.235
+			rim.mesh = rim_mesh
+			var rim_material := StandardMaterial3D.new()
+			rim_material.albedo_color = Color(0.32, 0.38, 0.46)
+			rim_material.metallic = 0.88
+			rim_material.roughness = 0.24
+			rim.material_override = rim_material
+			wheel.add_child(rim)
 			_wheel_nodes.append(wheel)
 
 func _build_traffic() -> void:
@@ -78,6 +90,19 @@ func _build_traffic() -> void:
 		material.roughness = 0.34
 		body.material_override = material
 		traffic_car.add_child(body)
+		var front_material := StandardMaterial3D.new()
+		front_material.albedo_color = Color(0.75, 0.88, 1.0)
+		front_material.emission_enabled = true
+		front_material.emission = Color(0.45, 0.72, 1.0)
+		front_material.emission_energy_multiplier = 1.2
+		for x in [-0.5, 0.5]:
+			var front_light := MeshInstance3D.new()
+			var front_mesh := BoxMesh.new()
+			front_mesh.size = Vector3(0.2, 0.1, 0.05)
+			front_light.mesh = front_mesh
+			front_light.material_override = front_material
+			front_light.position = Vector3(x, 0.02, 1.75)
+			traffic_car.add_child(front_light)
 		var cabin := MeshInstance3D.new()
 		var cabin_mesh := BoxMesh.new()
 		cabin_mesh.size = Vector3(1.28, 0.42, 1.55)
@@ -89,6 +114,21 @@ func _build_traffic() -> void:
 		glass.roughness = 0.2
 		cabin.material_override = glass
 		traffic_car.add_child(cabin)
+		var traffic_wheel_material := StandardMaterial3D.new()
+		traffic_wheel_material.albedo_color = Color(0.012, 0.014, 0.02)
+		traffic_wheel_material.roughness = 0.9
+		for wx in [-0.66, 0.66]:
+			for wz in [-1.05, 1.05]:
+				var traffic_wheel := MeshInstance3D.new()
+				var traffic_wheel_mesh := CylinderMesh.new()
+				traffic_wheel_mesh.top_radius = 0.27
+				traffic_wheel_mesh.bottom_radius = 0.27
+				traffic_wheel_mesh.height = 0.16
+				traffic_wheel.mesh = traffic_wheel_mesh
+				traffic_wheel.material_override = traffic_wheel_material
+				traffic_wheel.rotation.z = PI * 0.5
+				traffic_wheel.position = Vector3(wx, -0.12, wz)
+				traffic_car.add_child(traffic_wheel)
 		var tail_material := StandardMaterial3D.new()
 		tail_material.albedo_color = Color(1.0, 0.025, 0.01)
 		tail_material.emission_enabled = true
