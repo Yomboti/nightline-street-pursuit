@@ -28,7 +28,7 @@
 - No declarar dichos módulos integrados en main hasta recuperar/importar los originales y verificarlos.
 
 ### Automatización
-- CI de SYS-07 configurado para Debug y Release; última ejecución corregida pendiente de resultado.
+- CI de SYS-07 configurado para Debug y Release; la ejecución de la corrección de restauración (run `53168904647`, commit `90e62d6`) está en curso.
 - Workflow de APK cambiado a ejecución manual; no se iniciarán nuevas compilaciones APK automáticamente por cada push.
 
 ## Estado documental
@@ -39,7 +39,7 @@
 
 ## Siguiente trabajo
 
-1. Mejorar SYS-07: pruebas de fallo en cada etapa, validación de ranuras y política de migración.
+1. Completar y verificar CI de la prueba de restauración fallida; después ampliar pruebas de corrupción, migración y fallos de escritura.
 2. Diseñar adaptador durable Android/UE5 y puntos de autosave sin acoplar SaveSystem a UI.
 3. Recuperar las fuentes exactas de rondas 01/02 y sincronizarlas sin reconstrucción especulativa.
 4. Continuar SYS-02/03 y luego SYS-04/05/06 según los contratos de la Biblia.
