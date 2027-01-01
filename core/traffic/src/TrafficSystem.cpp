@@ -18,9 +18,12 @@ bool TrafficSystem::canSpawn(const PlayerFrame& player,const SpawnCandidate& can
 }
 bool TrafficSystem::add(const PlayerFrame& player,const SpawnCandidate& candidate,std::uint64_t id) {
  if(activeCount()>=profile_.maxActiveVehicles||!canSpawn(player,candidate)) return false;
- const auto duplicate=std::find_if(vehicles_.begin(),vehicles_.end(),[id](const TrafficVehicle& v){return v.id==id;});
+ const auto duplicate=std::find_if(vehicles_.begin(),vehicles_.end(),[id](const TrafficVehicle& v){return v.active&&v.id==id;});
  if(duplicate!=vehicles_.end()) return false;
- vehicles_.push_back({id,candidate.position,candidate.laneId,true}); return true;
+ const auto freeSlot=std::find_if(vehicles_.begin(),vehicles_.end(),[](const TrafficVehicle& v){return !v.active;});
+ if(freeSlot!=vehicles_.end()) *freeSlot={id,candidate.position,candidate.laneId,true};
+ else vehicles_.push_back({id,candidate.position,candidate.laneId,true});
+ return true;
 }
 void TrafficSystem::deactivate(std::uint64_t id) noexcept { for(auto& v:vehicles_) if(v.id==id) v.active=false; }
 TrafficResponse TrafficSystem::evaluate(const TrafficDirective& d) const noexcept {

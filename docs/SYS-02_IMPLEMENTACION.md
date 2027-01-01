@@ -8,7 +8,8 @@
 - Capacidad configurable validada dentro del rango canónico móvil de 12–22 vehículos simultáneos.
 - Protección de aparición: 90 m en ciudad y 160 m en autopista, en el semiplano frontal del jugador.
 - La Biblia no fija el ángulo del cono frontal. Esta versión protege conservadoramente todo el semiplano frontal; no aplica la distancia mínima detrás del jugador.
-- Registro de vehículos activos y desactivación lógica.
+- Registro de vehículos activos y reutilización de slots de datos desactivados, evitando que el vector crezca indefinidamente con el recambio de tráfico. No sustituye todavía al pooling de actores UE5.
+- Rechazo de coordenadas o vectores de dirección no finitos.
 - Cambio de carril: el indicador se activa con la solicitud y el cambio solo se autoriza tras confirmación de señalización.
 - Conflictos en cruces producen cues de claxon y luces de freno.
 - La frenada brusca queda bloqueada si coinciden curva ciega y carrera activa.
