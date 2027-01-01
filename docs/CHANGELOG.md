@@ -198,3 +198,9 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadidos cuatro perfiles gráficos de escala 3D persistentes sin recortar contenido.
 - Smoke test ampliado para verificar movimiento del vehículo y cambio de perfil.
 - GitHub Actions run `53207988460` (#24): SUCCESS. Fallos intermedios de autoload/ownership corregidos y conservados en historial.
+
+
+### Ronda 19 — cierre técnico y siguiente integración
+- Smoke test ampliado: streaming de seis sectores, cuatro vehículos ambientales, movimiento del jugador y perfiles gráficos persistentes.
+- CI Godot run `53208079833` (#26): SUCCESS. Run #25 falló por un marcador de salida desactualizado, corregido en el workflow.
+- Añadido `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md`; la GDExtension todavía no está implementada. No APK de distribución ni prueba Android física.
