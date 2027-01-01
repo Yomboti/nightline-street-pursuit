@@ -237,3 +237,13 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - CMake del núcleo activa `POSITION_INDEPENDENT_CODE` para las bibliotecas estáticas y se añade `NightlineExtensionLinkSmoke`, una prueba de enlace compartido que aún requiere CI C++ confirmado.
 - No se declara GDExtension: falta godot-cpp fijado, descriptor, entry point y biblioteca Android arm64. SYS-07 sigue sin C ABI.
 - No Android físico, no APK de distribución; Biblia intacta y §21 sin cambios.
+
+## Ronda 21 — QA procedural y evaluación de GDExtension
+
+- Añadida comprobación de reproducibilidad: dos sectores con igual seed/índice deben producir las mismas 18 transformaciones de edificios (origen/base).
+- Runs #29–#32 fallaron durante la construcción de la prueba; se corrigieron localización del MultiMesh y comparación geométrica. No se ocultan los fallos.
+- Godot CI #33, run `53209895735`: SUCCESS en importación, arranque y smoke test completo.
+- Investigación oficial: godot-cpp es el binding recomendado; se puede elegir API objetivo con `api_version=4.8`. Candidato oficial MIT, todavía sin SHA fijado ni submódulo.
+- C++ compartido: runs #32–#34 Debug/Release SUCCESS, incluyendo `NightlineExtensionLinkSmoke`.
+- Aún no hay GDExtension Godot ni biblioteca Android arm64. Sin prueba Android física ni APK de distribución. Biblia intacta.
+- Informe: `docs/REVISION_TECNICA_RONDA21.md`.
