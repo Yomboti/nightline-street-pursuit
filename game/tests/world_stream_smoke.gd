@@ -229,6 +229,6 @@ func _make_test_sector(index: int) -> Node3D:
 
 func _find_building_multimesh(sector: Node) -> MultiMeshInstance3D:
 	for child in sector.get_children():
-		if child is MultiMeshInstance3D:
+		if child is MultiMeshInstance3D and child.name == "Building_Massings":
 			return child as MultiMeshInstance3D
 	return null
