@@ -55,3 +55,6 @@
 - Run #12 `53214677443` seguía en el paso de build de la extensión; no marcar como éxito ni fallo mientras esté en curso.
 
 - Workflow GDExtension actualizado para ejecutar SCons con `-j2` y evitar compilación serial innecesariamente lenta; commit `c6c690395b80242b38441424e34481a61c7978ea`. Nueva validación pendiente.
+
+- Visual Capture #4 `53215046428`: **SUCCESS**; segunda grabación auténtica producida después de los cambios del smoke test. Artefacto #4 pendiente de inspección adicional, la primera captura #3 ya fue descargada y verificada.
+- GDExtension #13 `53215046555`, #14 `53215054209` seguían compilando en el chequeo; #15 `53215139439` usa SCons `-j2` y estaba en preparación de dependencias. No hay todavía carga runtime aprobada.
