@@ -84,7 +84,7 @@ La ABI experimental descrita abajo no se considera ABI de producción. No se dec
 
 ## 9. Adaptador experimental SYS-03 (Ronda 15)
 
-**Estado:** implementado como fachada C experimental para SYS-02/SYS-03; SYS-03 pasó CI en Ronda 15 inicial. La extensión SYS-02 está pendiente del CI de seguimiento; no está integrada en Unity ni aprobada como ABI final.
+**Estado:** implementado como fachada C experimental para SYS-02/SYS-03; SYS-03 y SYS-02 pasaron CI en el seguimiento de Ronda 15 (run 53176762180, Debug/Release). No está integrada en Unity ni aprobada como ABI final.
 
 Archivos:
 - `core/interop/include/nightline/interop/NightlineInterop.h`
