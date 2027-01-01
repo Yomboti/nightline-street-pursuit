@@ -245,11 +245,11 @@ func _set_touch(action: String, pressed: bool) -> void:
 func _process(delta: float) -> void:
 	_elapsed += delta
 	_telemetry_timer += delta
-	var throttle := Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_W) or _touch["throttle"]
-	var brake := Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S) or _touch["brake"]
-	var left := Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A) or _touch["left"]
-	var right := Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D) or _touch["right"]
-	var handbrake := _touch["handbrake"] or Input.is_key_pressed(KEY_SPACE)
+	var throttle: bool = Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_W) or _touch["throttle"]
+	var brake: bool = Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S) or _touch["brake"]
+	var left: bool = Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A) or _touch["left"]
+	var right: bool = Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D) or _touch["right"]
+	var handbrake: bool = _touch["handbrake"] or Input.is_key_pressed(KEY_SPACE)
 	if throttle:
 		_speed = move_toward(_speed, MAX_SPEED, ACCELERATION * delta)
 	elif brake:
