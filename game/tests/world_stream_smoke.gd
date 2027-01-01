@@ -28,6 +28,33 @@ func _run_smoke_test() -> void:
 			printerr("[NIGHTLINE][TEST] Ambient traffic vehicle %d is missing" % traffic_index)
 			quit(1)
 			return
+	# Procedural sector geometry must be reproducible for the same seed/index,
+	# while a different sector index should produce a distinct layout.
+	var sector_a := _make_test_sector(12)
+	var sector_b := _make_test_sector(12)
+	var sector_c := _make_test_sector(13)
+	root.add_child(sector_a)
+	root.add_child(sector_b)
+	root.add_child(sector_c)
+	await process_frame
+	var buildings_a := sector_a.get_child(0) as MultiMeshInstance3D
+	var buildings_b := sector_b.get_child(0) as MultiMeshInstance3D
+	var buildings_c := sector_c.get_child(0) as MultiMeshInstance3D
+	if buildings_a == null or buildings_b == null or buildings_c == null:
+		printerr("[NIGHTLINE][TEST] Procedural sector MultiMesh is missing")
+		quit(1)
+		return
+	var layout_a: Transform3D = buildings_a.multimesh.get_instance_transform(0)
+	var layout_b: Transform3D = buildings_b.multimesh.get_instance_transform(0)
+	var layout_c: Transform3D = buildings_c.multimesh.get_instance_transform(0)
+	if layout_a != layout_b or layout_a == layout_c:
+		printerr("[NIGHTLINE][TEST] Procedural sector seed/index determinism failed")
+		quit(1)
+		return
+	sector_a.queue_free()
+	sector_b.queue_free()
+	sector_c.queue_free()
+	await process_frame
 	var active: Dictionary = streamer.get("_active_sectors")
 	if active.size() != 6:
 		printerr("[NIGHTLINE][TEST] Expected six loaded sectors at startup, got %d" % active.size())
@@ -88,5 +115,13 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Could not restore high graphics profile")
 		quit(1)
 		return
-	print("[NIGHTLINE][TEST] City streaming, traffic, throttle movement and graphics profiles passed")
+	print("[NIGHTLINE][TEST] City streaming, deterministic sectors, traffic, throttle movement and graphics profiles passed")
 	quit(0)
+
+func _make_test_sector(index: int) -> Node3D:
+	var sector := Node3D.new()
+	sector.set_script(load("res://scripts/world/city_sector.gd"))
+	sector.set("sector_index", index)
+	sector.set("sector_length", 64.0)
+	sector.set("world_seed", 9137)
+	return sector
