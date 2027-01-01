@@ -77,3 +77,13 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 4. Diseñar adaptadores C#/C++ y servicio de almacenamiento durable.
 5. Completar pooling/IA de tráfico y comportamiento policial espacial.
 6. Recuperar los fuentes originales SYS-01/08 y cualquier trabajo previo pendiente.
+
+
+## Ronda 11 — trabajo paralelo de diagnóstico y auditoría de sistemas
+
+- Logger: corregida la política de retención para conservar 10 sesiones completas, agrupando todas las partes rotadas por sesión; deja de borrar por un número arbitrario de archivos.
+- Diagnóstico: añadido `NightlineLogCatalog`, API de solo lectura para enumerar logs recientes y abrir un archivo con validación de ruta dentro del directorio privado.
+- Exportación/compartir: sigue pendiente; requiere integración Android segura y UI dentro del juego.
+- SYS-04/SYS-05: auditoría literal de la Biblia. Se detectó diferencia entre cuatro ajustes SYS-04 (Calle/Drift/Agarre/Recta) y tres configuraciones SYS-05 (Carrera/Drift/Persecución). No se fusionan ni se resuelve por suposición.
+- Unity: fuentes añadidas, todavía sin proyecto Unity compilable; no se han ejecutado pruebas de Editor ni Android.
+- Biblia intacta; 16 decisiones §21 siguen pendientes. No se generó APK.
