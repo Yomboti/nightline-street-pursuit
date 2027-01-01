@@ -29,7 +29,9 @@ La Biblia nombra un respaldo espejo global `Slot_Backup`. Para impedir que el re
 
 - C++20 Debug: compilación correcta; CTest 1/1 aprobado.
 - C++20 Release: compilación correcta; CTest 1/1 aprobado.
-- Casos: round-trip de progreso, independencia de ranuras, ajustes separados, recuperación tras corrupción del archivo actual y migración delegada.
+- Casos: round-trip de progreso, independencia de ranuras, ajustes separados, recuperación tras corrupción del archivo actual, fallo inducido de restauración, recuperación posterior y migración delegada.
+- En la revisión remota Ronda 06 se añadió verificación de persistencia: una segunda instancia sin migrador lee el esquema ya migrado.
+- GitHub Actions: Ronda 04 run `53168502003`, Ronda 05 run `53168904647` y Ronda 06 run `53168987049`; Debug y Release aprobados en las tres ejecuciones.
 
 ## Límites y trabajo pendiente
 
