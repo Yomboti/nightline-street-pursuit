@@ -37,9 +37,9 @@ func _run_smoke_test() -> void:
 	root.add_child(sector_b)
 	root.add_child(sector_c)
 	await process_frame
-	var buildings_a := sector_a.get_child(3) as MultiMeshInstance3D
-	var buildings_b := sector_b.get_child(3) as MultiMeshInstance3D
-	var buildings_c := sector_c.get_child(3) as MultiMeshInstance3D
+	var buildings_a := _find_building_multimesh(sector_a)
+	var buildings_b := _find_building_multimesh(sector_b)
+	var buildings_c := _find_building_multimesh(sector_c)
 	if buildings_a == null or buildings_b == null or buildings_c == null:
 		printerr("[NIGHTLINE][TEST] Procedural sector MultiMesh is missing")
 		quit(1)
@@ -125,3 +125,9 @@ func _make_test_sector(index: int) -> Node3D:
 	sector.set("sector_length", 64.0)
 	sector.set("world_seed", 9137)
 	return sector
+
+func _find_building_multimesh(sector: Node) -> MultiMeshInstance3D:
+	for child in sector.get_children():
+		if child is MultiMeshInstance3D:
+			return child as MultiMeshInstance3D
+	return null
