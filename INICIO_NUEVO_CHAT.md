@@ -233,3 +233,13 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 ### Segunda ampliación Ronda 27
 - Luces traseras dinámicas, inventario agregado `CITY_VISUAL` y pruebas de perfiles gráficos.
 - Esperar CI de este commit antes de marcarlo validado.
+
+
+## Ronda 28 — producción de mundo, flota e historia
+- HEAD previo verificado: aeeef4f5feb4897bf30d668d4faaff7a48afde46.
+- Añadidos perfiles de identidad visual para las seis ciudades, basados en las paletas y condiciones atmosféricas de la Biblia.
+- Integrado el selector de identidad de ciudad en el streamer y en la generación arquitectónica de sectores; Metrópolis sigue como perfil activo predeterminado del prototipo.
+- Añadido registro de los nueve coches canónicos y asociación con sus conductores, sin inventar estadísticas ni clases aún pendientes del Entregable D.
+- Añadido registro de los 40 eventos y estado de profundidad narrativa: EV-01..EV-10 detallados; EV-11..EV-40 todavía requieren escenas y diálogos completos.
+- Informe: docs/REVISION_TECNICA_RONDA28.md.
+- La Biblia no se modificó. No se fijó la escala/ubicación mundial pendiente de §21. QA CI posterior a la integración pendiente.
