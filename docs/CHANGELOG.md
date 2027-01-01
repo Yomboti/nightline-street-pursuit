@@ -259,8 +259,8 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ## 2027-01-01 — Ronda 25: captura visual auténtica y trabajo paralelo
 
 - Añadido `.github/workflows/godot-visual-capture.yml`: intenta ejecutar el proyecto Godot 4.8 real en CI con Xvfb y Vulkan Mesa/Lavapipe, grabar OGV y extraer PNG, publicando también el log.
-- El workflow aún no tiene una ejecución confirmada; no existe todavía una captura auténtica verificada para mostrar.
+- Primera ejecución `53214569719` falló al asumir una ruta fija de ICD Lavapipe; corregido para detectar el manifiesto instalado. Segunda ejecución `53214646877` seguía instalando herramientas; no existe todavía una captura auténtica verificada para mostrar.
 - Auditoría de escena: carretera de 8 m, sectores de 64 m, aceras, edificios MultiMesh, ventanas cian emisivas, farolas cálidas, niebla, coche provisional, cámara chase, HUD táctil y cuatro vehículos ambientales.
-- Core C++ run `53213817066` (#41): SUCCESS. GDExtension run `53213817121` (#11): seguía en build en la última consulta.
+- Core C++ run `53213817066` (#41): SUCCESS. GDExtension run `53213817121` (#11): compilación SUCCESS, pero el editor Godot abortó con código 134 durante importación headless. El workflow se separó en importación sin descriptor y carga en runtime; seguimiento #12 `53214677443` en curso.
 - Informe: `docs/REVISION_TECNICA_RONDA25.md`; commit de workflow `550877d18e43cd2342531215d5b1a5cfdd0df3dc`.
 - Sin cambios a la Biblia, sin APK de distribución y sin prueba física Android.
