@@ -4,6 +4,10 @@ Registro acumulativo. Las entradas anteriores se conservan.
 
 ## 2027-01-01 — Ronda 04: primera implementación SYS-07
 
+- Añadido workflow CI `.github/workflows/sys07-tests.yml` para ejecutar Debug y Release en GitHub Actions.
+- La primera ejecución estricta detectó warnings de indentación en el serializador; se corrigió el flujo y se relanzó CI. El resultado de la ejecución corregida queda pendiente de confirmación.
+- El workflow antiguo de APK se cambió de `push` automático a `workflow_dispatch` manual. Los jobs ya iniciados por commits previos pueden seguir en curso; no se han solicitado ni descargado artefactos.
+
 - Añadido núcleo C++20 portable de guardado bajo `core/save/`.
 - Modelado el estado persistente indicado por SYS-07: perfil, campaña, VAR_*, vehículos/tuning, CR, REP, tarjetas grises, coleccionables, talleres, miradores, récords, ciudad y garaje.
 - Implementadas tres ranuras, respaldo rotativo .bak, espejo global y espejos identificados por ranura para evitar restauración cruzada.
