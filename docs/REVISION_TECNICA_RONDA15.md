@@ -52,3 +52,18 @@ La ejecución incluye los módulos C++ portables existentes y el nuevo objetivo 
 3. Diseñar SYS-07 por DTO completo/transferencia versionada y backend de almacenamiento durable Android.
 4. Mantener SYS-01 conducción separado: recuperar fuentes históricos si aparecen; no sustituirlos por física especulativa.
 5. Añadir pruebas de threading/ABI y validación Android arm64 antes de declarar integración.
+
+
+## 7. Extensión paralela SYS-02 y corrección de CI
+
+Después de la primera validación se amplió la misma fachada experimental a SYS-02:
+- Creación/destrucción de `NLTrafficHandle` con capacidad validada dentro del rango 12–22.
+- Funciones C para comprobar spawn, añadir vehículo, desactivar por ID, evaluar directivas y consultar cantidad activa.
+- DTOs versionados por tamaño para PlayerFrame, SpawnCandidate, TrafficDirective y TrafficResponse; no se exporta el vector C++ interno.
+- Pruebas de capacidad inválida, spawn permitido, alta, ID duplicado, cues de cruce, bloqueo de frenazo brusco en curva ciega durante carrera, desactivación y conteo.
+
+La primera ejecución de esta ampliación, run `53176699520`, falló en Debug y Release durante compilación porque el target interop no heredaba la ruta pública de cabeceras de `nightline_traffic`. Se corrigió la dependencia en `core/interop/CMakeLists.txt` enlazando `nightline_traffic`.
+
+CI de seguimiento `53176762180`: **Debug SUCCESS y Release SUCCESS**, con configure, build y CTest completados en ambas configuraciones. La corrección y la ampliación quedan registradas; no se oculta el fallo inicial.
+
+El bridge ahora cubre operaciones iniciales de SYS-02/SYS-03, pero no devuelve snapshots de vehículos ni implementa IA espacial, no expone SYS-07 y sigue sin Unity/P/Invoke/Android.
