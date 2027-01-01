@@ -21,9 +21,7 @@ static func configure_vehicle(vehicle: Node3D, vehicle_id: String) -> bool:
 	var cabin := vehicle.get_node_or_null("Cabin") as MeshInstance3D
 	if body == null or cabin == null:
 		return false
-	var body_mesh := BoxMesh.new()
-	body_mesh.size = spec.body
-	body.mesh = body_mesh
+	body.mesh = _make_body_shell(spec.body)
 	var paint := StandardMaterial3D.new()
 	paint.albedo_color = spec.color
 	paint.roughness = float(spec.roughness)
@@ -43,6 +41,38 @@ static func configure_vehicle(vehicle: Node3D, vehicle_id: String) -> bool:
 	_add_wheels(vehicle, spec)
 	vehicle.set_meta("nightline_vehicle_id", vehicle_id)
 	return true
+
+static func _make_body_shell(size: Vector3) -> ArrayMesh:
+	# Tapered eight-corner hull replaces the plain rectangular box.
+	var half_x := size.x * 0.5
+	var half_y := size.y * 0.5
+	var half_z := size.z * 0.5
+	var blf := Vector3(-half_x,-half_y,half_z)
+	var brf := Vector3(half_x,-half_y,half_z)
+	var brr := Vector3(half_x,-half_y,-half_z)
+	var blr := Vector3(-half_x,-half_y,-half_z)
+	var tlf := Vector3(-half_x*0.92,half_y,half_z*0.36)
+	var trf := Vector3(half_x*0.92,half_y,half_z*0.36)
+	var trr := Vector3(half_x*0.92,half_y,-half_z*0.42)
+	var tlr := Vector3(-half_x*0.92,half_y,-half_z*0.42)
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_add_quad(surface,tlf,trf,trr,tlr)
+	_add_quad(surface,blr,brr,brf,blf)
+	_add_quad(surface,blf,brf,trf,tlf)
+	_add_quad(surface,brr,blr,tlr,trr)
+	_add_quad(surface,blr,blf,tlf,tlr)
+	_add_quad(surface,brf,brr,trr,trf)
+	surface.generate_normals()
+	return surface.commit()
+
+static func _add_quad(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
+	surface.add_vertex(a)
+	surface.add_vertex(b)
+	surface.add_vertex(c)
+	surface.add_vertex(a)
+	surface.add_vertex(c)
+	surface.add_vertex(d)
 
 static func _add_cabin_glazing(vehicle: Node3D, spec: Dictionary) -> void:
 	var cabin := vehicle.get_node_or_null("Cabin") as MeshInstance3D
