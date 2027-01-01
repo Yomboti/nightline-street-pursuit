@@ -162,3 +162,14 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Se separó explícitamente exportación exitosa de instalación, runtime y jugabilidad, todavía no probados en dispositivo.
 - Se mantiene Unity 6.7 LTS + URP como motor aprobado; no se fusiona Godot ni se modifica la Biblia.
 - Informe: `docs/REVISION_TECNICA_RONDA16.md`.
+
+
+## 2027-01-01 — Ronda 17: Godot aprobado y conducción inicial
+
+- Aprobado explícitamente Godot 4.8 como motor principal; Unity 6.7 + URP queda como dirección histórica y UE5 sigue pausado.
+- Incorporado a `main` el proyecto Godot 4.8 con renderer Mobile/Vulkan, escena principal, icono y preset Android.
+- Reemplazado el avance automático por conducción arcade provisional con aceleración, freno, reversa, dirección, freno de mano/drift y cámara chase.
+- Añadidos controles táctiles, HUD de velocidad, faros y marcas viales.
+- Añadido workflow headless de validación; no exporta APK automáticamente.
+- Física aún provisional; no es SYS-01 ni está integrada con C++.
+- Sin prueba Android física ni mediciones de rendimiento. Biblia intacta.
