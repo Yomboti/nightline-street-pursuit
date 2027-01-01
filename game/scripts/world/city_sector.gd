@@ -15,7 +15,7 @@ func _ready() -> void:
 	_build_road()
 	_build_architecture()
 	_build_street_life()
-	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total}
+	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "city_id": city_id}
 	NightlineLog.info("CITY_ART sector=%d buildings=18 windows=%d trees=8 lamps=8 props=%d" % [sector_index, _window_total, _prop_total])
 
 var _window_total := 0
@@ -52,11 +52,14 @@ func _batch(label: String, mesh: Mesh, material: Material, transforms: Array[Tra
 	add_child(node)
 
 func _build_road() -> void:
+	var profile := CityIdentity.get_profile(city_id)
+	var road_color: Color = profile.get("road", Color("#111821"))
+	var sidewalk_color: Color = profile.get("sidewalk", Color("#30313a"))
 	var road := MeshInstance3D.new()
 	var asphalt := BoxMesh.new()
 	asphalt.size = Vector3(road_width, 0.22, sector_length)
 	road.mesh = asphalt
-	road.material_override = _mat(Color(0.035,0.043,0.058),0.32,0.18)
+	road.material_override = _mat(road_color,0.32,0.18)
 	road.position = Vector3(0,-0.12,sector_length*0.5)
 	add_child(road)
 	for side in [-1.0,1.0]:
@@ -64,7 +67,7 @@ func _build_road() -> void:
 		var walk_mesh := BoxMesh.new()
 		walk_mesh.size = Vector3(3.4,0.28,sector_length)
 		walk.mesh = walk_mesh
-		walk.material_override = _mat(Color(0.19,0.20,0.23),0.92)
+		walk.material_override = _mat(sidewalk_color,0.92)
 		walk.position = Vector3(side*(road_width*0.5+1.7),-0.015,sector_length*0.5)
 		add_child(walk)
 		var curb := MeshInstance3D.new()
@@ -114,8 +117,8 @@ func _build_architecture() -> void:
 	for i in range(18):
 		var side := -1.0 if i%2==0 else 1.0
 		var row := int(i/2)
-		var w := rng.randf_range(4.8,7.2)
-		var h := rng.randf_range(9.0,27.0)
+		var w := rng.randf_range(float(profile.get("width_min",4.8)),float(profile.get("width_max",7.2)))
+		var h := rng.randf_range(float(profile.get("height_min",9.0)),float(profile.get("height_max",27.0)))
 		var d := rng.randf_range(5.6,7.0)
 		var gap := rng.randf_range(3.2,5.0)
 		var z := 3.0+float(row)*7.0+rng.randf_range(-0.7,0.7)

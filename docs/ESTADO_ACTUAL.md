@@ -296,3 +296,11 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Añadido registro de los 40 eventos, distinguiendo EV-01..EV-10 detallados de EV-11..EV-40 definidos a nivel de esquema.
 - Informe: docs/REVISION_TECNICA_RONDA28.md. Biblia intacta; escala y ubicación mundial de §21 no fijadas.
 - CI posterior a la integración pendiente.
+
+
+## Ronda 28 — ampliación de arquitectura regional
+- La geometría procedural ahora consume parámetros de altura y anchura por ciudad, además de materiales de carretera y aceras diferenciados.
+- Metrópolis prioriza torres; Costa Azul y Ciudad Antigua mantienen escalas menores; Distrito Industrial usa volúmenes más anchos; Sierra Norte conserva alturas intermedias/variables; Valle del Desierto utiliza construcciones bajas.
+- QA ampliado para generar los seis perfiles y comprobar sus inventarios y bandas de altura. El test de CI debe confirmar el resultado.
+- No se fijan coordenadas, distancias ni fronteras del mapa: §21 permanece abierto. El grafo vial definitivo requiere respetar las conexiones explícitas de cada capítulo y no improvisar una geografía global.
+- La flota aún no se sustituye por modelos finales: las fichas del Entregable D son la referencia pendiente para evitar siluetas no canónicas.

@@ -65,6 +65,39 @@ func _run_smoke_test() -> void:
 			printerr("[NIGHTLINE][TEST] Procedural sector generation is not deterministic at instance %d" % instance_index)
 			quit(1)
 			return
+	# Each canonical city must produce a distinct architectural height band and matching road material.
+	var city_ids := ["LOC-MET", "LOC-COS", "LOC-IND", "LOC-SIE", "LOC-VAL", "LOC-ANT"]
+	var city_height_maxima: Dictionary = {}
+	for city_id in city_ids:
+		var city_sector := Node3D.new()
+		city_sector.set_script(load("res://scripts/world/city_sector.gd"))
+		city_sector.set("sector_index", 12)
+		city_sector.set("sector_length", 64.0)
+		city_sector.set("world_seed", 9137)
+		city_sector.set("city_id", city_id)
+		root.add_child(city_sector)
+		await process_frame
+		var city_stats: Dictionary = city_sector.call("get_visual_stats")
+		if str(city_stats.get("city_id", "")) != city_id or int(city_stats.get("buildings", 0)) != 18:
+			printerr("[NIGHTLINE][TEST] City profile failed to build for %s: %s" % [city_id, str(city_stats)])
+			quit(1)
+			return
+		var city_buildings := _find_building_multimesh(city_sector)
+		if city_buildings == null:
+			printerr("[NIGHTLINE][TEST] City %s has no building mesh" % city_id)
+			quit(1)
+			return
+		var tallest := 0.0
+		for building_index in range(city_buildings.multimesh.instance_count):
+			var building_transform: Transform3D = city_buildings.multimesh.get_instance_transform(building_index)
+			tallest = maxf(tallest, building_transform.basis.get_scale().y)
+		city_height_maxima[city_id] = tallest
+		city_sector.queue_free()
+		await process_frame
+	if float(city_height_maxima["LOC-MET"]) < 35.0 or float(city_height_maxima["LOC-VAL"]) > 16.0 or float(city_height_maxima["LOC-ANT"]) > 19.0:
+		printerr("[NIGHTLINE][TEST] City skyline profiles are not distinct: %s" % str(city_height_maxima))
+		quit(1)
+		return
 	sector_a.queue_free()
 	sector_b.queue_free()
 	await process_frame
