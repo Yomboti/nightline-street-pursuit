@@ -305,3 +305,7 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Error detectado en CI R28: inferencia de tipo de `x` y `z` en `vehicle_visual_factory.gd`; corregido con anotaciones `float`.
 - La validación Godot y captura del commit anterior fallaron; no usar esa captura como evidencia. Confirmar los workflows del commit correctivo antes de continuar con más cambios.
 - Mantener en paralelo mundo, vehículos e historia; Biblia intacta, Godot 4.8 Mobile/Vulkan, no APK de distribución.
+
+### Ronda 29 — ajuste CI
+- El smoke test de mundo en `0089aad4...` imprimió éxito; falló únicamente el `grep` del workflow por una cadena anterior. Workflow actualizado en `dc179e1645e7fa5e6e4fa4bf3785eb5d31da05b1`.
+- Verificar nueva ejecución Godot, captura visual y GDExtension antes de cerrar QA.
