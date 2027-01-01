@@ -27,6 +27,10 @@
 - Esos fuentes no estaban presentes en las rutas esperadas del árbol GitHub inspeccionado en la ronda 03.
 - No declarar dichos módulos integrados en main hasta recuperar/importar los originales y verificarlos.
 
+### Automatización
+- CI de SYS-07 configurado para Debug y Release; última ejecución corregida pendiente de resultado.
+- Workflow de APK cambiado a ejecución manual; no se iniciarán nuevas compilaciones APK automáticamente por cada push.
+
 ## Estado documental
 
 - Biblia maestra: conservada, no modificada.
