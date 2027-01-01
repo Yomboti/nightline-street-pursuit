@@ -400,3 +400,8 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - La validación GDExtension seguía en curso al revisar el estado. Hay que verificar todos los workflows del commit de corrección antes de cerrar QA.
 - Los errores secundarios de `configure_vehicle` y `position` eran consecuencia de la carga fallida del script; deben reevaluarse tras corregir el parse error.
 - Biblia intacta; no se generó APK de distribución ni se probó Android físico.
+
+### Ronda 29 — ajuste de aserción CI
+- Tras corregir el parseo de `vehicle_visual_factory.gd`, el arranque principal pasó y el smoke test de mundo también imprimió su mensaje de éxito. El workflow falló porque su `grep` aún esperaba el texto antiguo anterior a la ampliación de QA.
+- Actualizada la aserción de `.github/workflows/godot-validation.yml` para coincidir exactamente con el mensaje actual: perfiles de seis ciudades, blockouts canónicos y ruedas, tráfico, movimiento y perfiles gráficos.
+- Commit de workflow: `dc179e1645e7fa5e6e4fa4bf3785eb5d31da05b1`. Nueva validación CI pendiente.
