@@ -259,3 +259,5 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Renderer de CI: Vulkan Forward Mobile sobre llvmpipe software. Grabación 90 frames a 30 FPS. El tiempo GPU de llvmpipe no representa el rendimiento del teléfono.
 - GDExtension seguimiento #12 `53214677443` aún estaba compilando al último chequeo; no se declara carga aprobada.
 - Informe `docs/REVISION_TECNICA_RONDA26.md`. Biblia intacta; no APK release ni prueba física Android.
+
+- QA GDExtension ampliado a 64 instancias RefCounted con comprobación ABI=1; workflow actualizado para exigir el marcador. Commits `34da45c5c22802a0efe66a891fdb9359575e3765` y `a3bbfc358b4a313b41a6e7d7672d5da5a6a798de`; CI pendiente.
