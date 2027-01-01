@@ -180,3 +180,16 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadido logger local por sesión en Godot y conectado al arranque de la escena de conducción.
 - Añadido informe `docs/REVISION_TECNICA_RONDA18.md`.
 - Validación headless de la nueva instrumentación pendiente; no se afirma prueba Android física. Biblia intacta.
+
+
+## 2027-01-01 — Ronda 19: conducción, tráfico ambiental y ciudad modular
+
+- Mejoras provisionales al manejo, deriva lateral, respuesta visual de carrocería/ruedas y contactos con tráfico/bordes.
+- Cuatro vehículos ambientales de prueba; no son la IA canónica SYS-02.
+- Logger con telemetría periódica local de velocidad, lateral, dirección, drift y FPS.
+- Añadidos sectores de ciudad modulares con MultiMesh y streaming acotado de seis sectores alrededor del jugador.
+- Añadido smoke test headless de streaming y movimiento del vehículo.
+- CI Godot runs #14, #15 y #16: SUCCESS en importación, arranque y pruebas de streaming.
+- CI run #7 detectó errores de script que se corrigieron y se volvieron a validar; los fallos permanecen documentados.
+- Sin APK de distribución ni pruebas Android físicas. Biblia intacta.
+- Informe: docs/REVISION_TECNICA_RONDA19.md.
