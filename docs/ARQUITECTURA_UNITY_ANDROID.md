@@ -153,3 +153,45 @@ Criterio de salida: la escena debe mostrar el aspecto visual objetivo y mantener
 ## 11. Regla de honestidad técnica
 
 Documentado no significa implementado. Implementado no significa probado. Probado en C++ no significa integrado en Unity. Integrado en Unity no significa validado en Android físico. Cada etapa se registrará por separado.
+
+
+## 12. Registro automático de diagnóstico y errores
+
+### Comportamiento previsto
+
+El primer componente de infraestructura de Unity es `NightlineLogBootstrap`, ubicado en `Unity/Assets/Scripts/Diagnostics/NightlineLogBootstrap.cs`.
+
+- Se inicializa mediante `RuntimeInitializeOnLoadMethod(BeforeSceneLoad)`, antes de cargar la primera escena.
+- Crea automáticamente un archivo de sesión en `Application.persistentDataPath/NIGHTLINE_Logs/`.
+- Cada sesión tiene nombre UTC propio y se divide en partes de hasta 5 MiB.
+- Captura mensajes Unity `Log`, `Warning`, `Error`, `Assert` y `Exception`, incluyendo stack trace cuando Unity lo proporciona.
+- Registra inicio, pausa, reanudación, pérdida/recuperación de foco y cierre normal.
+- Añade contexto técnico no personal: versión de app/Unity, plataforma, modelo de dispositivo, versión de SO, CPU, RAM, GPU y resolución.
+- Escribe y vacía el buffer después de cada línea para reducir la pérdida de datos ante cierres inesperados.
+- Mantiene una política de limpieza de logs antiguos; el límite exacto de retención debe verificarse y ajustarse durante pruebas.
+- No transmite logs por Internet ni registra credenciales, tokens o datos de cuenta.
+
+### Ubicación y acceso
+
+Ruta lógica Android: `Application.persistentDataPath/NIGHTLINE_Logs/`. La ruta física depende de la instalación y del sandbox Android. El usuario deberá poder exportar/compartir los logs desde una futura pantalla de Diagnóstico dentro del juego; esa pantalla todavía no está implementada.
+
+### Límites
+
+- El script está añadido al repositorio como fuente Unity, pero aún no existe un proyecto Unity completo donde compilarlo.
+- No se ha probado en Editor ni en Android físico.
+- `Application.logMessageReceivedThreaded` captura los mensajes administrados que Unity entrega; no garantiza capturar un crash nativo de GPU/driver, cierre forzado del sistema o corte de energía. Para esos casos se necesitarán registros Android/logcat y, si se aprueba, integración adicional de crash reporting.
+- La escritura inmediata reduce el riesgo, pero no puede garantizar persistencia ante toda pérdida abrupta de energía.
+- El log puede contener mensajes de error con datos incluidos por otros sistemas. Los módulos no deben escribir contraseñas, tokens, claves ni datos personales.
+- La limpieza/retención debe verificarse para evitar acumulación de archivos y no borrar la sesión actual.
+
+### Pruebas obligatorias al integrar
+
+1. Confirmar que el archivo aparece al iniciar, antes de la primera escena.
+2. Generar Log, Warning, Error, Assert y Exception controlados y verificar nivel/mensaje/stack trace.
+3. Forzar cierre normal y pausa/reanudación; comprobar marcadores de ciclo de vida.
+4. Provocar un cierre abrupto controlado en entorno de prueba y comprobar cuánto contenido permanece.
+5. Forzar rotación por tamaño y validar partes consecutivas.
+6. Verificar retención, permisos, lectura y exportación desde Android.
+7. Verificar que no se escriben secretos y que el sistema no bloquea el hilo principal de forma apreciable.
+
+El registro es una herramienta de diagnóstico local, no telemetría remota.
