@@ -1,0 +1,39 @@
+# Ronda 28 — giro de producción: mundo, flota e historia
+
+**Motor:** Godot 4.8 / Mobile-Vulkan  
+**Rama:** main  
+**Biblia:** `docs/Biblia del juego.txt`, SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368` (intacta)
+
+## Cambio de prioridad
+Se reduce el peso de ajustes técnicos aislados. La producción se concentra en tres entregables visibles: atlas jugable de seis ciudades, flota de vehículos canónicos y campaña narrativa implementable.
+
+## Auditoría de la Biblia
+- Seis ciudades obligatorias: Metrópolis, Costa Azul, Distrito Industrial, Sierra Norte, Valle del Desierto y Ciudad Antigua.
+- Vértice es el acceso inicial propuesto dentro de Metrópolis; Taller Cruz es base narrativa de inicio.
+- El tono es nocturno, urbano, cinematográfico y dramático; el contraste ambiental entre regiones es parte de la narración.
+- La campaña tiene 8 capítulos y 40 eventos. EV-01 a EV-10 tienen desarrollo de escenas y diálogos en los volúmenes 1A/1B disponibles. EV-11 a EV-40 están definidos como estructura de eventos en Fase 0, pero necesitan desarrollo íntegro de escenas, diálogos, objetivos y consecuencias.
+- Los nueve vehículos CAR-01..CAR-09 y sus asociaciones de personajes están registrados. El nombre de CAR-01 sigue siendo propuesta; las fichas técnicas/diseño del resto corresponden al Entregable D.
+- La escala total, la ubicación ficticia, el número final de coches y otras decisiones de §21 siguen pendientes. No se fijan coordenadas ni distancias de mapa en esta ronda.
+
+## Trabajo implementado
+### Identidad visual de ciudades
+Añadido `game/scripts/world/city_identity.gd` con perfiles para las seis ciudades. Los colores y etiquetas se derivan de la paleta/clima descritos en la Biblia. No define límites, geometría ni clima dinámico. El streamer conserva Metrópolis como perfil predeterminado del prototipo.
+
+### Catálogo canónico de coches
+Añadido `game/scripts/content/vehicle_catalog.gd`. Registra CAR-01..CAR-09, sus nombres/estado de canon y pilotos asociados. No inventa potencias, clases, fabricantes, dimensiones ni estadísticas; quedan pendientes del Entregable D. Todavía no sustituye el modelo provisional de la escena.
+
+### Registro de campaña
+Añadido `game/scripts/content/campaign_registry.gd` con EV-01..EV-40 y sus asociaciones de capítulo/ciudad/tipo. Distingue eventos detallados (EV-01..EV-10) de eventos definidos solo a nivel de esquema (EV-11..EV-40); no simula escenas que aún no están escritas.
+
+## Siguiente tramo de producción
+1. Integrar perfiles de ciudad en la generación de sectores y crear tramos de carretera diferenciados.
+2. Construir el grafo de conexiones entre ciudades sin cerrar la escala pendiente de §21.
+3. Diseñar modelos 3D de los nueve coches con hojas de proporciones y rasgos distintivos antes de sustituir el coche provisional.
+4. Desarrollar Volúmenes 2–4 de historia (EV-11..EV-40) respetando pruebas, indicios, cronología, conocimiento de personajes y arcos.
+5. Añadir misiones al runtime solo cuando las escenas y condiciones estén trazadas contra la Biblia.
+
+## Límites y QA
+- Estos registros son infraestructura de producción, no el mapa completo ni los modelos finales.
+- No se ha modificado la Biblia.
+- No se ha generado APK de distribución ni se ha validado en Android físico.
+- Debe ejecutarse Godot CI antes de dar por aprobados los nuevos scripts.
