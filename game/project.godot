@@ -1,0 +1,22 @@
+; NIGHTLINE: STREET PURSUIT — Godot 4.8
+; Motor principal aprobado: Godot 4.8, renderer Mobile (Vulkan).
+config_version=5
+
+[application]
+config/name="NIGHTLINE: STREET PURSUIT"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "Mobile")
+config/icon="res://icon.svg"
+
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[rendering]
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+environment/defaults/default_clear_color=Color(0.012, 0.008, 0.035, 1)
+textures/vram_compression/import_etc2_astc=true
