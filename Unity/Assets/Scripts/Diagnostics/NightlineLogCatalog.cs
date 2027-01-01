@@ -12,7 +12,7 @@ public static class NightlineLogCatalog
     private const string FolderName = "NIGHTLINE_Logs";
     private const string FilePrefix = "nightline_";
     private const long DefaultReadLimitBytes = 512L * 1024L;
-    private const long MaximumReadLimitBytes = 5L * 1024L * 1024L;
+    public const long MaximumReadLimitBytes = 5L * 1024L * 1024L;
 
     public static string GetLogDirectory()
     {
