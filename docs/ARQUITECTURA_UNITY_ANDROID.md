@@ -168,7 +168,7 @@ El primer componente de infraestructura de Unity es `NightlineLogBootstrap`, ubi
 - Registra inicio, pausa, reanudación, pérdida/recuperación de foco y cierre normal.
 - Añade contexto técnico no personal: versión de app/Unity, plataforma, modelo de dispositivo, versión de SO, CPU, RAM, GPU y resolución.
 - Escribe y vacía el buffer después de cada línea para reducir la pérdida de datos ante cierres inesperados.
-- Mantiene una política de limpieza de logs antiguos; el límite exacto de retención debe verificarse y ajustarse durante pruebas.
+- Mantiene las 10 sesiones más recientes completas; todas las partes de una sesión se conservan juntas. Esta política requiere prueba en Android.
 - No transmite logs por Internet ni registra credenciales, tokens o datos de cuenta.
 
 ### Ubicación y acceso
@@ -195,3 +195,18 @@ Ruta lógica Android: `Application.persistentDataPath/NIGHTLINE_Logs/`. La ruta 
 7. Verificar que no se escriben secretos y que el sistema no bloquea el hilo principal de forma apreciable.
 
 El registro es una herramienta de diagnóstico local, no telemetría remota.
+
+
+## 13. Catálogo local y futura pantalla de Diagnóstico
+
+Se añade `NightlineLogCatalog` como API de lectura para que una futura pantalla de Diagnóstico no dependa de detalles internos del logger.
+
+- `GetLogDirectory()`: devuelve la ruta lógica privada de los logs.
+- `GetRecentLogFiles(maximumFiles)`: enumera archivos `nightline_*.log` recientes, con límite acotado.
+- `ReadLogFile(path)`: lee un archivo de log validando que permanezca dentro del directorio privado y que tenga el prefijo/extensión esperados.
+- La API no comparte, exporta ni transmite archivos. La acción de compartir requerirá una integración Android específica mediante URI segura/ContentProvider o mecanismo equivalente; no se debe compartir una ruta `file://` directamente.
+- La pantalla futura deberá permitir ver sesiones/partes, abrir el contenido, copiar un extracto y exportar/compartir el archivo seleccionado con consentimiento del jugador.
+- La vista debe advertir que el contenido puede incluir texto técnico producido por otros módulos; los logs nunca deben contener secretos.
+- No cargar automáticamente todos los logs en memoria. Leer el archivo seleccionado y considerar paginación/lectura por fragmentos si el tamaño real lo requiere.
+
+**Estado:** catálogo y endurecimiento de retención añadidos como fuentes; sin compilación Unity, pruebas de rutas Android, UI ni exportación real.
