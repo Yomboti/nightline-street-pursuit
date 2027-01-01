@@ -102,7 +102,7 @@ func _build_traffic() -> void:
 			tail.material_override = tail_material
 			tail.position = Vector3(x, 0.02, -1.75)
 			traffic_car.add_child(tail)
-		get_parent().add_child(traffic_car)
+		add_child(traffic_car)
 		traffic_car.position = Vector3(-1.75 if i % 2 == 0 else 1.75, 0.38, start_positions[i])
 		_traffic.append({"node": traffic_car, "speed": 7.0 + float(i % 3) * 1.8})
 
