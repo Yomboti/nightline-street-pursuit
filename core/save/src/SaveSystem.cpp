@@ -32,13 +32,17 @@ std::vector<std::uint8_t> encodeState(const ProgressionState&s,std::uint32_t ver
  putU32(o,SaveSystem::crc32(o.data(),o.size()));return o;
 }
 bool decodeState(const std::vector<std::uint8_t>&b,std::uint32_t&version,Slot&slot,ProgressionState&s){
- if(b.size()<17||!std::equal(kMagic.begin(),kMagic.end(),b.begin()))return false;const auto end=b.size()-4;Reader tail{b};tail.p=end;std::uint32_t sum;if(!tail.u32(sum)||sum!=SaveSystem::crc32(b.data(),end))return false;
+ if(b.size()<17||!std::equal(kMagic.begin(),kMagic.end(),b.begin()))return false;
+ const auto end=b.size()-4;Reader tail{b};tail.p=end;std::uint32_t sum;if(!tail.u32(sum)||sum!=SaveSystem::crc32(b.data(),end))return false;
  Reader r{b};r.p=8;if(!r.u32(version)||r.p>=end)return false;slot=static_cast<Slot>(b[r.p++]);
- if(!r.str(s.character.name)||!r.str(s.character.gender)||!r.str(s.character.voice)||!r.str(s.character.appearance)||!r.strings(s.completedEvents)||r.p>=end)return false;s.postGameState=b[r.p++]!=0;
- if(!r.stringMap(s.narrativeVariables))return false;std::uint32_t count;if(!r.u32(count)||count>kMaxItems)return false;s.ownedVehicles.clear();s.ownedVehicles.reserve(count);
+ if(!r.str(s.character.name)||!r.str(s.character.gender)||!r.str(s.character.voice)||!r.str(s.character.appearance)||!r.strings(s.completedEvents)||r.p>=end)return false;
+ s.postGameState=b[r.p++]!=0;
+ if(!r.stringMap(s.narrativeVariables))return false;
+ std::uint32_t count;if(!r.u32(count)||count>kMaxItems)return false;s.ownedVehicles.clear();s.ownedVehicles.reserve(count);
  for(std::uint32_t i=0;i<count;++i){VehicleState v;if(!r.str(v.vehicleId)||!r.str(v.mechanicalTuning)||!r.str(v.visualTuning)||!r.str(v.savedConfigurations))return false;s.ownedVehicles.push_back(std::move(v));}
  std::uint64_t n;if(!r.u64(n))return false;s.credits=static_cast<std::int64_t>(n);if(!r.intMap(s.regionalReputation)||!r.u64(n))return false;s.globalReputation=static_cast<std::int64_t>(n);
- if(!r.strings(s.activeGreyCards)||!r.strings(s.collectibles)||!r.strings(s.hiddenWorkshops)||!r.strings(s.viewpoints)||!r.intMap(s.personalRecords)||!r.str(s.currentCityId)||!r.str(s.lastSafeGarageId))return false;return r.p==end;
+ if(!r.strings(s.activeGreyCards)||!r.strings(s.collectibles)||!r.strings(s.hiddenWorkshops)||!r.strings(s.viewpoints)||!r.intMap(s.personalRecords)||!r.str(s.currentCityId)||!r.str(s.lastSafeGarageId))return false;
+ return r.p==end;
 }
 std::vector<std::uint8_t> readFile(const std::filesystem::path&p){std::ifstream f(p,std::ios::binary);if(!f)return{};f.seekg(0,std::ios::end);const auto n=f.tellg();if(n<0||n>static_cast<std::streamoff>(128U*1024U*1024U))return{};f.seekg(0);std::vector<std::uint8_t>b(static_cast<std::size_t>(n));if(!b.empty()&&!f.read(reinterpret_cast<char*>(b.data()),static_cast<std::streamsize>(b.size())))return{};return b;}
 bool writeFile(const std::filesystem::path&p,const std::vector<std::uint8_t>&b,std::string*e){std::ofstream f(p,std::ios::binary|std::ios::trunc);if(!f){if(e)*e="No se pudo abrir el temporal";return false;}f.write(reinterpret_cast<const char*>(b.data()),static_cast<std::streamsize>(b.size()));f.flush();if(!f){if(e)*e="Escritura temporal incompleta";return false;}f.close();return true;}
@@ -63,9 +67,11 @@ std::optional<LoadResult> SaveSystem::load(Slot s,std::string*e)const{
  const auto actual=slotPath(s),bak=std::filesystem::path(actual.string()+".bak"),mirror=root_/"Slot_Backup"/("Slot_"+std::to_string(static_cast<unsigned>(s))+".sav");
  for(const auto&p:{actual,bak,mirror,root_/"Slot_Backup.sav"}){auto b=readFile(p);if(b.empty())continue;std::uint32_t v=0;Slot stored=Slot::Slot1;ProgressionState state;if(!decodeState(b,v,stored,state)||stored!=s)continue;
   bool migrated=false;if(v!=schemaVersion_){if(!migrator_||!migrator_->migrate(v,schemaVersion_,state)){if(e)*e="Migración de guardado no disponible";return std::nullopt;}migrated=true;}
-  if(p!=actual)restore(actual,b);if(migrated){const auto upgraded=encodeState(state,schemaVersion_,s);atomicReplace(actual,upgraded,nullptr);atomicReplace(mirror,upgraded,nullptr);atomicReplace(root_/"Slot_Backup.sav",upgraded,nullptr);}return LoadResult{std::move(state),p!=actual,migrated};
+  if(p!=actual)restore(actual,b);
+  if(migrated){const auto upgraded=encodeState(state,schemaVersion_,s);atomicReplace(actual,upgraded,nullptr);atomicReplace(mirror,upgraded,nullptr);atomicReplace(root_/"Slot_Backup.sav",upgraded,nullptr);}return LoadResult{std::move(state),p!=actual,migrated};
  }
- if(e)*e="No existe guardado válido en la ranura ni en respaldos";return std::nullopt;
+ if(e)*e="No existe guardado válido en la ranura ni en respaldos";
+ return std::nullopt;
 }
 bool SaveSystem::saveUserSettings(const UserSettings&s,std::string*e)const{std::error_code ec;std::filesystem::create_directories(root_,ec);if(ec){if(e)*e="No se pudo crear directorio de ajustes";return false;}return atomicReplace(root_/"UserSettings.sav",encodeSettings(s),e);}
 std::optional<UserSettings> SaveSystem::loadUserSettings(std::string*e)const{UserSettings s;auto b=readFile(root_/"UserSettings.sav");if(b.empty()||!decodeSettings(b,s)){if(e)*e="Ajustes ausentes o dañados";return std::nullopt;}return s;}
