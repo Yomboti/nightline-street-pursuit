@@ -7,14 +7,13 @@ Registro acumulativo. Las entradas anteriores se conservan.
 - Añadido workflow CI `.github/workflows/sys07-tests.yml` para ejecutar Debug y Release en GitHub Actions.
 - La primera ejecución estricta detectó warnings de indentación en el serializador; se corrigió el flujo y se relanzó CI. El resultado de la ejecución corregida queda pendiente de confirmación.
 - El workflow antiguo de APK se cambió de `push` automático a `workflow_dispatch` manual. Los jobs ya iniciados por commits previos pueden seguir en curso; no se han solicitado ni descargado artefactos.
-
 - Añadido núcleo C++20 portable de guardado bajo `core/save/`.
 - Modelado el estado persistente indicado por SYS-07: perfil, campaña, VAR_*, vehículos/tuning, CR, REP, tarjetas grises, coleccionables, talleres, miradores, récords, ciudad y garaje.
 - Implementadas tres ranuras, respaldo rotativo .bak, espejo global y espejos identificados por ranura para evitar restauración cruzada.
 - Implementados CRC32, verificación del temporal, recuperación y punto de extensión SaveMigrator.
 - Separados los ajustes de accesibilidad en UserSettings.sav.
 - Pruebas locales C++20 Debug y Release: 1/1 aprobada en cada configuración.
-- Límite: falta sincronización durable específica de plataforma; no probado en Android ni integrado en UE5.
+- Límite: falta sincronización durable específica de plataforma; no probado en Android ni integrado en un motor.
 - Archivos: core/save/CMakeLists.txt, core/save/include/nightline/save/SaveSystem.h, core/save/src/SaveSystem.cpp, core/save/tests/SaveSystemTests.cpp, docs/SYS-07_IMPLEMENTACION.md.
 
 ## 2027-01-01 — Ronda 03: continuidad y auditoría
@@ -51,7 +50,6 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadida prueba de fallo inducido: bloquea el temporal de restauración, verifica que la carga falla de forma explícita y luego retira el bloqueo para confirmar que la recuperación sí funciona.
 - Commits: `90e62d68c7eaeb13eb3c9c7df600fc94a6308f94` (código) y `88d2223128c1c3c181f807023940ca240bfbb0ba` (prueba).
 - CI Debug/Release de la revisión nueva está en ejecución; no se marca como aprobado hasta ver ambos trabajos en `success`.
-
 - **Resultado CI Ronda 05:** ejecución `53168904647` finalizada; `test (Debug)` y `test (Release)` completados con `success`.
 
 ## 2027-01-01 — Ronda 06: persistencia de migraciones SYS-07
@@ -59,9 +57,7 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Corregido `SaveSystem::load`: si una migración se ejecuta pero no se puede persistir el nuevo esquema en el archivo principal, la carga devuelve error en vez de presentar la migración como guardada.
 - Añadida comprobación de persistencia: tras migrar, una segunda instancia sin `SaveMigrator` carga el archivo con el esquema nuevo y confirma que no necesita migrar de nuevo.
 - Commits: `d6c47b686fe09f97a7ccb25a3e440651576a50d5` (código) y `22ca708d546c5af1f733af90b43f9496ebdc05fc` (prueba).
-- CI `53168987049` está en ejecución; no se declara aprobado hasta confirmar Debug y Release.
-
-- **Resultado CI Ronda 06:** ejecución `53168987049` finalizada; Debug y Release completados con `success`.
+- CI `53168987049` finalizada; Debug y Release completados con `success`.
 
 ## 2027-01-01 — Ronda 08: build unificado y robustez del pool de tráfico
 
@@ -69,8 +65,13 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - CI run `53169782147`: Debug y Release del build unificado aprobados.
 - SYS-02: reutilización de slots inactivos para impedir crecimiento indefinido del vector de datos al reciclar tráfico; rechazo de entradas no finitas.
 - Pruebas locales integradas: 3/3 en Debug y 3/3 en Release.
-- Commit de build unificado `b9c3615`; commit de robustez SYS-02 `f6b0c95`. CI de este último pendiente de confirmación.
+- Commit de build unificado `b9c3615`; commit de robustez SYS-02 `f6b0c95`.
+- El primer CI de hardening SYS-02 (run `53169902379`) falló en Debug y Release porque faltaba el guard de coordenadas no finitas en el archivo remoto. Corregido en `1ca426c2db989befb0bd0e02f81b5afe6b04fc36`; CI run `53170009629` finalizó con Debug y Release en `success`.
 
-- **Corrección de CI Ronda 08:** run `53169902379` falló en Debug y Release porque el guard de coordenadas no finitas no quedó incluido en el archivo publicado. Corregido en commit `1ca426c2db989befb0bd0e02f81b5afe6b04fc36`; CI run `53170009629` pendiente.
+## 2027-01-01 — Ronda 09: dirección Unity 6.7 LTS + URP para Android
 
-- **Resultado de corrección SYS-02:** CI run `53170009629` finalizado con Debug y Release en `success`.
+- Registrada la decisión explícita del responsable: Unity 6.7 LTS + URP pasa a ser el motor principal; Unreal Engine 5 queda pausado como alternativa futura.
+- Añadido `docs/ARQUITECTURA_UNITY_ANDROID.md` con criterios de renderizado realista escalable, mundo abierto por sectores, vehículos, iluminación, lluvia, perfiles y validación.
+- Actualizado README, arquitectura del núcleo, continuidad, estado actual e instrucciones de reanudación.
+- La Biblia no se modificó; las 16 decisiones de §21 siguen pendientes.
+- No se creó un proyecto Unity, no se ejecutó el Editor, no se compilaron APKs y no se realizó una prueba Android.
