@@ -47,6 +47,7 @@ Unreal Engine 5 queda pausado como alternativa futura. No se elimina su document
 - `docs/DECISIONES.md` — seguimiento de las 16 decisiones pendientes de §21.
 - `docs/CHANGELOG.md` — historial acumulativo de rondas y cambios.
 - `docs/SYS-07_IMPLEMENTACION.md` — contrato, implementación y límites del sistema de guardado.
+- `docs/SYS-07_HARDENING_RONDA14.md` — validación de límites, migraciones, CRC y matriz de fallos del guardado.
 - `core/save/` — núcleo C++20 portable de SYS-07 y pruebas.
 - `core/traffic/` — primera implementación portable SYS-02 y pruebas.
 - `core/police/` — primera implementación portable SYS-03 y pruebas.
