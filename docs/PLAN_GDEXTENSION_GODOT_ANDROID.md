@@ -1,6 +1,6 @@
 # Plan de integración nativa — Godot 4.8 / Android
 
-**Estado:** diseño técnico, no integración implementada.
+**Estado:** scaffold GDExtension desktop creado en Ronda 22; carga y ABI todavía pendientes de CI. Android aún no integrado.
 **Motor:** Godot 4.8, renderer Mobile/Vulkan.
 **Rama:** main.
 
@@ -17,7 +17,9 @@ La ruta elegida es una GDExtension C++ que actúe como adaptador. La fachada C A
 - core/save: módulo SYS-07 con slots, CRC32, backups, migración y pruebas C++.
 - core/interop: fachada C ABI experimental para SYS-02 y SYS-03, con handles opacos, estructuras versionadas, tamaños y códigos de estado.
 - core/interop/CMakeLists.txt construye actualmente nightline_interop sin declarar explícitamente SHARED; no debe asumirse que ya existe una biblioteca Android compartida.
-- No se encontró aún un proyecto GDExtension, binding godot-cpp, descriptor .gdextension, build Android NDK ni artefactos .so para NIGHTLINE.
+- Ronda 22 añade un scaffold en `core/godot_extension/`, descriptor Linux en `game/nightline.gdextension` y prueba `game/tests/gdextension_smoke.gd`.
+- El scaffold expone `NightlineNativeBridge.get_interop_abi_version()` y enlaza la fachada C ABI existente; no integra aún las funciones SYS-02/SYS-03 como nodos de gameplay.
+- El descriptor actual solo declara Linux x86_64 debug/release. No hay todavía biblioteca Android arm64, preset Android Godot ni build NDK.
 - SYS-07 todavía no está expuesto por la fachada C ABI. No inventar ni simular esa API.
 
 ## Evaluación de dependencia godot-cpp (1 de enero de 2027)
@@ -28,6 +30,15 @@ La ruta elegida es una GDExtension C++ que actúe como adaptador. La fachada C A
 - Aún no se fija commit/tag ni se incorpora submódulo: primero se debe probar una revisión concreta con Godot 4.8 en CI, comprobar SCons/C++20 y validar que el artefacto carga. El pin se registrará por SHA inmutable, junto con licencia y origen.
 - Regla de compatibilidad: apuntar a la API mínima necesaria; una extensión que requiere una API más nueva no debe asumirse compatible con motores anteriores. Para esta producción se valida explícitamente Godot 4.8.
 - Fuentes oficiales consultadas: Godot 4.8, “About godot-cpp” y “Getting started”; README del repositorio godotengine/godot-cpp.
+
+## Scaffold creado en Ronda 22
+
+- `core/godot_extension/SConstruct` construye una biblioteca GDExtension para Linux y enlaza `nightline_interop` estática, compilada con PIC.
+- `core/godot_extension/src/NightlineNativeBridge` expone la versión de ABI a GDScript a través de `NightlineNativeBridge`.
+- `game/nightline.gdextension` declara únicamente binarios Linux x86_64 para debug/release.
+- `game/tests/gdextension_smoke.gd` verifica que Godot carga la clase y obtiene ABI 1.
+- `.github/workflows/gdextension-validation.yml` compila núcleo + extensión, importa el proyecto y ejecuta la prueba headless. Resultado pendiente de cerrar.
+- No declarar integración funcional de tráfico/policía ni Android hasta añadir métodos de operación, validar su lifecycle y probar arm64.
 
 ## Arquitectura prevista
 
@@ -62,14 +73,13 @@ GDScript -> clases GDExtension -> C ABI versionada -> módulos C++20
 
 ## Orden de implementación
 
-1. Fijar revisión de godot-cpp compatible con Godot 4.8 y registrar licencia/origen.
-2. Crear proyecto mínimo GDExtension en desktop Linux y exponer abi_version().
-3. Añadir pruebas automáticas de carga de extensión, rechazo de ABI incompatible y liberación de handles.
-4. Enlazar SYS-02: crear/destrozar NLTrafficHandle, spawn, deactivate, evaluate y active count.
-5. Enlazar SYS-03: Heat, update, fase, cooldown y resolución de arresto; mapear DTOs sin exponer memoria.
-6. Diseñar API C ABI de SYS-07 por separado, con almacenamiento durable y contrato de fallos antes de conectar guardado.
-7. Compilar Android arm64 con NDK, empaquetar y verificar carga real en el Mi 10T Pro.
-8. Medir coste de llamadas, memoria, latencia y comportamiento tras pausa/reanudación.
+1. Cerrar la prueba CI del scaffold Linux y corregir cualquier error de build/carga.
+2. Añadir pruebas de ABI incompatible y liberación de handles; evitar exponer punteros a GDScript.
+3. Enlazar SYS-02: crear/destruir NLTrafficHandle, spawn, deactivate, evaluate y active count.
+4. Enlazar SYS-03: Heat, update, fase, cooldown y resolución de arresto; mapear DTOs sin exponer memoria.
+5. Diseñar API C ABI de SYS-07 por separado, con almacenamiento durable y contrato de fallos antes de conectar guardado.
+6. Configurar export preset Android y compilar la extensión arm64 con NDK.
+7. Verificar carga real en el Mi 10T Pro y medir coste de llamadas, memoria, latencia y pausa/reanudación.
 
 ## Criterios de aceptación
 
