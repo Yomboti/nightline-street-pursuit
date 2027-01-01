@@ -28,7 +28,7 @@
 - No declarar dichos módulos integrados en main hasta recuperar/importar los originales y verificarlos.
 
 ### Automatización
-- CI de SYS-07 configurado para Debug y Release; la ejecución de la corrección de restauración (run `53168904647`, commit `90e62d6`) terminó con Debug y Release en `success`.
+- CI de SYS-07 configurado para Debug y Release; la corrección de restauración (run `53168904647`) pasó Debug y Release. La revisión posterior de persistencia de migraciones (run `53168987049`, commit `d6c47b6`) está en ejecución.
 - Workflow de APK cambiado a ejecución manual; no se iniciarán nuevas compilaciones APK automáticamente por cada push.
 
 ## Estado documental
