@@ -67,7 +67,7 @@ std::optional<LoadResult> SaveSystem::load(Slot s,std::string*e)const{
  const auto actual=slotPath(s),bak=std::filesystem::path(actual.string()+".bak"),mirror=root_/"Slot_Backup"/("Slot_"+std::to_string(static_cast<unsigned>(s))+".sav");
  for(const auto&p:{actual,bak,mirror,root_/"Slot_Backup.sav"}){auto b=readFile(p);if(b.empty())continue;std::uint32_t v=0;Slot stored=Slot::Slot1;ProgressionState state;if(!decodeState(b,v,stored,state)||stored!=s)continue;
   bool migrated=false;if(v!=schemaVersion_){if(!migrator_||!migrator_->migrate(v,schemaVersion_,state)){if(e)*e="Migración de guardado no disponible";return std::nullopt;}migrated=true;}
-  if(p!=actual)restore(actual,b);
+  if(p!=actual&&!restore(actual,b)){if(e)*e="Se encontró un respaldo válido, pero no se pudo restaurar en la ranura";return std::nullopt;}
   if(migrated){const auto upgraded=encodeState(state,schemaVersion_,s);atomicReplace(actual,upgraded,nullptr);atomicReplace(mirror,upgraded,nullptr);atomicReplace(root_/"Slot_Backup.sav",upgraded,nullptr);}return LoadResult{std::move(state),p!=actual,migrated};
  }
  if(e)*e="No existe guardado válido en la ranura ni en respaldos";
