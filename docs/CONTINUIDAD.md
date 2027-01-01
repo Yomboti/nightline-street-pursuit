@@ -98,3 +98,11 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - La pantalla de Diagnóstico, exportación y compartir mediante mecanismo Android seguro siguen pendientes.
 - Auditoría de Biblia: SYS-04 define cuatro ajustes guardados (Calle/Drift/Agarre/Recta), mientras SYS-05 define hasta tres configuraciones (Carrera/Drift/Persecución). La diferencia queda registrada; no se decide ni se implementa una equivalencia.
 - No hay proyecto Unity compilable, pruebas de Editor/Android ni APK. Biblia intacta; §21 sigue abierto.
+
+
+### Ronda 12 — contratos y trazabilidad paralela (1 de enero de 2027)
+- Limitada la lectura de logs a 512 KiB por defecto y 5 MiB máximo explícito para evitar lecturas sin cota.
+- Añadido docs/CONTRATO_INTEROP_UNITY_CPP.md: propuesta de frontera C ABI/P/Invoke, ownership de memoria, códigos de error y responsabilidades SYS-02/03/07.
+- Añadido docs/SYS-07_AUTOSAVE_CONTRACT.md: mapa de los cinco grupos de disparadores canónicos y restricciones de guardado manual.
+- Añadido docs/SYS-01_TRAZABILIDAD_CONDUCCION.md: matriz de requisitos de conducción con coeficientes y umbrales de la Biblia.
+- Ningún bridge, autosave Unity o modelo físico se declara implementado. Biblia intacta; sin APK ni pruebas Android.
