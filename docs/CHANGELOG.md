@@ -274,3 +274,5 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Render ejecutado con Vulkan Forward Mobile sobre llvmpipe software; 90 frames a 30 FPS. Los tiempos no son benchmark Android.
 - GDExtension #12 `53214677443` seguía en compilación; carga runtime pendiente.
 - Informe: `docs/REVISION_TECNICA_RONDA26.md`.
+
+- GDExtension smoke test ampliado a 64 instancias, ABI=1 y liberación de referencias; CI exige el marcador de lifecycle. Validación pendiente.
