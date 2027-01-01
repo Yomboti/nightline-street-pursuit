@@ -135,3 +135,8 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Run 53175862030, commit 357d3f253afd61054f8c32e9e6b1d90cf2055a9a: Debug SUCCESS y Release SUCCESS.
 - Casos añadidos: migrador adverso que excede 16 MiB (el original sigue legible por esquema antiguo) y corrupción de un byte con recuperación CRC desde .bak.
 - No confundir con durabilidad Android: todavía no hay fsync nativo ni prueba de corte de energía.
+
+### SYS-01 — QA de conducción
+
+- Añadido docs/SYS-01_PLAN_PRUEBAS_CONDUCCION.md: matriz de casos por superficie/tracción, drift, nitro, térmica, colisión y recuperación, todo trazado a Biblia.
+- No reconstruye VehicleCore ni define parámetros internos ausentes.
