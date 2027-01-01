@@ -84,7 +84,7 @@ La ABI experimental descrita abajo no se considera ABI de producción. No se dec
 
 ## 9. Adaptador experimental SYS-03 (Ronda 15)
 
-**Estado:** implementado como fachada C experimental y probado por CI nativo; no integrado en Unity ni aprobado como ABI final.
+**Estado:** implementado como fachada C experimental para SYS-02/SYS-03; SYS-03 pasó CI en Ronda 15 inicial. La extensión SYS-02 está pendiente del CI de seguimiento; no está integrada en Unity ni aprobada como ABI final.
 
 Archivos:
 - `core/interop/include/nightline/interop/NightlineInterop.h`
@@ -94,7 +94,8 @@ Archivos:
 
 La interfaz expone:
 - `nl_interop_abi_version()` y versión inicial `1`.
-- `nl_police_create(heat, out_handle)` / `nl_police_destroy(handle)`.
+- SYS-02: `nl_traffic_create(capacity, out_handle)` / `nl_traffic_destroy(handle)`, `nl_traffic_can_spawn`, `nl_traffic_add`, `nl_traffic_deactivate`, `nl_traffic_evaluate` y `nl_traffic_active_count`.
+- SYS-03: `nl_police_create(heat, out_handle)` / `nl_police_destroy(handle)`.
 - `nl_police_update(handle, situation, result)`.
 - `nl_police_resolve_arrest(handle, request, result)`.
 
@@ -102,6 +103,6 @@ Los tipos públicos son C simples de tamaño fijo, con `struct_size` en cada DTO
 
 Los valores numéricos actuales de fase siguen el orden del enum C++: 0=Cooldown, 1=Pursuit, 2=Search. Heat válido: 1–5. Cada handle es de uso serial por el llamador; la seguridad de llamadas concurrentes no está implementada ni prometida.
 
-Pruebas incorporadas: versión ABI, creación/validación de Heat, actualización de fase, structs de tamaño insuficiente, flags booleanos inválidos, arresto y límites de créditos, UTF-8 inválido, punteros nulos y destrucción segura de handle nulo.
+Pruebas incorporadas: versión ABI, creación/validación de Heat y capacidad de tráfico, actualización de fase, structs de tamaño insuficiente, flags booleanos inválidos, spawn/add/duplicados/desactivación/conteo, cues de tráfico, arresto y límites de créditos, UTF-8 inválido, punteros nulos y destrucción segura de handles nulos.
 
-**Límites importantes:** la fachada cubre solo SYS-03. No expone SYS-02 ni SYS-07, no tiene función de consulta de mensaje de error, no define threading concurrente, no se ha compilado como biblioteca Android arm64, no se ha cargado desde C# y no se ha ejecutado en Unity Editor ni en un dispositivo. La exportación Windows aún no está validada. Mantener esta interfaz experimental hasta completar revisión de ABI, P/Invoke, NDK y pruebas de dispositivo.
+**Límites importantes:** la fachada cubre parcialmente SYS-02 y SYS-03; no expone SYS-07 ni snapshots del vector de vehículos. No tiene función de consulta de mensaje de error, no define threading concurrente, no se ha compilado como biblioteca Android arm64, no se ha cargado desde C# y no se ha ejecutado en Unity Editor ni en un dispositivo. La exportación Windows aún no está validada. Mantener esta interfaz experimental hasta completar revisión de ABI, P/Invoke, NDK y pruebas de dispositivo.
