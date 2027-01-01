@@ -5,15 +5,21 @@ Proyecto de videojuego de carreras arcade nocturno, de mundo abierto, con campa�
 ## Dirección oficial del proyecto
 
 - **Plataforma prioritaria:** Android.
-- **Motor objetivo:** Unreal Engine 5.
+- **Motor principal aprobado:** Unity 6.7 LTS.
+- **Renderizado:** Universal Render Pipeline (URP), con calidad escalable por dispositivo.
+- **Motor alternativo en pausa:** Unreal Engine 5. Se conserva como opción futura; no se elimina el trabajo previo.
 - **Mundo:** seis ciudades completas conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra Norte, Valle del Desierto y Ciudad Antigua.
 - **Campaña y mundo abierto:** diseñados para funcionar sin conexión.
+- **Núcleo de reglas:** C++20 portable, separado del motor; integración Unity mediante adaptadores, pendiente.
 - **Fuente canónica:** [Biblia del juego.txt](docs/Biblia%20del%20juego.txt).
+- **Arquitectura técnica Unity/Android:** [ARQUITECTURA_UNITY_ANDROID.md](docs/ARQUITECTURA_UNITY_ANDROID.md).
 - **Continuidad entre sesiones:** [Registro de desarrollo](docs/CONTINUIDAD.md).
 
 ## Regla de producción
 
 La Biblia maestra es la autoridad para narrativa, personajes, diálogos, ciudades, vehículos, eventos, sistemas y requisitos técnicos. Todo cambio de código o documentación debe respetarla. No se sustituyen escenas, datos ni identificadores por resúmenes. Las propuestas se marcan como propuestas y las decisiones pendientes de la sección 21 permanecen abiertas hasta recibir aprobación.
+
+La selección de Unity 6.7 LTS + URP es una decisión de tecnología de producción aprobada por el responsable del proyecto; no modifica el canon narrativo ni resuelve las 16 decisiones reservadas de §21.
 
 Cada ronda de trabajo debe:
 1. Revisar la Biblia y el estado existente antes de modificar.
@@ -24,11 +30,16 @@ Cada ronda de trabajo debe:
 
 ## Estado de transición
 
-El repositorio conserva una implementación anterior basada en Canvas/WebView. Se considera **prototipo heredado**, no la arquitectura final. La migración hacia el núcleo C++ independiente y la integración posterior con Unreal Engine 5 para Android son la dirección vigente. No se debe presentar la versión WebView como el juego UE5 terminado.
+El repositorio conserva una implementación anterior basada en Canvas/WebView. Se considera **prototipo heredado**, no la arquitectura final.
+
+El núcleo C++20 portable ya contiene implementaciones iniciales de SYS-02 (tráfico), SYS-03 (policía) y SYS-07 (guardado). Estos módulos no dependen de UE5 y se conservan. La integración con Unity todavía no está implementada ni probada.
+
+Unreal Engine 5 queda pausado como alternativa futura. No se elimina su documentación histórica ni se afirma que exista una migración de motor ya ejecutada.
 
 ## Estructura documental
 
 - `docs/Biblia del juego.txt` — documento maestro íntegro.
+- `docs/ARQUITECTURA_UNITY_ANDROID.md` — dirección de motor, renderizado, mundo abierto y plan de validación Android.
 - `docs/CONTINUIDAD.md` — historial acumulativo y punto de reanudación.
 - `INICIO_NUEVO_CHAT.md` — instrucciones para recuperar el contexto al abrir otra conversación.
 - `docs/ESTADO_ACTUAL.md` — estado verificado de documentación, código, pruebas y próximos trabajos.
@@ -38,10 +49,9 @@ El repositorio conserva una implementación anterior basada en Canvas/WebView. S
 - `core/save/` — núcleo C++20 portable de SYS-07 y pruebas.
 - `core/traffic/` — primera implementación portable SYS-02 y pruebas.
 - `core/police/` — primera implementación portable SYS-03 y pruebas.
-- `docs/ARQUITECTURA_CORE.md` — límites y flujo previsto entre núcleo portable y adaptadores UE5.
+- `docs/ARQUITECTURA_CORE.md` — límites del núcleo portable y sus adaptadores de motor.
 - `docs/SYS-02_IMPLEMENTACION.md` / `docs/SYS-03_IMPLEMENTACION.md` — alcance y límites de las implementaciones iniciales.
-- El código y los recursos se incorporarán por módulos, conservando identificadores estables y trazabilidad con la Biblia.
 
 ## Alcance de entregas
 
-No declarar el juego terminado por tener un prototipo compilable. Distinguir siempre entre implementado, probado, parcial y pendiente. No generar APK ni publicar builds de distribución sin autorización expresa.
+No declarar el juego terminado por tener un prototipo compilable. Distinguir siempre entre implementado, probado, parcial e integrado. No generar APK ni publicar builds de distribución sin autorización expresa.
