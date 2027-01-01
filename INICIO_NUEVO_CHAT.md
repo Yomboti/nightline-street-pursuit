@@ -299,3 +299,9 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 ### Historia
 - EV-11..EV-15 están estructurados en chapter_03_story.gd con secuencia, condiciones, escenas, objetivos, pruebas, consecuencias y diálogos principales. Se preservan indicios #3/#4, prueba #3 y transición narrativa hacia Sierra Norte.
 - Todavía falta integrar escenas/cinemáticas y mecánicas runtime; el registro de contenido no se presenta como misiones terminadas.
+
+## Continuación — Ronda 29
+- Rama única: `main`. Commit correctivo `0089aad4af3afa890c05b98e1617d06b8d3e1000`.
+- Error detectado en CI R28: inferencia de tipo de `x` y `z` en `vehicle_visual_factory.gd`; corregido con anotaciones `float`.
+- La validación Godot y captura del commit anterior fallaron; no usar esa captura como evidencia. Confirmar los workflows del commit correctivo antes de continuar con más cambios.
+- Mantener en paralelo mundo, vehículos e historia; Biblia intacta, Godot 4.8 Mobile/Vulkan, no APK de distribución.
