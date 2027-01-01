@@ -15,6 +15,9 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
 
+[autoload]
+NightlineLog="*res://scripts/diagnostics/nightline_session_log.gd"
+
 [rendering]
 renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="mobile"
