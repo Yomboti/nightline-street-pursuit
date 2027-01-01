@@ -34,14 +34,15 @@ jobs:
           mkdir -p build/nightline-visual-capture
           cp -a game/. build/nightline-visual-capture/project/
           rm -f build/nightline-visual-capture/project/nightline.gdextension
-          test -f /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
-          vulkaninfo --summary
+          icd="$(find /usr/share/vulkan/icd.d /etc/vulkan/icd.d -type f -iname '*lvp*.json' -print -quit)"
+          test -n "$icd"
+          echo "LAVAPIPE_ICD=$icd" >> "$GITHUB_ENV"
 
       - name: Render the current playable prototype
         run: |
           set -euo pipefail
           cd build/nightline-visual-capture
-          xvfb-run -a -s "-screen 0 1280x720x24" env VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --path project --rendering-method mobile --rendering-driver vulkan --resolution 1280x720 --write-movie nightline-current.ogv --fixed-fps 30 --quit-after 90 2>&1 | tee capture.log
+          xvfb-run -a -s "-screen 0 1280x720x24" env VK_ICD_FILENAMES="$LAVAPIPE_ICD" "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --path project --rendering-method mobile --rendering-driver vulkan --resolution 1280x720 --write-movie nightline-current.ogv --fixed-fps 30 --quit-after 90 2>&1 | tee capture.log
           ffmpeg -y -sseof -0.1 -i nightline-current.ogv -frames:v 1 -update 1 nightline-current.png
           test -s nightline-current.png
 
