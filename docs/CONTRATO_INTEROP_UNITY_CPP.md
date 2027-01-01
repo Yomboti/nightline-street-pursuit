@@ -23,7 +23,7 @@ Conectar SYS-02 (tráfico), SYS-03 (policía) y SYS-07 (guardado) con Unity medi
 - Usar tipos de ancho fijo y estructuras con campo struct_size/versión para evolución compatible.
 - Los textos cruzan como UTF-8 con puntero + longitud explícita; no asumir terminación nula ni codificación ANSI.
 - Los arrays cruzan como puntero + cantidad; el propietario y la duración de cada buffer deben estar definidos por función.
-- Ninguna excepción C++ puede cruzar la frontera. Cada función devuelve un código de resultado y permite consultar un mensaje de error acotado.
+- Ninguna excepción C++ puede cruzar la frontera. Cada función devuelve un código de resultado; una API de mensajes de error acotados todavía no está definida.
 - Los handles opacos tienen creación/destrucción explícitas. No se pasan punteros a objetos Unity al código nativo.
 - No retener punteros a memoria administrada después de retornar. Si una operación requiere datos, copiarlos durante la llamada.
 - No usar callbacks nativos hacia C# en el primer corte; el flujo será llamada síncrona C# → C ABI → C++.
@@ -52,7 +52,7 @@ No exponer ProgressionState directamente: contiene STL y mapas. Diseñar un DTO 
 ## 6. Validación antes de integración
 
 1. Pruebas unitarias C++ Debug/Release existentes.
-2. Pruebas ABI nativas de tamaños, versiones, strings UTF-8, arrays, errores y ciclo de vida.
+2. Pruebas ABI nativas de tamaños, versión, UTF-8, errores y ciclo de vida (parcial SYS-03 implementado; SYS-02/SYS-07 pendientes).
 3. Pruebas P/Invoke en Unity Editor para plataforma de desarrollo.
 4. Build Android arm64 y comprobación de carga de biblioteca.
 5. Pruebas en dispositivo: latencia, memoria, estabilidad, pérdida de foco y cierre.
@@ -60,12 +60,12 @@ No exponer ProgressionState directamente: contiene STL y mapas. Diseñar un DTO 
 
 ## 7. No decidido / no implementado
 
-- Nombres y firmas finales de funciones exportadas.
+- Nombres y firmas definitivas de producción; las firmas SYS-03 actuales son experimentales.
 - DTO completo de SYS-07 y su estrategia de transferencia.
 - Política de threading y frecuencia de llamadas de SYS-02/SYS-03.
 - Plataforma de Editor y arquitecturas Android adicionales.
 - Integración CMake/NDK con Unity y empaquetado del plugin.
-- No existe todavía proyecto Unity, plugin nativo, P/Invoke ni prueba Android.
+- No existe todavía proyecto Unity, plugin integrado, P/Invoke ni prueba Android.
 
 ## 8. Estado de interfaces reales del núcleo
 
@@ -79,4 +79,29 @@ Antes de definir la ABI final, hay que resolver dos asuntos de diseño:
 1. SYS-02 mantiene un vector de vehículos dentro del objeto; el bridge debe decidir si expone snapshots por consulta o buffers caller-owned, sin entregar referencias C++.
 2. SYS-07 contiene mapas, vectores y strings; requiere un DTO versionado completo o serialización de transferencia. La capa de transferencia debe cubrir todos los campos enumerados por la Biblia y no puede truncar silenciosamente configuraciones o variables narrativas.
 
-No se crea una ABI de producción hasta que exista un proyecto Unity real donde probar C# P/Invoke y la carga de biblioteca nativa.
+La ABI experimental descrita abajo no se considera ABI de producción. No se declara integración hasta probar P/Invoke y carga nativa en un proyecto Unity real.
+
+
+## 9. Adaptador experimental SYS-03 (Ronda 15)
+
+**Estado:** implementado como fachada C experimental y probado por CI nativo; no integrado en Unity ni aprobado como ABI final.
+
+Archivos:
+- `core/interop/include/nightline/interop/NightlineInterop.h`
+- `core/interop/src/NightlineInterop.cpp`
+- `core/interop/tests/NightlineInteropTests.cpp`
+- `core/interop/CMakeLists.txt`
+
+La interfaz expone:
+- `nl_interop_abi_version()` y versión inicial `1`.
+- `nl_police_create(heat, out_handle)` / `nl_police_destroy(handle)`.
+- `nl_police_update(handle, situation, result)`.
+- `nl_police_resolve_arrest(handle, request, result)`.
+
+Los tipos públicos son C simples de tamaño fijo, con `struct_size` en cada DTO. El handle oculta `PoliceSystem`; no se exportan clases C++, STL, referencias ni memoria propiedad del núcleo. Los textos de garaje se reciben como UTF-8 + longitud y se validan/copían durante la llamada; el núcleo no retiene el puntero. Los booleanos viajan como `uint8_t`. Los errores se devuelven mediante `NLInteropStatus`; ninguna excepción debe cruzar la ABI.
+
+Los valores numéricos actuales de fase siguen el orden del enum C++: 0=Cooldown, 1=Pursuit, 2=Search. Heat válido: 1–5. Cada handle es de uso serial por el llamador; la seguridad de llamadas concurrentes no está implementada ni prometida.
+
+Pruebas incorporadas: versión ABI, creación/validación de Heat, actualización de fase, structs de tamaño insuficiente, flags booleanos inválidos, arresto y límites de créditos, UTF-8 inválido, punteros nulos y destrucción segura de handle nulo.
+
+**Límites importantes:** la fachada cubre solo SYS-03. No expone SYS-02 ni SYS-07, no tiene función de consulta de mensaje de error, no define threading concurrente, no se ha compilado como biblioteca Android arm64, no se ha cargado desde C# y no se ha ejecutado en Unity Editor ni en un dispositivo. La exportación Windows aún no está validada. Mantener esta interfaz experimental hasta completar revisión de ABI, P/Invoke, NDK y pruebas de dispositivo.
