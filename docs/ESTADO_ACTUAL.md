@@ -131,3 +131,14 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 - Añadido docs/SYS-01_PLAN_PRUEBAS_CONDUCCION.md con casos de aceptación para clases/tracciones, superficies, transmisión, frenada, drift, nitro, calor, colisiones, reset y asistencias.
 - El plan no es implementación de física ni reemplaza el fuente histórico SYS-01 ausente.
+
+## Ronda 15 — fachada experimental C ABI para SYS-03
+
+- Añadido `core/interop/` con interfaz C de versión 1 y handle opaco para el sistema policial.
+- La fachada expone creación/destrucción, actualización de situación y resolución de arresto; usa DTOs con `struct_size`, tipos de ancho fijo, UTF-8 + longitud y códigos de estado.
+- Se rechazan Heat inválido, estructuras cortas, flags fuera de 0/1, UTF-8 inválido y punteros requeridos nulos. Las excepciones quedan contenidas en la frontera.
+- Añadido `NightlineInteropTests` al CMake integrado.
+- CI run `53176284133`: Debug SUCCESS y Release SUCCESS para el árbol completo (SYS-02, SYS-03, SYS-07 y la fachada experimental).
+- Estado: fachada C++ nativa implementada y probada en CI; no es plugin Android ni integración Unity. No P/Invoke, no NDK arm64, no prueba física.
+- SYS-02 y SYS-07 siguen sin fachada C ABI. No se fijó ABI de producción ni threading concurrente.
+- La Biblia no se modificó. Sin proyecto Unity, sin APK y sin build Android.
