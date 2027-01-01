@@ -80,3 +80,9 @@ Avances comunicados:
 - **Límite técnico:** falta sincronización durable específica de plataforma y pruebas de apagado/Force Close real.
 - **Continuidad:** añadidos `docs/SYS-07_IMPLEMENTACION.md` y workflow `.github/workflows/sys07-tests.yml`; README, estado y changelog actualizados.
 - **Siguiente paso:** ejecutar CI en GitHub, ampliar pruebas de fallo inducido y diseñar adaptador durable UE5/Android. Recuperar en paralelo los fuentes exactos SYS-01/02/03/08 de rondas 01/02.
+
+## Nota de CI y automatización — Ronda 04
+
+- El primer CI estricto encontró warnings de indentación en el archivo C++; se corrigieron antes de dar por buena la ronda.
+- Nueva ejecución de CI en Debug/Release lanzada sobre el commit `6bb9f1543474ce65f67a6b4a4f2ef5e83554b16d`; confirmar su resultado antes de marcar CI remoto como aprobado.
+- El workflow previo de APK disparaba compilaciones con cada push. Se cambió a `workflow_dispatch` para que futuras APK solo se construyan manualmente. Los jobs anteriores ya iniciados no se pudieron cancelar con las acciones disponibles.
