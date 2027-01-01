@@ -5,6 +5,7 @@
 using namespace nightline::save;
 #define CHECK(x) do { if(!(x)){std::cerr<<"FAIL: "<<#x<<" line "<<__LINE__<<"\n";return 1;} } while(false)
 struct Migrator final:SaveMigrator { bool migrate(std::uint32_t from,std::uint32_t to,ProgressionState& s) const override { if(from!=1||to!=2)return false;s.narrativeVariables["VAR_MIGRATED"]="1";return true; } };
+struct OversizedMigrator final:SaveMigrator { bool migrate(std::uint32_t from,std::uint32_t to,ProgressionState& s) const override { if(from!=1||to!=2)return false;s.character.name.assign(16U*1024U*1024U+1U,'x');return true; } };
 int main(){
  const auto root=std::filesystem::temp_directory_path()/"nightline_sys07_tests";std::error_code ec;std::filesystem::remove_all(root,ec);
  SaveSystem store(root,1);std::string slotError;
@@ -27,6 +28,10 @@ int main(){
  ProgressionState newest=s;newest.credits=1800;CHECK(crcStore.save(Slot::Slot1,newest));
  {std::fstream f(crcRoot/"Slot_1.sav",std::ios::binary|std::ios::in|std::ios::out);CHECK(static_cast<bool>(f));f.seekp(20);char byte='X';f.write(&byte,1);CHECK(static_cast<bool>(f));}
  auto crcRecovered=crcStore.load(Slot::Slot1);CHECK(crcRecovered&&crcRecovered->recoveredFromBackup);CHECK(crcRecovered->state.credits==1500);
+ const auto migrationRoot=root/"invalid_migration";SaveSystem oldSchema(migrationRoot,1);CHECK(oldSchema.save(Slot::Slot1,s));
+ OversizedMigrator oversizedMigrator;SaveSystem invalidMigration(migrationRoot,2,&oversizedMigrator);
+ CHECK(!invalidMigration.load(Slot::Slot1));auto originalStillReadable=oldSchema.load(Slot::Slot1);
+ CHECK(originalStillReadable&&originalStillReadable->state.credits==1500);
  const auto damaged=root/"damaged";SaveSystem damagedStore(damaged,1);CHECK(damagedStore.save(Slot::Slot3,s));ProgressionState third=s;third.credits=1600;CHECK(damagedStore.save(Slot::Slot3,third));{std::ofstream f(damaged/"Slot_3.sav",std::ios::binary|std::ios::trunc);f<<"truncated";}{std::ofstream f(damaged/"Slot_3.sav.bak",std::ios::binary|std::ios::trunc);f<<"bad-bak";}{std::ofstream f(damaged/"Slot_Backup"/"Slot_3.sav",std::ios::binary|std::ios::trunc);f<<"bad-mirror";}{std::ofstream f(damaged/"Slot_Backup.sav",std::ios::binary|std::ios::trunc);f<<"bad-global";}CHECK(!damagedStore.load(Slot::Slot3));
  std::filesystem::remove_all(root,ec);std::cout<<"SaveSystemTests: all checks passed\n";return 0;
 }
