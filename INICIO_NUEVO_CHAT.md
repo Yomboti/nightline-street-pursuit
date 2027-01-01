@@ -7,7 +7,7 @@ Este archivo es la puerta de entrada para retomar NIGHTLINE: STREET PURSUIT sin 
 Antes de modificar nada:
 
 1. Abrir el repositorio `Yomboti/nightline-street-pursuit`, rama `main`.
-2. Leer este archivo y después `docs/ESTADO_ACTUAL.md`, `docs/CONTINUIDAD.md`, `docs/DECISIONES.md`, `docs/CHANGELOG.md` y `docs/ARQUITECTURA_UNITY_ANDROID.md`.
+2. Leer este archivo y después `docs/ESTADO_ACTUAL.md`, `docs/CONTINUIDAD.md`, `docs/DECISIONES.md`, `docs/CHANGELOG.md` y `el proyecto `game/` y la documentación de arquitectura/contratos históricos`.
 3. Leer la Biblia completa: `docs/Biblia del juego.txt`. Es la fuente canónica y prevalece sobre cualquier resumen.
 4. Comprobar el árbol real de archivos y el último commit. No asumir que los archivos descritos en rondas antiguas siguen presentes.
 5. Continuar desde el siguiente trabajo pendiente documentado. No repetir ni borrar trabajo válido.
@@ -20,10 +20,10 @@ Antes de modificar nada:
 - Marcar claramente `[CANON]`, `[PROPUESTA]` y `[PENDIENTE]`.
 - Mantener abiertas las 16 decisiones de §21 hasta aprobación explícita.
 - Distinguir documentado, implementado, probado e integrado.
-- Motor principal aprobado para Android: Unity 6.7 LTS + URP.
+- Motor principal aprobado para Android: Godot 4.8, renderer Mobile/Vulkan sujeto a validación física.
 - Unreal Engine 5 queda pausado como alternativa futura; conservar sus avances y documentos.
-- Mantener el núcleo C++20 independiente del motor y crear adaptadores Unity separados.
-- El logger `Unity/Assets/Scripts/Diagnostics/NightlineLogBootstrap.cs` debe iniciarse antes de la primera escena; verificarlo en Editor y Android, no afirmar que está probado hasta ejecutar esas pruebas.
+- Mantener el núcleo C++20 independiente del motor e integrarlo con Godot mediante GDExtension o una frontera nativa estable.
+- Las fuentes Unity y el logger quedan como histórico; no ampliar esa ruta. El proyecto activo es `game/` con Godot 4.8.
 - No generar APK ni builds de distribución sin autorización expresa.
 - No afirmar que se modificó GitHub, que una prueba pasó o que un archivo existe sin comprobarlo.
 
@@ -32,7 +32,7 @@ Antes de modificar nada:
 - Mundo abierto continuo con seis ciudades completas: Metrópolis, Costa Azul, Distrito Industrial, Sierra Norte, Valle del Desierto y Ciudad Antigua.
 - Android como plataforma prioritaria.
 - Campaña y mundo abierto offline.
-- Motor principal Unity 6.7 LTS + URP; UE5 pausado.
+- Motor principal Godot 4.8 Mobile/Vulkan; Unity histórico y UE5 pausado.
 - Núcleo C++20 portable y adaptadores Unity posteriores.
 - 40 eventos principales EV-01 a EV-40, 8 capítulos, 5 actos.
 - IDs estables: CHAR, CAR, LOC, CH, EV, SC, DIA, SYS y ART.
@@ -46,7 +46,7 @@ Consultar siempre `docs/ESTADO_ACTUAL.md`; no confiar en un estado pegado en un 
 
 Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` y `docs/CHANGELOG.md`, registrar cualquier decisión en `docs/DECISIONES.md`, ejecutar pruebas y publicar un commit identificable en `main`. Verificar después los archivos y el commit desde GitHub.
 
-**Frase de reanudación:** “Continuar NIGHTLINE desde GitHub. Lee INICIO_NUEVO_CHAT.md, la arquitectura Unity/Android y la Biblia maestra completa; verifica main y sigue el siguiente trabajo pendiente sin alterar el canon.”
+**Frase de reanudación:** “Continuar NIGHTLINE desde GitHub. Lee INICIO_NUEVO_CHAT.md, el estado Godot y la Biblia maestra completa; verifica main y sigue el siguiente trabajo pendiente sin alterar el canon.”
 
 
 ## Última ronda registrada — Ronda 11
