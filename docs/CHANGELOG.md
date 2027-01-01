@@ -193,3 +193,8 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - CI run #7 detectó errores de script que se corrigieron y se volvieron a validar; los fallos permanecen documentados.
 - Sin APK de distribución ni pruebas Android físicas. Biblia intacta.
 - Informe: docs/REVISION_TECNICA_RONDA19.md.
+
+### Ronda 19 — validación ampliada
+- Añadidos cuatro perfiles gráficos de escala 3D persistentes sin recortar contenido.
+- Smoke test ampliado para verificar movimiento del vehículo y cambio de perfil.
+- GitHub Actions run `53207988460` (#24): SUCCESS. Fallos intermedios de autoload/ownership corregidos y conservados en historial.
