@@ -69,3 +69,14 @@ Avances comunicados:
 - **Estado:** infraestructura documental publicada; fuentes técnicos anteriores pendientes de recuperación e integración. No se ejecutó compilación ni pruebas de código en esta ronda.
 - **Decisiones:** las 16 decisiones de §21 permanecen pendientes; no se ha aprobado ninguna.
 - **Siguiente paso:** recuperar los ZIP/fuentes originales de rondas 01/02, compararlos con `main`, integrarlos sin sobrescribir contenido válido y repetir pruebas Debug/Release.
+
+## Ronda 04 — 1 de enero de 2027: SYS-07 guardado y recuperación
+
+- **Canon consultado:** `docs/Biblia del juego.txt`, SYS-07 y matriz QA de guardado; Biblia sin modificaciones.
+- **Implementación publicada:** núcleo C++20 portable en `core/save/` con tres ranuras, CRC32, escritura temporal, rotación .bak, respaldo espejo, recuperación, migrador delegado y `UserSettings.sav` separado.
+- **Protección de ranuras:** respaldo espejo por ranura además del espejo global, para evitar recuperar por error el contenido de otra ranura.
+- **Pruebas locales:** compilación C++20 Debug y Release; CTest 1/1 en cada configuración. Incluye round-trip, independencia de ranuras, ajustes separados, corrupción y recuperación, migración delegada.
+- **Integración:** todavía no conectado a UE5, MissionDirector ni ProgressionAndWorldState; sin prueba física Android.
+- **Límite técnico:** falta sincronización durable específica de plataforma y pruebas de apagado/Force Close real.
+- **Continuidad:** añadidos `docs/SYS-07_IMPLEMENTACION.md` y workflow `.github/workflows/sys07-tests.yml`; README, estado y changelog actualizados.
+- **Siguiente paso:** ejecutar CI en GitHub, ampliar pruebas de fallo inducido y diseñar adaptador durable UE5/Android. Recuperar en paralelo los fuentes exactos SYS-01/02/03/08 de rondas 01/02.
