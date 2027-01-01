@@ -177,3 +177,16 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - `.gitignore` excluye `game/.godot`, `game/bin`, checkout de godot-cpp y artefactos SCons.
 - Sin Android arm64, sin export preset, sin clave release y sin APK de distribución. Comprobar certificado del APK instalado antes de decidir firma.
 - Consultar `docs/REVISION_TECNICA_RONDA23.md`, `docs/ANDROID_RELEASE_SIGNING.md`, `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md`. Biblia intacta, §21 abierto.
+
+
+## Continuidad — Ronda 24
+
+- Rama `main`; motor Godot 4.8 Mobile/Vulkan.
+- C++ CI run #41 `53213817066`: SUCCESS Debug/Release + CTest.
+- GDExtension run #8 `53213639231`: SCons y `ldd -r` correctos; Godot abortó con código 134 durante importación headless, antes del smoke test. Causa no determinada.
+- GDExtension run #11 `53213817121` seguía en SCons al último chequeo. Verificar su resultado y capturar logs completos antes de tocar el puente.
+- Godot run #39 `53213639203`: SUCCESS en QA streaming same-sector.
+- La GDExtension solo expone ABI version 1; no hay integración gameplay SYS-02/SYS-03, Android arm64 ni prueba física.
+- Sin APK de distribución. No modificar Biblia ni cerrar §21.
+- Leer `docs/REVISION_TECNICA_RONDA24.md` y `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md`.
+
