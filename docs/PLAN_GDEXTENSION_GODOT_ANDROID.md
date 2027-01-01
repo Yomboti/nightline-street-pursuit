@@ -1,6 +1,6 @@
 # Plan de integración nativa — Godot 4.8 / Android
 
-**Estado:** scaffold GDExtension desktop creado en Ronda 22; carga y ABI todavía pendientes de CI. Android aún no integrado.
+**Estado (Ronda 24):** scaffold GDExtension Linux compilado y con dependencias ELF resueltas en el run #8, pero Godot abortó con core dump durante la importación headless. El run #11 está en curso; la carga y ABI siguen sin aprobar. Android aún no integrado.
 **Motor:** Godot 4.8, renderer Mobile/Vulkan.
 **Rama:** main.
 
@@ -27,17 +27,17 @@ La ruta elegida es una GDExtension C++ que actúe como adaptador. La fachada C A
 - Se confirma en la documentación oficial Godot 4.8 que `godot-cpp` es el binding C++ oficial para GDExtension y que la selección de API se realiza con `api_version=4.x`; ya no se debe asumir que existe una rama separada por cada versión menor.
 - El repositorio oficial `godotengine/godot-cpp` documenta que la línea 10.x usa versionado independiente y puede dirigirse a Godot 4.3 o posterior mediante `api_version`.
 - Candidato técnico: repositorio oficial `https://github.com/godotengine/godot-cpp`, con API objetivo 4.8. El repositorio declara licencia MIT.
-- Aún no se fija commit/tag ni se incorpora submódulo: primero se debe probar una revisión concreta con Godot 4.8 en CI, comprobar SCons/C++20 y validar que el artefacto carga. El pin se registrará por SHA inmutable, junto con licencia y origen.
+- Revisión fijada y utilizada en CI: `10.0.1-stable`, SHA `7d69bf214ce5f4bd2a75ce9047f606bdd536e679`, licencia MIT; se fija en el workflow mediante checkout explícito y `api_version=4.8`.
 - Regla de compatibilidad: apuntar a la API mínima necesaria; una extensión que requiere una API más nueva no debe asumirse compatible con motores anteriores. Para esta producción se valida explícitamente Godot 4.8.
 - Fuentes oficiales consultadas: Godot 4.8, “About godot-cpp” y “Getting started”; README del repositorio godotengine/godot-cpp.
 
 ## Scaffold creado en Ronda 22
 
-- `core/godot_extension/SConstruct` construye una biblioteca GDExtension para Linux y enlaza `nightline_interop` estática, compilada con PIC.
+- `core/godot_extension/SConstruct` construye una biblioteca GDExtension para Linux y enlaza `nightline_interop`, `nightline_police` y `nightline_traffic` estáticas, compiladas con PIC y en orden de dependencia.
 - `core/godot_extension/src/NightlineNativeBridge` expone la versión de ABI a GDScript a través de `NightlineNativeBridge`.
 - `game/nightline.gdextension` declara únicamente binarios Linux x86_64 para debug/release.
 - `game/tests/gdextension_smoke.gd` verifica que Godot carga la clase y obtiene ABI 1.
-- `.github/workflows/gdextension-validation.yml` compila núcleo + extensión, importa el proyecto y ejecuta la prueba headless. Resultado pendiente de cerrar.
+- `.github/workflows/gdextension-validation.yml` compila núcleo + extensión, importa el proyecto y ejecuta la prueba headless. La validación de carga sigue pendiente; ver informe Ronda 24.
 - No declarar integración funcional de tráfico/policía ni Android hasta añadir métodos de operación, validar su lifecycle y probar arm64.
 
 ## Arquitectura prevista
