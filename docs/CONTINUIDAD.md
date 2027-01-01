@@ -300,3 +300,5 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Log confirma Vulkan Forward Mobile en llvmpipe software, 90 frames a 30 FPS. Media GPU reportada 67.72 ms/frame corresponde al renderer software de CI, no es benchmark Android.
 - GDExtension seguimiento #12 `53214677443` seguía en Build Linux GDExtension al último chequeo; importación/runtime aún pendientes.
 - Informe: `docs/REVISION_TECNICA_RONDA26.md`. Biblia intacta, sin APK de distribución ni prueba Android física.
+
+- QA GDExtension ampliado: `gdextension_smoke.gd` crea 64 `NightlineNativeBridge`, valida ABI=1 y libera referencias; workflow exige el marcador. Commits `34da45c5c22802a0efe66a891fdb9359575e3765` y `a3bbfc358b4a313b41a6e7d7672d5da5a6a798de`. Pendiente ejecución de validación de esos commits.
