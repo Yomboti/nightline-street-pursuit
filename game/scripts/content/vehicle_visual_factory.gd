@@ -106,8 +106,8 @@ static func _add_wheels(vehicle: Node3D, spec: Dictionary) -> void:
 	var half_wheelbase := float(spec.wheelbase) * 0.5
 	for side in [-1.0, 1.0]:
 		for axle in [-1.0, 1.0]:
-			var z := axle * half_wheelbase
-			var x := side * (float(spec.body.x) * 0.5 + 0.015)
+			var z: float = axle * half_wheelbase
+			var x: float = side * (float(spec.body.x) * 0.5 + 0.015)
 			_add_cylinder(wheel_root,"Tire_%s_%s" % [str(side),str(axle)],tire,Vector3(x,-0.19,z),tire_material)
 			_add_cylinder(wheel_root,"Rim_%s_%s" % [str(side),str(axle)],rim,Vector3(x + side*0.012,-0.19,z),rim_material)
 			_add_cylinder(wheel_root,"Hub_%s_%s" % [str(side),str(axle)],hub,Vector3(x + side*0.022,-0.19,z),hub_material)
