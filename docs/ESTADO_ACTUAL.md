@@ -111,3 +111,12 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 - GitHub Actions Core C++ tests, run 53174861323: Debug SUCCESS y Release SUCCESS para los módulos C++ portables del árbol core (SYS-02, SYS-03 y SYS-07).
 - La ejecución no representa compilación Unity, plugin C ABI, integración Android ni prueba física.
+
+## Ronda 14 — guardado, HUD e interoperabilidad
+
+- SYS-07: validación de Slot 1–3, tamaños y cantidades antes de serializar, validación post-migración y límite de ajustes. Nuevas pruebas para ranuras inválidas, payload excesivo, migración bloqueada sin alterar datos anteriores y recuperación desde CRC inválido.
+- CI run 53175708554: Debug SUCCESS y Release SUCCESS. Run 53175592566 falló inicialmente por helper no usado; corregido y validado en seguimiento.
+- SYS-08: matriz documental en docs/SYS-08_HUD_INPUT_TRAZABILIDAD.md. No hay UI Unity implementada.
+- Interop: docs/CONTRATO_INTEROP_UNITY_CPP.md ampliado; sin C ABI, plugin ni P/Invoke.
+- Fuentes históricas SYS-01 VehicleCore y SYS-08/09 no localizadas en el árbol actual.
+- No Unity build, no Android físico, no APK. Biblia sin cambios.
