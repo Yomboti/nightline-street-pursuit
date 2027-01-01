@@ -191,7 +191,7 @@ func _build_street_life() -> void:
 			heads.append(_xf(Vector3(side*5.35,5.75,z+1.45)))
 			trunks.append(_xf(Vector3(side*7.35,1.1,z+5.0)))
 			crowns.append(_xf(Vector3(side*7.35,3.25,z+5.0),Vector3(1.65,1.8,1.65)))
-			if int(z)%2==1: bins.append(_xf(Vector3(side*6.0,0.55,z+2.0)))
+			if int(z/16.0)%2==1: bins.append(_xf(Vector3(side*6.0,0.55,z+2.0)))
 			else: benches.append(_xf(Vector3(side*6.1,0.42,z+2.0),Vector3.ONE,PI*0.5))
 	_batch("Street_Bollards",bollard_mesh,_mat(Color(0.18,0.22,0.27),0.42,0.72),bollards)
 	_batch("Street_Bins",bin_mesh,_mat(Color(0.035,0.12,0.15),0.58,0.35),bins)
