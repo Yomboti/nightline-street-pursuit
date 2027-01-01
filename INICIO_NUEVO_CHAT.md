@@ -99,7 +99,8 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 ## Ronda 15 — interop experimental SYS-03
 
 - Revisar `docs/REVISION_TECNICA_RONDA15.md` y `docs/CONTRATO_INTEROP_UNITY_CPP.md`.
-- Existe una fachada C experimental en `core/interop/` para SYS-03, con handle opaco y DTOs versionados por tamaño.
-- CI run `53176284133`: Debug/Release SUCCESS. Esto prueba solo el núcleo C++ portable; no prueba P/Invoke, Unity, Android NDK ni dispositivo.
+- Existe una fachada C experimental en `core/interop/` para SYS-02 (tráfico) y SYS-03 (policía), con handles opacos y DTOs versionados por tamaño.
+- CI inicial SYS-03 run `53176284133`: Debug/Release SUCCESS. La extensión SYS-02 falló en `53176699520` por dependencia include ausente; se corrigió enlazando `nightline_traffic`. Seguimiento run `53176762180`: Debug/Release SUCCESS.
+- Esto prueba solo el núcleo C++ portable; no prueba P/Invoke, Unity, Android NDK ni dispositivo.
 - SYS-02/SYS-07 todavía no están expuestos por la fachada. No declarar plugin final ni ABI aprobada.
 - Mantener main, Biblia intacta, sin APK y sin Unity build hasta autorización/proyecto real.
