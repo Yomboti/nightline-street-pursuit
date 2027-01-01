@@ -51,3 +51,5 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadida prueba de fallo inducido: bloquea el temporal de restauración, verifica que la carga falla de forma explícita y luego retira el bloqueo para confirmar que la recuperación sí funciona.
 - Commits: `90e62d68c7eaeb13eb3c9c7df600fc94a6308f94` (código) y `88d2223128c1c3c181f807023940ca240bfbb0ba` (prueba).
 - CI Debug/Release de la revisión nueva está en ejecución; no se marca como aprobado hasta ver ambos trabajos en `success`.
+
+- **Resultado CI Ronda 05:** ejecución `53168904647` finalizada; `test (Debug)` y `test (Release)` completados con `success`.
