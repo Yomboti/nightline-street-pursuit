@@ -259,3 +259,13 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Añadido `docs/ANDROID_RELEASE_SIGNING.md`: no crear clave ni distribuir hasta inspeccionar certificado instalado; misma identidad, certificado y versionCode creciente son requisitos.
 - `docs/SYS-07_AUTOSAVE_CONTRACT.md` corregido para reflejar que no está conectado a Godot.
 - Informe: `docs/REVISION_TECNICA_RONDA22.md`. Biblia intacta; sin APK de distribución ni prueba física Android.
+
+
+### Ronda 23 — enlace nativo, streaming y CI del núcleo
+
+- Logs de GDExtension mostraron símbolo indefinido `TrafficSystem::canSpawn` al cargar. Corregido `core/godot_extension/SConstruct` con rutas y orden de enlace explícitos para `nightline_interop`, `nightline_police`, `nightline_traffic` y `-Wl,--no-undefined`.
+- Workflow GDExtension añade `ldd -r` y fallo ante símbolos indefinidos. Run #8 `53213639231` estaba compilando SCons al corte; no declarar carga validada todavía. Runs previos #6/#7 fallaron en carga y se mantienen documentados.
+- `world_stream_smoke.gd` comprueba que moverse dentro del mismo sector no provoca reconstrucción. Godot run #39 `53213639203`: SUCCESS.
+- Workflow GDExtension actualizado para compilar el núcleo CMake completo y ejecutar CTest (save/traffic/police/interop); ejecución de esta ampliación pendiente al corte.
+- `.gitignore` excluye caché Godot, binarios y checkout temporal de godot-cpp.
+- Informe: `docs/REVISION_TECNICA_RONDA23.md`. Biblia intacta; sin APK release ni prueba Android física.
