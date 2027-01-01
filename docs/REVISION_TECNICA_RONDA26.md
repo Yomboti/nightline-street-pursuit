@@ -37,3 +37,11 @@
 - No presentar prototipos de tráfico/conducción como sistemas canónicos completos.
 - No generar APK de distribución.
 - Firma Android sigue bloqueada hasta inspeccionar el certificado del APK instalado.
+
+
+## Ampliación QA GDExtension (commit `34da45c5c22802a0efe66a891fdb9359575e3765`)
+
+- `game/tests/gdextension_smoke.gd` ahora crea 64 instancias de `NightlineNativeBridge`, comprueba ABI versión 1 en cada una y libera las referencias limpiando el array.
+- Workflow actualizado en commit `a3bbfc358b4a313b41a6e7d7672d5da5a6a798de` para exigir el nuevo marcador de ciclo de vida.
+- Esto amplía la prueba básica de ciclo de vida RefCounted; no demuestra todavía concurrencia, handles SYS-02/SYS-03 ni integración Android.
+- La ejecución que estaba compilando antes de estos commits no contiene este cambio; debe validarse en la ejecución posterior disparada por los nuevos commits.
