@@ -198,3 +198,20 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 
 - Godot validation run `53206275095` (commit `5956135e789281ecf52454b7e2f84efc52c71e16`): SUCCESS; importación y arranque headless completados.
 - Artefacto `nightline-godot-validation-logs` ID `18427937424`, vence 2027-01-31. No equivale a prueba física Android.
+
+
+## Ronda 19 — trabajo paralelo de conducción, tráfico y streaming (1 de enero de 2027)
+
+- Se mejoró el prototipo de vehículo con deriva lateral provisional, inclinación/cabeceo visual, rotación de ruedas y reacción de contacto con tráfico/bordes. Ninguno de esos parámetros se declara canon SYS-01.
+- Se añadieron cuatro vehículos ambientales con movimiento y contacto provisional. No son IA SYS-02 ni tráfico completo.
+- Se añadió telemetría local cada diez segundos (velocidad, lateral, dirección, drift y FPS) mediante NightlineLog.
+- Se añadieron game/scripts/world/city_sector.gd y city_streamer.gd: sectores modulares con calzada, aceras, edificios MultiMesh, ventanas emisivas, farolas y marcas viales. La ventana mantiene seis sectores alrededor del jugador y libera sectores fuera de rango.
+- Se integró el streamer en game/scenes/main.tscn.
+- Se añadió game/tests/world_stream_smoke.gd y un paso CI dedicado que comprueba carga inicial, desplazamiento de ventana y avance del vehículo.
+- CI run 53207848018 (#14): SUCCESS tras corregir indentación e inferencia de tipos en main.gd.
+- CI run 53207849138 (#15): SUCCESS; smoke test de streaming.
+- CI run 53207861968 (#16): SUCCESS; streaming integrado en escena principal.
+- Run #7 53207742079 detectó parse errors reales; se corrigieron. Los fallos se conservaron en historial.
+- Runs posteriores #17/#18 se están revisando; no declarar su resultado hasta consultarlo.
+- El streaming actual demuestra técnica de sectores, no las seis ciudades completas ni la campaña. La Biblia no se modificó; SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368. No se generó APK de distribución ni se probó Android físico.
+- Informe: docs/REVISION_TECNICA_RONDA19.md.
