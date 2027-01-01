@@ -228,3 +228,16 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - `.gitignore` actualizado para artefactos/cache de Godot y GDExtension.
 - No Android arm64, no preset Android, no firma de producción, no APK de distribución. Certificado del APK instalado pendiente.
 - Informe `docs/REVISION_TECNICA_RONDA23.md`; Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta; §21 abierto.
+
+
+
+## Ronda 24 — 1 de enero de 2027
+
+- C++ CI run #41 `53213817066`: SUCCESS en Debug/Release, compilación de módulos portables y CTest.
+- GDExtension run #8 `53213639231`: SCons compiló; `ldd -r` no reportó símbolos indefinidos ni bibliotecas faltantes. Godot abortó con código 134 durante la importación headless antes del smoke test; causa no determinada.
+- GDExtension run #11 `53213817121` seguía en SCons al último chequeo; no declarar resultado final.
+- Godot run #39 `53213639203`: SUCCESS en QA streaming same-sector.
+- Actualizado `docs/PLAN_GDEXTENSION_GODOT_ANDROID.md` para reflejar el pin real y la incidencia de carga.
+- Sin integración SYS-02/SYS-03 en gameplay, sin Android arm64 y sin prueba física. Biblia intacta; no APK de distribución.
+- Informe: `docs/REVISION_TECNICA_RONDA24.md`.
+
