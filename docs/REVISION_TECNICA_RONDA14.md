@@ -67,3 +67,9 @@ La ejecución de seguimiento `53175708554` terminó con **Debug SUCCESS y Releas
 Se añadió una prueba adversa de migrador que intenta producir un nombre de personaje por encima del máximo del formato. La carga debe fallar antes de serializar el esquema nuevo, y la versión anterior debe seguir pudiendo leer el guardado original. También se cubre corrupción de un byte con CRC inválido y recuperación desde `.bak`.
 
 GitHub Actions run `53175862030`, commit `357d3f253afd61054f8c32e9e6b1d90cf2055a9a`: **Debug SUCCESS y Release SUCCESS**. La ejecución incluye el test adverso de migración y la recuperación CRC.
+
+## 7. Trabajo paralelo SYS-01
+
+Se añadió `docs/SYS-01_PLAN_PRUEBAS_CONDUCCION.md` para convertir los requisitos de conducción de la Biblia en casos verificables: clases/tracciones, cinco superficies, transmisión, frenada, drift, nitro, caso térmico restringido a LOC-VAL/EV-21, colisiones, reset y asistencias SYS-10.
+
+Es un plan de QA; no implementa física, no añade coeficientes y no sustituye el código histórico SYS-01 que no se localizó.
