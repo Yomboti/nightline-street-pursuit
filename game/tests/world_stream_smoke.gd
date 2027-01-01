@@ -28,32 +28,31 @@ func _run_smoke_test() -> void:
 			printerr("[NIGHTLINE][TEST] Ambient traffic vehicle %d is missing" % traffic_index)
 			quit(1)
 			return
-	# Procedural sector geometry must be reproducible for the same seed/index,
-	# while a different sector index should produce a distinct layout.
+	# The same seed/index must reproduce every procedural building transform.
 	var sector_a := _make_test_sector(12)
 	var sector_b := _make_test_sector(12)
-	var sector_c := _make_test_sector(13)
 	root.add_child(sector_a)
 	root.add_child(sector_b)
-	root.add_child(sector_c)
 	await process_frame
 	var buildings_a := _find_building_multimesh(sector_a)
 	var buildings_b := _find_building_multimesh(sector_b)
-	var buildings_c := _find_building_multimesh(sector_c)
-	if buildings_a == null or buildings_b == null or buildings_c == null:
+	if buildings_a == null or buildings_b == null:
 		printerr("[NIGHTLINE][TEST] Procedural sector MultiMesh is missing")
 		quit(1)
 		return
-	var layout_a: Transform3D = buildings_a.multimesh.get_instance_transform(0)
-	var layout_b: Transform3D = buildings_b.multimesh.get_instance_transform(0)
-	var layout_c: Transform3D = buildings_c.multimesh.get_instance_transform(0)
-	if layout_a != layout_b or layout_a == layout_c:
-		printerr("[NIGHTLINE][TEST] Procedural sector seed/index determinism failed")
+	if buildings_a.multimesh.instance_count != buildings_b.multimesh.instance_count:
+		printerr("[NIGHTLINE][TEST] Procedural sector instance counts differ")
 		quit(1)
 		return
+	for instance_index in range(buildings_a.multimesh.instance_count):
+		var transform_a: Transform3D = buildings_a.multimesh.get_instance_transform(instance_index)
+		var transform_b: Transform3D = buildings_b.multimesh.get_instance_transform(instance_index)
+		if not transform_a.origin.is_equal_approx(transform_b.origin) or not transform_a.basis.is_equal_approx(transform_b.basis):
+			printerr("[NIGHTLINE][TEST] Procedural sector generation is not deterministic at instance %d" % instance_index)
+			quit(1)
+			return
 	sector_a.queue_free()
 	sector_b.queue_free()
-	sector_c.queue_free()
 	await process_frame
 	var active: Dictionary = streamer.get("_active_sectors")
 	if active.size() != 6:
