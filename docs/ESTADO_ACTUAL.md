@@ -448,3 +448,11 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Corregida la cadena de aceptación y añadido test de `WorldDirector.travel_to_city()` ida/vuelta MET↔SIE. Commits `9cdf7da8ed602dc537128b0495cf26d3ef35e237` y `5781e307f1ba31b3c3004fdf3359b821e1969298`. Nueva ejecución pendiente de verificación.
 - GDExtension run `53232427165` estaba en compilación al último chequeo. No está validada aún.
 - Límite: cambio de perfil/streaming local no representa todavía carreteras 3D continuas ni mundo global transitable.
+
+
+## Ronda 33 — estado de decisiones §21
+
+- Aprobado: protagonista seleccionable hombre/mujer; edad 30 años; territorio ficticio inspirado en lugares reales con realismo visual; escala objetivo del mundo abierto **120–180 km²**.
+- La escala es un objetivo de planificación, no una medición del prototipo ni un mapa terminado. Depende de validación de streaming, densidad, tiempos de viaje y rendimiento en Godot 4.8/Android.
+- Pendiente: número final de vehículos y clasificación por edades.
+- La Biblia del juego permanece intacta. El registro externo está en `docs/DECISIONES_APROBADAS_SECCION_21.md`.
