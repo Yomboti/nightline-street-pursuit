@@ -481,3 +481,13 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - La escena principal incorpora director y clima; el controlador de conducción consulta la adherencia meteorológica.
 - QA ampliado para comprobar ruta MET→VAL, niebla/grip de Sierra Norte y generación de malla/colisión de carretera. Verificar resultado de CI antes de declarar aprobado.
 - Límite: todavía no están trazados los ocho corredores en geometría 3D ni existen seis ciudades completas recorribles. El constructor espera puntos locales de diseño; §21 sigue abierto y no se inventan coordenadas ni kilómetros. Biblia intacta; no APK.
+
+
+### Seguimiento R32 — corrección de QA y aclaración §21 (1 de enero de 2027)
+
+- Se consultó la Biblia original: §21 corresponde a la tabla «Cuestiones pendientes de decisión», no a una decisión geográfica. Contiene seis parámetros pendientes: nombre del protagonista, edades exactas, país/ubicación ficticia, escala en kilómetros, número final de vehículos y clasificación por edades. Las opciones listadas son propuestas, no canon. La Biblia permanece intacta (SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`).
+- Godot validation run `53232427160` falló únicamente en la aserción final del workflow: el smoke test ya emitía el nuevo texto de aprobación para rutas/clima/corredor, pero el YAML seguía buscando el mensaje histórico de R19. El arranque y las pruebas de grafo, clima, adherencia y colisión de carretera sí llegaron a completarse; no declarar el workflow como aprobado.
+- Corregida la aserción del workflow y ampliado `world_stream_smoke.gd` para comprobar que `WorldDirector.travel_to_city()` coordina el cambio de perfil del streamer y puede restaurar Metrópolis. Commits: `9cdf7da8ed602dc537128b0495cf26d3ef35e237` y `5781e307f1ba31b3c3004fdf3359b821e1969298`.
+- Reejecutar y comprobar Godot CI. GDExtension run `53232427165` seguía compilando al cierre; no declarar integración nativa aprobada.
+- `WorldDirector` usa `../CityStream`, ruta que coincide con el nodo real de `main.tscn`. El streamer cambia el perfil/sectores de una ciudad; esto todavía no equivale a viajar físicamente por carreteras 3D continuas entre ciudades.
+- Siguiente: comprobar nueva CI; ampliar QA de transiciones; diseñar corredores físicos locales sin inventar escala global; mantener main, Godot 4.8, Biblia intacta y sin APK de distribución.
