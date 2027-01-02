@@ -628,3 +628,9 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ### Corrección CI R43
 
 - Actualizada la aserción del workflow Godot para reconocer el nuevo mensaje de éxito del test de detalles de fachada (commit 0407ad69bd374455adf7f2ce49c2af1417f69ec1).
+
+
+### Validación R43
+
+- Godot validation run 53300209360 SUCCESS; test de streaming y detalles arquitectónicos por ciudad aprobado.
+- Captura visual y GDExtension Android siguen pendientes de resultados/inspección.
