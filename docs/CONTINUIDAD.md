@@ -565,3 +565,12 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Commit de la corrección: `d7a4c06706283d45b3b8de74c331e8d92eab65b9`.
 - La nueva ejecución CI queda pendiente. La corrección del workflow no equivale todavía a GDExtension aprobada; verificar el resultado nuevo antes de cerrar.
 - No se modificó `docs/Biblia del juego.txt`; no se generó APK; rama única `main`.
+
+## Ronda 37 — seguridad vial procedural y geometría de corredor
+
+- `physical_corridor.gd` amplía la carretera ribbon: línea central discontinua configurable, guardarraíles laterales con postes instanciados por MultiMesh, altura y separación configurables. Se mantienen arcenes, líneas de borde y colisión trimesh.
+- `world_stream_smoke.gd` comprueba presencia de línea central, ambas caras de guardarraíl, postes y colisión; además comprueba que las funciones opcionales se pueden desactivar.
+- El smoke test completó y emitió el mensaje nuevo de éxito en run `53237644863`, pero el job terminó FAILURE porque el workflow todavía buscaba la cadena anterior. La aserción se actualizó en `.github/workflows/godot-validation.yml`, commit `5d544b1f6867a93eea8c7bda2ea129705ca9fc54`; nueva validación run `53237674093` pendiente.
+- Captura visual run `53237644821` y GDExtension run `53237644896` siguen pendientes al cierre. No afirmar mejora visual ni extensión aprobada sin inspeccionar sus resultados.
+- Límite: las nuevas piezas se prueban en corredores QA locales. No están instanciadas todavía en la escena principal ni representan los ocho corredores regionales terminados.
+- No se modificó la Biblia, no se fijaron coordenadas/distancias globales y no se generó APK.
