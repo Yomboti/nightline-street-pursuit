@@ -312,6 +312,14 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] World director cannot resolve regional route")
 		quit(1)
 		return
+	if not bool(world_director.call("travel_to_city", "LOC-SIE")) or str(streamer.call("get_active_city_id")) != "LOC-SIE" or str(world_director.call("get_active_city_id")) != "LOC-SIE":
+		printerr("[NIGHTLINE][TEST] World director failed to coordinate a city profile transition")
+		quit(1)
+		return
+	if not bool(world_director.call("travel_to_city", "LOC-MET")) or str(streamer.call("get_active_city_id")) != "LOC-MET":
+		printerr("[NIGHTLINE][TEST] World director failed to restore the starting city profile")
+		quit(1)
+		return
 	var corridor := NightlinePhysicalCorridor.new()
 	corridor.corridor_id = "QA-RTE"
 	corridor.points = PackedVector3Array([Vector3.ZERO, Vector3(0,0,20), Vector3(8,0,38)])
