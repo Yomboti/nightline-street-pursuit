@@ -497,3 +497,11 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - **Rendimiento:** captura Linux llvmpipe ≠ Android; GPU 187.52 ms/frame en esa máquina de CI. No usarlo como benchmark del Xiaomi.
 - **Decisiones §21:** seis puntos aprobados y documentados en docs/DECISIONES_APROBADAS_SECCION_21.md.
 - **Biblia intacta**, SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368. Rama main; sin APK de distribución.
+
+## Ronda 36 — seguimiento de GDExtension
+
+- El run anterior `53236317323` terminó **FAILURE**, no quedó en progreso. La compilación C ABI, build Linux de la extensión y enlace sin símbolos sin resolver pasaron.
+- Falló únicamente el paso de runtime: el script de prueba no pudo resolver el tipo `NightlineNativeBridge` después de que el workflow retirara temporalmente el descriptor `nightline.gdextension` para la importación aislada.
+- Se corrigió el workflow para volver a importar el proyecto con el descriptor restaurado antes de ejecutar `gdextension_smoke.gd`.
+- Commit correctivo: `d7a4c06706283d45b3b8de74c331e8d92eab65b9`. CI nuevo pendiente; no declarar la extensión nativa validada hasta que pase el smoke test.
+- La validación general de Godot R35 sigue SUCCESS (`53236419950`). No hay todavía medición Android física ni APK de distribución.
