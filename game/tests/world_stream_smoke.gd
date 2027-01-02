@@ -774,6 +774,7 @@ func _test_world_geography_layout() -> bool:
 		printerr("[NIGHTLINE][TEST] Global map must contain exactly six city anchors")
 		return false
 	var city_by_id := {}
+	var elevation_by_id := {}
 	for city_value in cities:
 		if not city_value is Dictionary:
 			return false
@@ -785,6 +786,7 @@ func _test_world_geography_layout() -> bool:
 			printerr("[NIGHTLINE][TEST] Global city anchor is invalid or duplicated: %s" % city_id)
 			return false
 		city_by_id[city_id] = Vector2(x, y)
+		elevation_by_id[city_id] = float(city.get("elevation_m", 0.0))
 	var routes: Array = geography.get("corridors", [])
 	var graph_routes: Array = graph.get("corridors", [])
 	if routes.size() != 8 or graph_routes.size() != 8:
@@ -841,8 +843,8 @@ func _test_world_geography_layout() -> bool:
 			return false
 		var registered_start := Vector2(registered_points[0].x, registered_points[0].z) / 1000.0
 		var registered_end := Vector2(registered_points[registered_points.size() - 1].x, registered_points[registered_points.size() - 1].z) / 1000.0
-		if registered_start.distance_to(city_by_id[from_id]) > 0.01 or registered_end.distance_to(city_by_id[to_id]) > 0.01:
-			printerr("[NIGHTLINE][TEST] Registered 3D profile does not terminate at the global city anchors: %s" % route_id)
+		if registered_start.distance_to(city_by_id[from_id]) > 0.01 or registered_end.distance_to(city_by_id[to_id]) > 0.01 or absf(registered_points[0].y - elevation_by_id[from_id]) > 0.01 or absf(registered_points[registered_points.size() - 1].y - elevation_by_id[to_id]) > 0.01:
+			printerr("[NIGHTLINE][TEST] Registered 3D profile does not meet the shared city position/elevation anchors: %s" % route_id)
 			return false
 		var graph_match := false
 		for graph_route_value in graph_routes:
