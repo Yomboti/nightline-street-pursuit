@@ -480,3 +480,9 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Ampliadas las pruebas para carretera recta/curva y semillas por ciudad.
 - Corregido el workflow Godot para comprobar el nuevo resultado y omitir la GDExtension durante validación general; la validación nativa tiene workflow independiente.
 - Godot validation R35 SUCCESS; visual capture SUCCESS, sin afirmar mejoras de arte final. GDExtension aún en curso.
+
+## Ronda 36 — corrección del workflow GDExtension
+
+- Diagnosticado el fallo real del run `53236317323`: la compilación nativa pasó, pero el smoke test no reconoció `NightlineNativeBridge` porque el descriptor de GDExtension no se había registrado de nuevo en Godot tras restaurarlo.
+- Añadido paso explícito de importación del editor con la extensión restaurada y comprobación de errores antes del test de ciclo de vida nativo.
+- Commit: `d7a4c06706283d45b3b8de74c331e8d92eab65b9`. Resultado de la nueva ejecución pendiente.
