@@ -680,3 +680,10 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - GDExtension R42 run `53299753909` y R43 run `53300134896`: al último chequeo, sus jobs Android/Linux seguían en curso; no declarar éxito.
 - Mantener separados: topología de ocho corredores validada, generador físico local probado, ocho carreteras regionales 3D todavía no construidas ni integradas.
 - Biblia canónica intacta; rama `main`; sin APK de distribución.
+
+
+### R44 — estado tras corrección
+
+- El primer run Godot R44 `53300543529` falló por error de alcance de tres arrays locales usados en `get_visual_stats()`; corregido en commit `6c9c85a2` mediante contadores miembro asignados al final de la construcción arquitectónica.
+- La nueva ejecución de Godot tras ese fix aún no está visible; el inventario de fachadas para seis ciudades queda pendiente de aprobación CI.
+- Captura R43 inspeccionada: sigue siendo blockout low-poly; calidad artística final pendiente.
