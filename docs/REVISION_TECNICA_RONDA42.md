@@ -73,3 +73,10 @@ Objetivo: preparar compilación cruzada Android ARM64 de la extensión nativa, s
 - Run 53299623752, commit ad9aed17fb8684be285fd3cabca049fa0263b13a.
 - Jobs linux-gdextension 165062294593 y android-arm64-gdextension 165062294956 iniciados correctamente.
 - Al último chequeo ambos seguían IN_PROGRESS; el job Android estaba instalando NDK/SCons. Todavía no se había iniciado la compilación CMake ni SCons.
+
+## Incidencia C++ detectada en compilación Android y corrección
+
+- Run 53299623752 superó localización SDK, instalación del NDK 28.1.13356709 y checkout de godot-cpp fijado. Falló al compilar `nightline_interop` para Android.
+- Clang/NDK emitió `-Wreturn-type-c-linkage` como error (por `-Werror`): dos helpers internos `toPlayerFrame` y `toSpawnCandidate` devolvían structs C++ pero estaban definidos dentro del bloque `extern "C"`.
+- Corrección en `core/interop/src/NightlineInterop.cpp`, commit 4992ec711a93b81f75a536a8011de29bf7b737ad: los helpers de conversión y validación de tráfico se movieron al namespace anónimo previo al bloque de ABI C. Las funciones públicas C mantienen su linkage y firmas; no se cambia el ABI.
+- La siguiente ejecución de CI para ese commit debe confirmar compilación Android CMake, enlace SCons debug/release y chequeo ELF AArch64. Aún no existe validación Android aprobada.
