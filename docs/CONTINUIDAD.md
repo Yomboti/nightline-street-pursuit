@@ -758,3 +758,13 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 
 - Run `53300543529` falló en runtime por leer arrays locales de `_build_architecture()` desde `_ready()` (`facade_bands`, `balcony_slabs`, `industrial_pipes`). La importación/arranque inicial pasó, pero el script del sector no pudo cargar y streaming quedó sin ejecutar.
 - Fix en `6c9c85a2fd09096cd03b6fb6bdfc6980d1d83510`: variables miembro `_facade_band_total`, `_balcony_total`, `_industrial_pipe_total`, asignadas tras construir los MultiMesh. Esperar una nueva validación Godot; no marcar R44 aprobada todavía.
+
+
+## Ronda 45 — QA de perfiles urbanos ampliado
+
+- R44 quedó validada por Godot 4.8: run `53300591126` SUCCESS, incluyendo arranque, streaming, continuidad local de carreteras e inventario de detalles para las seis ciudades.
+- R45 amplía el inventario con `balcony_rail_instances`, emparejamiento de los MultiMesh de losas/barandillas y límites de altura de edificios frente al perfil canónico de cada ciudad.
+- R45 añade comprobación de un hito arquitectónico identificativo por ciudad: Metrópolis (neón), Costa Azul (faro), Distrito Industrial (tanque), Sierra Norte (afloramiento rocoso), Valle del Desierto (duna) y Ciudad Antigua (arco de piedra).
+- Commits de código R45: `63e41c27`, `7653e95d`, `8d4d0004`; workflows alineados en `7f20f2e1` y `b1c0d753`. Validación posterior al último cambio pendiente.
+- Captura de run `53300591130`, artefacto `18466871466`, inspeccionada: confirma blockout jugable con vehículos/escena de carretera, pero todavía low-poly y sin calidad visual final. No declarar acabado artístico.
+- GDExtension Android ARM64: run `53300591173` y nuevo run `53300742386` todavía en curso al último chequeo; SCons/ELF/artefacto pendientes.
