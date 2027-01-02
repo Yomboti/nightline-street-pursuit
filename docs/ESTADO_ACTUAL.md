@@ -778,3 +778,7 @@ El generador regional rechaza coordenadas no finitas y puntos consecutivos repet
 - Smoke test incorpora validación de las seis anclas, ocho alineaciones, endpoints, alternativas y envolvente de 155,25 km². El resultado de CI de esta nueva revisión queda pendiente hasta que se complete el workflow.
 - **No afirmar:** carreteras globales continuas, seis ciudades terminadas, alternativas con colisión, gálibo real de todos los coches, rendimiento Android ni mapa jugable completo. Los perfiles 3D locales aún deben registrarse y conectarse a los extremos globales.
 - Biblia sin cambios; rama `main`; no se generó APK.
+
+### Addendum R50 — registro geográfico de perfiles
+
+Los perfiles principales RTE-01..08 se remapean ahora al marco mundial desde `world_geography_layout.json`; se ajustan sus elevaciones a cotas compartidas de ciudad (120/8/25/500/180/70 m para MET/COS/IND/SIE/VAL/ANT). Pendiente máxima estimada tras registro: 10,37% (RTE-06), inferior al límite de diseño 12%. Las alternativas aún no tienen carretera/colisión runtime; falta la geometría interna de ciudad y la validación CI/Android.
