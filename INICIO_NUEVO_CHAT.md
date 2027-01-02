@@ -18,7 +18,7 @@ Antes de modificar nada:
 - No editar ni sustituir la Biblia al actualizar el historial. Si se propone una corrección, señalar primero la contradicción y solicitar autorización.
 - Mantener el trabajo en `main`; no crear ramas.
 - Marcar claramente `[CANON]`, `[PROPUESTA]` y `[PENDIENTE]`.
-- Mantener abiertas las 16 decisiones de §21 hasta aprobación explícita.
+- Mantener pendientes solo las decisiones §21 no aprobadas. Los puntos 4 (escala objetivo 120–180 km²), 5 (catálogo objetivo 80–120 vehículos) y 6 (PEGI 12 / ESRB Teen) ya fueron aprobados expresamente; no reabrirlos ni confundir objetivos con validación técnica.
 - Distinguir documentado, implementado, probado e integrado.
 - Motor principal aprobado para Android: Godot 4.8, renderer Mobile/Vulkan sujeto a validación física.
 - Unreal Engine 5 queda pausado como alternativa futura; conservar sus avances y documentos.
@@ -777,3 +777,14 @@ Los mapas R50 detallan y amplían el Atlas Maestro; no lo reemplazan. Mantener e
 ### Registro de publicación de continuidad
 - Consolidación de los cinco documentos completada en `main`; commits documentales: `aff035512eb60d176150211b69ae851539c0528e`, `29f935c2170ce05d5db782fddde2fe622afb4c48`, `7e10732cc70e0bce023ee5630b52e84b84465264`, `c7bc3d6bef3deeeee6fc5b8e913c3394a9b62631` y `c48b056b8c1427c61721e8591005457dc3107ced`.
 - El corte técnico del código se auditó en HEAD `e02c04e40b559aacda61535ae6514af19163ede6`; los commits posteriores de esta secuencia consolidan documentación y referencias, no sustituyen el estado técnico ni acreditan CI adicional.
+
+
+## Última verificación — Ronda 51 (2 de enero de 2027)
+
+- HEAD de main: 0d666a55b0718485476223a922d782e5d4cdfc31 (verificar siempre antes de continuar).
+- Corregido en game/tests/world_stream_smoke.gd el bloque mal indentado y actualizado el test que aún exigía no tener referencia geográfica global, contradiciendo el layout R50 aprobado.
+- La ejecución Godot #207 y GDExtension #176 están en cola; no declarar aprobadas. Captura visual #158 sigue pendiente de inspección.
+- Registro de decisiones actualizado: §21.4, §21.5 y §21.6 aprobados como objetivos; 13 decisiones siguen pendientes.
+- Biblia maestra sin modificar; SHA conservado 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368.
+- Mapas R50 siguen incluidos en continuidad: ATLAS_GEOGRAFICO_R50.svg, ATLAS_CIUDADES_R50.svg y Atlas Maestro original.
+- Informe: docs/REVISION_TECNICA_RONDA51.md.
