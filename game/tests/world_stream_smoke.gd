@@ -681,8 +681,13 @@ func _test_world_route_graph() -> bool:
 		var expected_max_km := time_max * speed_max / 3600.0
 		var actual_min_km := float(design_route.get("length_min_km", 0.0))
 		var actual_max_km := float(design_route.get("length_max_km", 0.0))
-		if not graph_match or actual_min_km <= 0.0 or actual_max_km <= actual_min_km or time_min <= 0.0 or time_max <= time_min or absf(actual_min_km - expected_min_km) > 0.02 or absf(actual_max_km - expected_max_km) > 0.02:
-			printerr("[NIGHTLINE][TEST] Corridor target metadata/formula does not match graph or has invalid range: %s" % design_id)
+		var structure_type := str(design_route.get("structure_type", ""))
+		var transition_start := float(design_route.get("transition_start_fraction", -1.0))
+		var transition_end := float(design_route.get("transition_end_fraction", -1.0))
+		var valid_structure := ["none", "bridge", "tunnel"].has(structure_type)
+		var valid_transition := str(design_route.get("transition_profile", "")) == "smoothstep" and transition_start >= 0.0 and transition_end <= 1.0 and transition_end > transition_start and not str(design_route.get("from_biome", "")).is_empty() and not str(design_route.get("to_biome", "")).is_empty()
+		if not graph_match or not valid_structure or not valid_transition or actual_min_km <= 0.0 or actual_max_km <= actual_min_km or time_min <= 0.0 or time_max <= time_min or absf(actual_min_km - expected_min_km) > 0.02 or absf(actual_max_km - expected_max_km) > 0.02:
+			printerr("[NIGHTLINE][TEST] Corridor target, biome transition, structure metadata or formula is invalid: %s" % design_id)
 			return false
 	print("[NIGHTLINE][TEST] Provisional corridor length/time targets passed for all eight graph edges")
 	print("[NIGHTLINE][TEST] Regional route graph passed: 6 cities, 8 bidirectional corridors, connected topology, no invented global coordinates")
