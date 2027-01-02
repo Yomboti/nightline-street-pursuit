@@ -713,3 +713,5 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Ocho rangos de longitud de corredor calculados como objetivos provisionales desde los tiempos orientativos de la Biblia y velocidad arcade propuesta de 140–170 km/h; almacenados en `corridor_design_targets.json` y validados contra el grafo. No son trazados físicos ni medidas finales.
 
 - Ajustados los normales de la malla ribbon de carretera a la pendiente local para evitar iluminación plana en subidas, bajadas y peraltes.
+
+- Afinados los perfiles topográficos: Sierra Norte incorpora crestas y valles más marcados; Valle del Desierto añade ondulación de dunas; Costa Azul incorpora una caída costera gradual en el flanco exterior. Las seis ciudades conservan continuidad determinista entre sectores.
