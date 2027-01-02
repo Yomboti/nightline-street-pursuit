@@ -561,3 +561,16 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Godot validation run 53300209360 SUCCESS (job 165064142601): importación, escena, comprobación de errores y test de streaming/fachadas aprobados.
 - Captura visual 53300134883 seguía in_progress; inspeccionar cuando termine.
 - GDExtension Android run 53299753909 seguía en compilación SCons debug/release; no declarar Android ARM64 aprobado hasta confirmar ELF/artefacto.
+
+
+## Ronda 44 — QA de identidad arquitectónica (2 de enero de 2027)
+
+- Cambios en `game/scripts/world/city_sector.gd`: el inventario visual por sector ahora informa cantidades reales de bandas de fachada, balcones y tuberías industriales.
+- `game/tests/world_stream_smoke.gd` revisa los seis perfiles canónicos y contrasta cada métrica con el `MultiMesh.instance_count` correspondiente.
+- `.github/workflows/godot-validation.yml` actualizado para esperar el nuevo mensaje de QA; comprobar el run activado por el commit `2a1c9a4c` antes de declarar R44 aprobado.
+- Captura R43 inspeccionada: artefacto 18465574868; la escena sigue siendo un blockout low-poly. La prueba de presencia de elementos no sustituye una evaluación artística ni mediciones Android.
+- R43 Godot validation run `53300209360`: SUCCESS.
+- R43 visual capture run `53300134883`: SUCCESS, captura inspeccionada.
+- GDExtension R42 run `53299753909` y R43 run `53300134896`: al último chequeo, sus jobs Android/Linux seguían en curso; no declarar éxito.
+- Mantener separados: topología de ocho corredores validada, generador físico local probado, ocho carreteras regionales 3D todavía no construidas ni integradas.
+- Biblia canónica intacta; rama `main`; sin APK de distribución.
