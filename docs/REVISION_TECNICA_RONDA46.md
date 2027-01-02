@@ -35,3 +35,11 @@ Avanzar simultáneamente la base física del mapa, el relieve de las seis ciudad
 3. Confirmar el nuevo QA de continuidad de elevación en juntas de sectores adyacentes.
 4. Definir y construir trazados 3D de los ocho corredores solo con anclajes espaciales aprobados; el constructor reutilizable ya está preparado.
 5. Mantener Biblia intacta, main-only y sin APK de distribución.
+
+
+## Refuerzo posterior de validación regional
+- `regional_corridor.gd` ahora rechaza puntos de control no finitos y puntos consecutivos duplicados o separados por menos de 1 cm antes de construir la malla o colisión.
+- `world_stream_smoke.gd` incorpora un caso negativo con puntos consecutivos duplicados; el constructor debe rechazarlo y el caso válido curvo debe seguir construyendo carretera y colisión.
+- Commits de código: `406e62897aa796c2169852e36a055e4a90fdb386` y `8e7eefc0d523e9e5275f094e995f045d9f588326`.
+- Esta modificación vuelve a disparar CI; no se declara aprobada hasta recibir resultados.
+- Estado de runs R46 previamente consultados: Godot `53301781218`, GDExtension `53301781200` (Linux y Android ARM64) y captura `53301781244` seguían queued. Los runs posteriores al refuerzo deben comprobarse por separado.
