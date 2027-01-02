@@ -535,3 +535,24 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - La captura Linux run 53235602732 produjo PNG/OGV, pero capture.log mostró errores de parseo en WorldDirector porque el proyecto aislado no tenía resuelto el nombre global NightlineWorldRouteGraph. No usar esa captura como evidencia de scripts limpios.
 - Añadido preload explícito de world_route_graph.gd en world_director.gd, commit 912234cba46a4b774571162dda2b3e6fbfcce658.
 - Revalidaciones pendientes: Godot run 53235774360, visual capture 53235774367 y GDExtension 53235774343.
+
+
+## Ronda 35 — geometría de carreteras y variación regional (2 de enero de 2027)
+
+- physical_corridor.gd se reescribió como generador de superficie vial continua: acepta puntos locales o Curve3D, hornea muestras, construye malla ribbon, arcenes, líneas de borde y colisión trimesh estática.
+- Se añadió get_build_stats() para inspeccionar longitud local, segmentos, mallas, anchura y estado de colisión.
+- world_stream_smoke.gd comprueba una ruta por puntos y otra curva; ambas crean mallas y colisión. La curva QA se horneó en 196 muestras y midió 27.3 unidades locales.
+- city_sector.gd incorpora semilla determinista por ciudad + sector + semilla mundial. Dos sectores de igual ciudad/índice repiten disposición; otra ciudad obtiene semilla diferente.
+- El primer CI falló únicamente porque el workflow buscaba el mensaje antiguo de la prueba; el test en sí había pasado. Se actualizó la aserción y se desactiva temporalmente nightline.gdextension en la validación general, porque el binario nativo se valida en un workflow separado.
+- Godot validation run 53236419950: SUCCESS, commit eddf622365e613dedbf3d8f4930b56448c0bbde2. Importación, escena, scripts y smoke test completados.
+- Visual capture run 53236317347: SUCCESS, commit 0fb75d463dd7e5c3b38fce68665b6ae75809a1ad. capture.log limpio. La captura sigue mostrando el blockout actual; el generador regional de carreteras no está integrado en la escena principal, por lo que no implica mejora visual perceptible.
+- La captura fue renderizada con llvmpipe en Linux: no es una medición de Android. El tiempo GPU reportado fue 187.52 ms/frame, así que no se debe inferir rendimiento móvil.
+- GDExtension run 53236317323 seguía en curso; compilación C ABI completada, compilación Linux GDExtension pendiente de cierre. No declarar validación nativa aprobada todavía.
+- No se fijaron coordenadas ni distancias globales; no se modificó la Biblia; no se generó APK.
+
+### Próximo trabajo paralelo
+1. Crear perfiles geométricos locales revisables para los ocho corredores, sin afirmar que ya conectan las seis ciudades físicamente.
+2. Añadir líneas centrales discontinuas, peraltes y guardarraíles configurables al generador vial, con pruebas de malla/colisión.
+3. Integrar sectores con identidad ciudad/índice estable y preparar transiciones de streaming por corredor.
+4. Desarrollar piezas de fachada, topografía y siluetas específicas de cada ciudad; comparar capturas antes/después.
+5. Esperar GDExtension CI y después validar rendimiento en el Xiaomi Mi 10T Pro físico.
