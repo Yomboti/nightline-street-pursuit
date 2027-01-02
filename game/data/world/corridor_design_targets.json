@@ -101,10 +101,12 @@
       "transition_end_fraction": 0.82,
       "secondary_structure_type": "tunnel",
       "secondary_structure_name": "Primer túnel de roca",
-      "secondary_structure_status": "pending_spatial_subpath_authorship",
+      "secondary_structure_status": "authored_spatial_subpath",
       "spatial_subtrace": "corridor-local-provisional",
       "structure_start_fraction": 0.48,
-      "structure_end_fraction": 0.61
+      "structure_end_fraction": 0.61,
+      "secondary_structure_start_fraction": 0.72,
+      "secondary_structure_end_fraction": 0.88
     },
     {
       "id": "RTE-05",
@@ -200,10 +202,10 @@
     }
   ],
   "transition_fraction_status": "provisional_layout_guides_only_not_world_coordinates_or_final_structure_positions",
-  "structure_status": "reusable bridge/tunnel builders implemented; actual structure placement requires authored spatial control points and per-structure subpaths",
+  "structure_status": "primary and secondary structure spans are authored where required; remaining runtime integration and vehicle-envelope QA are pending",
   "spatial_subtrace_status": "authored_corridor_local_provisional_not_world_registered",
   "spatial_subtrace_source": "game/scripts/world/corridor_spatial_profiles.gd",
-  "spatial_subtrace_warning": "All eight paths are explicit 3D control-point subtraces in independent corridor-local frames. They are provisional design geometry, not final world coordinates, surveyed distances, or approved city placements. RTE-04 secondary rock tunnel remains pending.",
+  "spatial_subtrace_warning": "All eight paths are explicit 3D control-point subtraces in independent corridor-local frames. RTE-04 includes a primary viaduct and a sequential rock-tunnel subspan. The paths are not yet registered in the global world frame or validated against final vehicle physics.",
   "vehicle_clearance_qa": {
     "test_envelope_height_m": 4.5,
     "minimum_tunnel_clearance_m": 6,
