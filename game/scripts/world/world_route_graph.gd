@@ -115,3 +115,61 @@ static func find_city_path(graph: Dictionary, start_city: String, target_city: S
 		result.push_front(cursor)
 		cursor = str(previous.get(cursor, ""))
 	return result
+
+static func find_corridor_path(graph: Dictionary, start_city: String, target_city: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if start_city == target_city:
+		return result
+	var known := {}
+	var adjacency := {}
+	for city_value in graph.get("cities", []):
+		if city_value is Dictionary:
+			var city_id := str(city_value.get("id", ""))
+			known[city_id] = true
+			adjacency[city_id] = []
+	if not known.has(start_city) or not known.has(target_city):
+		return result
+	for route_value in graph.get("corridors", []):
+		if not route_value is Dictionary:
+			continue
+		var route: Dictionary = route_value
+		var from_id := str(route.get("from", ""))
+		var to_id := str(route.get("to", ""))
+		if not known.has(from_id) or not known.has(to_id):
+			continue
+		adjacency[from_id].append({"next": to_id, "route": route, "forward": true})
+		if bool(route.get("bidirectional", false)):
+			adjacency[to_id].append({"next": from_id, "route": route, "forward": false})
+	var previous_city := {start_city: ""}
+	var previous_edge := {}
+	var queue: Array = [start_city]
+	while not queue.is_empty():
+		var current := str(queue.pop_front())
+		if current == target_city:
+			break
+		for edge_value in adjacency.get(current, []):
+			var edge: Dictionary = edge_value
+			var next_city := str(edge.get("next", ""))
+			if previous_city.has(next_city):
+				continue
+			previous_city[next_city] = current
+			previous_edge[next_city] = edge
+			queue.append(next_city)
+	if not previous_city.has(target_city):
+		return result
+	var cursor := target_city
+	while cursor != start_city:
+		var edge: Dictionary = previous_edge[cursor]
+		var route: Dictionary = edge.get("route", {})
+		var previous := str(previous_city[cursor])
+		result.push_front({
+			"corridor_id": str(route.get("id", "")),
+			"from": previous,
+			"to": cursor,
+			"forward": bool(edge.get("forward", false)),
+			"primary_route": str(route.get("primary_route", "")),
+			"alternate_route": str(route.get("alternate_route", "")),
+			"streaming_transition": str(route.get("streaming_transition", ""))
+		})
+		cursor = previous
+	return result
