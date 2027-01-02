@@ -742,3 +742,10 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - `world_stream_smoke.gd` amplía QA de estructura secundaria y del mapa global: área dentro de 120–180 km², seis anclas, ocho rutas, endpoints y alternativas.
 - Estado: atlas y datos de diseño publicados; la transformación de perfiles locales al marco global, la geometría urbana completa, la validación de vehículos y Android físico siguen pendientes. No declarar el mundo jugable terminado.
 - Biblia intacta, trabajo en `main`, sin APK de distribución.
+
+### Addendum R50 — relieve y redes urbanas
+
+- El marco global se corrigió a orientación norte-arriba para respetar el atlas: Sierra Norte norte, Costa Azul oeste, Distrito Industrial suroeste, Metrópolis central, Valle del Desierto este y Ciudad Antigua sureste.
+- Se añadieron seis envolventes de relieve (cuenca urbana, costa/acantilados, llanura industrial, cordón montañoso, meseta/cañones y valle histórico) con bandas de elevación de diseño.
+- Los seis planos urbanos ahora contienen redes esquemáticas de calles con superficie/tipo y POI documentados; no se consideran mallas 3D ni calles jugables hasta implementarlas y probarlas.
+- Los perfiles regionales principales se registran en el marco global y comparten cotas de ciudad. Las alineaciones alternativas siguen solo como trazas documentadas.
