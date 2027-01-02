@@ -57,3 +57,10 @@ Alcance: navegación topológica, contratos regionales y QA.
 - Importación/validación Godot 4.8, arranque de escena, revisión de errores de script y smoke test completo aprobados.
 - Run anterior 53235428538: FAILURE en una aserción de prueba que exigía que ida y vuelta escogieran exactamente los mismos corredores. No era un fallo del grafo: había dos rutas mínimas válidas. Se corrigió la aserción para validar continuidad, extremos y orientación de cada corredor; el siguiente run pasó.
 - Visual capture 53235602732 y GDExtension 53235602749 permanecen pendientes de resultado.
+
+
+## Hallazgo adicional de captura y corrección
+
+- La captura Linux run 53235602732 terminó con artefacto, pero al inspeccionar capture.log se detectó que el proyecto aislado no resolvía el nombre global NightlineWorldRouteGraph en world_director.gd. Por tanto, esa captura no se acepta como validación limpia de scripts, aunque la imagen se haya renderizado.
+- Corregido en commit 912234cba46a4b774571162dda2b3e6fbfcce658: WorldDirector ahora hace preload explícito del script del grafo y llama a través de ese recurso, evitando depender del caché global de clases del editor.
+- Nuevas ejecuciones Godot validation 53235774360 y visual capture 53235774367 están pendientes para verificar la corrección. GDExtension validation 53235774343 también está en curso.
