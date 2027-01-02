@@ -616,3 +616,9 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - La ejecución 53299365983 también falló antes de compilar por setup-android/paquete `tools`.
 - Sustituida esa acción por detección del SDK preinstalado y sdkmanager en commit 901b9e420324fa588429eb68d2e2d64fe2e99379.
 - No había una nueva ejecución de GDExtension visible al último chequeo; Android ARM64 sigue NO VALIDADO.
+
+
+### GDExtension Linux — actualización R41
+
+- Runs 53298878696 y 53298887858 terminaron SUCCESS en todos los pasos, incluido registro con Godot 4.8 y smoke test de 64 instancias del puente nativo.
+- Validado Linux x86_64; Android ARM64 sigue sin validar.
