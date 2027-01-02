@@ -654,3 +654,9 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Pruebas añadidas para perfiles Costa Azul, Ciudad Antigua, Distrito Industrial y Metrópolis.
 - CI R43 pendiente: Godot 53300134943 queued; captura 53300134883 in_progress; GDExtension 53300134896 queued.
 - Android ARM64 aún no validado en ejecución final; el run previo 53299753909 ya había compilado el core CMake ARM64 y estaba construyendo la extensión.
+
+
+### R43 — CI del test de fachadas
+
+- El test de streaming/fachadas ejecutó y pasó; el run 53300134943 falló solo por una búsqueda textual antigua en el workflow.
+- Aserción corregida en 0407ad69bd374455adf7f2ce49c2af1417f69ec1. Validación general pendiente de nuevo run.
