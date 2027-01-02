@@ -24,7 +24,7 @@ Verificar la continuidad geométrica entre sectores urbanos consecutivos que el 
 
 - Godot validation run 53298949301: SUCCESS; job validate-project 165060164536: SUCCESS. Importación, arranque de escena, aserciones de inicio y smoke test de streaming/juntas viales completados.
 - Visual capture runs 53298878685 y 53298887843: SUCCESS. Se descargó e inspeccionó el PNG del artefacto 18465389058.
-- GDExtension runs 53298878696 y 53298887858: seguían IN_PROGRESS en el último chequeo; no se declara su resultado.
+- GDExtension runs 53298878696 y 53298887858: SUCCESS. Todos los pasos, desde build C ABI/Linux hasta registro con Godot 4.8 y smoke test de ciclo de vida, pasaron.
 - El primer run 53298887820 falló en la aserción textual antigua del workflow, no en el smoke test. La aserción fue corregida en a0f5bf8121e45a1aa3935ccb10ca0aafa3c93db8; la validación posterior 53298949301 confirmó SUCCESS.
 
 ## Inspección visual de R41
@@ -41,3 +41,9 @@ Verificar la continuidad geométrica entre sectores urbanos consecutivos que el 
 - No se han añadido coordenadas globales ni distancias entre ciudades.
 - No se ha probado Android ARM64 ni el Xiaomi físico en esta ronda.
 - Biblia intacta; sin APK de distribución.
+
+## Cierre GDExtension R41 — Linux (actualización 2 de enero de 2027)
+
+- Run 53298878696, job 165059942146: SUCCESS; compilación C ABI, GDExtension Linux, importación, registro bajo GDB y smoke test pasaron.
+- Run 53298887858, job 165059972041: SUCCESS en los mismos pasos.
+- Esto confirma GDExtension Linux x86_64 para el código probado y el ciclo de vida básico del puente nativo. No confirma Android ARM64 ni integración avanzada de gameplay.
