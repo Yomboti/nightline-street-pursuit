@@ -36,9 +36,12 @@ func get_transition_height_at(x: float, local_z: float, from_city: String, to_ci
 	return lerpf(from_height, to_height, smooth_blend)
 
 func get_transition_blend(local_z: float, blend_start_z: float, blend_end_z: float) -> float:
-	var span := maxf(0.001, blend_end_z - blend_start_z)
-	var t := clampf((local_z - blend_start_z) / span, 0.0, 1.0)
-	return t * t * (3.0 - 2.0 * t)
+	var start := minf(blend_start_z, blend_end_z)
+	var finish := maxf(blend_start_z, blend_end_z)
+	var span := maxf(0.001, finish - start)
+	var t := clampf((local_z - start) / span, 0.0, 1.0)
+	var blend := t * t * (3.0 - 2.0 * t)
+	return 1.0 - blend if blend_end_z < blend_start_z else blend
 
 func _height_for_profile(profile_city_id: String, x: float, local_z: float) -> float:
 	var global_z := float(sector_index) * sector_length + local_z
