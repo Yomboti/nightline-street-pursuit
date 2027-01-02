@@ -53,3 +53,11 @@ Sin APK de distribución.
 - `city_district_layouts.json` incorpora redes esquemáticas de calles arteriales, colectoras, servicio, montaña, grava e históricas. El SVG urbano ahora dibuja las calles y los POI; no son todavía mallas 3D ni colisiones.
 - El registro runtime interpola las cotas locales hacia las cotas compartidas de las ciudades, evitando que corredores que llegan a un mismo nodo terminen a alturas distintas.
 - Runs de validación/captura/GDExtension creados en los commits R50 aparecen queued en la última consulta; la CI sigue pendiente. No declarar estos cambios probados hasta inspeccionar el resultado final.
+
+## Corte verificable de R50 — HEAD `fc0a43a617b3d22e8baf79fa81b615cc04d044f1`
+
+- Datos parseados correctamente: seis ciudades, ocho corredores, seis envolventes de relieve, seis planos urbanos, 35 POI y 31 trazas de calles locales.
+- La orientación comprobada conserva las cinco relaciones geográficas del Atlas Maestro: Costa Azul al oeste, Distrito Industrial al suroeste, Sierra Norte al norte, Valle del Desierto al este y Ciudad Antigua al sureste de Metrópolis.
+- Diferencia de longitud horizontal entre alineación global y perfil fuente: 0,001–0,113 km en los ocho corredores.
+- SHA de `docs/Biblia del juego.txt`: `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, sin cambios.
+- CI vinculada al HEAD consultado: Godot `53308729454`, GDExtension `53308729473`, captura visual `53308729443`; las tres seguían `queued`. No hay validación CI final en este corte.
