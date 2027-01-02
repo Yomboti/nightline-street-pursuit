@@ -356,3 +356,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Visual Capture #32, run 53219725825, terminó SUCCESS sobre commit ed8aca39841819d1e9853b5b0541e66bd10aac24. Artefacto 18433765870 descargado e inspeccionado; PNG 1920×1080.
 - La captura muestra la nueva carcasa de carrocería CAR-01 y los detalles traseros, además del pórtico luminoso regional de Metrópolis. Sigue siendo un blockout low-poly; el tráfico ambiental aún utiliza coches genéricos y la ciudad mantiene edificios de masa simple. No presentar como arte final.
 - Copia de revisión visual de esta captura: NIGHTLINE_R30_captura.png. El artefacto completo de CI conserva PNG, vídeo OGV y capture.log.
+
+
+## Ronda 31 — Mapa maestro regional
+
+- Nuevo documento: `docs/ATLAS_MAESTRO_NIGHTLINE.md`.
+- Vista esquemática: `docs/ATLAS_MAESTRO_NIGHTLINE.svg` (topología, no escala ni coordenadas).
+- Grafo inicial: `game/data/world/world_route_graph.json` (6 ciudades y 8 corredores bidireccionales, datos del Volumen 6).
+- La Biblia maestra sigue intacta. §21 mantiene pendientes país/ubicación ficticia y escala mundial. El grafo todavía no está conectado al runtime Godot.
+- Revisar el informe `docs/REVISION_TECNICA_RONDA31.md` antes de continuar con integración de carreteras y streaming.

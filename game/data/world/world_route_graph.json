@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "project": "NIGHTLINE: STREET PURSUIT",
+  "source": "docs/Biblia del juego.txt — Volumen 6, secciones 1–5",
+  "map_type": "topological_world_graph",
+  "not_to_scale": true,
+  "global_coordinates": null,
+  "world_scale_km": null,
+  "unresolved_decisions": [
+    "§21 país/ubicación ficticia",
+    "§21 escala global en kilómetros"
+  ],
+  "cities": [
+    {
+      "id": "LOC-MET",
+      "name": "Metrópolis",
+      "status": "canon",
+      "role": "núcleo urbano y centro de gravedad",
+      "key_locations": [
+        "LOC-MET-01",
+        "LOC-MET-02",
+        "LOC-MET-03",
+        "LOC-MET-04",
+        "LOC-MET-05",
+        "LOC-MET-06",
+        "LOC-MET-07",
+        "LOC-MET-08"
+      ]
+    },
+    {
+      "id": "LOC-COS",
+      "name": "Costa Azul",
+      "status": "canon",
+      "role": "ciudad turística y portuaria",
+      "key_locations": [
+        "LOC-COS-01",
+        "LOC-COS-02",
+        "LOC-COS-03"
+      ]
+    },
+    {
+      "id": "LOC-IND",
+      "name": "Distrito Industrial",
+      "status": "canon",
+      "role": "polo fabril, logístico y portuario",
+      "key_locations": [
+        "LOC-IND-01",
+        "LOC-IND-02",
+        "LOC-IND-03",
+        "LOC-IND-04"
+      ]
+    },
+    {
+      "id": "LOC-SIE",
+      "name": "Sierra Norte",
+      "status": "canon",
+      "role": "región montañosa de precisión y altitud",
+      "key_locations": [
+        "LOC-SIE-01",
+        "LOC-SIE-02",
+        "LOC-SIE-03",
+        "LOC-SIE-04"
+      ]
+    },
+    {
+      "id": "LOC-VAL",
+      "name": "Valle del Desierto",
+      "status": "canon",
+      "role": "región árida de resistencia y polvo",
+      "key_locations": [
+        "LOC-VAL-01",
+        "LOC-VAL-02",
+        "LOC-VAL-03",
+        "LOC-VAL-04"
+      ]
+    },
+    {
+      "id": "LOC-ANT",
+      "name": "Ciudad Antigua",
+      "status": "canon",
+      "role": "casco histórico ficticio y periferia moderna",
+      "key_locations": [
+        "LOC-ANT-01",
+        "LOC-ANT-02",
+        "LOC-ANT-03",
+        "LOC-ANT-04"
+      ]
+    }
+  ],
+  "corridors": [
+    {
+      "id": "RTE-01",
+      "from": "LOC-MET",
+      "to": "LOC-COS",
+      "bidirectional": true,
+      "primary_route": "Autopista Costera (túnel marítimo Este)",
+      "alternate_route": "Carretera vieja de los hoteles",
+      "streaming_transition": "Túnel costero Este",
+      "story_events": [],
+      "editorial_status": "proposal_from_master_bible"
+    },
+    {
+      "id": "RTE-02",
+      "from": "LOC-MET",
+      "to": "LOC-IND",
+      "bidirectional": true,
+      "primary_route": "Viaducto de Carga Sur / Puerto Interior",
+      "alternate_route": "Calle de servicio ferroviaria",
+      "streaming_transition": "Paso bajo puente metálico",
+      "story_events": [
+        "EV-11",
+        "EV-12",
+        "EV-14"
+      ],
+      "editorial_status": "proposal_from_master_bible"
+    },
+    {
+      "id": "RTE-03",
+      "from": "LOC-MET",
+      "to": "LOC-ANT",
+      "bidirectional": true,
+      "primary_route": "Corredor Sur / Avenida de la Muralla",
+      "alternate_route": "Camino secundario del río seco",
+      "streaming_transition": "Túnel periférico de piedra",
+      "story_events": [
+        "EV-26",
+        "EV-27",
+        "EV-30"
+      ],
+      "editorial_status": "proposal_from_master_bible"
+    },
+    {
+      "id": "RTE-04",
+      "from": "LOC-MET",
+      "to": "LOC-SIE",
+      "bidirectional": true,
+      "primary_route": "Carretera de Ascenso Norte",
+      "alternate_route": "Antigua pista del bosque",
+      "streaming_transition": "Viaducto y primer túnel de roca",
+      "story_events": [
+        "EV-16"
+      ],
+      "editorial_status": "proposal_from_master_bible"
+    },
+    {
+      "id": "RTE-05",
+      "from": "LOC-COS",
+      "to": "LOC-IND",
+      "bidirectional": true,
+      "primary_route": "Puente de la Bahía Industrial",
+      "alternate_route": "Muelle pesquero exterior",
+      "streaming_transition": "Puente atirantado largo",
+      "story_events": [],
+      "editorial_status": "proposal_from_master_bible"
+    },
+    {
+      "id": "RTE-06",
+      "from": "LOC-IND",
+      "to": "LOC-SIE",
+      "bidirectional": true,
+      "primary_route": "Corredor de Montaña Oeste",
+      "alternate_route": "Acceso de la cantera trasera",
+      "streaming_transition": "Paso entre bosques densos",
+      "story_events": [
+        "EV-16"
+      ],
+      "editorial_status": "proposal_from_master_bible"
+    },
+    {
+      "id": "RTE-07",
+      "from": "LOC-SIE",
+      "to": "LOC-VAL",
+      "bidirectional": true,
+      "primary_route": "Descenso de la Meseta",
+      "alternate_route": "Pista de grava del cañón",
+      "streaming_transition": "Garganta rocosa curva",
+      "story_events": [
+        "EV-21"
+      ],
+      "editorial_status": "proposal_from_master_bible"
+    },
+    {
+      "id": "RTE-08",
+      "from": "LOC-VAL",
+      "to": "LOC-ANT",
+      "bidirectional": true,
+      "primary_route": "Autopista del Cañón Sur",
+      "alternate_route": "Cauce seco hacia la vega",
+      "streaming_transition": "Túnel fronterizo del cañón",
+      "story_events": [
+        "EV-25"
+      ],
+      "editorial_status": "proposal_from_master_bible"
+    }
+  ],
+  "implementation_status": "data_contract_only_not_yet_consumed_by_godot_runtime"
+}

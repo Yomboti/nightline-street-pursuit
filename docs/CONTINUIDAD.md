@@ -452,3 +452,14 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Visual Capture #32, run 53219725825, terminó SUCCESS sobre commit ed8aca39841819d1e9853b5b0541e66bd10aac24. Artefacto 18433765870 descargado e inspeccionado; PNG 1920×1080.
 - La captura muestra la nueva carcasa de carrocería CAR-01 y los detalles traseros, además del pórtico luminoso regional de Metrópolis. Sigue siendo un blockout low-poly; el tráfico ambiental aún utiliza coches genéricos y la ciudad mantiene edificios de masa simple. No presentar como arte final.
 - Copia de revisión visual de esta captura: NIGHTLINE_R30_captura.png. El artefacto completo de CI conserva PNG, vídeo OGV y capture.log.
+
+
+## Ronda 31 — Atlas regional y grafo de conexiones (mapa maestro)
+
+- Se contrastó el mapa directamente con el Volumen 6 de la Biblia maestra (secciones 1–5). La Biblia no se modificó.
+- Nuevo atlas de producción: `docs/ATLAS_MAESTRO_NIGHTLINE.md`, con las seis ciudades, barrios/sectores, nodos geográficos, ocho corredores principales, rutas alternativas y referencias de eventos.
+- Nuevo esquema visual: `docs/ATLAS_MAESTRO_NIGHTLINE.svg`. Es un mapa topológico de lectura, no una proyección geográfica ni un plano a escala.
+- Nuevo grafo de datos: `game/data/world/world_route_graph.json`, con seis nodos y ocho enlaces bidireccionales; cada enlace identifica vía principal, alternativa, transición de streaming y estado editorial.
+- Se preservan las propuestas de la Biblia como propuestas. La ubicación/país ficticio, escala global, distancias, coordenadas y límites exactos siguen pendientes de §21; no se asignan posiciones mundiales ni kilómetros nuevos.
+- Se documenta la diferencia entre el atlas narrativo ya descrito en la Biblia y el estado del juego: el prototipo Godot aún no implementa las carreteras, conectores ni las seis ciudades físicamente recorribles. El JSON es contrato de datos inicial, no integración runtime.
+- Motor activo: Godot 4.8 Mobile/Vulkan. No APK, no cambios a la Biblia y trabajo solo en `main`.
