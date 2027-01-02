@@ -429,3 +429,13 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - QA world_stream_smoke incorpora validación de las seis ciudades y ocho corredores. CI pendiente de resultado.
 - Esto no implementa aún carreteras 3D, navegación local, streaming interurbano ni un mundo físicamente recorrible.
 - §21 sigue abierto; no se inventan escala, coordenadas ni distancias. Biblia intacta.
+
+
+## Ronda 32 — conexiones, carreteras físicas y clima
+- Se añadieron los módulos `world_director.gd`, `physical_corridor.gd` y `climate_controller.gd`.
+- El director regional carga el grafo de seis ciudades/ocho corredores, valida rutas topológicas y coordina el cambio de perfil de ciudad y clima.
+- El constructor de corredores crea tramos de carretera orientados por puntos locales y añade StaticBody3D/CollisionShape3D para colisión física.
+- El clima incluye ciclo horario dinámico de 36 minutos, hora cinematográfica bloqueable, lluvia, polvo, niebla, visibilidad y grip regional interpolado.
+- La escena principal incorpora director y clima; el controlador de conducción consulta la adherencia meteorológica.
+- QA ampliado para comprobar ruta MET→VAL, niebla/grip de Sierra Norte y generación de malla/colisión de carretera. Verificar resultado de CI antes de declarar aprobado.
+- Límite: todavía no están trazados los ocho corredores en geometría 3D ni existen seis ciudades completas recorribles. El constructor espera puntos locales de diseño; §21 sigue abierto y no se inventan coordenadas ni kilómetros. Biblia intacta; no APK.

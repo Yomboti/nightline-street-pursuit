@@ -471,3 +471,13 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Módulo game/scripts/world/world_route_graph.gd ofrece lectura, validación y búsqueda BFS. Smoke test añade QA de conectividad; consultar CI antes de declarar aprobado.
 - Pendiente: POI estructurados, subredes locales, director de mundo, geometría física y prueba visual de un corredor.
 - No confundir grafo lógico con mapa jugable. Biblia intacta; §21 abierto.
+
+
+## Ronda 32 — conexiones, carreteras físicas y clima
+- Se añadieron los módulos `world_director.gd`, `physical_corridor.gd` y `climate_controller.gd`.
+- El director regional carga el grafo de seis ciudades/ocho corredores, valida rutas topológicas y coordina el cambio de perfil de ciudad y clima.
+- El constructor de corredores crea tramos de carretera orientados por puntos locales y añade StaticBody3D/CollisionShape3D para colisión física.
+- El clima incluye ciclo horario dinámico de 36 minutos, hora cinematográfica bloqueable, lluvia, polvo, niebla, visibilidad y grip regional interpolado.
+- La escena principal incorpora director y clima; el controlador de conducción consulta la adherencia meteorológica.
+- QA ampliado para comprobar ruta MET→VAL, niebla/grip de Sierra Norte y generación de malla/colisión de carretera. Verificar resultado de CI antes de declarar aprobado.
+- Límite: todavía no están trazados los ocho corredores en geometría 3D ni existen seis ciudades completas recorribles. El constructor espera puntos locales de diseño; §21 sigue abierto y no se inventan coordenadas ni kilómetros. Biblia intacta; no APK.
