@@ -795,3 +795,12 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 
 ### R46 — validación adicional de geometría regional
 El constructor `NightlineRegionalCorridor` valida ahora que todos los puntos espaciales sean finitos y que no existan puntos consecutivos duplicados o casi duplicados (<1 cm). El smoke test añade un caso negativo para verificar el rechazo, además del caso curvo válido con colisión. Commits: `406e62897aa796c2169852e36a055e4a90fdb386`, `8e7eefc0d523e9e5275f094e995f045d9f588326`. CI de estos cambios pendiente. Los ocho trazados 3D siguen sin geometría canónica hasta aprobar anclajes globales.
+
+
+## 2027-01-02 — Ronda 47: continuidad de relieve a ancho completo
+
+- Ampliado `NightlineCityStreamer.get_road_continuity_stats()`: además de comprobar la cota del eje de carretera, compara nueve muestras transversales de terreno en cada junta entre sectores consecutivos.
+- Nuevas métricas: `terrain_edge_samples`, `terrain_edge_mismatches` y `max_terrain_edge_gap_m`.
+- El smoke test exige 45 muestras (9 × 5 juntas), cero desajustes y tolerancia máxima de 0,01 m. Esto verifica continuidad matemática del perfil procedural en los bordes de sector; no acredita todavía continuidad entre regiones/ciudades distintas.
+- Cambios de código: `1e72332f8c1f23e3f9db9d42db0fd029d140a033` y `969c0067e8e0c2778dbdf4373278190f5ecaad76`.
+- CI de esta ampliación pendiente de resultado. No se declara mapa completo ni se asignan coordenadas globales a las seis ciudades.
