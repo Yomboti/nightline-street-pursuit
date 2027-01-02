@@ -28,7 +28,7 @@ func _ready() -> void:
 	_build_architecture()
 	_build_street_life()
 	_build_city_landmark()
-	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "landmark_elements": _landmark_total, "facade_band_instances": _facade_band_total, "balcony_instances": _balcony_total, "balcony_rail_instances": _balcony_rail_total, "industrial_pipe_instances": _industrial_pipe_total, "city_id": city_id, "building_height_max": _building_height_max, "terrain_height_range": float(_terrain.call("get_terrain_stats").get("height_range", 0.0)), "terrain_collision": _terrain.get_node_or_null("TerrainCollision/TerrainShape") != null, "road_meshes": _road_mesh_count, "road_length_local": _road_length_local, "road_collision": _road_collision_created, "road_corridor_id": _road_corridor_id, "road_width": road_width, "road_start_local_z": 0.0, "road_end_local_z": sector_length, "terrain_height_range": float(_terrain.call("get_terrain_stats").get("height_range", 0.0)), "terrain_collision": _terrain.get_node_or_null("TerrainCollision/TerrainShape") != null}
+	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "landmark_elements": _landmark_total, "facade_band_instances": _facade_band_total, "balcony_instances": _balcony_total, "balcony_rail_instances": _balcony_rail_total, "industrial_pipe_instances": _industrial_pipe_total, "city_id": city_id, "building_height_max": _building_height_max, "road_meshes": _road_mesh_count, "road_length_local": _road_length_local, "road_collision": _road_collision_created, "road_corridor_id": _road_corridor_id, "road_width": road_width, "road_start_local_z": 0.0, "road_end_local_z": sector_length, "terrain_height_range": float(_terrain.call("get_terrain_stats").get("height_range", 0.0)), "terrain_collision": _terrain.get_node_or_null("TerrainCollision/TerrainShape") != null}
 	NightlineLog.info("CITY_ART sector=%d buildings=18 windows=%d trees=8 lamps=8 props=%d" % [sector_index, _window_total, _prop_total])
 
 var _road_mesh_count := 0
@@ -243,6 +243,7 @@ func _build_city_landmark() -> void:
 	# Keep the landmark in the pedestrian forecourt, visible from the road and clear of traffic.
 	var x := side * 7.2
 	var z := sector_length * 0.5
+	landmark.position.y = float(_terrain.call("get_height_at", x, z))
 	var stone := _mat(Color("#82796d"),0.82,0.08)
 	var dark_metal := _mat(Color("#252d33"),0.38,0.72)
 	var accent: Color = CityIdentity.get_profile(city_id).get("accent", Color("#36a9c4"))
@@ -358,13 +359,24 @@ func _build_street_life() -> void:
 	crown_mesh.height=2.0
 	for side in [-1.0,1.0]:
 		for z in [7.0,23.0,39.0,55.0]:
-			bollards.append(_xf(Vector3(side*(road_width*0.5+0.28),0.55,z)))
-			poles.append(_xf(Vector3(side*5.35,2.9,z+1.0)))
-			heads.append(_xf(Vector3(side*5.35,5.75,z+1.45)))
-			trunks.append(_xf(Vector3(side*7.35,1.1,z+5.0)))
-			crowns.append(_xf(Vector3(side*7.35,3.25,z+5.0),Vector3(1.65,1.8,1.65)))
-			if int(z/16.0)%2==1: bins.append(_xf(Vector3(side*6.0,0.55,z+2.0)))
-			else: benches.append(_xf(Vector3(side*6.1,0.42,z+2.0),Vector3.ONE,PI*0.5))
+			var bollard_x := side*(road_width*0.5+0.28)
+			var bollard_y := float(_terrain.call("get_height_at",bollard_x,z))
+			bollards.append(_xf(Vector3(bollard_x,bollard_y+0.55,z)))
+			var pole_x := side*5.35
+			var pole_z := z+1.0
+			var pole_y := float(_terrain.call("get_height_at",pole_x,pole_z))
+			poles.append(_xf(Vector3(pole_x,pole_y+2.9,pole_z)))
+			heads.append(_xf(Vector3(pole_x,pole_y+5.75,pole_z+0.45)))
+			var tree_x := side*7.35
+			var tree_z := z+5.0
+			var tree_y := float(_terrain.call("get_height_at",tree_x,tree_z))
+			trunks.append(_xf(Vector3(tree_x,tree_y+1.1,tree_z)))
+			crowns.append(_xf(Vector3(tree_x,tree_y+3.25,tree_z),Vector3(1.65,1.8,1.65)))
+			var furniture_x := side*6.0
+			var furniture_z := z+2.0
+			var furniture_y := float(_terrain.call("get_height_at",furniture_x,furniture_z))
+			if int(z/16.0)%2==1: bins.append(_xf(Vector3(furniture_x,furniture_y+0.55,furniture_z)))
+			else: benches.append(_xf(Vector3(furniture_x,furniture_y+0.42,furniture_z),Vector3.ONE,PI*0.5))
 	_batch("Street_Bollards",bollard_mesh,_mat(Color(0.18,0.22,0.27),0.42,0.72),bollards)
 	_batch("Street_Bins",bin_mesh,_mat(Color(0.035,0.12,0.15),0.58,0.35),bins)
 	_batch("Street_Benches",bench_mesh,_mat(Color(0.22,0.13,0.075),0.76,0.08),benches)
