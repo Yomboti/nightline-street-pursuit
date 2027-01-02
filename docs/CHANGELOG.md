@@ -448,3 +448,12 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Registrada la aprobación de §21.3: territorio ficticio inspirado en lugares reales, con libertad creativa y realismo visual.
 - Registrada la aprobación de §21.4: objetivo de escala regional **120–180 km²**, condicionado a validación técnica en Godot 4.8/Android.
 - Actualizado el registro complementario de decisiones y la continuidad. No se modificó la Biblia canónica ni se declaró construido el mapa completo.
+
+
+## Ronda 34 — rutas por corredor y metadatos regionales
+
+- Añadida búsqueda BFS a nivel de corredor, devolviendo ID, orientación, extremos y nombres de rutas/transiciones.
+- Expuesto el plan de corredores mediante NightlineWorldDirector.
+- Ampliado el smoke test para validar ruta MET→VAL, reversibilidad y rango de escala aprobado.
+- Sin geometría regional 3D nueva: las carreteras completas continúan pendientes de trazado local.
+- Sin coordenadas ni distancias globales inventadas; Biblia intacta. QA CI pendiente.
