@@ -596,3 +596,5 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 - R46 añadió `regional_corridor.gd`, constructor de carretera regional curva con colisión y elementos viales. QA crea una curva sintética, no uno de los ocho trazados canónicos.
 - Terreno: normales calculadas por gradiente; props y landmarks ajustados a la altura local. CI R46 actualizado por último commit `c5a9600f`; comprobar run asociado antes de afirmar éxito.
+
+- `game/data/world/corridor_design_targets.json` contiene los ocho rangos provisionales de longitud derivados de los tiempos mm:ss y velocidad arcade 140–170 km/h propuestos en Vol. 6 de la Biblia. Son referencias de diseño, no distancias medidas ni coordenadas. Smoke test verifica coincidencia de los ocho enlaces.
