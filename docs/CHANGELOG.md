@@ -606,3 +606,8 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ### R42 — CI actual
 
 - Run 53299623752 iniciado con la corrección de licencias; jobs Linux y Android ARM64 en curso al último chequeo. Sin resultado de compilación confirmado.
+
+
+### Corrección C++ para Android ARM64 — R42
+
+- Movidos helpers C++ de conversión/validación de tráfico fuera de `extern "C"` tras detectar Clang `-Wreturn-type-c-linkage` en compilación Android NDK. La API C pública permanece igual. Commit 4992ec711a93b81f75a536a8011de29bf7b737ad.
