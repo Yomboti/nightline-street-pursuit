@@ -722,3 +722,12 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 ### Actualización R46 — robustez de carreteras regionales
 El generador regional rechaza coordenadas no finitas y puntos consecutivos repetidos/casi repetidos; QA incorpora el caso inválido. Cambios en `main`, commits `406e62897aa796c2169852e36a055e4a90fdb386` y `8e7eefc0d523e9e5275f094e995f045d9f588326`. Validación CI pendiente. No confundir constructor validado con ocho carreteras interurbanas terminadas: faltan trazados espaciales aprobados.
+
+
+## Actualización Ronda 47 — 2 de enero de 2027
+
+- Se amplió el QA de continuidad entre sectores: ahora se comparan nueve cotas a lo ancho del terreno en cada una de las cinco juntas de los seis sectores activos.
+- Umbral exigido: 0,01 m; objetivo de QA: 45 muestras, cero diferencias y cero juntas de carretera desalineadas.
+- Implementación en `game/scripts/world/city_streamer.gd`; aserción en `game/tests/world_stream_smoke.gd`.
+- Estado: implementado y enviado a `main`; pendiente de CI. No etiquetar como probado hasta que el workflow finalice.
+- Alcance: continuidad de sectores dentro de una misma identidad de ciudad. La disposición geográfica global, los ocho corredores 3D completos y las transiciones de relieve entre regiones siguen pendientes de anclajes espaciales aprobados.
