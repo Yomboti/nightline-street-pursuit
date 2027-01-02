@@ -781,9 +781,9 @@ Los mapas R50 detallan y amplían el Atlas Maestro; no lo reemplazan. Mantener e
 
 ## Última verificación — Ronda 51 (2 de enero de 2027)
 
-- HEAD de main: 0d666a55b0718485476223a922d782e5d4cdfc31 (verificar siempre antes de continuar).
-- Corregido en game/tests/world_stream_smoke.gd el bloque mal indentado y actualizado el test que aún exigía no tener referencia geográfica global, contradiciendo el layout R50 aprobado.
-- La ejecución Godot #207 y GDExtension #176 están en cola; no declarar aprobadas. Captura visual #158 sigue pendiente de inspección.
+- Último commit de código QA: 76ac27950f6658ed09cf590efab72d4e09da5f47 (verificar el HEAD real de main antes de continuar; commits documentales posteriores pueden existir).
+- Corregidos el bloque mal indentado, la aserción de referencia geográfica, la pendiente excesiva de la carretera curva sintética QA y el texto de la aserción final del workflow.
+- Godot #209 (53311775191) SUCCESS; GDExtension #177 (53311707229) sigue en compilación Linux/Android ARM64. Captura visual #160 (53311707200) SUCCESS; artefacto 18471521723 inspeccionado, muestra el prototipo blockout y no la calidad final.
 - Registro de decisiones actualizado: §21.4, §21.5 y §21.6 aprobados como objetivos; 13 decisiones siguen pendientes.
 - Biblia maestra sin modificar; SHA conservado 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368.
 - Mapas R50 siguen incluidos en continuidad: ATLAS_GEOGRAFICO_R50.svg, ATLAS_CIUDADES_R50.svg y Atlas Maestro original.
