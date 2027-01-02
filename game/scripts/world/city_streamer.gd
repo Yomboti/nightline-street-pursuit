@@ -124,7 +124,7 @@ func get_sector_road_stats() -> Dictionary:
 func get_road_continuity_stats() -> Dictionary:
 	var indices: Array = _active_sectors.keys()
 	indices.sort()
-	var stats := {"adjacent_pairs": 0, "misaligned_pairs": 0, "max_gap_m": 0.0, "road_width_mismatches": 0, "elevation_mismatches": 0, "max_elevation_gap_m": 0.0, "sectors_checked": 0}
+	var stats := {"adjacent_pairs": 0, "misaligned_pairs": 0, "max_gap_m": 0.0, "road_width_mismatches": 0, "elevation_mismatches": 0, "max_elevation_gap_m": 0.0, "terrain_edge_samples": 0, "terrain_edge_mismatches": 0, "max_terrain_edge_gap_m": 0.0, "sectors_checked": 0}
 	for index_value in indices:
 		var sector := _active_sectors[index_value] as Node3D
 		if sector == null or not sector.has_method("get_visual_stats"):
@@ -164,6 +164,17 @@ func get_road_continuity_stats() -> Dictionary:
 			stats["max_elevation_gap_m"] = maxf(float(stats["max_elevation_gap_m"]), elevation_gap)
 			if elevation_gap > 0.01:
 				stats["elevation_mismatches"] = int(stats["elevation_mismatches"]) + 1
+			# Compare the complete terrain edge, not only the road centerline.
+			var edge_half_width := minf(float(current_terrain.get("half_width")), float(next_terrain.get("half_width")))
+			for edge_sample in range(9):
+				var sample_x := lerpf(-edge_half_width, edge_half_width, float(edge_sample) / 8.0)
+				var current_edge_height := float(current_terrain.call("get_height_at", sample_x, sector_length))
+				var next_edge_height := float(next_terrain.call("get_height_at", sample_x, 0.0))
+				var edge_gap := absf(current_edge_height - next_edge_height)
+				stats["terrain_edge_samples"] = int(stats["terrain_edge_samples"]) + 1
+				stats["max_terrain_edge_gap_m"] = maxf(float(stats["max_terrain_edge_gap_m"]), edge_gap)
+				if edge_gap > 0.01:
+					stats["terrain_edge_mismatches"] = int(stats["terrain_edge_mismatches"]) + 1
 	return stats
 
 func get_active_city_id() -> String:
