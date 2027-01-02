@@ -35,7 +35,7 @@ func _ready() -> void:
 	if points.size() < 2:
 		var authored: Dictionary = SpatialProfiles.get_profile(corridor_id)
 		if not authored.is_empty():
-			points = authored.get("points", PackedVector3Array())
+			points = SpatialProfiles.get_world_registered_points(corridor_id)
 			structure_type = str(authored.get("structure_type", structure_type))
 			structure_start_fraction = float(authored.get("structure_start", structure_start_fraction))
 			structure_end_fraction = float(authored.get("structure_end", structure_end_fraction))
