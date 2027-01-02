@@ -676,3 +676,10 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Run 53299363359 falló antes de compilar: setup-android intentó instalar el paquete obsoleto `tools` y sdkmanager respondió `Failed to find package 'tools'`.
 - Corrección en fca444229b8b81b369adf88a0d5f0d366aef18a1: setup-android usa `packages: ''`; el paso siguiente instala el NDK 28.1.13356709 de forma explícita.
 - Pendiente verificar el siguiente run. No declarar compilación Android validada.
+
+
+### Segunda corrección Android R42
+
+- El run 53299365983 (commit 345b30a7) también falló en Set up Android SDK por el paquete `tools`, antes de compilar.
+- El job ahora usa directamente el SDK preinstalado del runner y localiza sdkmanager, sin la acción setup-android. Commit 901b9e420324fa588429eb68d2e2d64fe2e99379.
+- Al último chequeo aún no se veía una nueva ejecución de GDExtension para este commit. Android ARM64 sigue PENDIENTE.
