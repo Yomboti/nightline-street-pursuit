@@ -13,6 +13,8 @@ const SpatialProfiles = preload("res://scripts/world/corridor_spatial_profiles.g
 @export var alternate_route_id := ""
 @export var transition_type := "road"
 @export var transition_label := ""
+@export_range(0.0, 1.0, 0.01) var biome_transition_start_fraction := 0.2
+@export_range(0.0, 1.0, 0.01) var biome_transition_end_fraction := 0.8
 @export_enum("none", "bridge", "tunnel") var structure_type := "none"
 @export_range(0.0, 1.0, 0.01) var structure_start_fraction := 0.0
 @export_range(0.0, 1.0, 0.01) var structure_end_fraction := 1.0
@@ -33,6 +35,8 @@ func _ready() -> void:
 			structure_type = str(authored.get("structure_type", structure_type))
 			structure_start_fraction = float(authored.get("structure_start", structure_start_fraction))
 			structure_end_fraction = float(authored.get("structure_end", structure_end_fraction))
+			biome_transition_start_fraction = float(authored.get("transition_start", biome_transition_start_fraction))
+			biome_transition_end_fraction = float(authored.get("transition_end", biome_transition_end_fraction))
 			var authored_banking := float(authored.get("banking", 0.025))
 			if authored_banking > 0.0:
 				max_design_banking = minf(0.12, max_design_banking)
@@ -114,6 +118,10 @@ func build_corridor() -> bool:
 	_build_stats["spatial_points_authored"] = points.size()
 	_build_stats["structure_start_fraction"] = structure_start_fraction
 	_build_stats["structure_end_fraction"] = structure_end_fraction
+	_build_stats["biome_transition_start_fraction"] = biome_transition_start_fraction
+	_build_stats["biome_transition_end_fraction"] = biome_transition_end_fraction
+	_build_stats["biome_transition_start_distance_m"] = float(_build_stats.get("road_length_local", 0.0)) * biome_transition_start_fraction
+	_build_stats["biome_transition_end_distance_m"] = float(_build_stats.get("road_length_local", 0.0)) * biome_transition_end_fraction
 	_build_stats["structure_subpath_length_m"] = float(structure_stats.get("length_local", 0.0))
 	_build_stats["max_grade"] = measured_grade
 	_build_stats["max_grade_percent"] = measured_grade * 100.0
