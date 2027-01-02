@@ -184,9 +184,9 @@ func _build_architecture() -> void:
 				balcony_slabs.append(_xf(Vector3(face+side*0.48,floor_y-0.48,z),Vector3.ONE))
 				balcony_rails.append(_xf(Vector3(face+side*0.92,floor_y+0.12,z),Vector3.ONE))
 		if city_id == "LOC-IND":
-			industrial_pipes.append(_xf(Vector3(face+side*0.18, h*0.5, z-d*0.38),Vector3(1.0,h,1.0)))
+			industrial_pipes.append(_xf(Vector3(face+side*0.18, ground_y+h*0.5, z-d*0.38),Vector3(1.0,h,1.0)))
 		if rng.randf()<0.68:
-			signs.append(_xf(Vector3(face+side*0.12,minf(h-1.0,4.4),z)))
+			signs.append(_xf(Vector3(face+side*0.12,ground_y+minf(h-1.0,4.4),z)))
 		roof.append(_xf(Vector3(x,ground_y+h+0.38,z),Vector3.ONE,rng.randf_range(-0.12,0.12)))
 	var building_node := MultiMeshInstance3D.new()
 	var building_mm := MultiMesh.new()
