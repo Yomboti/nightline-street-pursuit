@@ -646,3 +646,11 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 - Núcleo C++: run 53299753831 SUCCESS, Debug y Release.
 - GDExtension Android/Linux: run 53299753909 IN_PROGRESS al último chequeo; sin resultado final todavía.
+
+
+## Ronda 43 — detalle urbano
+
+- Implementados detalles de fachada específicos por identidad: bandas, balcones/barandillas y tuberías industriales, usando MultiMesh y sin luces dinámicas adicionales.
+- Pruebas añadidas para perfiles Costa Azul, Ciudad Antigua, Distrito Industrial y Metrópolis.
+- CI R43 pendiente: Godot 53300134943 queued; captura 53300134883 in_progress; GDExtension 53300134896 queued.
+- Android ARM64 aún no validado en ejecución final; el run previo 53299753909 ya había compilado el core CMake ARM64 y estaba construyendo la extensión.
