@@ -659,3 +659,13 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Auditoría de core/godot_extension/SConstruct y .github/workflows/gdextension-validation.yml: la CI actual construye y prueba únicamente platform=linux, arch=x86_64; no contiene compilación Android ARM64. Por tanto Android ARM64 sigue sin validar.
 - Alcance del test de juntas: continuidad local entre sectores activos consecutivos; no valida continuidad física de los ocho corredores interurbanos.
 - Biblia intacta; rama main; sin APK de distribución; sin prueba física en Xiaomi.
+
+
+## Ronda 42 — pipeline de compilación GDExtension Android ARM64 (2 de enero de 2027)
+
+- Auditoría del godot-cpp fijado: commit 7d69bf214ce5f4bd2a75ce9047f606bdd536e679 incluye platform=android, arch=arm64, NDK por defecto 28.1.13356709 y API mínima 24.
+- Añadido job android-arm64-gdextension al workflow: compila core CMake para arm64-v8a/android-24, construye GDExtension debug/release con SCons y comprueba ELF AArch64.
+- Descriptor game/nightline.gdextension incorpora android.debug.arm64 y android.release.arm64.
+- Commits: 7f6013f4 (workflow), 345b30a7 (descriptor). Revisión: docs/REVISION_TECNICA_RONDA42.md.
+- Run 53299363359: jobs android-arm64-gdextension 165061461014 y linux-gdextension 165061461189 IN_PROGRESS al último chequeo. No declarar Android compilado hasta SUCCESS y revisión del artefacto.
+- Un build ELF correcto no prueba carga ni rendimiento en Godot Android; falta exportación de prueba y validación física en Xiaomi. Sin APK de distribución; Biblia intacta.
