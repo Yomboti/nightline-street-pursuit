@@ -52,13 +52,33 @@ static func get_world_registered_points(corridor_id: String) -> PackedVector3Arr
 			cumulative.append(world_length)
 		if world_length <= 1.0:
 			return local_points
+		var local_cumulative := PackedFloat32Array([0.0])
+		var local_horizontal_length := 0.0
+		for index in range(local_points.size() - 1):
+			var local_delta := Vector2(local_points[index + 1].x - local_points[index].x, local_points[index + 1].z - local_points[index].z)
+			local_horizontal_length += local_delta.length()
+			local_cumulative.append(local_horizontal_length)
+		var from_city := str(route_value.get("from", ""))
+		var to_city := str(route_value.get("to", ""))
+		var start_elevation := _get_city_elevation(geography_value, from_city, local_points[0].y)
+		var end_elevation := _get_city_elevation(geography_value, to_city, local_points[local_points.size() - 1].y)
+		var start_elevation_adjustment := start_elevation - local_points[0].y
+		var end_elevation_adjustment := end_elevation - local_points[local_points.size() - 1].y
 		var registered := PackedVector3Array()
 		for index in range(local_points.size()):
-			var fraction := float(index) / float(local_points.size() - 1)
+			var fraction := local_cumulative[index] / maxf(local_horizontal_length, 0.001)
 			var world_point := _world_point_at_distance(world_path, cumulative, world_length * fraction)
-			registered.append(Vector3(world_point.x, local_points[index].y, world_point.z))
+			var elevation_adjustment := lerpf(start_elevation_adjustment, end_elevation_adjustment, fraction)
+			registered.append(Vector3(world_point.x, local_points[index].y + elevation_adjustment, world_point.z))
 		return registered
 	return local_points
+
+static func _get_city_elevation(geography: Dictionary, city_id: String, fallback: float) -> float:
+	var cities: Array = geography.get("cities", [])
+	for city_value in cities:
+		if city_value is Dictionary and str(city_value.get("id", "")) == city_id:
+			return float(city_value.get("elevation_m", fallback))
+	return fallback
 
 static func _world_point_at_distance(path: PackedVector3Array, cumulative: PackedFloat32Array, distance_value: float) -> Vector3:
 	for index in range(path.size() - 1):
