@@ -617,3 +617,5 @@ El constructor de corredores regionales valida puntos finitos y rechaza puntos c
 - El streamer compara nueve muestras transversales de relieve en cada junta de sector. El QA espera 45 muestras y cero diferencias mayores de 0,01 m.
 - No declarar la ronda aprobada hasta revisar GitHub Actions. Esto no sustituye el trazado global de las seis ciudades ni la geometría de los ocho corredores.
 - Mantener Biblia intacta, no crear ramas, no generar APK sin autorización.
+
+- QA R47 también coteja los nombres de ruta principal/alternativa de los ocho corredores y recalcula sus longitudes provisionales desde los tiempos/velocidades declarados; commit `ce656128b0f7c637122abe2906b90de98b97d247`.
