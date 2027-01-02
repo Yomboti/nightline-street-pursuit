@@ -726,3 +726,9 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Commits: 14a9918a, c9e9b67d, 83cf98f4. Revisión `docs/REVISION_TECNICA_RONDA43.md`.
 - CI de la última revisión: Godot 53300134943 queued; visual capture 53300134883 in_progress; GDExtension 53300134896 queued. No declarar validación todavía.
 - Run GDExtension anterior 53299753909 había superado CMake core Android ARM64 y estaba compilando la extensión nativa; resultado final pendiente.
+
+
+### R43 — corrección de aserción CI
+
+- Run 53300134943: el script de streaming y los nuevos tests de fachadas pasaron y emitieron el mensaje esperado; job falló después por grep obsoleto en `godot-validation.yml`.
+- Aserción actualizada en commit 0407ad69bd374455adf7f2ce49c2af1417f69ec1. Pendiente confirmar run posterior.
