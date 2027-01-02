@@ -505,3 +505,10 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Se corrigió el workflow para volver a importar el proyecto con el descriptor restaurado antes de ejecutar `gdextension_smoke.gd`.
 - Commit correctivo: `d7a4c06706283d45b3b8de74c331e8d92eab65b9`. CI nuevo pendiente; no declarar la extensión nativa validada hasta que pase el smoke test.
 - La validación general de Godot R35 sigue SUCCESS (`53236419950`). No hay todavía medición Android física ni APK de distribución.
+
+## Ronda 37 — estado de geometría vial
+
+- El generador local `NightlinePhysicalCorridor` ahora puede construir línea central discontinua, guardarraíles a ambos lados y postes espaciados mediante MultiMesh; los parámetros se pueden desactivar o ajustar desde el Inspector.
+- La prueba de mundo verificó carretera curva, siete mallas geométricas (calzada, arcenes, líneas laterales, línea central y dos guardarraíles), postes y colisión trimesh. También verificó el modo sin línea central/guardarraíles/colisión.
+- El proceso de test llegó al mensaje final de éxito, pero run `53237644863` falló por una aserción de workflow desactualizada. Actualizada en commit `5d544b1f6867a93eea8c7bda2ea129705ca9fc54`; run `53237674093` pendiente.
+- La geometría sigue siendo una herramienta local QA: aún no se integra a la escena principal ni a los ocho corredores regionales. Sin evidencia de captura visual nueva hasta que finalice run `53237644821`.
