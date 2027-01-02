@@ -46,3 +46,6 @@ Motor objetivo: Godot 4.8 / Mobile-Vulkan
 4. Añadir colisión y gálibo de túneles, y pruebas de clearance para vehículos.
 5. Validar pendientes, peraltes, drenaje y límites de pendiente en carreteras de montaña.
 6. Inspeccionar capturas y probar rendimiento en Android físico cuando haya build de prueba autorizada.
+
+- Ajuste final R48: la función de altura usa exactamente la misma dirección de mezcla que la interpolación de color; se retiró una variable de perfil que quedó sin uso. Commit: `23c99d219ccbc0beaa41287b65c82db38c4abc2e`.
+- Últimos runs visibles de R48: Godot `53302561593`, GDExtension `53302561610`, captura `53302561700`; los tres seguían `queued` en la última consulta. No hay validación CI final disponible todavía.
