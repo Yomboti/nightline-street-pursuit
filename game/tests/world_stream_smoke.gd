@@ -823,6 +823,27 @@ func _test_world_geography_layout() -> bool:
 			if point.x < 0.0 or point.x > width or point.y < 0.0 or point.y > height:
 				printerr("[NIGHTLINE][TEST] Global corridor point lies outside the map envelope: %s" % route_id)
 				return false
+		var spatial_profiles = load("res://scripts/world/corridor_spatial_profiles.gd")
+		var local_profile: Dictionary = spatial_profiles.get_profile(route_id)
+		var local_points: PackedVector3Array = local_profile.get("points", PackedVector3Array())
+		var registered_points: PackedVector3Array = spatial_profiles.get_world_registered_points(route_id)
+		if local_points.size() < 2 or registered_points.size() != local_points.size():
+			printerr("[NIGHTLINE][TEST] World registration did not return a complete corridor profile: %s" % route_id)
+			return false
+		var local_horizontal_length := 0.0
+		for point_index in range(local_points.size() - 1):
+			local_horizontal_length += Vector2(local_points[point_index + 1].x - local_points[point_index].x, local_points[point_index + 1].z - local_points[point_index].z).length() / 1000.0
+		var map_path_length := 0.0
+		for point_index in range(path.size() - 1):
+			map_path_length += Vector2(float(path[point_index + 1][0]) - float(path[point_index][0]), float(path[point_index + 1][1]) - float(path[point_index][1])).length()
+		if absf(local_horizontal_length - map_path_length) > 0.16:
+			printerr("[NIGHTLINE][TEST] Global map alignment length diverges from its authored local profile: %s (%.3f vs %.3f km)" % [route_id, map_path_length, local_horizontal_length])
+			return false
+		var registered_start := Vector2(registered_points[0].x, registered_points[0].z) / 1000.0
+		var registered_end := Vector2(registered_points[registered_points.size() - 1].x, registered_points[registered_points.size() - 1].z) / 1000.0
+		if registered_start.distance_to(city_by_id[from_id]) > 0.01 or registered_end.distance_to(city_by_id[to_id]) > 0.01:
+			printerr("[NIGHTLINE][TEST] Registered 3D profile does not terminate at the global city anchors: %s" % route_id)
+			return false
 		var graph_match := false
 		for graph_route_value in graph_routes:
 			if str(graph_route_value.get("id", "")) == route_id and str(graph_route_value.get("from", "")) == from_id and str(graph_route_value.get("to", "")) == to_id:
