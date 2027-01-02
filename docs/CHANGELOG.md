@@ -766,3 +766,6 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Actualizada la aserción de QA del grafo para comprobar la referencia geográfica aprobada game/data/world/world_geography_layout.json, en lugar de exigir que no exista, coherente con el layout R50 (commit 0d666a55b0718485476223a922d782e5d4cdfc31).
 - docs/DECISIONES.md refleja las aprobaciones expresas de §21.4, §21.5 y §21.6; la Biblia maestra permanece intacta (commit dedef351a5f03b7e88e837a71d29a59442b172f1).
 - Godot #207 y GDExtension #176 están pendientes; no se marca la ronda como validada.
+
+- Godot #209 `53311775191` SUCCESS tras corregir la pendiente del probe sintético y sincronizar el grep del workflow (commits `57f3c941d16ef4b2804214d1f4a1ed3c91fc04c6`, `76ac27950f6658ed09cf590efab72d4e09da5f47`).
+- Captura #160 `53311707200` SUCCESS; artefacto `18471521723` inspeccionado: blockout visual, no arte final. GDExtension #177 pendiente.
