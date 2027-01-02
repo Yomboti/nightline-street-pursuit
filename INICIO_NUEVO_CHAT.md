@@ -470,3 +470,11 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - GDExtension validada solo en Linux para registro/ciclo de vida básico; Android ARM64 y conexión con gameplay siguen pendientes.
 - El aborto anterior no tiene causa raíz confirmada; no atribuir la solución a GDB.
 - Continuar con pruebas Android ARM64, integración de corredores regionales y calidad visual. Biblia intacta, sin APK, solo main.
+
+## Ronda 41 — juntas viales entre sectores (2 de enero de 2027)
+
+- Implementado get_road_continuity_stats() en city_streamer.gd; expuestos límites/ancho en city_sector.gd.
+- Smoke test exige 6 sectores con vía, 5 pares adyacentes, gap <= 0.01 m, sin diferencias de ancho.
+- Commits fde807e2, c40b9b76, 628e7cd4. Leer docs/REVISION_TECNICA_RONDA41.md.
+- Runs Godot 53298878699 y 53298887820; GDExtension 53298878696 y 53298887858; capturas 53298878685 y 53298887843, aún en curso en el último chequeo.
+- Esto solo valida continuidad local de sectores; no completa los ocho corredores interurbanos. Biblia intacta, sin APK, sin Android físico.
