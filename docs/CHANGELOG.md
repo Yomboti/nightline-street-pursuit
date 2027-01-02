@@ -643,3 +643,8 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Workflow Godot actualizado para exigir el nuevo mensaje de seis ciudades. CI posterior a estos commits pendiente de resultado.
 - Captura R43 inspeccionada (artefacto 18465574868): sigue siendo un blockout low-poly con niebla; no se considera arte final ni se declara una mejora visual suficiente.
 - La GDExtension Android ARM64 aún no tiene confirmación final de SCons/ELF; no confundir compilación del core C++ con extensión Android lista.
+
+
+### R44 — corrección de contadores
+
+- La primera validación `53300543529` detectó referencias fuera de alcance a arrays locales; corregido en `6c9c85a2fd09096cd03b6fb6bdfc6980d1d83510` con contadores persistentes del sector. CI posterior pendiente.
