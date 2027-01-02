@@ -877,13 +877,26 @@ func _test_world_geography_layout() -> bool:
 		var layout: Dictionary = layout_value
 		var layout_id := str(layout.get("id", ""))
 		var poi_values: Array = layout.get("points", [])
-		if not city_by_id.has(layout_id) or layout_ids.has(layout_id) or poi_values.is_empty():
-			printerr("[NIGHTLINE][TEST] City district map is missing, duplicated or empty: %s" % layout_id)
+		var road_values: Array = layout.get("road_network", [])
+		if not city_by_id.has(layout_id) or layout_ids.has(layout_id) or poi_values.is_empty() or road_values.size() < 3:
+			printerr("[NIGHTLINE][TEST] City district map is missing, duplicated or lacks POIs/streets: %s" % layout_id)
 			return false
 		layout_ids[layout_id] = true
 		for poi_value in poi_values:
 			if not poi_value is Array or poi_value.size() != 3 or float(poi_value[1]) < 0.0 or float(poi_value[1]) > 100.0 or float(poi_value[2]) < 0.0 or float(poi_value[2]) > 100.0:
 				printerr("[NIGHTLINE][TEST] City POI lies outside its normalized map canvas: %s" % layout_id)
+				return false
+		for road_value in road_values:
+			if not road_value is Dictionary:
+				return false
+			var road: Dictionary = road_value
+			var road_points: Array = road.get("points", [])
+			if str(road.get("id", "")).is_empty() or road_points.size() < 2:
+				printerr("[NIGHTLINE][TEST] City street has no stable ID or insufficient control points: %s" % layout_id)
+				return false
+			for road_point in road_points:
+				if not road_point is Array or road_point.size() != 2 or float(road_point[0]) < 0.0 or float(road_point[0]) > 100.0 or float(road_point[1]) < 0.0 or float(road_point[1]) > 100.0:
+				printerr("[NIGHTLINE][TEST] City street point lies outside its normalized canvas: %s" % layout_id)
 				return false
 	print("[NIGHTLINE][TEST] Global geography passed: 155.25 km2 envelope, six city anchors, eight main/alternate alignments and six POI maps")
 	return true
