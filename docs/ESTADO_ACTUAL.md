@@ -711,3 +711,5 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Normales de terreno calculadas desde el gradiente; mobiliario, árboles, farolas y landmarks adaptados a cotas locales.
 
 - Ocho rangos de longitud de corredor calculados como objetivos provisionales desde los tiempos orientativos de la Biblia y velocidad arcade propuesta de 140–170 km/h; almacenados en `corridor_design_targets.json` y validados contra el grafo. No son trazados físicos ni medidas finales.
+
+- Ajustados los normales de la malla ribbon de carretera a la pendiente local para evitar iluminación plana en subidas, bajadas y peraltes.
