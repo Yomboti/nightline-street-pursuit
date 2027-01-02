@@ -662,3 +662,10 @@ El constructor de corredores regionales valida puntos finitos y rechaza puntos c
 - Se corrigió el error de inferencia de tipos de `corridor_structure.gd` detectado por run 53303066262. Ejecutar/inspeccionar CI nuevo; no asumir éxito.
 - Pendiente: transformar perfiles locales a coordenadas globales, conectar extremos con ciudades, construir calles y sectores completos, completar alternativas físicas, validar gálibos con vehículos finales y probar Android físico.
 - Mantener Biblia intacta, rama `main`, Godot 4.8 Mobile/Vulkan, sin APK de distribución.
+
+### Addendum R50 — integración del marco geográfico
+
+- `corridor_spatial_profiles.gd` registra los ocho perfiles 3D sobre el trazado global principal y reconcilia elevaciones en las seis anclas urbanas.
+- Cotas de diseño: MET 120 m, COS 8 m, IND 25 m, SIE 500 m, VAL 180 m, ANT 70 m.
+- QA incluye pendientes y longitud de los perfiles registrados, endpoints X/Z y elevación, seis mapas de POI y ocho alineaciones principales/alternativas.
+- El mapa regional está documentado y enlazado; no declarar finalizadas las calles urbanas ni las rutas alternativas físicas. Consultar el resultado de CI más reciente.
