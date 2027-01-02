@@ -520,3 +520,11 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Compilado/probado: pendiente de Godot validation y visual capture de esta ronda. No afirmar SUCCESS hasta inspeccionar Actions.
 - Pendiente: conectar los ocho corredores regionales como geometría continua, identidad 3D completa de las seis ciudades, GDExtension (fallo de registro en 53237644896) y prueba física en Xiaomi Mi 10T Pro.
 - Biblia intacta; solo main; sin APK de distribución.
+
+## Cierre verificado R38 (1 de enero de 2027)
+
+- Godot validation run 53239430817 (commit dc2dc4f5): SUCCESS tras corregir la inferencia de tipo de arch_z (fallo inicial 53239355941).
+- Godot validation run 53239599153 (commit 6828dae9): SUCCESS.
+- Visual capture run 53239430879 (dc2dc4f5): SUCCESS pero la captura evidencio la calzada ribbon invisible por winding/culling desde la camara chase.
+- Visual capture run 53239599241 (6828dae9): SUCCESS; PNG inspeccionado (artefacto 18442315651): la calzada integrada ya se renderiza entre aceras en todos los sectores visibles. Sigue siendo blockout low-poly; sin arte final.
+- HEAD de cierre R38: 6828dae910e61d0ab8a66437a2cd627ff72f6dee. Pendiente: GDExtension, corredores regionales continuos y prueba fisica en Xiaomi.

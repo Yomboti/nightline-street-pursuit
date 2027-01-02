@@ -26,7 +26,7 @@ Godot: 4.8
 
 ### QA
 - `game/tests/world_stream_smoke.gd` ahora exige >=24 detalles y Mirror_L/R por vehículo, y verifica nodos `RoadSurface`/`RoadCenter_Dashed`/colisión en un sector con vía integrada, sus stats y el agregado del streamer.
-- Resultado de CI: pendiente de verificación al publicar esta ronda. No declarar aprobado sin run en verde.
+- Godot validation 53239430817 y 53239599153: SUCCESS. Visual capture 53239599241: SUCCESS con PNG inspeccionado (calzada visible tras el arreglo double-sided en 6828dae9). El primer intento 53239355941 fallo por inferencia de tipo en arch_z y se corrigio en dc2dc4f5.
 
 ## Límites
 

@@ -583,3 +583,11 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Vehículos (Frente C): `vehicle_visual_factory.gd` añade para CAR-01..CAR-04 espejos L/R, manillas, inserciones oscuras de paso de rueda y fender flares por eje; CAR-01 suma raíles de techo y CAR-02 aleta de antena. Cada modelo conserva su radio de rueda propio (`wheel_radius`) aplicado a neumático/llanta/buque. Nombres ficticios intactos; sin marcas ni logotipos reales.
 - QA: `world_stream_smoke.gd` exige detalles >=24 y Mirror_L/R por vehículo, y verifica la vía física integrada en un sector de prueba y el agregado del streamer. Resultado CI pendiente de verificación; no declarar aprobado hasta ver el run.
 - Límites: sin APK, sin tocar la Biblia (SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368), solo `main`, sin validación física en Xiaomi todavía.
+
+## Cierre verificado R38 (1 de enero de 2027)
+
+- Godot validation run 53239430817 (commit dc2dc4f5): SUCCESS tras corregir la inferencia de tipo de arch_z (fallo inicial 53239355941).
+- Godot validation run 53239599153 (commit 6828dae9): SUCCESS.
+- Visual capture run 53239430879 (dc2dc4f5): SUCCESS pero la captura evidencio la calzada ribbon invisible por winding/culling desde la camara chase.
+- Visual capture run 53239599241 (6828dae9): SUCCESS; PNG inspeccionado (artefacto 18442315651): la calzada integrada ya se renderiza entre aceras en todos los sectores visibles. Sigue siendo blockout low-poly; sin arte final.
+- HEAD de cierre R38: 6828dae910e61d0ab8a66437a2cd627ff72f6dee. Pendiente: GDExtension, corredores regionales continuos y prueba fisica en Xiaomi.
