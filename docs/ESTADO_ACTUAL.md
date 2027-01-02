@@ -687,3 +687,12 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - El primer run Godot R44 `53300543529` falló por error de alcance de tres arrays locales usados en `get_visual_stats()`; corregido en commit `6c9c85a2` mediante contadores miembro asignados al final de la construcción arquitectónica.
 - La nueva ejecución de Godot tras ese fix aún no está visible; el inventario de fachadas para seis ciudades queda pendiente de aprobación CI.
 - Captura R43 inspeccionada: sigue siendo blockout low-poly; calidad artística final pendiente.
+
+
+## Ronda 45 — estado de calidad y cobertura
+
+- R44: Godot validation `53300591126` SUCCESS; seis ciudades revisadas por presencia de detalles de fachada.
+- R45: se añadió inventario de barandillas de balcón, igualdad losa/barandilla, límites de altura por perfil canónico y nodos de landmark por ciudad. La CI tras el último commit todavía debe terminar.
+- Captura real `53300591130` inspeccionada (artefacto `18466871466`): el prototipo actual sigue siendo blockout low-poly; no es arte final. Próximo trabajo visual debe cambiar siluetas, fachadas, materiales y entorno de manera visible y medible, no solo añadir contadores.
+- La GDExtension Android ARM64 aún no tiene confirmación de compilación SCons debug/release y ELF AArch64; la compilación del core C++ no basta.
+- Ocho corredores siguen representados como topología lógica; no se han construido ocho carreteras regionales 3D completas. Mantener pendiente el diseño espacial global no resuelto.
