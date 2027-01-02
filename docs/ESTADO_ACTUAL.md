@@ -476,3 +476,9 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Godot validation run 53235602729, commit d204cdaaf2ba10dfa7aa07a99917d309158a1184: SUCCESS. Importación, escena principal, ausencia de errores de script y smoke test de streaming/rutas/clima/corredor aprobados.
 - La ejecución previa 53235428538 falló por una expectativa incorrecta de simetría exacta de rutas mínimas; el test fue corregido para validar cada dirección contra el grafo bidireccional y la nueva ejecución pasó.
 - Visual capture run 53235602732 y GDExtension run 53235602749 aún estaban en proceso al actualizar este registro.
+
+
+### Hallazgo R34 de captura aislada
+
+- La captura 53235602732 se generó, pero su capture.log contenía errores de parseo por dependencia del caché global de clases. No se considera una captura limpia de validación.
+- WorldDirector ahora precarga explícitamente world_route_graph.gd (commit 912234cba46a4b774571162dda2b3e6fbfcce658). La revalidación Godot/visual está pendiente; no afirmar todavía que el error quedó resuelto en ejecución.
