@@ -10,6 +10,12 @@ class_name NightlinePhysicalCorridor
 @export var asphalt_color := Color("#34383d")
 @export var shoulder_color := Color("#55585a")
 @export var edge_line_color := Color("#d5c99d")
+@export var centerline_enabled := true
+@export_range(1.0, 8.0, 0.25) var centerline_dash_length := 3.0
+@export_range(1.0, 10.0, 0.25) var centerline_gap_length := 4.0
+@export var guardrails_enabled := true
+@export_range(0.4, 1.4, 0.05) var guardrail_height := 0.78
+@export_range(2.0, 8.0, 0.5) var guardrail_post_spacing := 4.0
 
 var _segment_count := 0
 var _road_length := 0.0
@@ -83,6 +89,28 @@ func _build_from_path(path: PackedVector3Array) -> bool:
 		add_child(line_node)
 		_built_mesh_count += 1
 
+	if centerline_enabled:
+		var center_mesh := _make_dashed_centerline(path, 0.12, centerline_dash_length, centerline_gap_length)
+		if center_mesh != null:
+			var center_node := MeshInstance3D.new()
+			center_node.name = "RoadCenter_Dashed"
+			center_node.mesh = center_mesh
+			center_node.material_override = _make_material(Color("#e5dfc9"), 0.58)
+			add_child(center_node)
+			_built_mesh_count += 1
+
+	if guardrails_enabled:
+		for side_sign in [-1.0, 1.0]:
+			var rail_mesh := _make_guardrail_mesh(path, side_sign)
+			if rail_mesh != null:
+				var rail_node := MeshInstance3D.new()
+				rail_node.name = "Guardrail_%s" % ("L" if side_sign < 0.0 else "R")
+				rail_node.mesh = rail_mesh
+				rail_node.material_override = _make_material(Color("#89939a"), 0.38)
+				add_child(rail_node)
+				_built_mesh_count += 1
+			_add_guardrail_posts(path, side_sign)
+
 	if build_collision:
 		var body := StaticBody3D.new()
 		body.name = "RoadCollision"
@@ -97,6 +125,89 @@ func _build_from_path(path: PackedVector3Array) -> bool:
 
 	print("[NIGHTLINE][ROAD] built id=%s samples=%d length_local=%.1f meshes=%d collision=%s" % [corridor_id, path.size(), _road_length, _built_mesh_count, str(_collision_created)])
 	return road_mesh != null and _built_mesh_count >= 4 and (not build_collision or _collision_created)
+
+func _make_dashed_centerline(path: PackedVector3Array, width: float, dash_length: float, gap_length: float) -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var total_length := 0.0
+	for i in range(path.size() - 1):
+		total_length += path[i].distance_to(path[i + 1])
+	var cursor := 0.0
+	var cycle := maxf(0.1, dash_length + gap_length)
+	while cursor < total_length:
+		var a := _point_along_path(path, cursor)
+		var b := _point_along_path(path, minf(total_length, cursor + dash_length))
+		var tangent := b - a
+		tangent.y = 0.0
+		if tangent.length_squared() > 0.0001:
+			var side := Vector3.UP.cross(tangent.normalized()).normalized()
+			var lift := Vector3.UP * 0.035
+			var left_a := a - side * width * 0.5 + lift
+			var right_a := a + side * width * 0.5 + lift
+			var left_b := b - side * width * 0.5 + lift
+			var right_b := b + side * width * 0.5 + lift
+			_add_quad(surface, left_a, left_b, right_a, right_b, Vector3.UP)
+		cursor += cycle
+	return surface.commit()
+
+func _point_along_path(path: PackedVector3Array, distance_value: float) -> Vector3:
+	var remaining := maxf(0.0, distance_value)
+	for i in range(path.size() - 1):
+		var segment_length := path[i].distance_to(path[i + 1])
+		if remaining <= segment_length or i == path.size() - 2:
+			return path[i].lerp(path[i + 1], clampf(remaining / maxf(segment_length, 0.0001), 0.0, 1.0))
+		remaining -= segment_length
+	return path[path.size() - 1]
+
+func _make_guardrail_mesh(path: PackedVector3Array, side_sign: float) -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var lateral := side_sign * (road_width * 0.5 + shoulder_width * 0.72)
+	for i in range(path.size() - 1):
+		if path[i].distance_to(path[i + 1]) < 0.05:
+			continue
+		var side_a := _sample_side(path, i)
+		var side_b := _sample_side(path, i + 1)
+		var base_a := path[i] + side_a * lateral
+		var base_b := path[i + 1] + side_b * lateral
+		var top_a := base_a + Vector3.UP * guardrail_height
+		var top_b := base_b + Vector3.UP * guardrail_height
+		_add_quad(surface, base_a, base_b, top_a, top_b, side_a * side_sign)
+	return surface.commit()
+
+func _add_quad(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, normal: Vector3) -> void:
+	for vertex in [a, b, c, c, b, d]:
+		surface.set_normal(normal)
+		surface.add_vertex(vertex)
+
+func _add_guardrail_posts(path: PackedVector3Array, side_sign: float) -> void:
+	var post_mesh := BoxMesh.new()
+	post_mesh.size = Vector3(0.12, guardrail_height + 0.12, 0.16)
+	var transforms: Array[Transform3D] = []
+	var total := 0.0
+	var next_post := 0.0
+	for i in range(path.size() - 1):
+		var segment_length := path[i].distance_to(path[i + 1])
+		if segment_length < 0.05:
+			continue
+		while next_post <= total + segment_length:
+			var point := _point_along_path(path, next_post)
+			var lateral := side_sign * (road_width * 0.5 + shoulder_width * 0.72)
+			var position := point + _sample_side(path, i) * lateral + Vector3.UP * (guardrail_height * 0.5)
+			transforms.append(Transform3D(Basis.IDENTITY, position))
+			next_post += guardrail_post_spacing
+		total += segment_length
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = post_mesh
+	mm.instance_count = transforms.size()
+	for i in range(transforms.size()):
+		mm.set_instance_transform(i, transforms[i])
+	var posts := MultiMeshInstance3D.new()
+	posts.name = "GuardrailPosts_%s" % ("L" if side_sign < 0.0 else "R")
+	posts.multimesh = mm
+	posts.material_override = _make_material(Color("#69747b"), 0.52)
+	add_child(posts)
 
 func _make_ribbon_mesh(path: PackedVector3Array, width: float, lateral_offset: float, height_offset: float) -> ArrayMesh:
 	var surface := SurfaceTool.new()
@@ -161,5 +272,7 @@ func get_build_stats() -> Dictionary:
 		"road_length_local": _road_length,
 		"mesh_count": _built_mesh_count,
 		"collision_created": _collision_created,
-		"road_width": road_width
+		"road_width": road_width,
+		"centerline_enabled": centerline_enabled,
+		"guardrails_enabled": guardrails_enabled
 	}
