@@ -116,7 +116,9 @@ func _build_tunnel() -> void:
 		var frame := BoxMesh.new()
 		frame.size = Vector3(road_width + 2.4, clearance_height + 1.0, 1.2)
 		portal.mesh = frame
-		portal.position = points[endpoint_index] + Vector3.UP * clearance_height * 0.5
+		var portal_tangent := points[1] - points[0] if endpoint_index == 0 else points[points.size() - 1] - points[points.size() - 2]
+		var portal_basis := Basis.looking_at(portal_tangent.normalized(), Vector3.UP)
+		portal.transform = Transform3D(portal_basis, points[endpoint_index] + Vector3.UP * clearance_height * 0.5)
 		portal.material_override = _material(Color("#393d40"))
 		add_child(portal)
 		_mesh_count += 1
