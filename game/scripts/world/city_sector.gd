@@ -10,6 +10,7 @@ const CityIdentity = preload("res://scripts/world/city_identity.gd")
 @export var city_id: String = "LOC-MET"
 
 var _visual_stats: Dictionary = {}
+var _layout_seed: int = 0
 
 func _ready() -> void:
 	_build_road()
@@ -25,6 +26,9 @@ var _building_height_max := 0.0
 
 func get_visual_stats() -> Dictionary:
 	return _visual_stats.duplicate()
+
+func get_layout_seed() -> int:
+	return _layout_seed
 
 func _mat(color: Color, rough: float = 0.8, metal: float = 0.0, glow: Color = Color.BLACK, power: float = 0.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -96,7 +100,8 @@ func _build_road() -> void:
 
 func _build_architecture() -> void:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = world_seed + sector_index*7919
+	_layout_seed = world_seed + sector_index * 7919 + absi(city_id.hash())
+	rng.seed = _layout_seed
 	var profile := CityIdentity.get_profile(city_id)
 	var palette: Array = profile.get("palette", [Color(0.20,0.23,0.29),Color(0.30,0.25,0.22),Color(0.18,0.27,0.31)])
 	var mass_mesh := BoxMesh.new()
