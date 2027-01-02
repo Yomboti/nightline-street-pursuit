@@ -515,3 +515,9 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 - Runs 53298878696 y 53298887858 SUCCESS en todos los pasos: C ABI, build Linux, registro bajo GDB y smoke test de ciclo de vida del puente nativo.
 - Linux x86_64 queda validado en esa revisión; Android ARM64 sigue pendiente de un job nuevo con SDK corregido.
+
+
+### Tercera corrección CI Android R42
+
+- Run 53299523379 aceptó licencias, pero falló al devolver la tubería `yes | sdkmanager --licenses` por pipefail/SIGPIPE.
+- Corregido en ad9aed17fb8684be285fd3cabca049fa0263b13a. Esperar nueva ejecución y confirmar NDK/build/ELF antes de marcar Android ARM64.
