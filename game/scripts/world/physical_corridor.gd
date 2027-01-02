@@ -101,6 +101,7 @@ func _build_from_path(path: PackedVector3Array) -> bool:
 func _make_ribbon_mesh(path: PackedVector3Array, width: float, lateral_offset: float, height_offset: float) -> ArrayMesh:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var distance_along := 0.0
 	for i in range(path.size() - 1):
 		var a := path[i]
 		var b := path[i + 1]
@@ -112,7 +113,7 @@ func _make_ribbon_mesh(path: PackedVector3Array, width: float, lateral_offset: f
 		var right_a := a + side_a * (lateral_offset + width * 0.5) + Vector3.UP * height_offset
 		var left_b := b + side_b * (lateral_offset - width * 0.5) + Vector3.UP * height_offset
 		var right_b := b + side_b * (lateral_offset + width * 0.5) + Vector3.UP * height_offset
-		var uv_length := _road_length if _road_length > 0.0 else float(i + 1)
+		var uv_length := distance_along
 		surface.set_normal(Vector3.UP)
 		surface.set_uv(Vector2(0.0, uv_length))
 		surface.add_vertex(left_a)
@@ -131,6 +132,7 @@ func _make_ribbon_mesh(path: PackedVector3Array, width: float, lateral_offset: f
 		surface.set_normal(Vector3.UP)
 		surface.set_uv(Vector2(1.0, uv_length + a.distance_to(b)))
 		surface.add_vertex(right_b)
+		distance_along += a.distance_to(b)
 	return surface.commit()
 
 func _sample_side(path: PackedVector3Array, index: int) -> Vector3:
