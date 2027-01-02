@@ -689,3 +689,10 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 
 - Runs 53298878696 (job 165059942146) y 53298887858 (job 165059972041): SUCCESS completo. Compilación C ABI/GDExtension, importación, registro bajo GDB y smoke test del puente nativo pasaron.
 - GDExtension Linux x86_64 queda confirmada en esos commits para ciclo de vida básico. Android ARM64 sigue pendiente; no inferir compatibilidad móvil.
+
+
+### Tercera corrección CI Android R42
+
+- Run 53299523379 falló en el paso de NDK después de aceptar licencias. La causa fue `pipefail` junto a SIGPIPE del comando `yes`, no un fallo del NDK ni del código.
+- Commit ad9aed17fb8684be285fd3cabca049fa0263b13a desactiva pipefail solo durante la tubería de aceptación de licencias y lo restaura después.
+- Pendiente confirmar una nueva ejecución Android ARM64.
