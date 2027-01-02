@@ -921,7 +921,7 @@ func _test_world_geography_layout() -> bool:
 				return false
 			for road_point in road_points:
 				if not road_point is Array or road_point.size() != 2 or float(road_point[0]) < 0.0 or float(road_point[0]) > 100.0 or float(road_point[1]) < 0.0 or float(road_point[1]) > 100.0:
-				printerr("[NIGHTLINE][TEST] City street point lies outside its normalized canvas: %s" % layout_id)
-				return false
+					printerr("[NIGHTLINE][TEST] City street point lies outside its normalized canvas: %s" % layout_id)
+					return false
 	print("[NIGHTLINE][TEST] Global geography passed: 155.25 km2 envelope, six city anchors, eight main/alternate alignments and six POI maps")
 	return true
