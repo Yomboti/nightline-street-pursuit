@@ -391,3 +391,14 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Escala objetivo: **120–180 km²**. Rango de diseño provisional, pendiente de validación de streaming, tiempos de viaje y rendimiento Android; no equivale a mapa ya construido ni fija distancias entre ciudades.
 - Pendientes §21: número final de vehículos y clasificación por edades.
 - Consultar `docs/DECISIONES_APROBADAS_SECCION_21.md`. La Biblia canónica permanece intacta.
+
+
+## Reanudación más reciente — Ronda 34 (2 de enero de 2027)
+
+- Repositorio Yomboti/nightline-street-pursuit, rama main; motor Godot 4.8, objetivo Android/Mobile-Vulkan.
+- El grafo topológico de seis ciudades y ocho corredores ya se carga y valida. Nuevo find_corridor_path() devuelve la secuencia exacta de corredores, orientación, ruta principal/alternativa y transición. NightlineWorldDirector.get_corridor_route() la expone al runtime.
+- Smoke test ampliado para conectividad por corredor en ambos sentidos y para los metadatos aprobados del mundo. Comprobar GitHub Actions antes de declarar QA aprobado.
+- Rango de mundo aprobado: 120–180 km², solo objetivo de diseño sujeto a validación; aún no existe un mapa físico de esa extensión.
+- §21 completo: protagonista seleccionable hombre/mujer, edad 30, territorio ficticio inspirado en lugares reales, 120–180 km², catálogo 80–120 vehículos ampliable, objetivo PEGI 12 / ESRB Teen.
+- Persisten los límites: ocho corredores no son todavía carreteras 3D transitables; el cambio de ciudad cambia perfiles, no transporta físicamente al jugador por una red continua; las seis ciudades no están completas.
+- Próximo: revisar CI; preparar geometría local trazada y probada por corredor, mejorar streaming regional y continuar módulos visuales de ciudad. No modificar docs/Biblia del juego.txt; no generar APK de distribución; trabajar solo en main.
