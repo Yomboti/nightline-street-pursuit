@@ -409,3 +409,9 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - NIGHTLINE Godot validation run 53235602729: SUCCESS, commit d204cdaaf2ba10dfa7aa07a99917d309158a1184. El proyecto importa, inicia y pasa el smoke test de mundo actualizado.
 - El test de corredores ahora valida la continuidad y la dirección de cada trayecto. Dos sentidos pueden elegir rutas mínimas distintas si hay más de una alternativa válida.
 - Visual capture run 53235602732 y GDExtension run 53235602749 estaban pendientes al último chequeo.
+
+
+### Corrección pendiente de confirmar
+
+- La captura 53235602732 generó artefactos, pero capture.log reveló parse errors por una referencia a NightlineWorldRouteGraph no resuelta en el proyecto aislado. No considerar esa captura como evidencia limpia.
+- WorldDirector ahora precarga explícitamente world_route_graph.gd en commit 912234cba46a4b774571162dda2b3e6fbfcce658. Revisar Godot validation 53235774360, visual capture 53235774367 y GDExtension 53235774343 antes de marcar esta corrección como verificada.
