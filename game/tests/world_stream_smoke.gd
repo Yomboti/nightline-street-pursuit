@@ -46,8 +46,11 @@ func _run_smoke_test() -> void:
 	# The same seed/index must reproduce every procedural building transform.
 	var sector_a := _make_test_sector(12)
 	var sector_b := _make_test_sector(12)
+	var sector_coast := _make_test_sector(12)
+	sector_coast.set("city_id", "LOC-COS")
 	root.add_child(sector_a)
 	root.add_child(sector_b)
+	root.add_child(sector_coast)
 	await process_frame
 	var buildings_a := _find_building_multimesh(sector_a)
 	var buildings_b := _find_building_multimesh(sector_b)
@@ -62,6 +65,10 @@ func _run_smoke_test() -> void:
 		return
 	if buildings_a.multimesh.instance_count != buildings_b.multimesh.instance_count:
 		printerr("[NIGHTLINE][TEST] Procedural sector instance counts differ")
+		quit(1)
+		return
+	if int(sector_a.call("get_layout_seed")) != int(sector_b.call("get_layout_seed")) or int(sector_a.call("get_layout_seed")) == int(sector_coast.call("get_layout_seed")):
+		printerr("[NIGHTLINE][TEST] City-specific procedural seeds are not deterministic and distinct")
 		quit(1)
 		return
 	for instance_index in range(buildings_a.multimesh.instance_count):
