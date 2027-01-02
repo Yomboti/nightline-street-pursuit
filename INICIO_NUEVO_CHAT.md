@@ -554,3 +554,10 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 - Run 53300134943: importación/arranque correctos; test de streaming y perfiles de fachada ejecutó y pasó. Fallo final por grep con mensaje antiguo.
 - Corregido en 0407ad69bd374455adf7f2ce49c2af1417f69ec1. Consultar nuevo run para confirmar CI.
+
+
+### Resultado de CI R43
+
+- Godot validation run 53300209360 SUCCESS (job 165064142601): importación, escena, comprobación de errores y test de streaming/fachadas aprobados.
+- Captura visual 53300134883 seguía in_progress; inspeccionar cuando termine.
+- GDExtension Android run 53299753909 seguía en compilación SCons debug/release; no declarar Android ARM64 aprobado hasta confirmar ELF/artefacto.
