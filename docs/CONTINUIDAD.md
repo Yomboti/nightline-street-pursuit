@@ -696,3 +696,9 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Run 53299523379 falló en el paso de NDK después de aceptar licencias. La causa fue `pipefail` junto a SIGPIPE del comando `yes`, no un fallo del NDK ni del código.
 - Commit ad9aed17fb8684be285fd3cabca049fa0263b13a desactiva pipefail solo durante la tubería de aceptación de licencias y lo restaura después.
 - Pendiente confirmar una nueva ejecución Android ARM64.
+
+
+### CI Android R42 — ejecución actual
+
+- Run 53299623752 (commit ad9aed17): jobs Linux 165062294593 y Android ARM64 165062294956 IN_PROGRESS.
+- Android había superado localización del SDK y estaba instalando NDK/SCons; CMake/SCons y ELF todavía pendientes.
