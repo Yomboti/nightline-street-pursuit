@@ -152,3 +152,14 @@ El archivo `game/data/world/world_route_graph.json` acompaña este documento. De
 ---
 
 **Autoridad:** si este atlas y la Biblia parecen discrepar, prevalece `docs/Biblia del juego.txt`. La Biblia no se modifica en esta ronda.
+
+
+## Actualización R50 — desarrollo geográfico del atlas
+
+El esquema topológico de esta página sigue siendo la referencia de distribución. El desarrollo geográfico y los seis planos urbanos se encuentran en:
+
+- [Atlas geográfico R50](ATLAS_GEOGRAFICO_R50.svg)
+- [Atlas urbano de las seis ciudades](ATLAS_CIUDADES_R50.svg)
+- [Especificación y estado técnico](ATLAS_GEOGRAFICO_R50.md)
+
+La nueva capa de diseño conserva la posición relativa de las ciudades y los ocho corredores del esquema original. Sus coordenadas son anclas de trabajo y todavía deben validarse con la geometría 3D y el streaming del mundo.
