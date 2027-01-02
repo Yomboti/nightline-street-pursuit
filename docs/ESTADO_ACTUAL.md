@@ -885,3 +885,16 @@ Los mapas R50 detallan y amplían el Atlas Maestro; no lo reemplazan. Mantener e
 5. Continuar en varias líneas de trabajo compatibles, priorizando cerrar mapas, relieve, carreteras y sus pruebas; mantener el registro de cada cambio.
 6. En cada ronda, actualizar los cinco documentos de continuidad/revisión con SHA, commit, pruebas, artefactos, mapas, decisiones y pendientes.
 7. Separar siempre DOCUMENTADO / IMPLEMENTADO / INTEGRADO / PROBADO EN CI / VALIDADO EN ANDROID.
+
+
+## Ronda 51 — corte vigente (2 de enero de 2027)
+
+- HEAD auditado de main: 0d666a55b0718485476223a922d782e5d4cdfc31; commit de corrección anterior: ed6fccc6e54955b97e962dc2f41d756b88f6e031.
+- Godot 4.8 importación y arranque headless pasan en run #206; el smoke test geográfico avanzó y reveló una aserción obsoleta que prohibía global_coordinates, pese a que R50 ya registra la referencia aprobada a world_geography_layout.json.
+- Corregida la aserción para exigir la ruta exacta game/data/world/world_geography_layout.json, y actualizado el mensaje del test. Commit: 0d666a55b0718485476223a922d782e5d4cdfc31.
+- CI actual: Godot #207 53311585774 QUEUED; GDExtension #176 53311585763 QUEUED. La captura #158 53311508523 continúa pendiente/en ejecución según la última consulta. No declarar R51 validada hasta revisar resultados y logs.
+- El fallo #206 no fue un error de parseo: el parseo quedó corregido; falló la regla antigua de coordenadas. Debe repetirse el smoke test completo y atender cualquier nueva aserción.
+- §21: puntos 4, 5 y 6 aprobados como objetivos de diseño (120–180 km²; 80–120 vehículos; PEGI 12 / ESRB Teen). Quedan 13 puntos pendientes. No editar docs/Biblia del juego.txt.
+- Estado geográfico honesto: layout R50, seis anclas, ocho alineaciones, seis planos urbanos, 35 POI y 31 trazas documentados. Calles internas, rutas alternativas físicas, recorrido completo, rendimiento y validación Android siguen pendientes.
+- Sin APK de distribución ni prueba física Android en esta ronda.
+- Informe completo: docs/REVISION_TECNICA_RONDA51.md.
