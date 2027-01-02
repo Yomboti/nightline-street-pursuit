@@ -660,3 +660,10 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 - El test de streaming/fachadas ejecutó y pasó; el run 53300134943 falló solo por una búsqueda textual antigua en el workflow.
 - Aserción corregida en 0407ad69bd374455adf7f2ce49c2af1417f69ec1. Validación general pendiente de nuevo run.
+
+
+### Resultado R43 actualizado
+
+- Godot 4.8 validation: SUCCESS, run 53300209360 / job 165064142601. Test de streaming y detalles por identidad de ciudad aprobado.
+- Captura visual R43 53300134883 aún in_progress al último chequeo; no se afirma mejora visual hasta inspección.
+- GDExtension Android ARM64 run 53299753909 seguía en SCons debug/release; resultado pendiente.
