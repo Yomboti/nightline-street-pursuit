@@ -26,7 +26,8 @@ func get_height_at(x: float, local_z: float) -> float:
 	var cross := cos(x * 0.045 + phase) * amplitude * 0.16
 	var raw := float(profile.get("base", 0.0)) + broad + secondary + cross
 	# Keep the road platform smooth; terrain rises naturally away from its shoulder.
-	var blend := smoothstep(5.5, 19.0, absf(x))
+	var blend_t := clampf((absf(x) - 5.5) / (19.0 - 5.5), 0.0, 1.0)
+	var blend := blend_t * blend_t * (3.0 - 2.0 * blend_t)
 	var center_raw := float(profile.get("base", 0.0)) + broad + secondary + cos(phase) * amplitude * 0.16
 	return lerpf(center_raw, raw, blend)
 
