@@ -709,3 +709,16 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 
 - Ajuste final R48: la función de altura usa exactamente la misma dirección de mezcla que la interpolación de color; se retiró una variable de perfil que quedó sin uso. Commit: `23c99d219ccbc0beaa41287b65c82db38c4abc2e`.
 - Últimos runs visibles de R48: Godot `53302561593`, GDExtension `53302561610`, captura `53302561700`; los tres seguían `queued` en la última consulta. No hay validación CI final disponible todavía.
+
+
+## Ronda 49 — subtrazados espaciales locales y QA vial (2 de enero de 2027)
+
+- Nuevo `game/scripts/world/corridor_spatial_profiles.gd`: ocho trazados 3D explícitos con puntos de control en marcos locales independientes, longitudes aproximadas de 3.2–5.1 km y perfiles de ascenso/descenso/curva por corredor. Son geometría de diseño local provisional; no son coordenadas mundiales ni colocación final de ciudades.
+- `regional_corridor.gd` carga los perfiles por ID, construye la carretera con colisión y limita el tramo de estructura a fracciones del recorrido, en lugar de cubrir el corredor entero. Registra longitud, pendiente máxima y métricas de estructura.
+- RTE-01, RTE-02, RTE-03, RTE-04, RTE-05 y RTE-08 tienen subtramos locales de túnel/puente; RTE-06 y RTE-07 mantienen pasos naturales sin estructura artificial. RTE-04 conserva el túnel secundario de roca pendiente de autoría espacial.
+- `corridor_structure.gd`: túnel con jambas y dintel abiertos, paredes/cubierta con colisión; apoyos de puente con colisión. La carretera aporta la colisión principal.
+- `physical_corridor.gd` expone ángulo máximo de peralte medido por la geometría generada. QA revisa los ocho trazados: carretera y colisión, pendiente máxima de 12%, peralte máximo de 20°, subtramo estructural y envolvente de gálibo de 4.5 m frente a altura configurada de túnel de 6 m.
+- El chequeo de gálibo es una envolvente geométrica automatizada, no una validación con modelos físicos finales de los 80–120 vehículos. No se ha demostrado todavía que cada vehículo del juego pase sin contacto.
+- `corridor_design_targets.json` versión 3 referencia los subtrazados locales y advierte que no son coordenadas globales, distancias finales ni posiciones definitivas.
+- CI R48 estaba queued en la última consulta; R49 requiere nueva ejecución y logs. No marcar como validado hasta comprobar el resultado.
+- Biblia intacta, rama `main`, sin APK de distribución. La ubicación mundial definitiva depende de aprobar la distribución global de las seis ciudades.
