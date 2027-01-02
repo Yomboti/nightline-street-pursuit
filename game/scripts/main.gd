@@ -29,12 +29,14 @@ var _telemetry_timer := 0.0
 var _wheel_nodes: Array[MeshInstance3D] = []
 var _traffic: Array[Dictionary] = []
 var _body_visual: Node3D
+var _climate: Node
 var _tail_lights: Array[MeshInstance3D] = []
 
 func _ready() -> void:
 	_car = get_node("../Car") as Node3D
 	VehicleVisualFactory.configure_vehicle(_car, PLAYER_VEHICLE_ID)
 	_cam = get_node("../Camera3D") as Camera3D
+	_climate = get_node_or_null("../ClimateController")
 	_build_wheels()
 	_body_visual = _car.get_node("Body") as Node3D
 	_build_traffic()
@@ -248,11 +250,12 @@ func _process(delta: float) -> void:
 		_speed = move_toward(_speed, 0.0, 12.0 * delta)
 
 	var steer_input := float(right) - float(left)
-	var grip := 0.42 if handbrake else 1.0
+	var weather_grip := float(_climate.call("get_surface_grip")) if _climate != null and _climate.has_method("get_surface_grip") else 1.0
+	var grip := (0.42 if handbrake else 1.0) * weather_grip
 	_steer = move_toward(_steer, steer_input, delta * 4.5)
 	var speed_factor := clampf(absf(_speed) / MAX_SPEED, 0.0, 1.0)
 	_car.rotation.y += _steer * STEERING_RATE * speed_factor * grip * delta * signf(_speed if absf(_speed) > 0.1 else 1.0)
-	var lateral_target := steer_input * absf(_speed) * (0.36 if handbrake else 0.075)
+	var lateral_target := steer_input * absf(_speed) * (0.36 if handbrake else 0.075) / maxf(weather_grip, 0.6)
 	_lateral_speed = move_toward(_lateral_speed, lateral_target, delta * (8.0 if handbrake else 19.0))
 	var forward := Vector3(sin(_car.rotation.y), 0.0, cos(_car.rotation.y))
 	var right_vector := Vector3(cos(_car.rotation.y), 0.0, -sin(_car.rotation.y))

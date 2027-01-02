@@ -295,7 +295,32 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Could not restore high graphics profile and scale")
 		quit(1)
 		return
-	print("[NIGHTLINE][TEST] City streaming, six city profiles, canonical vehicle blockouts and wheels, traffic, throttle movement and graphics profiles passed")
+
+	var climate := scene.get_node_or_null("ClimateController")
+	if climate == null or not climate.call("set_city_weather", "LOC-SIE", 0.0):
+		printerr("[NIGHTLINE][TEST] Climate controller failed to switch to Sierra Norte")
+		quit(1)
+		return
+	await process_frame
+	if str(climate.call("get_weather_state").get("kind", "")) != "mountain_fog" or float(climate.call("get_surface_grip")) >= 1.0:
+		printerr("[NIGHTLINE][TEST] Sierra Norte weather/grip profile failed")
+		quit(1)
+		return
+	var world_director := scene.get_node_or_null("WorldDirector")
+	if world_director == null or world_director.call("get_city_route", "LOC-MET", "LOC-VAL").is_empty():
+		printerr("[NIGHTLINE][TEST] World director cannot resolve regional route")
+		quit(1)
+		return
+	var corridor := NightlinePhysicalCorridor.new()
+	corridor.corridor_id = "QA-RTE"
+	corridor.points = PackedVector3Array([Vector3.ZERO, Vector3(0,0,20), Vector3(8,0,38)])
+	scene.add_child(corridor)
+	await process_frame
+	if corridor.get_child_count() < 4:
+		printerr("[NIGHTLINE][TEST] Physical corridor did not create road mesh and collision")
+		quit(1)
+		return
+	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip and physical road collision passed")
 	quit(0)
 
 func _make_test_sector(index: int) -> Node3D:

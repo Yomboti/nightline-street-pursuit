@@ -1,7 +1,9 @@
-[gd_scene load_steps=17 format=3 uid="uid://nightlineproofmain"]
+[gd_scene load_steps=19 format=3 uid="uid://nightlineproofmain"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/world/city_streamer.gd" id="2_city_stream"]
+[ext_resource type="Script" path="res://scripts/world/climate_controller.gd" id="3_climate"]
+[ext_resource type="Script" path="res://scripts/world/world_director.gd" id="4_world_director"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -143,3 +145,9 @@ player_path = NodePath("../Car")
 
 [node name="DrivingController" type="Node" parent="."]
 script = ExtResource("1_main")
+
+[node name="ClimateController" type="Node3D" parent="."]
+script = ExtResource("3_climate")
+
+[node name="WorldDirector" type="Node" parent="."]
+script = ExtResource("4_world_director")
