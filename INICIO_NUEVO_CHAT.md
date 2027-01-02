@@ -609,3 +609,11 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 ## R46 — último refuerzo de carreteras regionales
 El constructor de corredores regionales valida puntos finitos y rechaza puntos consecutivos duplicados/casi duplicados. QA incorpora una prueba negativa. Commits: `406e62897aa796c2169852e36a055e4a90fdb386` y `8e7eefc0d523e9e5275f094e995f045d9f588326`. CI pendiente; no afirmar validación hasta consultar los runs nuevos. Los ocho corredores interurbanos no están terminados porque la geometría global de ciudades sigue sin aprobación.
+
+
+## Última ronda — Ronda 47 (2 de enero de 2027)
+
+- Continuar desde `main`, HEAD actual; consultar la revisión `docs/REVISION_TECNICA_RONDA47.md`.
+- El streamer compara nueve muestras transversales de relieve en cada junta de sector. El QA espera 45 muestras y cero diferencias mayores de 0,01 m.
+- No declarar la ronda aprobada hasta revisar GitHub Actions. Esto no sustituye el trazado global de las seis ciudades ni la geometría de los ocho corredores.
+- Mantener Biblia intacta, no crear ramas, no generar APK sin autorización.
