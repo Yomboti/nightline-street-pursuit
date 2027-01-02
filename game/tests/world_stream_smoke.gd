@@ -18,6 +18,23 @@ func _run_smoke_test() -> void:
 		return
 	var scene := packed.instantiate()
 	root.add_child(scene)
+	var regional_probe := Node3D.new()
+	regional_probe.set_script(load("res://scripts/world/regional_corridor.gd"))
+	regional_probe.set("corridor_id", "QA-CURVED-REGIONAL")
+	regional_probe.set("from_city", "LOC-MET")
+	regional_probe.set("to_city", "LOC-SIE")
+	regional_probe.set("points", PackedVector3Array([Vector3(0,0,0),Vector3(0,0,18),Vector3(4,1,34),Vector3(12,4,50),Vector3(18,7,64)]))
+	root.add_child(regional_probe)
+	if not bool(regional_probe.call("build_corridor")):
+		printerr("[NIGHTLINE][TEST] Reusable regional corridor builder failed to create curved road/collision")
+		quit(1)
+		return
+	var regional_stats: Dictionary = regional_probe.call("get_corridor_stats")
+	if not bool(regional_stats.get("collision_created", false)) or int(regional_stats.get("mesh_count", 0)) < 4 or float(regional_stats.get("road_length_local", 0.0)) < 64.0 or int(regional_stats.get("spatial_points_authored", 0)) != 5:
+		printerr("[NIGHTLINE][TEST] Regional corridor geometry is incomplete: %s" % str(regional_stats))
+		quit(1)
+		return
+	regional_probe.queue_free()
 	await process_frame
 	var streamer := scene.get_node_or_null("CityStream")
 	var car := scene.get_node_or_null("Car") as Node3D
@@ -498,7 +515,7 @@ func _run_smoke_test() -> void:
 			return
 		identity_sector.queue_free()
 		await process_frame
-	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road and terrain seam continuity and six-city facade, balcony-rail, height-profile, terrain-relief/collision and landmark inventory passed")
+	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved city and regional road collision, streamed road and terrain seam continuity and six-city facade, balcony-rail, height-profile, terrain-relief/collision and landmark inventory passed")
 	quit(0)
 
 func _make_test_sector(index: int) -> Node3D:
