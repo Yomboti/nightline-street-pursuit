@@ -683,3 +683,9 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - El run 53299365983 (commit 345b30a7) también falló en Set up Android SDK por el paquete `tools`, antes de compilar.
 - El job ahora usa directamente el SDK preinstalado del runner y localiza sdkmanager, sin la acción setup-android. Commit 901b9e420324fa588429eb68d2e2d64fe2e99379.
 - Al último chequeo aún no se veía una nueva ejecución de GDExtension para este commit. Android ARM64 sigue PENDIENTE.
+
+
+### Cierre GDExtension Linux R41
+
+- Runs 53298878696 (job 165059942146) y 53298887858 (job 165059972041): SUCCESS completo. Compilación C ABI/GDExtension, importación, registro bajo GDB y smoke test del puente nativo pasaron.
+- GDExtension Linux x86_64 queda confirmada en esos commits para ciclo de vida básico. Android ARM64 sigue pendiente; no inferir compatibilidad móvil.
