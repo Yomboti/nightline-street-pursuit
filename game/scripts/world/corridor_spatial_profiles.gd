@@ -1,8 +1,8 @@
 extends RefCounted
 class_name NightlineCorridorSpatialProfiles
 
-# Authored in corridor-local coordinates (metres), not world coordinates.
-# Origins and headings are independent until the regional city layout is approved.
+# Base profiles are authored in corridor-local metres.
+# Runtime registration maps their horizontal trace and reconciles elevation between shared city anchors.
 const PROFILES := {
 	"RTE-01": {"points":[Vector3(0,0,0),Vector3(110,8,520),Vector3(240,18,1120),Vector3(180,22,1680),Vector3(-40,19,2250),Vector3(-260,15,2840),Vector3(-320,10,3420),Vector3(-180,4,4050),Vector3(0,0,4650)],"transition_start":0.25,"transition_end":0.75,"structure_start":0.34,"structure_end":0.46,"structure_type":"tunnel","banking":0.045,"design_note":"Coastal sweep; tunnel is a defined local subspan."},
 	"RTE-02": {"points":[Vector3(0,0,0),Vector3(90,3,430),Vector3(260,7,920),Vector3(420,9,1480),Vector3(390,8,2050),Vector3(210,5,2600),Vector3(0,0,3220)],"transition_start":0.2,"transition_end":0.8,"structure_start":0.25,"structure_end":0.72,"structure_type":"bridge","banking":0.025,"design_note":"Freight viaduct local alignment."},
