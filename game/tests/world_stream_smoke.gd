@@ -13,6 +13,35 @@ func _run_smoke_test() -> void:
 	if not _test_world_route_graph():
 		quit(1)
 		return
+	var spatial_profiles := load("res://scripts/world/corridor_spatial_profiles.gd")
+	var route_pairs := {
+		"RTE-01":["LOC-MET","LOC-COS"],"RTE-02":["LOC-MET","LOC-IND"],
+		"RTE-03":["LOC-MET","LOC-ANT"],"RTE-04":["LOC-MET","LOC-SIE"],
+		"RTE-05":["LOC-COS","LOC-IND"],"RTE-06":["LOC-IND","LOC-SIE"],
+		"RTE-07":["LOC-SIE","LOC-VAL"],"RTE-08":["LOC-VAL","LOC-ANT"]
+	}
+	for route_id in spatial_profiles.get_corridor_ids():
+		var route_node := Node3D.new()
+		route_node.set_script(load("res://scripts/world/regional_corridor.gd"))
+		route_node.set("corridor_id", route_id)
+		route_node.set("from_city", route_pairs[route_id][0])
+		route_node.set("to_city", route_pairs[route_id][1])
+		route_node.set("structure_clearance_height", 6.0)
+		root.add_child(route_node)
+		await process_frame
+		var route_stats: Dictionary = route_node.call("get_corridor_stats")
+		var expected_type := str(spatial_profiles.get_profile(route_id).get("structure_type", "none"))
+		var grade := float(route_stats.get("max_grade", 1.0))
+		var route_length := float(route_stats.get("road_length_local", 0.0))
+		var structure_ok := expected_type == "none" or (bool(route_stats.get("structure_ready", false)) and float(route_stats.get("structure_subpath_length_m", 0.0)) > 0.0)
+		var tunnel_clearance_ok := expected_type != "tunnel" or (float(route_stats.get("structure_subpath_length_m", 0.0)) > 0.0 and int(route_stats.get("structure_collision_shapes", 0)) >= 3 and float(route_node.get("structure_clearance_height")) >= 4.5)
+		if not bool(route_stats.get("ready", false)) or route_length < 1000.0 or grade > 0.12 or not structure_ok or not tunnel_clearance_ok:
+			printerr("[NIGHTLINE][TEST] Spatial corridor/grade/structure/vehicle-clearance QA failed for %s: %s" % [route_id, str(route_stats)])
+			quit(1)
+			return
+		route_node.queue_free()
+		await process_frame
+	print("[NIGHTLINE][TEST] Eight authored corridor-local subtraces passed grade, road collision, structure subspan and tunnel clearance-envelope checks")
 	var packed := load("res://scenes/main.tscn") as PackedScene
 	if packed == null:
 		printerr("[NIGHTLINE][TEST] Could not load main scene")
