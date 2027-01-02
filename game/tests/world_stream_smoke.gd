@@ -623,8 +623,11 @@ func _test_world_route_graph() -> bool:
 		return false
 	var design_data: Dictionary = design_value
 	var design_routes: Array = design_data.get("corridors", [])
-	if design_routes.size() != 8:
-		printerr("[NIGHTLINE][TEST] Expected eight provisional corridor design targets")
+	var speed_range: Dictionary = design_data.get("assumed_average_speed_kmh", {})
+	var speed_min := float(speed_range.get("minimum", 0.0))
+	var speed_max := float(speed_range.get("maximum", 0.0))
+	if design_routes.size() != 8 or speed_min <= 0.0 or speed_max <= speed_min:
+		printerr("[NIGHTLINE][TEST] Eight provisional corridor targets or their speed assumptions are missing/invalid")
 		return false
 	for design_route_value in design_routes:
 		if not design_route_value is Dictionary:
@@ -634,11 +637,17 @@ func _test_world_route_graph() -> bool:
 		var design_id := str(design_route.get("id", ""))
 		var graph_match := false
 		for graph_route_value in corridors:
-			if str(graph_route_value.get("id", "")) == design_id and str(graph_route_value.get("from", "")) == str(design_route.get("from", "")) and str(graph_route_value.get("to", "")) == str(design_route.get("to", "")):
+			if str(graph_route_value.get("id", "")) == design_id and str(graph_route_value.get("from", "")) == str(design_route.get("from", "")) and str(graph_route_value.get("to", "")) == str(design_route.get("to", "")) and str(graph_route_value.get("primary_route", "")) == str(design_route.get("primary_route", "")) and str(graph_route_value.get("alternate_route", "")) == str(design_route.get("alternate_route", "")):
 				graph_match = true
 				break
-		if not graph_match or float(design_route.get("length_min_km", 0.0)) <= 0.0 or float(design_route.get("length_max_km", 0.0)) <= float(design_route.get("length_min_km", 0.0)) or int(design_route.get("time_min_seconds", 0)) <= 0 or int(design_route.get("time_max_seconds", 0)) <= int(design_route.get("time_min_seconds", 0)):
-			printerr("[NIGHTLINE][TEST] Corridor design target does not match graph or has invalid range: %s" % design_id)
+		var time_min := float(design_route.get("time_min_seconds", 0))
+		var time_max := float(design_route.get("time_max_seconds", 0))
+		var expected_min_km := time_min * speed_min / 3600.0
+		var expected_max_km := time_max * speed_max / 3600.0
+		var actual_min_km := float(design_route.get("length_min_km", 0.0))
+		var actual_max_km := float(design_route.get("length_max_km", 0.0))
+		if not graph_match or actual_min_km <= 0.0 or actual_max_km <= actual_min_km or time_min <= 0.0 or time_max <= time_min or absf(actual_min_km - expected_min_km) > 0.02 or absf(actual_max_km - expected_max_km) > 0.02:
+			printerr("[NIGHTLINE][TEST] Corridor target metadata/formula does not match graph or has invalid range: %s" % design_id)
 			return false
 	print("[NIGHTLINE][TEST] Provisional corridor length/time targets passed for all eight graph edges")
 	print("[NIGHTLINE][TEST] Regional route graph passed: 6 cities, 8 bidirectional corridors, connected topology, no invented global coordinates")
