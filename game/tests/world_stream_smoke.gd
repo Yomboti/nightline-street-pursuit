@@ -433,12 +433,12 @@ func _run_smoke_test() -> void:
 	road_sector.queue_free()
 	# R44: audit the facade-detail inventory for all six canonical city identities.
 	for city_case in [
-		{"id":"LOC-MET","node":"Facade_Horizontal_Bands","metric":"facade_band_instances"},
-		{"id":"LOC-COS","node":"Coastal_Historic_Balconies","metric":"balcony_instances","rail_node":"Balcony_Rails"},
-		{"id":"LOC-IND","node":"Industrial_Facade_Pipes","metric":"industrial_pipe_instances"},
-		{"id":"LOC-SIE","node":"Facade_Horizontal_Bands","metric":"facade_band_instances"},
-		{"id":"LOC-VAL","node":"Facade_Horizontal_Bands","metric":"facade_band_instances"},
-		{"id":"LOC-ANT","node":"Coastal_Historic_Balconies","metric":"balcony_instances","rail_node":"Balcony_Rails"}
+		{"id":"LOC-MET","node":"Facade_Horizontal_Bands","metric":"facade_band_instances","landmark":"Neon_Pylon_Left"},
+		{"id":"LOC-COS","node":"Coastal_Historic_Balconies","metric":"balcony_instances","rail_node":"Balcony_Rails","landmark":"Harbor_Lighthouse"},
+		{"id":"LOC-IND","node":"Industrial_Facade_Pipes","metric":"industrial_pipe_instances","landmark":"Process_Tank"},
+		{"id":"LOC-SIE","node":"Facade_Horizontal_Bands","metric":"facade_band_instances","landmark":"Granite_Outcrop_A"},
+		{"id":"LOC-VAL","node":"Facade_Horizontal_Bands","metric":"facade_band_instances","landmark":"Sand_Dune_A"},
+		{"id":"LOC-ANT","node":"Coastal_Historic_Balconies","metric":"balcony_instances","rail_node":"Balcony_Rails","landmark":"Stone_Arch_Left"}
 	]:
 		var identity_sector := _make_test_sector(80)
 		identity_sector.set("city_id", str(city_case.get("id", "")))
@@ -464,13 +464,18 @@ func _run_smoke_test() -> void:
 			printerr("[NIGHTLINE][TEST] Building height escaped the canonical city profile for %s: %.2f" % [str(city_case.get("id", "")), height_max])
 			quit(1)
 			return
+		var landmark_root := identity_sector.get_node_or_null("CityIdentityLandmark")
+		if landmark_root == null or landmark_root.get_node_or_null(str(city_case.get("landmark", ""))) == null:
+			printerr("[NIGHTLINE][TEST] City-specific landmark missing for %s: %s" % [str(city_case.get("id", "")), str(city_case.get("landmark", ""))])
+			quit(1)
+			return
 		if str(identity_stats.get("city_id", "")) != str(city_case.get("id", "")):
 			printerr("[NIGHTLINE][TEST] Facade inventory reported the wrong city identity")
 			quit(1)
 			return
 		identity_sector.queue_free()
 		await process_frame
-	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road seam continuity and six-city facade, balcony-rail and height-profile inventory passed")
+	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road seam continuity and six-city facade, balcony-rail, height-profile and landmark inventory passed")
 	quit(0)
 
 func _make_test_sector(index: int) -> Node3D:
