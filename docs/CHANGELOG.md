@@ -572,3 +572,11 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - GDExtension runs 53298878696 y 53298887858 aún IN_PROGRESS al último chequeo.
 - Auditoría de SConstruct/workflow confirma que el target automatizado actual es Linux x86_64; Android ARM64 requiere un target y validación independientes.
 - La prueba cubre juntas locales de sectores, no los ocho corredores regionales.
+
+
+## Ronda 42 — 2027-01-02
+
+- Añadido job de compilación GDExtension Android ARM64 con NDK 28.1.13356709, API 24 y variantes debug/release.
+- El job compila el core C++ con CMake para arm64-v8a, enlaza con SCons y verifica arquitectura ELF AArch64.
+- Registradas las dos bibliotecas Android ARM64 en game/nightline.gdextension.
+- CI run 53299363359 pendiente de resultado; la compilación y el runtime Android no se declaran validados.
