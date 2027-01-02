@@ -702,3 +702,10 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 
 - Run 53299623752 (commit ad9aed17): jobs Linux 165062294593 y Android ARM64 165062294956 IN_PROGRESS.
 - Android había superado localización del SDK y estaba instalando NDK/SCons; CMake/SCons y ELF todavía pendientes.
+
+
+### Corrección C++ para Android ARM64
+
+- Run 53299623752 pasó SDK/NDK y checkout de godot-cpp, pero falló compilando interop: Clang `-Wreturn-type-c-linkage` detectó helpers C++ internos dentro de `extern "C"`.
+- Commit 4992ec711a93b81f75a536a8011de29bf7b737ad mueve helpers `toPlayerFrame`, `toSpawnCandidate` y validación de tráfico al namespace anónimo exterior al bloque C; ABI pública no cambia.
+- Pendiente run CI posterior y verificación de enlace Android/ELF. No declarar Android validado.
