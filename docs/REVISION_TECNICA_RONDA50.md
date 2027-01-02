@@ -45,3 +45,11 @@ Sin APK de distribución.
 - QA ahora comprueba longitud de alineación vs perfil, extremos X/Z y cotas de ciudad, seis mapas urbanos con POI y los ocho pares de rutas.
 - RTE-04 conserva viaducto (0,48–0,61) y túnel de roca secundario (0,84–0,95), después de completar la transición de bioma (0,20–0,82).
 - Último workflow Godot visible en este corte: run 53308304344 (commit 07508b8a997d255174d4413bccb1f881caaf84a5) queued; el workflow más reciente debe consultarse antes de declarar validación.
+
+## Addendum final R50 — relieve, calles urbanas y orientación
+
+- Se corrigió el eje norte-sur del marco para que coincida con el Atlas Maestro: Sierra Norte al norte, Distrito Industrial al suroeste y Ciudad Antigua al sureste. El eje Y del JSON aumenta hacia el norte.
+- `world_geography_layout.json` incorpora seis bandas regionales de relieve, rangos de cota y anclas compartidas; las cotas de ciudad son de diseño y se mantienen explícitamente como propuestas.
+- `city_district_layouts.json` incorpora redes esquemáticas de calles arteriales, colectoras, servicio, montaña, grava e históricas. El SVG urbano ahora dibuja las calles y los POI; no son todavía mallas 3D ni colisiones.
+- El registro runtime interpola las cotas locales hacia las cotas compartidas de las ciudades, evitando que corredores que llegan a un mismo nodo terminen a alturas distintas.
+- Runs de validación/captura/GDExtension creados en los commits R50 aparecen queued en la última consulta; la CI sigue pendiente. No declarar estos cambios probados hasta inspeccionar el resultado final.
