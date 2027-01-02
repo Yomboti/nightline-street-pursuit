@@ -121,7 +121,7 @@ static func _add_details(vehicle: Node3D, vehicle_id: String, spec: Dictionary) 
 		_add_box(details,"Mirror_%s" % side_label,Vector3(0.07,0.11,0.20),Vector3(side*(float(spec.cabin.x)*0.5+0.10),float(spec.cabin.y)*0.5+0.30,float(spec.cabin_z)+float(spec.cabin.z)*0.42),accent)
 		_add_box(details,"Door_Handle_%s" % side_label,Vector3(0.035,0.045,0.22),Vector3(side*(float(spec.body.x)*0.5+0.012),0.10,float(spec.cabin_z)+float(spec.cabin.z)*0.10),chrome)
 		for axle_sign in [-1.0,1.0]:
-			var arch_z := axle_sign * float(spec.wheelbase) * 0.5
+			var arch_z: float = axle_sign * float(spec.wheelbase) * 0.5
 			_add_box(details,"WheelArch_Inlay_%s_%s" % [side_label, "F" if axle_sign > 0.0 else "R"],Vector3(0.055,wheel_r*1.85,wheel_r*2.25),Vector3(side*(float(spec.body.x)*0.5-0.015),-0.19,arch_z),arch_dark)
 			_add_box(details,"Fender_Flare_%s_%s" % [side_label, "F" if axle_sign > 0.0 else "R"],Vector3(0.10,0.10,wheel_r*2.30),Vector3(side*(float(spec.body.x)*0.5+0.02),-0.19+wheel_r*0.98,arch_z),accent)
 	# Model-specific design cues from the canon.
