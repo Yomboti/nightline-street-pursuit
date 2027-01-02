@@ -709,3 +709,5 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 - Añadido `regional_corridor.gd`, constructor reutilizable para geometría curva regional con colisión, guardarraíles, hombros, marcas y peralte. Smoke test construye un trazado curvo sintético para verificar el pipeline; los ocho corredores canónicos todavía necesitan sus puntos espaciales aprobados.
 - Normales de terreno calculadas desde el gradiente; mobiliario, árboles, farolas y landmarks adaptados a cotas locales.
+
+- Ocho rangos de longitud de corredor calculados como objetivos provisionales desde los tiempos orientativos de la Biblia y velocidad arcade propuesta de 140–170 km/h; almacenados en `corridor_design_targets.json` y validados contra el grafo. No son trazados físicos ni medidas finales.
