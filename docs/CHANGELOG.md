@@ -730,3 +730,15 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Los ocho perfiles incorporan fracciones de transición de bioma; `regional_corridor.gd` las expone también como distancias acumuladas locales para enlazarlas con el streaming de terreno. La aplicación final a sectores del mundo sigue pendiente de la transformación al marco global.
 - El generador expone el ángulo máximo de peralte calculado por curvatura; el QA exige <=20°. La pendiente máxima permitida por el smoke test es 12%.
 - Últimos runs R49 sobre commit `2afc2df321e8d7445e0227d197e257f7206555f5`: Godot `53303066262`, GDExtension `53303066280`, captura visual `53303066261`. En la consulta, los tres estaban `queued`; no declarar validación hasta revisar los resultados.
+
+
+## Ronda 50 — atlas geográfico global y mapas urbanos (2 de enero de 2027)
+
+- Añadido `docs/ATLAS_GEOGRAFICO_R50.svg`: mapa de diseño regional de 13,5 × 11,5 km (155,25 km²), que conserva la distribución relativa del Atlas Maestro original y muestra las seis ciudades, ocho corredores principales y sus alternativas.
+- Añadido `docs/ATLAS_CIUDADES_R50.svg`: seis mapas urbanos esquemáticos con los puntos de interés que ya estaban documentados; no se inventan nuevos nombres de barrios.
+- Añadidos `game/data/world/world_geography_layout.json` y `city_district_layouts.json`: marco global, anclas de ciudad, alineaciones principales/alternativas, biomas y puntos urbanos relativos.
+- RTE-04 incorpora un segundo subtramo espacial de túnel de roca (0,72–0,88), además del viaducto principal (0,48–0,61); `regional_corridor.gd` admite una estructura secundaria secuencial y expone sus métricas.
+- Corregido el tipado de vectores en `corridor_structure.gd` tras inspeccionar el fallo de Godot R49 run 53303066262. Commit de corrección: `9779db3bfc804b115832f29fa219d437852f011d`.
+- `world_stream_smoke.gd` amplía QA de estructura secundaria y del mapa global: área dentro de 120–180 km², seis anclas, ocho rutas, endpoints y alternativas.
+- Estado: atlas y datos de diseño publicados; la transformación de perfiles locales al marco global, la geometría urbana completa, la validación de vehículos y Android físico siguen pendientes. No declarar el mundo jugable terminado.
+- Biblia intacta, trabajo en `main`, sin APK de distribución.
