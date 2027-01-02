@@ -1,0 +1,44 @@
+# Revisión técnica Ronda 42 — pipeline GDExtension Android ARM64
+
+Fecha: 2 de enero de 2027  
+Rama: main  
+Motor: Godot 4.8  
+Objetivo: preparar compilación cruzada Android ARM64 de la extensión nativa, sin generar APK.
+
+## Auditoría previa
+
+- La versión de godot-cpp ya fijada por el repositorio es 7d69bf214ce5f4bd2a75ce9047f606bdd536e679 y declara API Godot 4.8.
+- En ese commit, tools/android.py soporta arm64, usa NDK 28.1.13356709 por defecto y Android API mínima 24.
+- core/godot_extension/SConstruct enlaza las bibliotecas estáticas en build/core/{interop,police,traffic}; por eso la compilación CMake Android debe usar build/core como directorio de salida.
+- El CMake del core declara bibliotecas position-independent, requisito importante para enlazarlas en una shared library.
+- El descriptor game/nightline.gdextension solo contenía entradas Linux antes de esta ronda.
+- El workflow de APK existente es un wrapper Android/Gradle y no compila ni demuestra por sí mismo la GDExtension Android.
+
+## Cambios publicados
+
+- .github/workflows/gdextension-validation.yml: nuevo job android-arm64-gdextension, independiente del job Linux.
+- Instala NDK 28.1.13356709 y SCons.
+- Compila nightline_interop y sus dependencias para arm64-v8a / android-24 con el CMake toolchain del NDK.
+- Construye variantes template_debug y template_release mediante SCons platform=android arch=arm64.
+- Comprueba que ambos artefactos ELF declaren arquitectura AArch64 y sube las bibliotecas como artefacto CI.
+- game/nightline.gdextension: añadidas las claves android.debug.arm64 y android.release.arm64 que apuntan a los nombres generados por SCons.
+
+## Commits
+
+- 7f6013f44b1818ec55e89f4fcbca1a9a696f6576 — job CI Android ARM64.
+- 345b30a7db143984055b37511730bdaa09547ea7 — entradas Android ARM64 en el descriptor.
+
+## CI
+
+- Run 53299363359, workflow NIGHTLINE Godot GDExtension validation, run_number 79.
+- Jobs android-arm64-gdextension (165061461014) y linux-gdextension (165061461189) estaban IN_PROGRESS al último chequeo; ambos aún en el paso Set up job.
+- No declarar compilación Android aprobada hasta que el job Android termine SUCCESS y se inspeccionen los pasos y el artefacto.
+- Incluso si el build y el chequeo ELF pasan, eso valida compilación/arquitectura, no carga en Godot Android ni ejecución en el Xiaomi.
+
+## Riesgos y pendientes
+
+- Confirmar que sdkmanager instala el NDK fijado y que SCons encuentra ANDROID_HOME/ndk/28.1.13356709.
+- Confirmar que CMake genera las tres bibliotecas estáticas en los directorios que SConstruct espera.
+- Confirmar nombres de salida debug/release y claves del descriptor.
+- Después del build: integrar la extensión en una exportación de prueba Godot Android, instalarla y ejecutar smoke test en dispositivo físico. No crear APK de distribución sin autorización.
+- No modificar Biblia del juego.txt.
