@@ -437,3 +437,11 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - La nueva CI está pendiente de confirmación. No afirmar GDExtension aprobada hasta ver SUCCESS.
 - R35 Godot validation run `53236419950` sigue SUCCESS. Las carreteras ribbon son un generador local probado, no ocho rutas regionales completas. La escena visible continúa siendo blockout.
 - No tocar `docs/Biblia del juego.txt`; decisiones §21 cerradas; continuar varios frentes sin inventar coordenadas/distancias; no generar APK.
+
+## Reanudación Ronda 37 — carreteras y seguridad vial
+
+- `physical_corridor.gd` ahora construye línea central discontinua configurable, guardarraíles laterales y postes por MultiMesh, además de ribbon, arcenes, bordes y colisión trimesh.
+- `world_stream_smoke.gd` verifica las piezas y que puedan desactivarse. El test completó; run `53237644863` falló solo porque la cadena esperada del workflow estaba desactualizada. Corregida en commit `5d544b1f6867a93eea8c7bda2ea129705ca9fc54`; run `53237674093` pendiente.
+- Visual capture run `53237644821` y GDExtension run `53237644896` aún pendientes al último chequeo.
+- No integrar todavía como ocho rutas regionales: el generador solo se probó en corredores QA locales. No afirmar mejora visual hasta inspeccionar captura.
+- Rama `main`; Godot 4.8; Biblia intacta; no APK; sin coordenadas/distancias globales inventadas.
