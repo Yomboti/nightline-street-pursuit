@@ -28,6 +28,7 @@ var _collision_created := false
 var _max_abs_curvature := 0.0
 var _banking_applied := 0.0
 var _banked_max_curvature := 0.0
+var _max_bank_angle_degrees := 0.0
 
 func _ready() -> void:
 	if road_curve != null and road_curve.get_point_count() >= 2:
@@ -309,8 +310,12 @@ func _curvature_at(path: PackedVector3Array, index: int) -> float:
 
 func _update_banking_stats(path: PackedVector3Array) -> void:
 	_max_abs_curvature = 0.0
+	_max_bank_angle_degrees = 0.0
 	for k in range(path.size()):
-		_max_abs_curvature = maxf(_max_abs_curvature, absf(_curvature_at(path, k)))
+		var curvature := absf(_curvature_at(path, k))
+		_max_abs_curvature = maxf(_max_abs_curvature, curvature)
+		var bank_slope := clampf(absf(banking_per_meter) * curvature * 6.0, 0.0, 0.35)
+		_max_bank_angle_degrees = maxf(_max_bank_angle_degrees, rad_to_deg(atan(bank_slope)))
 
 func _bank_lift(path: PackedVector3Array, index: int, lateral: float) -> float:
 	if absf(banking_per_meter) < 0.0001:
@@ -369,5 +374,6 @@ func get_build_stats() -> Dictionary:
 		"banking_per_meter": banking_per_meter,
 		"max_abs_curvature": _max_abs_curvature,
 		"banked_max_curvature": _banked_max_curvature,
+		"max_bank_angle_degrees": _max_bank_angle_degrees,
 		"chevrons_enabled": chevrons_enabled
 	}
