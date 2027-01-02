@@ -184,11 +184,11 @@ func _make_bridge_rails() -> ArrayMesh:
 	for i in range(points.size() - 1):
 		var side := _side_at(i)
 		for sign in [-1.0, 1.0]:
-			var offset := side * sign * (road_width * 0.5 + 1.35)
-			var a := points[i] + offset + Vector3.UP * 0.35
-			var b := points[i + 1] + offset + Vector3.UP * 0.35
-			var top_a := a + Vector3.UP * 1.0
-			var top_b := b + Vector3.UP * 1.0
+			var offset: Vector3 = side * sign * (road_width * 0.5 + 1.35)
+			var a: Vector3 = points[i] + offset + Vector3.UP * 0.35
+			var b: Vector3 = points[i + 1] + offset + Vector3.UP * 0.35
+			var top_a: Vector3 = a + Vector3.UP * 1.0
+			var top_b: Vector3 = b + Vector3.UP * 1.0
 			for vertex in [a,b,top_a,top_a,b,top_b]:
 				surface.set_normal(side * sign)
 				surface.add_vertex(vertex)
