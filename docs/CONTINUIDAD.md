@@ -647,3 +647,15 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Run 53298887820: el smoke test ejecutó todos los chequeos y emitió el nuevo mensaje de éxito, incluida la continuidad de juntas. El job terminó FAILURE únicamente porque godot-validation.yml aún buscaba el mensaje anterior.
 - Workflow corregido en commit a0f5bf8121e45a1aa3935ccb10ca0aafa3c93db8 para exigir el nuevo mensaje.
 - La validación corregida debe confirmarse en un run posterior; no marcar R41 aprobada todavía.
+
+
+## Cierre verificado R41 — continuidad local y captura visual (2 de enero de 2027)
+
+- Godot validation run 53298949301: SUCCESS; job 165060164536: SUCCESS. Pasaron importación, inicio de escena, comprobación de errores y test de streaming con juntas viales.
+- La prueba exige seis sectores con carretera, cinco pares adyacentes, gap máximo <= 0.01 m y cero discrepancias de ancho.
+- La primera ejecución 53298887820 falló solo por la aserción textual antigua del workflow; el test ya había emitido su mensaje de éxito. Workflow corregido en a0f5bf8121e45a1aa3935ccb10ca0aafa3c93db8; run 53298949301 confirma el arreglo.
+- Visual capture runs 53298878685 y 53298887843: SUCCESS. PNG del artefacto 18465389058 inspeccionado: calle urbana nocturna con edificios modulares, ventanas cian, farolas, niebla, tráfico y HUD. Continúa siendo blockout low-poly; no es arte final ni se considera mejora comercial suficiente.
+- GDExtension runs 53298878696 y 53298887858 seguían IN_PROGRESS al último chequeo. R40 permanece como única validación Linux GDExtension confirmada (run 53244347032).
+- Auditoría de core/godot_extension/SConstruct y .github/workflows/gdextension-validation.yml: la CI actual construye y prueba únicamente platform=linux, arch=x86_64; no contiene compilación Android ARM64. Por tanto Android ARM64 sigue sin validar.
+- Alcance del test de juntas: continuidad local entre sectores activos consecutivos; no valida continuidad física de los ocho corredores interurbanos.
+- Biblia intacta; rama main; sin APK de distribución; sin prueba física en Xiaomi.
