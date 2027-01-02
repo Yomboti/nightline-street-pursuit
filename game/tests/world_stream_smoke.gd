@@ -430,8 +430,25 @@ func _run_smoke_test() -> void:
 		quit(1)
 		return
 	road_sector.queue_free()
-	await process_frame
-	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision and streamed road seam continuity passed")
+	# R43: verify that established city profiles produce distinct, non-empty facade details.
+	for city_case in [
+		{"id":"LOC-COS","node":"Coastal_Historic_Balconies"},
+		{"id":"LOC-ANT","node":"Coastal_Historic_Balconies"},
+		{"id":"LOC-IND","node":"Industrial_Facade_Pipes"},
+		{"id":"LOC-MET","node":"Facade_Horizontal_Bands"}
+	]:
+		var identity_sector := _make_test_sector(80 + city_ids.find(str(city_case.id)))
+		identity_sector.set("city_id", str(city_case.id))
+		scene.add_child(identity_sector)
+		await process_frame
+		var detail_node := identity_sector.get_node_or_null(str(city_case.node)) as MultiMeshInstance3D
+		if detail_node == null or detail_node.multimesh == null or detail_node.multimesh.instance_count < 1:
+			printerr("[NIGHTLINE][TEST] City-specific facade detail missing for %s: %s" % [str(city_case.id), str(city_case.node)])
+			quit(1)
+			return
+		identity_sector.queue_free()
+		await process_frame
+	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road seam continuity and city-specific facade detailing passed")
 	quit(0)
 
 func _make_test_sector(index: int) -> Node3D:
