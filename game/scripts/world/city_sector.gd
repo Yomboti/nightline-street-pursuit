@@ -18,7 +18,7 @@ func _ready() -> void:
 	_build_architecture()
 	_build_street_life()
 	_build_city_landmark()
-	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "landmark_elements": _landmark_total, "city_id": city_id, "building_height_max": _building_height_max, "road_meshes": _road_mesh_count, "road_length_local": _road_length_local, "road_collision": _road_collision_created, "road_corridor_id": _road_corridor_id}
+	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "landmark_elements": _landmark_total, "city_id": city_id, "building_height_max": _building_height_max, "road_meshes": _road_mesh_count, "road_length_local": _road_length_local, "road_collision": _road_collision_created, "road_corridor_id": _road_corridor_id, "road_width": road_width, "road_start_local_z": 0.0, "road_end_local_z": sector_length}
 	NightlineLog.info("CITY_ART sector=%d buildings=18 windows=%d trees=8 lamps=8 props=%d" % [sector_index, _window_total, _prop_total])
 
 var _road_mesh_count := 0
