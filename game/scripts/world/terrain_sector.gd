@@ -64,7 +64,12 @@ func _build_surface() -> void:
 			_max_height = maxf(_max_height, y) if _sample_count > 0 else y
 			_sample_count += 1
 			vertices.append(Vector3(x, y - 0.12, z))
-			normals.append(Vector3.UP)
+			var left_height := get_height_at(x - grid_step, z)
+			var right_height := get_height_at(x + grid_step, z)
+			var back_height := get_height_at(x, z - grid_step)
+			var forward_height := get_height_at(x, z + grid_step)
+			var normal := Vector3(left_height - right_height, 2.0 * grid_step, back_height - forward_height).normalized()
+			normals.append(normal)
 	for zi in range(z_steps):
 		for xi in range(x_steps):
 			var a := zi * width_count + xi
