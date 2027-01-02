@@ -115,8 +115,8 @@ func _run_smoke_test() -> void:
 			quit(1)
 			return
 		var details := vehicle_preview.get_node_or_null("CanonicalBodyDetails")
-		print("[NIGHTLINE][TEST] vehicle %s details=%d mirrors=%s/%s glazing=%s wheels=%d spokes_rf=%s meta=%s" % [vehicle_id, details.get_child_count() if details != null else -1, details.get_node_or_null("Mirror_L") != null if details != null else false, details.get_node_or_null("Mirror_R") != null if details != null else false, vehicle_preview.get_node_or_null("Cabin_Glazing_And_Trim") != null, wheel_set.get_child_count() if wheel_set != null else -1, wheel_set.get_node_or_null("Spokes_R_F") != null if wheel_set != null else false, str(vehicle_preview.get_meta("nightline_vehicle_id"))])
 		var wheel_set := vehicle_preview.get_node_or_null("WheelSet")
+		print("[NIGHTLINE][TEST] vehicle %s details=%d mirrors=%s/%s glazing=%s wheels=%d spokes_rf=%s meta=%s" % [vehicle_id, details.get_child_count() if details != null else -1, details.get_node_or_null("Mirror_L") != null if details != null else false, details.get_node_or_null("Mirror_R") != null if details != null else false, vehicle_preview.get_node_or_null("Cabin_Glazing_And_Trim") != null, wheel_set.get_child_count() if wheel_set != null else -1, wheel_set.get_node_or_null("Spokes_R_F") != null if wheel_set != null else false, str(vehicle_preview.get_meta("nightline_vehicle_id"))])
 		if not (body_preview.mesh is ArrayMesh) or (body_preview.mesh as ArrayMesh).get_surface_count() != 1:
 			printerr("[NIGHTLINE][TEST] Vehicle body shell is not a generated tapered mesh: %s" % vehicle_id)
 			quit(1)
