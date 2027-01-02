@@ -533,3 +533,9 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Run 53299623752 ya instala SDK/NDK y clona godot-cpp, pero CMake Android falló en `NightlineInterop.cpp`: Clang no acepta helpers con retorno C++ bajo linkage C (`-Wreturn-type-c-linkage`, `-Werror`).
 - Corregido en commit 4992ec711a93b81f75a536a8011de29bf7b737ad moviendo helpers fuera de `extern "C"`; ABI pública sin cambios.
 - Consultar la siguiente ejecución de GDExtension y verificar CMake, SCons debug/release y ELF AArch64. Android sigue no validado.
+
+
+### Último estado CI R42
+
+- Run 53299753831: todos los módulos C++ compilaron y pasaron pruebas en Debug y Release.
+- Run 53299753909: GDExtension Linux y Android seguían IN_PROGRESS; job Android 165062708718 instalando NDK/SCons. Verificar estado final antes de declarar Android ARM64 válido.
