@@ -22,6 +22,9 @@ func _ready() -> void:
 func get_city_route(from_city: String, to_city: String) -> Array[String]:
 	return [] if _graph.is_empty() else NightlineWorldRouteGraph.find_city_path(_graph, from_city, to_city)
 
+func get_corridor_route(from_city: String, to_city: String) -> Array[Dictionary]:
+	return [] if _graph.is_empty() else NightlineWorldRouteGraph.find_corridor_path(_graph, from_city, to_city)
+
 func travel_to_city(next_city_id: String) -> bool:
 	if _graph.is_empty():
 		return false
