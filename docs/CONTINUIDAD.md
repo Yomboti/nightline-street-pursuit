@@ -709,3 +709,10 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Run 53299623752 pasó SDK/NDK y checkout de godot-cpp, pero falló compilando interop: Clang `-Wreturn-type-c-linkage` detectó helpers C++ internos dentro de `extern "C"`.
 - Commit 4992ec711a93b81f75a536a8011de29bf7b737ad mueve helpers `toPlayerFrame`, `toSpawnCandidate` y validación de tráfico al namespace anónimo exterior al bloque C; ABI pública no cambia.
 - Pendiente run CI posterior y verificación de enlace Android/ELF. No declarar Android validado.
+
+
+### CI tras corrección C++ R42
+
+- Core C++ tests run 53299753831: SUCCESS en Debug y Release; todos los módulos compilados y probados.
+- GDExtension run 53299753909 seguía IN_PROGRESS al último chequeo; Android job 165062708718 instalando NDK/SCons, Linux job 165062708404 construyendo core.
+- Mantener Android ARM64 como no validado hasta confirmar SCons, ELF AArch64 y artefacto.
