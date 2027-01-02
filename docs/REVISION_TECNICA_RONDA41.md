@@ -20,12 +20,19 @@ Verificar la continuidad geométrica entre sectores urbanos consecutivos que el 
 - c40b9b7663a1eb9a03db815c8c401656e97d6cbf — medición de continuidad en city_streamer.gd.
 - 628e7cd49ba2a6bbfdc773746e2145af2a7730ea — prueba automatizada de juntas viales.
 
-## CI
+## CI verificada — actualización 2 de enero de 2027
 
-- Godot validation run 53298878699 (Ronda 41) y run 53298887820 (commit de test): en curso al redactar esta revisión.
-- GDExtension runs 53298878696 y 53298887858: en curso.
-- Visual capture runs 53298878685 y 53298887843: en curso.
-- No declarar R41 aprobada hasta inspeccionar los resultados finales.
+- Godot validation run 53298949301: SUCCESS; job validate-project 165060164536: SUCCESS. Importación, arranque de escena, aserciones de inicio y smoke test de streaming/juntas viales completados.
+- Visual capture runs 53298878685 y 53298887843: SUCCESS. Se descargó e inspeccionó el PNG del artefacto 18465389058.
+- GDExtension runs 53298878696 y 53298887858: seguían IN_PROGRESS en el último chequeo; no se declara su resultado.
+- El primer run 53298887820 falló en la aserción textual antigua del workflow, no en el smoke test. La aserción fue corregida en a0f5bf8121e45a1aa3935ccb10ca0aafa3c93db8; la validación posterior 53298949301 confirmó SUCCESS.
+
+## Inspección visual de R41
+
+- Captura auténtica de la escena jugable generada por Godot 4.8: artefacto 18465389058, project/nightline-current.png.
+- Se observan una calle urbana en perspectiva, edificios modulares altos, ventanas luminosas, farolas, niebla, dos vehículos y HUD/controles táctiles.
+- Evaluación honesta: sigue siendo un blockout low-poly. La composición tiene una identidad nocturna reconocible, pero la escena todavía carece de detalle arquitectónico/materiales de alta calidad, variedad urbana y acabado visual de nivel comercial. La niebla reduce mucho la lectura del fondo. No presentar esta captura como arte final ni como una mejora visual sustancial.
+- El trabajo visual debe centrarse en siluetas y fachadas diferenciadas, materiales PBR coherentes, iluminación nocturna controlada, señalización, mobiliario urbano y variedad de calles, con capturas comparables y validación de rendimiento.
 
 ## Límites
 
