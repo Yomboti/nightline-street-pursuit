@@ -2,6 +2,7 @@ extends SceneTree
 
 const NightlineCampaignRegistry = preload("res://scripts/content/campaign_registry.gd")
 const Chapter03Story = preload("res://scripts/content/chapter_03_story.gd")
+const CityIdentity = preload("res://scripts/world/city_identity.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_smoke_test")
@@ -433,11 +434,11 @@ func _run_smoke_test() -> void:
 	# R44: audit the facade-detail inventory for all six canonical city identities.
 	for city_case in [
 		{"id":"LOC-MET","node":"Facade_Horizontal_Bands","metric":"facade_band_instances"},
-		{"id":"LOC-COS","node":"Coastal_Historic_Balconies","metric":"balcony_instances"},
+		{"id":"LOC-COS","node":"Coastal_Historic_Balconies","metric":"balcony_instances","rail_node":"Balcony_Rails"},
 		{"id":"LOC-IND","node":"Industrial_Facade_Pipes","metric":"industrial_pipe_instances"},
 		{"id":"LOC-SIE","node":"Facade_Horizontal_Bands","metric":"facade_band_instances"},
 		{"id":"LOC-VAL","node":"Facade_Horizontal_Bands","metric":"facade_band_instances"},
-		{"id":"LOC-ANT","node":"Coastal_Historic_Balconies","metric":"balcony_instances"}
+		{"id":"LOC-ANT","node":"Coastal_Historic_Balconies","metric":"balcony_instances","rail_node":"Balcony_Rails"}
 	]:
 		var identity_sector := _make_test_sector(80)
 		identity_sector.set("city_id", str(city_case.get("id", "")))
@@ -446,8 +447,21 @@ func _run_smoke_test() -> void:
 		var detail_node := identity_sector.get_node_or_null(str(city_case.get("node", ""))) as MultiMeshInstance3D
 		var identity_stats: Dictionary = identity_sector.call("get_visual_stats")
 		var detail_count := int(identity_stats.get(str(city_case.get("metric", "")), 0))
+		var city_profile: Dictionary = CityIdentity.get_profile(str(city_case.get("id", "")))
+		var height_max := float(identity_stats.get("building_height_max", 0.0))
 		if detail_node == null or detail_node.multimesh == null or detail_node.multimesh.instance_count < 1 or detail_count != detail_node.multimesh.instance_count:
 			printerr("[NIGHTLINE][TEST] City-specific facade inventory mismatch for %s: node=%s stats=%s" % [str(city_case.get("id", "")), str(city_case.get("node", "")), str(identity_stats)])
+			quit(1)
+			return
+		if str(city_case.get("rail_node", "")) != "":
+			var rail_node := identity_sector.get_node_or_null(str(city_case.get("rail_node", ""))) as MultiMeshInstance3D
+			var rail_count := int(identity_stats.get("balcony_rail_instances", 0))
+			if rail_node == null or rail_node.multimesh == null or rail_count != detail_count or rail_node.multimesh.instance_count != detail_count:
+				printerr("[NIGHTLINE][TEST] Balcony slab/rail inventory mismatch for %s: %s" % [str(city_case.get("id", "")), str(identity_stats)])
+				quit(1)
+				return
+		if height_max < float(city_profile.get("height_min", 0.0)) or height_max > float(city_profile.get("height_max", 999.0)):
+			printerr("[NIGHTLINE][TEST] Building height escaped the canonical city profile for %s: %.2f" % [str(city_case.get("id", "")), height_max])
 			quit(1)
 			return
 		if str(identity_stats.get("city_id", "")) != str(city_case.get("id", "")):
@@ -456,7 +470,7 @@ func _run_smoke_test() -> void:
 			return
 		identity_sector.queue_free()
 		await process_frame
-	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road seam continuity and six-city facade inventory passed")
+	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road seam continuity and six-city facade, balcony-rail and height-profile inventory passed")
 	quit(0)
 
 func _make_test_sector(index: int) -> Node3D:
