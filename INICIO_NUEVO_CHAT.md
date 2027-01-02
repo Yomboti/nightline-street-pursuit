@@ -428,3 +428,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - GDExtension run 53236317323 aún en curso; build C ABI pasó, build de GDExtension Linux pendiente.
 - Mantener los ocho corredores físicos como trabajo pendiente, no afirmar continuidad 3D entre ciudades. No fijar coordenadas ni distancias no aprobadas.
 - Biblia del juego.txt intacta; no generar APK de distribución; seguir solo en main.
+
+## Reanudación Ronda 36 — GDExtension CI
+
+- Repo `Yomboti/nightline-street-pursuit`, rama `main`; Godot 4.8 Mobile/Vulkan; no APK de distribución.
+- Se inspeccionó el run GDExtension `53236317323`: compilación C ABI, compilación de la extensión Linux y verificación de símbolos pasaron; falló el smoke test porque `NightlineNativeBridge` no estaba registrado en Godot tras restaurar el descriptor.
+- Workflow corregido en commit `d7a4c06706283d45b3b8de74c331e8d92eab65b9`: reimportar el proyecto con `game/nightline.gdextension` presente antes de ejecutar el smoke test.
+- La nueva CI está pendiente de confirmación. No afirmar GDExtension aprobada hasta ver SUCCESS.
+- R35 Godot validation run `53236419950` sigue SUCCESS. Las carreteras ribbon son un generador local probado, no ocho rutas regionales completas. La escena visible continúa siendo blockout.
+- No tocar `docs/Biblia del juego.txt`; decisiones §21 cerradas; continuar varios frentes sin inventar coordenadas/distancias; no generar APK.
