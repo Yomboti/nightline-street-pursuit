@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "project": "NIGHTLINE: STREET PURSUIT",
+  "map_reference": "docs/ATLAS_MAESTRO_NIGHTLINE.svg",
+  "design_status": "R50 geographic layout authored from the approved master atlas; coordinate proposal for implementation, not surveyed real-world geography or locked narrative canon",
+  "coordinate_system": {
+    "units": "km",
+    "origin": "south-west map corner",
+    "x_axis": "east",
+    "y_axis": "north",
+    "vertical_axis": "metres in runtime",
+    "projection": "local fictional planar design grid"
+  },
+  "world_area": {
+    "width_km": 13.5,
+    "height_km": 11.5,
+    "area_km2": 155.25,
+    "target_min_km2": 120,
+    "target_max_km2": 180,
+    "status": "inside approved target; technical validation remains required"
+  },
+  "layout_constraints": [
+    "Metrópolis remains the central hub",
+    "Costa Azul remains west/coastal",
+    "Distrito Industrial remains southwest",
+    "Sierra Norte remains north",
+    "Valle del Desierto remains east",
+    "Ciudad Antigua remains southeast",
+    "All eight master-atlas corridor links are preserved",
+    "Main and alternate route identities remain those of Volumen 6"
+  ],
+  "cities": [
+    {
+      "id": "LOC-MET",
+      "name": "Metrópolis",
+      "x_km": 6.7,
+      "y_km": 6,
+      "region": "central_urban",
+      "role": "central urban hub",
+      "map_anchor": "center"
+    },
+    {
+      "id": "LOC-COS",
+      "name": "Costa Azul",
+      "x_km": 2.8,
+      "y_km": 5,
+      "region": "western_coast",
+      "role": "tourism and port city",
+      "map_anchor": "west"
+    },
+    {
+      "id": "LOC-IND",
+      "name": "Distrito Industrial",
+      "x_km": 4.2,
+      "y_km": 8.2,
+      "region": "southwest_industrial",
+      "role": "industrial, logistics and port hub",
+      "map_anchor": "southwest"
+    },
+    {
+      "id": "LOC-SIE",
+      "name": "Sierra Norte",
+      "x_km": 5.4,
+      "y_km": 3.4,
+      "region": "northern_mountain",
+      "role": "mountain and forest region",
+      "map_anchor": "north"
+    },
+    {
+      "id": "LOC-VAL",
+      "name": "Valle del Desierto",
+      "x_km": 11,
+      "y_km": 4.7,
+      "region": "eastern_desert",
+      "role": "arid plateau and canyon region",
+      "map_anchor": "east"
+    },
+    {
+      "id": "LOC-ANT",
+      "name": "Ciudad Antigua",
+      "x_km": 9.8,
+      "y_km": 8.8,
+      "region": "southeast_historic",
+      "role": "historic city and modern periphery",
+      "map_anchor": "southeast"
+    }
+  ],
+  "corridors": [
+    {
+      "id": "RTE-01",
+      "from": "LOC-MET",
+      "to": "LOC-COS",
+      "primary_route": "Autopista Costera (túnel marítimo Este)",
+      "alternate_route": "Carretera vieja de los hoteles",
+      "primary_path_km": [
+        [
+          6.7,
+          6
+        ],
+        [
+          5.6,
+          5.5
+        ],
+        [
+          4.5,
+          5.2
+        ],
+        [
+          2.8,
+          5
+        ]
+      ],
+      "alternate_path_km": [
+        [
+          6.7,
+          6
+        ],
+        [
+          5.4,
+          6.2
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          3.2,
+          5.4
+        ],
+        [
+          2.8,
+          5
+        ]
+      ],
+      "structure": "tunnel",
+      "biome_transition": [
+        "urban_neon",
+        "coastal_cliff"
+      ]
+    },
+    {
+      "id": "RTE-02",
+      "from": "LOC-MET",
+      "to": "LOC-IND",
+      "primary_route": "Viaducto de Carga Sur / Puerto Interior",
+      "alternate_route": "Calle de servicio ferroviaria",
+      "primary_path_km": [
+        [
+          6.7,
+          6
+        ],
+        [
+          5.7,
+          6.5
+        ],
+        [
+          5,
+          7.3
+        ],
+        [
+          4.2,
+          8.2
+        ]
+      ],
+      "alternate_path_km": [
+        [
+          6.7,
+          6
+        ],
+        [
+          6,
+          6.8
+        ],
+        [
+          5.4,
+          7.8
+        ],
+        [
+          4.2,
+          8.2
+        ]
+      ],
+      "structure": "bridge",
+      "biome_transition": [
+        "urban_neon",
+        "industrial_port"
+      ]
+    },
+    {
+      "id": "RTE-03",
+      "from": "LOC-MET",
+      "to": "LOC-ANT",
+      "primary_route": "Corredor Sur / Avenida de la Muralla",
+      "alternate_route": "Camino secundario del río seco",
+      "primary_path_km": [
+        [
+          6.7,
+          6
+        ],
+        [
+          7.6,
+          6.5
+        ],
+        [
+          8.7,
+          7.4
+        ],
+        [
+          9.8,
+          8.8
+        ]
+      ],
+      "alternate_path_km": [
+        [
+          6.7,
+          6
+        ],
+        [
+          7.4,
+          6.1
+        ],
+        [
+          8.4,
+          6.9
+        ],
+        [
+          9.2,
+          7.9
+        ],
+        [
+          9.8,
+          8.8
+        ]
+      ],
+      "structure": "tunnel",
+      "biome_transition": [
+        "urban_neon",
+        "historic_stone_dry_valley"
+      ]
+    },
+    {
+      "id": "RTE-04",
+      "from": "LOC-MET",
+      "to": "LOC-SIE",
+      "primary_route": "Carretera de Ascenso Norte",
+      "alternate_route": "Antigua pista del bosque",
+      "primary_path_km": [
+        [
+          6.7,
+          6
+        ],
+        [
+          6.4,
+          5.1
+        ],
+        [
+          5.9,
+          4.2
+        ],
+        [
+          5.4,
+          3.4
+        ]
+      ],
+      "alternate_path_km": [
+        [
+          6.7,
+          6
+        ],
+        [
+          7.1,
+          5.2
+        ],
+        [
+          6.7,
+          4.4
+        ],
+        [
+          6,
+          3.7
+        ],
+        [
+          5.4,
+          3.4
+        ]
+      ],
+      "structure": "bridge_and_rock_tunnel",
+      "biome_transition": [
+        "urban_neon",
+        "mountain_forest"
+      ]
+    },
+    {
+      "id": "RTE-05",
+      "from": "LOC-COS",
+      "to": "LOC-IND",
+      "primary_route": "Puente de la Bahía Industrial",
+      "alternate_route": "Muelle pesquero exterior",
+      "primary_path_km": [
+        [
+          2.8,
+          5
+        ],
+        [
+          3.2,
+          5.8
+        ],
+        [
+          3.7,
+          7
+        ],
+        [
+          4.2,
+          8.2
+        ]
+      ],
+      "alternate_path_km": [
+        [
+          2.8,
+          5
+        ],
+        [
+          2.6,
+          6.2
+        ],
+        [
+          3.1,
+          7.4
+        ],
+        [
+          4.2,
+          8.2
+        ]
+      ],
+      "structure": "cable_stayed_bridge",
+      "biome_transition": [
+        "coastal_harbor",
+        "industrial_port"
+      ]
+    },
+    {
+      "id": "RTE-06",
+      "from": "LOC-IND",
+      "to": "LOC-SIE",
+      "primary_route": "Corredor de Montaña Oeste",
+      "alternate_route": "Acceso de la cantera trasera",
+      "primary_path_km": [
+        [
+          4.2,
+          8.2
+        ],
+        [
+          4,
+          7.1
+        ],
+        [
+          4.4,
+          6
+        ],
+        [
+          4.9,
+          4.8
+        ],
+        [
+          5.4,
+          3.4
+        ]
+      ],
+      "alternate_path_km": [
+        [
+          4.2,
+          8.2
+        ],
+        [
+          3.6,
+          7
+        ],
+        [
+          3.9,
+          5.8
+        ],
+        [
+          4.6,
+          4.5
+        ],
+        [
+          5.4,
+          3.4
+        ]
+      ],
+      "structure": "natural_forest_quarry_pass",
+      "biome_transition": [
+        "industrial_port",
+        "mountain_forest"
+      ]
+    },
+    {
+      "id": "RTE-07",
+      "from": "LOC-SIE",
+      "to": "LOC-VAL",
+      "primary_route": "Descenso de la Meseta",
+      "alternate_route": "Pista de grava del cañón",
+      "primary_path_km": [
+        [
+          5.4,
+          3.4
+        ],
+        [
+          6.8,
+          3.5
+        ],
+        [
+          8.2,
+          3.8
+        ],
+        [
+          9.5,
+          4.2
+        ],
+        [
+          11,
+          4.7
+        ]
+      ],
+      "alternate_path_km": [
+        [
+          5.4,
+          3.4
+        ],
+        [
+          6.6,
+          2.9
+        ],
+        [
+          8,
+          3.1
+        ],
+        [
+          9.4,
+          3.8
+        ],
+        [
+          11,
+          4.7
+        ]
+      ],
+      "structure": "natural_rocky_gorge",
+      "biome_transition": [
+        "mountain_forest",
+        "desert_plateau"
+      ]
+    },
+    {
+      "id": "RTE-08",
+      "from": "LOC-VAL",
+      "to": "LOC-ANT",
+      "primary_route": "Autopista del Cañón Sur",
+      "alternate_route": "Cauce seco hacia la vega",
+      "primary_path_km": [
+        [
+          11,
+          4.7
+        ],
+        [
+          11.4,
+          5.8
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          10.4,
+          8
+        ],
+        [
+          9.8,
+          8.8
+        ]
+      ],
+      "alternate_path_km": [
+        [
+          11,
+          4.7
+        ],
+        [
+          11.8,
+          5.7
+        ],
+        [
+          11.4,
+          7
+        ],
+        [
+          10.5,
+          8.2
+        ],
+        [
+          9.8,
+          8.8
+        ]
+      ],
+      "structure": "canyon_tunnel",
+      "biome_transition": [
+        "desert_canyon",
+        "historic_stone_valley"
+      ]
+    }
+  ],
+  "biome_regions": [
+    {
+      "id": "BIOME-MET",
+      "name": "Metrópolis urbana",
+      "type": "urban_neon",
+      "anchor": "LOC-MET"
+    },
+    {
+      "id": "BIOME-COS",
+      "name": "Costa y acantilados",
+      "type": "coastal_cliff",
+      "anchor": "LOC-COS"
+    },
+    {
+      "id": "BIOME-IND",
+      "name": "Puerto industrial",
+      "type": "industrial_port",
+      "anchor": "LOC-IND"
+    },
+    {
+      "id": "BIOME-SIE",
+      "name": "Bosque y montaña",
+      "type": "mountain_forest",
+      "anchor": "LOC-SIE"
+    },
+    {
+      "id": "BIOME-VAL",
+      "name": "Meseta y cañón desértico",
+      "type": "desert_plateau",
+      "anchor": "LOC-VAL"
+    },
+    {
+      "id": "BIOME-ANT",
+      "name": "Valle histórico de piedra",
+      "type": "historic_stone_valley",
+      "anchor": "LOC-ANT"
+    }
+  ],
+  "validation_requirements": [
+    "Register corridor-local 3D profiles into the shared world coordinate frame",
+    "Validate terrain and road joins in Godot 4.8",
+    "Measure actual road lengths, grade, vertical curves, curvature and banking after world transforms",
+    "Verify bridges, tunnels and vehicle clearance against final vehicle collision envelopes",
+    "Validate streaming, memory, frame time and thermal performance on target Android hardware"
+  ]
+}
