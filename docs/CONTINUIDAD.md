@@ -501,3 +501,22 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - §21.5 (número final de vehículos) y §21.6 (clasificación por edades) siguen pendientes.
 - Se actualiza el registro complementario `docs/DECISIONES_APROBADAS_SECCION_21.md`. La Biblia canónica permanece intacta; no modificar `docs/Biblia del juego.txt` sin autorización expresa.
 - Mantener seis ciudades canónicas, continuidad vial percibida y streaming por sectores. No convertir el rango de superficie en coordenadas o distancias inventadas.
+
+
+## Ronda 34 — navegación por corredores y contrato del mundo (2 de enero de 2027)
+
+- Se añadió NightlineWorldRouteGraph.find_corridor_path(): además de obtener la secuencia de ciudades, ahora resuelve los corredores concretos, su orientación, vía principal, alternativa y transición de streaming.
+- NightlineWorldDirector.get_corridor_route() expone ese recorrido al runtime para preparar la futura construcción física de rutas.
+- Se amplió world_stream_smoke.gd para comprobar rutas por corredor en ambos sentidos, continuidad de extremos y el rango aprobado de 120–180 km².
+- world_route_graph.json ya refleja las decisiones aprobadas: territorio ficticio inspirado en lugares reales, escala objetivo, catálogo de 80–120 vehículos ampliable y orientación de clasificación PEGI 12 / ESRB Teen.
+- Se corrigió el estado del grafo: está cargado/validado y se usa para navegación topológica; las geometrías 3D de los corredores regionales siguen sin estar trazadas.
+- Commits de esta ronda: 7ea1b7f, 554854d, 2fb4ec0, d903597 y corrección de QA 5818acf.
+- QA pendiente: el smoke test actualizado aún debe completar GitHub Actions. No declarar aprobada esta ronda hasta revisar el resultado.
+- No se asignaron coordenadas globales ni distancias entre ciudades. No se modificó la Biblia ni se generó APK.
+
+### Próximo trabajo paralelo
+1. Diseñar perfiles geométricos locales por corredor y validar curvas, pendientes, anchura y colisiones antes de autorizar la red física completa.
+2. Extender el streaming para que la identidad del sector incluya ciudad/región y no dependa únicamente del índice longitudinal actual.
+3. Seguir construyendo módulos visuales específicos de las seis ciudades sin presentar blockouts como arte final.
+4. Revisar clima, adherencia y transición de perfiles con pruebas de límites y perfiles gráficos.
+5. Verificar CI y, posteriormente, compatibilidad real en Android; no confundir headless con prueba física.
