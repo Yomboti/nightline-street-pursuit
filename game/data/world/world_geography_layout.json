@@ -34,7 +34,7 @@
       "id": "LOC-MET",
       "name": "Metrópolis",
       "x_km": 6.7,
-      "y_km": 6,
+      "y_km": 5.5,
       "region": "central_urban",
       "role": "central urban hub",
       "map_anchor": "center",
@@ -44,7 +44,7 @@
       "id": "LOC-COS",
       "name": "Costa Azul",
       "x_km": 2.8,
-      "y_km": 5,
+      "y_km": 6.5,
       "region": "western_coast",
       "role": "tourism and port city",
       "map_anchor": "west",
@@ -54,7 +54,7 @@
       "id": "LOC-IND",
       "name": "Distrito Industrial",
       "x_km": 4.2,
-      "y_km": 8.2,
+      "y_km": 3.3,
       "region": "southwest_industrial",
       "role": "industrial, logistics and port hub",
       "map_anchor": "southwest",
@@ -64,7 +64,7 @@
       "id": "LOC-SIE",
       "name": "Sierra Norte",
       "x_km": 5.4,
-      "y_km": 3.4,
+      "y_km": 8.1,
       "region": "northern_mountain",
       "role": "mountain and forest region",
       "map_anchor": "north",
@@ -74,7 +74,7 @@
       "id": "LOC-VAL",
       "name": "Valle del Desierto",
       "x_km": 11,
-      "y_km": 4.7,
+      "y_km": 6.8,
       "region": "eastern_desert",
       "role": "arid plateau and canyon region",
       "map_anchor": "east",
@@ -84,7 +84,7 @@
       "id": "LOC-ANT",
       "name": "Ciudad Antigua",
       "x_km": 9.8,
-      "y_km": 8.8,
+      "y_km": 2.7,
       "region": "southeast_historic",
       "role": "historic city and modern periphery",
       "map_anchor": "southeast",
@@ -101,49 +101,49 @@
       "primary_path_km": [
         [
           6.7,
-          6
+          5.5
         ],
         [
           6.1,
-          6.6
+          4.9
         ],
         [
           5.1,
-          6.7
+          4.8
         ],
         [
           4.3,
-          6.3
+          5.2
         ],
         [
           3.4,
-          5.7
+          5.8
         ],
         [
           2.8,
-          5
+          6.5
         ]
       ],
       "alternate_path_km": [
         [
           6.7,
-          6
+          5.5
         ],
         [
           5.4,
-          6.2
+          5.3
         ],
         [
           4,
-          6
+          5.5
         ],
         [
           3.2,
-          5.4
+          6.1
         ],
         [
           2.8,
-          5
+          6.5
         ]
       ],
       "structure": "tunnel",
@@ -161,33 +161,33 @@
       "primary_path_km": [
         [
           6.7,
-          6
+          5.5
         ],
         [
           5.45,
-          6.9
+          4.6
         ],
         [
           4.2,
-          8.2
+          3.3
         ]
       ],
       "alternate_path_km": [
         [
           6.7,
-          6
+          5.5
         ],
         [
           6,
-          6.8
+          4.7
         ],
         [
           5.4,
-          7.8
+          3.7
         ],
         [
           4.2,
-          8.2
+          3.3
         ]
       ],
       "structure": "bridge",
@@ -205,45 +205,45 @@
       "primary_path_km": [
         [
           6.7,
-          6
+          5.5
         ],
         [
           7.6,
-          6.9
+          4.6
         ],
         [
           8.5,
-          7.8
+          3.7
         ],
         [
           9.25,
-          7.75
+          3.75
         ],
         [
           9.8,
-          8.8
+          2.7
         ]
       ],
       "alternate_path_km": [
         [
           6.7,
-          6
+          5.5
         ],
         [
           7.4,
-          6.1
+          5.4
         ],
         [
           8.4,
-          6.9
+          4.6
         ],
         [
           9.2,
-          7.9
+          3.6
         ],
         [
           9.8,
-          8.8
+          2.7
         ]
       ],
       "structure": "tunnel",
@@ -261,57 +261,57 @@
       "primary_path_km": [
         [
           6.7,
-          6
+          5.5
         ],
         [
           7.4,
-          6
+          5.5
         ],
         [
           7.9,
-          5.6
+          5.9
         ],
         [
           8,
-          4.9
+          6.6
         ],
         [
           7.5,
-          4.4
+          7.1
         ],
         [
           6.9,
-          4
+          7.5
         ],
         [
           6.4,
-          3.4
+          8.1
         ],
         [
           5.4,
-          3.4
+          8.1
         ]
       ],
       "alternate_path_km": [
         [
           6.7,
-          6
+          5.5
         ],
         [
           7.1,
-          5.2
+          6.3
         ],
         [
           6.7,
-          4.4
+          7.1
         ],
         [
           6,
-          3.7
+          7.8
         ],
         [
           5.4,
-          3.4
+          8.1
         ]
       ],
       "structure": "bridge_and_rock_tunnel",
@@ -329,41 +329,41 @@
       "primary_path_km": [
         [
           2.8,
-          5
+          6.5
         ],
         [
           2.4,
-          5.8
+          5.7
         ],
         [
           2.9,
-          6.8
+          4.7
         ],
         [
           3.8,
-          7.6
+          3.9
         ],
         [
           4.2,
-          8.2
+          3.3
         ]
       ],
       "alternate_path_km": [
         [
           2.8,
-          5
+          6.5
         ],
         [
           2.6,
-          6.2
+          5.3
         ],
         [
           3.1,
-          7.4
+          4.1
         ],
         [
           4.2,
-          8.2
+          3.3
         ]
       ],
       "structure": "cable_stayed_bridge",
@@ -381,45 +381,45 @@
       "primary_path_km": [
         [
           4.2,
-          8.2
+          3.3
         ],
         [
           4,
-          7.1
+          4.4
         ],
         [
           4.4,
-          6
+          5.5
         ],
         [
           4.9,
-          4.8
+          6.7
         ],
         [
           5.4,
-          3.4
+          8.1
         ]
       ],
       "alternate_path_km": [
         [
           4.2,
-          8.2
+          3.3
         ],
         [
           3.6,
-          7
-        ],
-        [
-          3.9,
-          5.8
-        ],
-        [
-          4.6,
           4.5
         ],
         [
+          3.9,
+          5.7
+        ],
+        [
+          4.6,
+          7
+        ],
+        [
           5.4,
-          3.4
+          8.1
         ]
       ],
       "structure": "natural_forest_quarry_pass",
@@ -437,45 +437,45 @@
       "primary_path_km": [
         [
           5.4,
-          3.4
+          8.1
         ],
         [
           6.8,
-          3.5
+          8
         ],
         [
           8.2,
-          3.8
+          7.7
         ],
         [
           9.5,
-          4.2
+          7.3
         ],
         [
           11,
-          4.7
+          6.8
         ]
       ],
       "alternate_path_km": [
         [
           5.4,
-          3.4
+          8.1
         ],
         [
           6.6,
-          2.9
+          8.6
         ],
         [
           8,
-          3.1
+          8.4
         ],
         [
           9.4,
-          3.8
+          7.7
         ],
         [
           11,
-          4.7
+          6.8
         ]
       ],
       "structure": "natural_rocky_gorge",
@@ -493,49 +493,49 @@
       "primary_path_km": [
         [
           11,
-          4.7
+          6.8
         ],
         [
           11.8,
-          5.1
+          6.4
         ],
         [
           12,
-          6
+          5.5
         ],
         [
           11.5,
-          6.9
+          4.6
         ],
         [
           10.7,
-          7.8
+          3.7
         ],
         [
           9.8,
-          8.8
+          2.7
         ]
       ],
       "alternate_path_km": [
         [
           11,
-          4.7
+          6.8
         ],
         [
           11.8,
-          5.7
+          5.8
         ],
         [
           11.4,
-          7
+          4.5
         ],
         [
           10.5,
-          8.2
+          3.3
         ],
         [
           9.8,
-          8.8
+          2.7
         ]
       ],
       "structure": "canyon_tunnel",
@@ -597,9 +597,9 @@
       "biome": "urban_neon",
       "bounds_km": [
         5.3,
-        4.8,
+        4.2,
         8.1,
-        7.3
+        6.7
       ],
       "elevation_range_m": [
         90,
@@ -614,9 +614,9 @@
       "biome": "coastal_cliff",
       "bounds_km": [
         0.4,
-        3,
+        4.3,
         4.2,
-        7.2
+        8.5
       ],
       "elevation_range_m": [
         0,
@@ -631,9 +631,9 @@
       "biome": "industrial_port",
       "bounds_km": [
         2.2,
-        7.2,
+        1,
         5.5,
-        10.5
+        4.3
       ],
       "elevation_range_m": [
         0,
@@ -648,9 +648,9 @@
       "biome": "mountain_forest",
       "bounds_km": [
         3.5,
-        0.4,
+        7,
         8.2,
-        4.5
+        11.1
       ],
       "elevation_range_m": [
         300,
@@ -665,9 +665,9 @@
       "biome": "desert_plateau",
       "bounds_km": [
         9.1,
-        2.4,
+        4.3,
         13.1,
-        7.2
+        9.1
       ],
       "elevation_range_m": [
         120,
@@ -682,9 +682,9 @@
       "biome": "historic_stone_valley",
       "bounds_km": [
         8.2,
-        7.1,
+        0.7,
         12.3,
-        10.8
+        4.4
       ],
       "elevation_range_m": [
         40,
