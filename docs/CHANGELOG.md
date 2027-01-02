@@ -677,3 +677,9 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 
 - Corregida la elevación de tuberías y carteles del Distrito Industrial para que partan de la cota real de cada edificio.
 - Nueva validación Godot R46 en cola: run `53301736968` sobre commit `4cf25cf7`; comprobar también los cambios posteriores de tipado/relieve antes de cerrar la ronda.
+
+
+## R46 — robustez de geometría regional
+- Se añadió validación de puntos finitos y separación mínima de 1 cm entre puntos consecutivos del constructor de corredores regionales.
+- Se añadió prueba negativa para puntos duplicados en `world_stream_smoke.gd`.
+- Commits: `406e62897aa796c2169852e36a055e4a90fdb386`, `8e7eefc0d523e9e5275f094e995f045d9f588326`.
