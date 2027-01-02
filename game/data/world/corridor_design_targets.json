@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "source": "docs/Biblia del juego.txt — Volumen 6, sección 1; tiempos orientativos de conducción y velocidad arcade propuesta",
   "status": "derived_design_targets_not_measured_or_final_route_lengths",
   "time_format": "minutes:seconds",
@@ -29,7 +29,10 @@
       "to_biome": "coastal_cliff",
       "transition_profile": "smoothstep",
       "transition_start_fraction": 0.25,
-      "transition_end_fraction": 0.75
+      "transition_end_fraction": 0.75,
+      "spatial_subtrace": "corridor-local-provisional",
+      "structure_start_fraction": 0.34,
+      "structure_end_fraction": 0.46
     },
     {
       "id": "RTE-02",
@@ -49,7 +52,10 @@
       "to_biome": "industrial_port",
       "transition_profile": "smoothstep",
       "transition_start_fraction": 0.2,
-      "transition_end_fraction": 0.8
+      "transition_end_fraction": 0.8,
+      "spatial_subtrace": "corridor-local-provisional",
+      "structure_start_fraction": 0.25,
+      "structure_end_fraction": 0.72
     },
     {
       "id": "RTE-03",
@@ -69,7 +75,10 @@
       "to_biome": "historic_stone_dry_valley",
       "transition_profile": "smoothstep",
       "transition_start_fraction": 0.25,
-      "transition_end_fraction": 0.78
+      "transition_end_fraction": 0.78,
+      "spatial_subtrace": "corridor-local-provisional",
+      "structure_start_fraction": 0.58,
+      "structure_end_fraction": 0.72
     },
     {
       "id": "RTE-04",
@@ -92,7 +101,10 @@
       "transition_end_fraction": 0.82,
       "secondary_structure_type": "tunnel",
       "secondary_structure_name": "Primer túnel de roca",
-      "secondary_structure_status": "pending_spatial_subpath_authorship"
+      "secondary_structure_status": "pending_spatial_subpath_authorship",
+      "spatial_subtrace": "corridor-local-provisional",
+      "structure_start_fraction": 0.48,
+      "structure_end_fraction": 0.61
     },
     {
       "id": "RTE-05",
@@ -112,7 +124,10 @@
       "to_biome": "industrial_port",
       "transition_profile": "smoothstep",
       "transition_start_fraction": 0.3,
-      "transition_end_fraction": 0.7
+      "transition_end_fraction": 0.7,
+      "spatial_subtrace": "corridor-local-provisional",
+      "structure_start_fraction": 0.18,
+      "structure_end_fraction": 0.82
     },
     {
       "id": "RTE-06",
@@ -132,7 +147,10 @@
       "to_biome": "mountain_forest",
       "transition_profile": "smoothstep",
       "transition_start_fraction": 0.22,
-      "transition_end_fraction": 0.82
+      "transition_end_fraction": 0.82,
+      "spatial_subtrace": "corridor-local-provisional",
+      "structure_start_fraction": null,
+      "structure_end_fraction": null
     },
     {
       "id": "RTE-07",
@@ -152,7 +170,10 @@
       "to_biome": "desert_plateau",
       "transition_profile": "smoothstep",
       "transition_start_fraction": 0.18,
-      "transition_end_fraction": 0.85
+      "transition_end_fraction": 0.85,
+      "spatial_subtrace": "corridor-local-provisional",
+      "structure_start_fraction": null,
+      "structure_end_fraction": null
     },
     {
       "id": "RTE-08",
@@ -172,9 +193,20 @@
       "to_biome": "historic_stone_valley",
       "transition_profile": "smoothstep",
       "transition_start_fraction": 0.25,
-      "transition_end_fraction": 0.76
+      "transition_end_fraction": 0.76,
+      "spatial_subtrace": "corridor-local-provisional",
+      "structure_start_fraction": 0.43,
+      "structure_end_fraction": 0.57
     }
   ],
   "transition_fraction_status": "provisional_layout_guides_only_not_world_coordinates_or_final_structure_positions",
-  "structure_status": "reusable bridge/tunnel builders implemented; actual structure placement requires authored spatial control points and per-structure subpaths"
+  "structure_status": "reusable bridge/tunnel builders implemented; actual structure placement requires authored spatial control points and per-structure subpaths",
+  "spatial_subtrace_status": "authored_corridor_local_provisional_not_world_registered",
+  "spatial_subtrace_source": "game/scripts/world/corridor_spatial_profiles.gd",
+  "spatial_subtrace_warning": "All eight paths are explicit 3D control-point subtraces in independent corridor-local frames. They are provisional design geometry, not final world coordinates, surveyed distances, or approved city placements. RTE-04 secondary rock tunnel remains pending.",
+  "vehicle_clearance_qa": {
+    "test_envelope_height_m": 4.5,
+    "minimum_tunnel_clearance_m": 6,
+    "status": "automated_geometry_envelope_check_only_not_vehicle_physics_validation"
+  }
 }
