@@ -80,3 +80,10 @@ Objetivo: preparar compilación cruzada Android ARM64 de la extensión nativa, s
 - Clang/NDK emitió `-Wreturn-type-c-linkage` como error (por `-Werror`): dos helpers internos `toPlayerFrame` y `toSpawnCandidate` devolvían structs C++ pero estaban definidos dentro del bloque `extern "C"`.
 - Corrección en `core/interop/src/NightlineInterop.cpp`, commit 4992ec711a93b81f75a536a8011de29bf7b737ad: los helpers de conversión y validación de tráfico se movieron al namespace anónimo previo al bloque de ABI C. Las funciones públicas C mantienen su linkage y firmas; no se cambia el ABI.
 - La siguiente ejecución de CI para ese commit debe confirmar compilación Android CMake, enlace SCons debug/release y chequeo ELF AArch64. Aún no existe validación Android aprobada.
+
+
+## CI posterior a la corrección C++ — estado al 2 de enero de 2027
+
+- Run 53299753831, Core C++ tests: SUCCESS en Debug y Release; configuración, build y pruebas de todos los módulos completadas.
+- Run 53299753909, GDExtension validation: IN_PROGRESS al último chequeo. Linux job 165062708404 seguía en build portable; Android job 165062708718 seguía instalando NDK/SCons.
+- La corrección C++ está integrada en el SHA 4992ec711a93b81f75a536a8011de29bf7b737ad y sus pruebas nativas portables han pasado. Aún no se ha confirmado el build Android ni el ELF AArch64.
