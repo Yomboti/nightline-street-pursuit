@@ -58,3 +58,11 @@ Objetivo: preparar compilación cruzada Android ARM64 de la extensión nativa, s
 - Se simplificó el job para no usar setup-android: localiza el SDK preinstalado en el runner, encuentra sdkmanager dentro de cmdline-tools y exporta ANDROID_HOME/ANDROID_SDK_ROOT. Después instala explícitamente el NDK fijado.
 - Commit de corrección actual: 901b9e420324fa588429eb68d2e2d64fe2e99379.
 - Al último chequeo no había aparecido una nueva ejecución de gdextension-validation.yml para este commit. El job Android permanece sin validar; no interpretar las ejecuciones anteriores como pruebas del código de compilación.
+
+
+## Tercera corrección — aceptación de licencias SDK
+
+- Run 53299523379: el paso de instalación del NDK falló después de que sdkmanager mostrara `All SDK package licenses accepted`.
+- Causa del paso: el shell usa `set -o pipefail`; el proceso `yes` puede terminar con SIGPIPE cuando sdkmanager cierra stdin tras aceptar licencias, y la tubería devuelve estado no cero aunque la aceptación haya finalizado.
+- Corrección en ad9aed17fb8684be285fd3cabca049fa0263b13a: desactivar pipefail solo durante `yes | sdkmanager --licenses`, restaurarlo inmediatamente y luego instalar el NDK fijado.
+- Pendiente: nueva ejecución que confirme instalación NDK, build CMake/SCons y verificación ELF. Android ARM64 sigue sin validar.
