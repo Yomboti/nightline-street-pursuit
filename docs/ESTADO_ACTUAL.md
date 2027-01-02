@@ -578,3 +578,9 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - CI de R41 aún en curso al cierre documental; no declarar validación hasta revisar los runs.
 - Alcance limitado a continuidad entre sectores consecutivos del streamer local; no son los ocho corredores interurbanos.
 - Biblia intacta; main; sin APK ni validación física Android.
+
+### Corrección de CI R41
+
+- Run 53298887820: el smoke test ejecutó todos los chequeos y emitió el nuevo mensaje de éxito, incluida la continuidad de juntas. El job terminó FAILURE únicamente porque godot-validation.yml aún buscaba el mensaje anterior.
+- Workflow corregido en commit a0f5bf8121e45a1aa3935ccb10ca0aafa3c93db8 para exigir el nuevo mensaje.
+- La validación corregida debe confirmarse en un run posterior; no marcar R41 aprobada todavía.
