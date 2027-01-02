@@ -263,6 +263,9 @@ func _make_material(color: Color, roughness: float) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
 	material.roughness = roughness
+	# Ribbon winding faces away from the chase camera for +Z paths; render both sides
+	# (normals are authored upward, so lighting stays correct). Verified by capture.
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	return material
 
 func get_build_stats() -> Dictionary:
