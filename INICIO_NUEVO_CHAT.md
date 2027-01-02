@@ -382,3 +382,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Commits de corrección: `9cdf7da8ed602dc537128b0495cf26d3ef35e237` (test) y `5781e307f1ba31b3c3004fdf3359b821e1969298` (workflow). Verificar nueva CI antes de marcarlo aprobado.
 - GDExtension run `53232427165` seguía ejecutándose al último chequeo; no asumir resultado.
 - `WorldDirector` apunta correctamente a `../CityStream`; el cambio de perfil no significa que ya exista viaje continuo por una red vial 3D completa.
+
+
+## Decisiones aprobadas más recientes — §21 (1 de enero de 2027)
+
+- Protagonista seleccionable hombre o mujer; edad: 30 años.
+- Ubicación: territorio ficticio inspirado en lugares reales, libertad creativa con realismo visual; no pertenece a un país real.
+- Escala objetivo: **120–180 km²**. Rango de diseño provisional, pendiente de validación de streaming, tiempos de viaje y rendimiento Android; no equivale a mapa ya construido ni fija distancias entre ciudades.
+- Pendientes §21: número final de vehículos y clasificación por edades.
+- Consultar `docs/DECISIONES_APROBADAS_SECCION_21.md`. La Biblia canónica permanece intacta.
