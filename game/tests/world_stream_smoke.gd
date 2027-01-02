@@ -685,8 +685,10 @@ func _test_world_route_graph() -> bool:
 		var transition_start := float(design_route.get("transition_start_fraction", -1.0))
 		var transition_end := float(design_route.get("transition_end_fraction", -1.0))
 		var valid_structure := ["none", "bridge", "tunnel"].has(structure_type)
+		var secondary_structure := str(design_route.get("secondary_structure_type", ""))
+		var valid_secondary_structure := secondary_structure.is_empty() or (["bridge", "tunnel"].has(secondary_structure) and str(design_route.get("secondary_structure_status", "")) == "pending_spatial_subpath_authorship")
 		var valid_transition := str(design_route.get("transition_profile", "")) == "smoothstep" and transition_start >= 0.0 and transition_end <= 1.0 and transition_end > transition_start and not str(design_route.get("from_biome", "")).is_empty() and not str(design_route.get("to_biome", "")).is_empty()
-		if not graph_match or not valid_structure or not valid_transition or actual_min_km <= 0.0 or actual_max_km <= actual_min_km or time_min <= 0.0 or time_max <= time_min or absf(actual_min_km - expected_min_km) > 0.02 or absf(actual_max_km - expected_max_km) > 0.02:
+		if not graph_match or not valid_structure or not valid_secondary_structure or not valid_transition or actual_min_km <= 0.0 or actual_max_km <= actual_min_km or time_min <= 0.0 or time_max <= time_min or absf(actual_min_km - expected_min_km) > 0.02 or absf(actual_max_km - expected_max_km) > 0.02:
 			printerr("[NIGHTLINE][TEST] Corridor target, biome transition, structure metadata or formula is invalid: %s" % design_id)
 			return false
 	print("[NIGHTLINE][TEST] Provisional corridor length/time targets passed for all eight graph edges")
