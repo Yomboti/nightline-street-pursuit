@@ -366,6 +366,25 @@ func _test_world_route_graph() -> bool:
 		if path.is_empty() or path[0] != city_id or path[path.size() - 1] != "LOC-MET":
 			printerr("[NIGHTLINE][TEST] City is not connected bidirectionally to Metrópolis: %s" % city_id)
 			return false
+\tvar forward_corridors := NightlineWorldRouteGraph.find_corridor_path(graph, "LOC-MET", "LOC-VAL")
+	var reverse_corridors := NightlineWorldRouteGraph.find_corridor_path(graph, "LOC-VAL", "LOC-MET")
+	if forward_corridors.size() != 2 or reverse_corridors.size() != forward_corridors.size():
+		printerr("[NIGHTLINE][TEST] Corridor-level path lookup did not return the expected two-edge regional route")
+		return false
+	var current_city := "LOC-MET"
+	for edge in forward_corridors:
+		if str(edge.get("from", "")) != current_city or str(edge.get("corridor_id", "")).is_empty() or str(edge.get("primary_route", "")).is_empty():
+			printerr("[NIGHTLINE][TEST] Corridor path contains a broken endpoint or missing route metadata")
+			return false
+		current_city = str(edge.get("to", ""))
+	if current_city != "LOC-VAL":
+		printerr("[NIGHTLINE][TEST] Corridor path does not terminate in Valle del Desierto")
+		return false
+	var design: Dictionary = graph.get("world_design_constraints", {})
+	var scale: Dictionary = design.get("world_area_target_km2", {})
+	if int(scale.get("minimum", 0)) != 120 or int(scale.get("maximum", 0)) != 180 or str(scale.get("status", "")) != "approved_design_target":
+		printerr("[NIGHTLINE][TEST] Approved 120–180 km² design target is missing from world graph metadata")
+		return false
 	if graph.get("global_coordinates", null) != null:
 		printerr("[NIGHTLINE][TEST] Global coordinates must remain unresolved under §21")
 		return false
