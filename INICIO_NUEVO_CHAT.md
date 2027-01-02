@@ -488,3 +488,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Auditoría del build: core/godot_extension/SConstruct y gdextension-validation.yml solo construyen Linux x86_64. Android ARM64 no está implementado/validado en CI.
 - Prioridades siguientes: diseñar y probar un target GDExtension Android ARM64 con NDK y godot-cpp pinned; ampliar geometría real de los ocho corredores; mejorar calidad visual con variedad arquitectónica/materiales/iluminación y capturas comparables; luego pruebas físicas en Xiaomi Mi 10T Pro.
 - No inferir Android listo desde Linux. No declarar construidos los ocho corredores. Biblia intacta; solo main; no generar APK sin autorización.
+
+
+## Reanudación Ronda 42 — Android ARM64 (2 de enero de 2027)
+
+- Nuevo job android-arm64-gdextension en .github/workflows/gdextension-validation.yml; NDK 28.1.13356709, Android API 24, ABI arm64-v8a.
+- Compila core CMake y GDExtension SCons en debug/release; verifica ELF AArch64 y publica artefacto CI.
+- game/nightline.gdextension ahora incluye android.debug.arm64 y android.release.arm64.
+- Commits 7f6013f4 y 345b30a7. Run 53299363359 pendiente; consultar jobs 165061461014 (Android) y 165061461189 (Linux) antes de declarar éxito.
+- Leer docs/REVISION_TECNICA_RONDA42.md. Aun con CI SUCCESS, falta validar carga de extensión en Godot Android y en Xiaomi Mi 10T Pro. No generar APK de distribución; Biblia intacta; solo main.
