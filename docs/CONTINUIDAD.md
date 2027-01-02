@@ -752,3 +752,9 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - GDExtension R42 run `53299753909` y R43 run `53300134896`: al último chequeo, sus jobs Android/Linux seguían en curso; no declarar éxito.
 - Mantener separados: topología de ocho corredores validada, generador físico local probado, ocho carreteras regionales 3D todavía no construidas ni integradas.
 - Biblia canónica intacta; rama `main`; sin APK de distribución.
+
+
+### R44 — corrección de alcance de contadores
+
+- Run `53300543529` falló en runtime por leer arrays locales de `_build_architecture()` desde `_ready()` (`facade_bands`, `balcony_slabs`, `industrial_pipes`). La importación/arranque inicial pasó, pero el script del sector no pudo cargar y streaming quedó sin ejecutar.
+- Fix en `6c9c85a2fd09096cd03b6fb6bdfc6980d1d83510`: variables miembro `_facade_band_total`, `_balcony_total`, `_industrial_pipe_total`, asignadas tras construir los MultiMesh. Esperar una nueva validación Godot; no marcar R44 aprobada todavía.
