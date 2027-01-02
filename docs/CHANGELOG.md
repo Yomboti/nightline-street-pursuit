@@ -634,3 +634,12 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 
 - Godot validation run 53300209360 SUCCESS; test de streaming y detalles arquitectónicos por ciudad aprobado.
 - Captura visual y GDExtension Android siguen pendientes de resultados/inspección.
+
+
+## Ronda 44 — inventario verificable de fachadas (2 de enero de 2027)
+
+- `city_sector.gd` expone en `get_visual_stats()` los contadores `facade_band_instances`, `balcony_instances` e `industrial_pipe_instances`.
+- `world_stream_smoke.gd` amplía la auditoría a las seis identidades urbanas: bandas en Metrópolis, Sierra Norte y Valle del Desierto; balcones en Costa Azul y Ciudad Antigua; tuberías en Distrito Industrial. Se comprueba que el contador coincide con las instancias reales del MultiMesh.
+- Workflow Godot actualizado para exigir el nuevo mensaje de seis ciudades. CI posterior a estos commits pendiente de resultado.
+- Captura R43 inspeccionada (artefacto 18465574868): sigue siendo un blockout low-poly con niebla; no se considera arte final ni se declara una mejora visual suficiente.
+- La GDExtension Android ARM64 aún no tiene confirmación final de SCons/ELF; no confundir compilación del core C++ con extensión Android lista.
