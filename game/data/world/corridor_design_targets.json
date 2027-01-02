@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "source": "docs/Biblia del juego.txt — Volumen 6, sección 1; tiempos orientativos de conducción y velocidad arcade propuesta",
   "status": "derived_design_targets_not_measured_or_final_route_lengths",
   "time_format": "minutes:seconds",
@@ -22,7 +22,14 @@
       "length_min_km": 4.08,
       "length_max_km": 6.61,
       "transition": "Túnel costero Este (~350 m)",
-      "terrain": "coastal cliffs, sea-side tunnel, fast coastal curves"
+      "terrain": "coastal cliffs, sea-side tunnel, fast coastal curves",
+      "structure_type": "tunnel",
+      "structure_name": "Túnel costero Este",
+      "from_biome": "urban_neon",
+      "to_biome": "coastal_cliff",
+      "transition_profile": "smoothstep",
+      "transition_start_fraction": 0.25,
+      "transition_end_fraction": 0.75
     },
     {
       "id": "RTE-02",
@@ -35,7 +42,14 @@
       "length_min_km": 2.92,
       "length_max_km": 4.72,
       "transition": "Paso bajo puente metálico",
-      "terrain": "urban freight viaduct, rail service road, port approaches"
+      "terrain": "urban freight viaduct, rail service road, port approaches",
+      "structure_type": "bridge",
+      "structure_name": "Viaducto de Carga Sur",
+      "from_biome": "urban_neon",
+      "to_biome": "industrial_port",
+      "transition_profile": "smoothstep",
+      "transition_start_fraction": 0.2,
+      "transition_end_fraction": 0.8
     },
     {
       "id": "RTE-03",
@@ -48,7 +62,14 @@
       "length_min_km": 4.28,
       "length_max_km": 7.08,
       "transition": "Túnel periférico de piedra",
-      "terrain": "dry river valley, stone tunnel, old-city approach"
+      "terrain": "dry river valley, stone tunnel, old-city approach",
+      "structure_type": "tunnel",
+      "structure_name": "Túnel periférico de piedra",
+      "from_biome": "urban_neon",
+      "to_biome": "historic_stone_dry_valley",
+      "transition_profile": "smoothstep",
+      "transition_start_fraction": 0.25,
+      "transition_end_fraction": 0.78
     },
     {
       "id": "RTE-04",
@@ -61,7 +82,14 @@
       "length_min_km": 5.06,
       "length_max_km": 8.03,
       "transition": "Viaducto y primer túnel de roca",
-      "terrain": "ascending mountain road, forest track, rock tunnel and viaduct"
+      "terrain": "ascending mountain road, forest track, rock tunnel and viaduct",
+      "structure_type": "bridge",
+      "structure_name": "Viaducto de ascenso (el túnel de roca queda como segundo segmento por definir)",
+      "from_biome": "urban_neon",
+      "to_biome": "mountain_forest",
+      "transition_profile": "smoothstep",
+      "transition_start_fraction": 0.2,
+      "transition_end_fraction": 0.82
     },
     {
       "id": "RTE-05",
@@ -74,7 +102,14 @@
       "length_min_km": 3.5,
       "length_max_km": 5.67,
       "transition": "Puente atirantado largo",
-      "terrain": "industrial bay, long cable-stayed bridge, outer fishing pier"
+      "terrain": "industrial bay, long cable-stayed bridge, outer fishing pier",
+      "structure_type": "bridge",
+      "structure_name": "Puente de la Bahía Industrial",
+      "from_biome": "coastal_harbor",
+      "to_biome": "industrial_port",
+      "transition_profile": "smoothstep",
+      "transition_start_fraction": 0.3,
+      "transition_end_fraction": 0.7
     },
     {
       "id": "RTE-06",
@@ -87,7 +122,14 @@
       "length_min_km": 4.67,
       "length_max_km": 7.56,
       "transition": "Paso entre bosques densos",
-      "terrain": "industrial outskirts, quarry access, dense forest pass"
+      "terrain": "industrial outskirts, quarry access, dense forest pass",
+      "structure_type": "none",
+      "structure_name": "Paso de bosque y cantera; sin estructura artificial obligatoria",
+      "from_biome": "industrial_port",
+      "to_biome": "mountain_forest",
+      "transition_profile": "smoothstep",
+      "transition_start_fraction": 0.22,
+      "transition_end_fraction": 0.82
     },
     {
       "id": "RTE-07",
@@ -100,7 +142,14 @@
       "length_min_km": 5.44,
       "length_max_km": 8.5,
       "transition": "Garganta rocosa curva",
-      "terrain": "mountain plateau descent, curved rocky gorge, gravel canyon track"
+      "terrain": "mountain plateau descent, curved rocky gorge, gravel canyon track",
+      "structure_type": "none",
+      "structure_name": "Garganta rocosa curva; relieve natural",
+      "from_biome": "mountain_forest",
+      "to_biome": "desert_plateau",
+      "transition_profile": "smoothstep",
+      "transition_start_fraction": 0.18,
+      "transition_end_fraction": 0.85
     },
     {
       "id": "RTE-08",
@@ -113,7 +162,16 @@
       "length_min_km": 5.25,
       "length_max_km": 8.26,
       "transition": "Túnel fronterizo del cañón",
-      "terrain": "southern canyon highway, dry riverbed alternative, border tunnel"
+      "terrain": "southern canyon highway, dry riverbed alternative, border tunnel",
+      "structure_type": "tunnel",
+      "structure_name": "Túnel fronterizo del cañón",
+      "from_biome": "desert_canyon",
+      "to_biome": "historic_stone_valley",
+      "transition_profile": "smoothstep",
+      "transition_start_fraction": 0.25,
+      "transition_end_fraction": 0.76
     }
-  ]
+  ],
+  "transition_fraction_status": "provisional_layout_guides_only_not_world_coordinates_or_final_structure_positions",
+  "structure_status": "reusable bridge/tunnel builders implemented; actual structure placement requires authored spatial control points and per-structure subpaths"
 }
