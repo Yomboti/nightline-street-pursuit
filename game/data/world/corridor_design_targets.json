@@ -93,7 +93,7 @@
       "transition": "Viaducto y primer túnel de roca",
       "terrain": "ascending mountain road, forest track, rock tunnel and viaduct",
       "structure_type": "bridge",
-      "structure_name": "Viaducto de ascenso (el túnel de roca queda como segundo segmento por definir)",
+      "structure_name": "Viaducto de ascenso",
       "from_biome": "urban_neon",
       "to_biome": "mountain_forest",
       "transition_profile": "smoothstep",
@@ -105,8 +105,8 @@
       "spatial_subtrace": "corridor-local-provisional",
       "structure_start_fraction": 0.48,
       "structure_end_fraction": 0.61,
-      "secondary_structure_start_fraction": 0.72,
-      "secondary_structure_end_fraction": 0.88
+      "secondary_structure_start_fraction": 0.84,
+      "secondary_structure_end_fraction": 0.95
     },
     {
       "id": "RTE-05",
