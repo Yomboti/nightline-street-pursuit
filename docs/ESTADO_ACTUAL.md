@@ -594,3 +594,12 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Android ARM64: no existe todavía una prueba de compilación en el workflow actual; este construye Linux x86_64. Compatibilidad Android no validada.
 - Carreteras: juntas locales de seis sectores validadas; los ocho corredores regionales completos siguen pendientes.
 - Biblia intacta; solo main; sin APK de distribución; sin prueba física en Xiaomi Mi 10T Pro.
+
+
+## Ronda 42 — Android ARM64 en CI (2 de enero de 2027)
+
+- Implementado: job de compilación cruzada Android ARM64 para GDExtension, variantes debug/release, usando NDK 28.1.13356709 y API 24.
+- Implementado: descriptor con entradas android.debug.arm64 y android.release.arm64.
+- CI run 53299363359 estaba IN_PROGRESS (job Android 165061461014; Linux 165061461189). El resultado no está confirmado todavía.
+- Pendiente: comprobar ELF AArch64 y artefactos, cargar extensión desde Godot Android y ejecutar en Xiaomi Mi 10T Pro. No confundir compilación con prueba física.
+- Sin APK de distribución; Biblia intacta; rama main.
