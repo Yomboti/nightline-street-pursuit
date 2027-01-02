@@ -464,3 +464,9 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Godot validation run 53235602729 SUCCESS sobre commit d204cdaaf2ba10dfa7aa07a99917d309158a1184.
 - Corregida una aserción de QA que confundía bidireccionalidad con obligación de elegir el mismo camino mínimo en ambos sentidos.
 - Captura visual y validación GDExtension pendientes al cierre de esta actualización.
+
+
+### Ronda 34 — robustez de carga del director regional
+
+- Añadido preload explícito de world_route_graph.gd en WorldDirector para que el script cargue también en el proyecto aislado de captura, sin depender del caché global de clases.
+- Motivo: capture.log de run 53235602732 reveló parse errors pese a que el artefacto visual se había generado. Nueva captura y validación pendientes.
