@@ -66,3 +66,10 @@ Objetivo: preparar compilación cruzada Android ARM64 de la extensión nativa, s
 - Causa del paso: el shell usa `set -o pipefail`; el proceso `yes` puede terminar con SIGPIPE cuando sdkmanager cierra stdin tras aceptar licencias, y la tubería devuelve estado no cero aunque la aceptación haya finalizado.
 - Corrección en ad9aed17fb8684be285fd3cabca049fa0263b13a: desactivar pipefail solo durante `yes | sdkmanager --licenses`, restaurarlo inmediatamente y luego instalar el NDK fijado.
 - Pendiente: nueva ejecución que confirme instalación NDK, build CMake/SCons y verificación ELF. Android ARM64 sigue sin validar.
+
+
+## Ejecución con la tercera corrección
+
+- Run 53299623752, commit ad9aed17fb8684be285fd3cabca049fa0263b13a.
+- Jobs linux-gdextension 165062294593 y android-arm64-gdextension 165062294956 iniciados correctamente.
+- Al último chequeo ambos seguían IN_PROGRESS; el job Android estaba instalando NDK/SCons. Todavía no se había iniciado la compilación CMake ni SCons.
