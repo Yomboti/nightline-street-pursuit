@@ -596,3 +596,8 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 
 - Runs 53298878696 y 53298887858 SUCCESS: compilación, registro con Godot 4.8 y ciclo de vida básico del puente nativo.
 - La validación se limita a Linux x86_64; Android ARM64 sigue pendiente.
+
+
+### R42 — corrección de licencias NDK
+
+- Corregida la tubería `yes | sdkmanager --licenses` para evitar fallo falso por SIGPIPE bajo pipefail; commit ad9aed17fb8684be285fd3cabca049fa0263b13a.
