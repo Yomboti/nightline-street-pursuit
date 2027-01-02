@@ -1,0 +1,54 @@
+extends RefCounted
+class_name NightlineCorridorSpatialProfiles
+
+# Authored in corridor-local coordinates (metres), not world coordinates.
+# Origins and headings are independent until the regional city layout is approved.
+const PROFILES := {
+	"RTE-01": {"points":[Vector3(0,0,0),Vector3(110,8,520),Vector3(240,18,1120),Vector3(180,22,1680),Vector3(-40,19,2250),Vector3(-260,15,2840),Vector3(-320,10,3420),Vector3(-180,4,4050),Vector3(0,0,4650)],"structure_start":0.34,"structure_end":0.46,"structure_type":"tunnel","banking":0.045,"design_note":"Coastal sweep; tunnel is a defined local subspan."},
+	"RTE-02": {"points":[Vector3(0,0,0),Vector3(90,3,430),Vector3(260,7,920),Vector3(420,9,1480),Vector3(390,8,2050),Vector3(210,5,2600),Vector3(0,0,3180)],"structure_start":0.25,"structure_end":0.72,"structure_type":"bridge","banking":0.025,"design_note":"Freight viaduct local alignment."},
+	"RTE-03": {"points":[Vector3(0,0,0),Vector3(-130,4,510),Vector3(-260,9,1040),Vector3(-180,12,1580),Vector3(40,10,2140),Vector3(240,7,2700),Vector3(180,2,3260),Vector3(0,0,3820)],"structure_start":0.58,"structure_end":0.72,"structure_type":"tunnel","banking":0.035,"design_note":"Dry-valley approach and stone tunnel subspan."},
+	"RTE-04": {"points":[Vector3(0,0,0),Vector3(-100,42,520),Vector3(-260,88,1080),Vector3(-180,132,1640),Vector3(80,178,2220),Vector3(300,224,2780),Vector3(220,268,3340),Vector3(0,310,3920),Vector3(-180,352,4520),Vector3(-80,390,5120)],"structure_start":0.48,"structure_end":0.61,"structure_type":"bridge","banking":0.055,"design_note":"Mountain ascent; primary viaduct. Rock-tunnel secondary subspan remains separately pending."},
+	"RTE-05": {"points":[Vector3(0,0,0),Vector3(180,2,480),Vector3(420,4,980),Vector3(680,5,1500),Vector3(820,4,2040),Vector3(640,2,2580),Vector3(360,0,3120),Vector3(0,0,3640)],"structure_start":0.18,"structure_end":0.82,"structure_type":"bridge","banking":0.02,"design_note":"Bay crossing; bridge occupies central local span."},
+	"RTE-06": {"points":[Vector3(0,0,0),Vector3(-180,18,520),Vector3(-340,38,1080),Vector3(-280,62,1640),Vector3(-40,88,2200),Vector3(220,116,2760),Vector3(340,144,3320),Vector3(180,172,3880),Vector3(0,198,4440)],"structure_start":0.0,"structure_end":0.0,"structure_type":"none","banking":0.05,"design_note":"Quarry-to-forest climb; natural pass, no artificial structure."},
+	"RTE-07": {"points":[Vector3(0,0,0),Vector3(180,-48,520),Vector3(360,-98,1080),Vector3(260,-148,1640),Vector3(0,-198,2200),Vector3(-260,-248,2760),Vector3(-340,-298,3320),Vector3(-160,-348,3880),Vector3(0,-398,4440)],"structure_start":0.0,"structure_end":0.0,"structure_type":"none","banking":0.06,"design_note":"Plateau descent through curved natural gorge."},
+	"RTE-08": {"points":[Vector3(0,0,0),Vector3(-160,-8,520),Vector3(-300,-18,1080),Vector3(-220,-28,1640),Vector3(20,-38,2200),Vector3(260,-48,2760),Vector3(300,-58,3320),Vector3(120,-68,3880),Vector3(0,-78,4440)],"structure_start":0.43,"structure_end":0.57,"structure_type":"tunnel","banking":0.04,"design_note":"Canyon highway; border tunnel local subspan."}
+}
+
+static func get_profile(corridor_id: String) -> Dictionary:
+	if not PROFILES.has(corridor_id):
+		return {}
+	return PROFILES[corridor_id].duplicate(true)
+
+static func get_corridor_ids() -> PackedStringArray:
+	var ids := PackedStringArray()
+	for key in PROFILES.keys():
+		ids.append(str(key))
+	ids.sort()
+	return ids
+
+static func sample_subpath(points: PackedVector3Array, start_fraction: float, end_fraction: float) -> PackedVector3Array:
+	var result := PackedVector3Array()
+	if points.size() < 2 or start_fraction < 0.0 or end_fraction > 1.0 or end_fraction <= start_fraction:
+		return result
+	var cumulative := PackedFloat32Array([0.0])
+	var total := 0.0
+	for i in range(points.size() - 1):
+		total += points[i].distance_to(points[i + 1])
+		cumulative.append(total)
+	if total <= 0.01:
+		return result
+	var start_distance := total * start_fraction
+	var end_distance := total * end_fraction
+	result.append(_point_at_distance(points, cumulative, start_distance))
+	for i in range(1, points.size() - 1):
+		if cumulative[i] > start_distance and cumulative[i] < end_distance:
+			result.append(points[i])
+	result.append(_point_at_distance(points, cumulative, end_distance))
+	return result
+
+static func _point_at_distance(points: PackedVector3Array, cumulative: PackedFloat32Array, distance_value: float) -> Vector3:
+	for i in range(points.size() - 1):
+		if distance_value <= cumulative[i + 1]:
+			var span := maxf(0.001, cumulative[i + 1] - cumulative[i])
+			return points[i].lerp(points[i + 1], clampf((distance_value - cumulative[i]) / span, 0.0, 1.0))
+	return points[points.size() - 1]
