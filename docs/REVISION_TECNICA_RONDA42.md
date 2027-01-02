@@ -50,3 +50,11 @@ Objetivo: preparar compilación cruzada Android ARM64 de la extensión nativa, s
 - Corrección publicada en fca444229b8b81b369adf88a0d5f0d366aef18a1: la acción setup-android recibe packages: '' para omitir el paquete obsoleto; la instalación explícita del NDK fijado permanece en el siguiente paso.
 - La ejecución posterior que valide esta corrección todavía no se ha confirmado. El build Android continúa PENDIENTE.
 - El run de GDExtension del commit descriptor 345b30a7 aún tenía los jobs Linux en curso; consultar las ejecuciones más recientes.
+
+
+## Segunda corrección del SDK en runner
+
+- La ejecución asociada al commit 345b30a7 también falló en Set up Android SDK por el mismo intento de instalar `tools`; no alcanzó el build.
+- Se simplificó el job para no usar setup-android: localiza el SDK preinstalado en el runner, encuentra sdkmanager dentro de cmdline-tools y exporta ANDROID_HOME/ANDROID_SDK_ROOT. Después instala explícitamente el NDK fijado.
+- Commit de corrección actual: 901b9e420324fa588429eb68d2e2d64fe2e99379.
+- Al último chequeo no había aparecido una nueva ejecución de gdextension-validation.yml para este commit. El job Android permanece sin validar; no interpretar las ejecuciones anteriores como pruebas del código de compilación.
