@@ -39,7 +39,7 @@ func _ready() -> void:
 	_from = _current.duplicate(true)
 	_apply_weather(1.0)
 	_apply_time()
-	NightlineLog.info("CLIMATE_READY city=%s cycle_seconds=%.0f" % [city_id, cycle_duration_seconds])
+	print("[NIGHTLINE][CLIMATE] ready city=%s cycle_seconds=%.0f" % [city_id, cycle_duration_seconds])
 
 func _process(delta: float) -> void:
 	if auto_cycle:
@@ -58,7 +58,11 @@ func set_city_weather(next_city_id: String, duration: float = 30.0) -> bool:
 	_target = _weather_for(city_id)
 	_transition_elapsed = 0.0
 	transition_seconds = maxf(0.0, duration)
-	NightlineLog.info("CLIMATE_TRANSITION city=%s weather=%s duration=%.1f" % [city_id, _target.kind, transition_seconds])
+	print("[NIGHTLINE][CLIMATE] transition city=%s weather=%s duration=%.1f" % [city_id, _target.kind, transition_seconds])
+	if transition_seconds <= 0.0:
+		_current = _target.duplicate(true)
+		_from = _current.duplicate(true)
+		_apply_weather(1.0)
 	return true
 
 func set_mission_time(hour: float, lock_clock: bool = true) -> void:

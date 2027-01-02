@@ -57,5 +57,5 @@ func build_from_points(path_points: PackedVector3Array) -> bool:
 			add_child(body)
 		_segment_count += 1
 		_road_length += length
-	NightlineLog.info("ROAD_CORRIDOR_BUILT id=%s segments=%d length_local=%.1f collision=%s" % [corridor_id,_segment_count,_road_length,str(build_collision)])
+	print("[NIGHTLINE][ROAD] built id=%s segments=%d length_local=%.1f collision=%s" % [corridor_id,_segment_count,_road_length,str(build_collision)])
 	return _segment_count > 0

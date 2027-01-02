@@ -301,8 +301,9 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Climate controller failed to switch to Sierra Norte")
 		quit(1)
 		return
-	await process_frame
-	if str(climate.call("get_weather_state").get("kind", "")) != "mountain_fog" or float(climate.call("get_surface_grip")) >= 1.0:
+	var weather_state: Dictionary = climate.call("get_weather_state")
+	print("[NIGHTLINE][TEST] climate state after switch: %s grip=%.2f" % [str(weather_state), float(climate.call("get_surface_grip"))])
+	if str(weather_state.get("kind", "")) != "mountain_fog" or float(climate.call("get_surface_grip")) >= 1.0:
 		printerr("[NIGHTLINE][TEST] Sierra Norte weather/grip profile failed")
 		quit(1)
 		return

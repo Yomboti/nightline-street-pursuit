@@ -17,7 +17,7 @@ func _ready() -> void:
 	if not errors.is_empty():
 		push_error("[NIGHTLINE][WORLD] Invalid regional graph: %s" % str(errors))
 		return
-	NightlineLog.info("WORLD_DIRECTOR_READY cities=%d corridors=%d" % [_graph.cities.size(), _graph.corridors.size()])
+	print("[NIGHTLINE][WORLD] director ready cities=%d corridors=%d" % [_graph.cities.size(), _graph.corridors.size()])
 
 func get_city_route(from_city: String, to_city: String) -> Array[String]:
 	return [] if _graph.is_empty() else NightlineWorldRouteGraph.find_city_path(_graph, from_city, to_city)
@@ -35,7 +35,7 @@ func travel_to_city(next_city_id: String) -> bool:
 	var previous := _active_city
 	_active_city = next_city_id
 	_last_route = path
-	NightlineLog.info("WORLD_TRAVEL from=%s to=%s path=%s" % [previous, next_city_id, "->".join(path)])
+	print("[NIGHTLINE][WORLD] travel from=%s to=%s path=%s" % [previous, next_city_id, "->".join(path)])
 	return true
 
 func get_active_city_id() -> String:
