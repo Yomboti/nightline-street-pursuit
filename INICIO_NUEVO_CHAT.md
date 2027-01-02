@@ -651,3 +651,14 @@ El constructor de corredores regionales valida puntos finitos y rechaza puntos c
 - Los ocho perfiles incorporan fracciones de transición de bioma; `regional_corridor.gd` las expone también como distancias acumuladas locales para enlazarlas con el streaming de terreno. La aplicación final a sectores del mundo sigue pendiente de la transformación al marco global.
 - El generador expone el ángulo máximo de peralte calculado por curvatura; el QA exige <=20°. La pendiente máxima permitida por el smoke test es 12%.
 - Últimos runs R49 sobre commit `2afc2df321e8d7445e0227d197e257f7206555f5`: Godot `53303066262`, GDExtension `53303066280`, captura visual `53303066261`. En la consulta, los tres estaban `queued`; no declarar validación hasta revisar los resultados.
+
+
+## Ronda 50 — atlas geográfico global y mapas urbanos
+
+- Leer `docs/REVISION_TECNICA_RONDA50.md` y los nuevos mapas `docs/ATLAS_GEOGRAFICO_R50.svg` / `docs/ATLAS_CIUDADES_R50.svg`.
+- Marco de diseño 13,5 × 11,5 km (155,25 km²), con anclas globales para seis ciudades y ocho rutas principales/alternativas. Preserva la distribución del Atlas Maestro original.
+- Datos: `game/data/world/world_geography_layout.json` y `city_district_layouts.json`.
+- RTE-04 incluye viaducto principal y túnel de roca secundario; verificar la nueva construcción secuencial y sus colisiones.
+- Se corrigió el error de inferencia de tipos de `corridor_structure.gd` detectado por run 53303066262. Ejecutar/inspeccionar CI nuevo; no asumir éxito.
+- Pendiente: transformar perfiles locales a coordenadas globales, conectar extremos con ciudades, construir calles y sectores completos, completar alternativas físicas, validar gálibos con vehículos finales y probar Android físico.
+- Mantener Biblia intacta, rama `main`, Godot 4.8 Mobile/Vulkan, sin APK de distribución.
