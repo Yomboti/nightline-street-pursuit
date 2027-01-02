@@ -438,7 +438,7 @@ func _run_smoke_test() -> void:
 		quit(1)
 		return
 	var seam_stats: Dictionary = streamer.call("get_road_continuity_stats")
-	if int(seam_stats.get("sectors_checked", 0)) != 6 or int(seam_stats.get("adjacent_pairs", 0)) != 5 or int(seam_stats.get("misaligned_pairs", 0)) != 0 or int(seam_stats.get("road_width_mismatches", 0)) != 0 or float(seam_stats.get("max_gap_m", 1.0)) > 0.01:
+	if int(seam_stats.get("sectors_checked", 0)) != 6 or int(seam_stats.get("adjacent_pairs", 0)) != 5 or int(seam_stats.get("misaligned_pairs", 0)) != 0 or int(seam_stats.get("road_width_mismatches", 0)) != 0 or int(seam_stats.get("elevation_mismatches", 0)) != 0 or float(seam_stats.get("max_gap_m", 1.0)) > 0.01 or float(seam_stats.get("max_elevation_gap_m", 1.0)) > 0.01:
 		printerr("[NIGHTLINE][TEST] Streamed road seams are not continuous: %s" % str(seam_stats))
 		quit(1)
 		return
@@ -498,7 +498,7 @@ func _run_smoke_test() -> void:
 			return
 		identity_sector.queue_free()
 		await process_frame
-	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road seam continuity and six-city facade, balcony-rail, height-profile, terrain-relief/collision and landmark inventory passed")
+	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road and terrain seam continuity and six-city facade, balcony-rail, height-profile, terrain-relief/collision and landmark inventory passed")
 	quit(0)
 
 func _make_test_sector(index: int) -> Node3D:
