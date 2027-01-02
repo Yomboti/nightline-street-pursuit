@@ -437,13 +437,13 @@ func _run_smoke_test() -> void:
 		{"id":"LOC-IND","node":"Industrial_Facade_Pipes"},
 		{"id":"LOC-MET","node":"Facade_Horizontal_Bands"}
 	]:
-		var identity_sector := _make_test_sector(80 + city_ids.find(str(city_case.id)))
-		identity_sector.set("city_id", str(city_case.id))
+		var identity_sector := _make_test_sector(80)
+		identity_sector.set("city_id", str(city_case.get("id", "")))
 		scene.add_child(identity_sector)
 		await process_frame
-		var detail_node := identity_sector.get_node_or_null(str(city_case.node)) as MultiMeshInstance3D
+		var detail_node := identity_sector.get_node_or_null(str(city_case.get("node", ""))) as MultiMeshInstance3D
 		if detail_node == null or detail_node.multimesh == null or detail_node.multimesh.instance_count < 1:
-			printerr("[NIGHTLINE][TEST] City-specific facade detail missing for %s: %s" % [str(city_case.id), str(city_case.node)])
+			printerr("[NIGHTLINE][TEST] City-specific facade detail missing for %s: %s" % [str(city_case.get("id", "")), str(city_case.get("node", ""))])
 			quit(1)
 			return
 		identity_sector.queue_free()
