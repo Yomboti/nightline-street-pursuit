@@ -48,3 +48,10 @@ Motor: Godot 4.8 / Mobile-Vulkan objetivo
 2. Resolver GDExtension Android ARM64 y validar carga/runtime posteriormente.
 3. Mejorar el lenguaje visual de edificios, skyline, materiales y entorno con capturas comparables.
 4. Avanzar la geometría regional solo cuando pueda anclarse a datos espaciales aprobados, sin inventar coordenadas.
+
+
+## Seguimiento CI
+
+- Run `53300747893` (run 118) pasó el test ampliado de barandillas y alturas, pero ejecutó la versión anterior del workflow y por eso no verificó la nueva aserción de landmarks.
+- El workflow quedó alineado en `b1c0d75350791305d76df5482e42d47298b237a8`. Run `53300823765` (run 120) está en cola para validar el estado final, incluyendo landmarks de las seis ciudades.
+- Los runs GDExtension `53300591173` y `53300742386` siguen en SCons debug/release según la última lectura; sin resultados ELF ni artefactos todavía.
