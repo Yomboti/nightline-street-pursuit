@@ -779,3 +779,6 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - R45 Godot validation run `53300823765` SUCCESS: QA de seis ciudades, barandillas, alturas y landmarks pasó.
 - GDExtension run `53300742386` seguía compilando SCons Android ARM64 y Linux al último chequeo; no declarar terminado.
 - R46 debe validarse en CI antes de considerar aprobado el terreno. Biblia intacta; rama `main`; no APK de distribución.
+
+- `game/scripts/world/regional_corridor.gd`: añadido constructor reutilizable para carreteras regionales curvas, con extremos de ciudad, puntos espaciales explícitos, hombros, líneas, guardarraíles, peralte, señalización de curva y colisión. El test usa una curva sintética de QA; no representa trazado canónico de ningún RTE.
+- `terrain_sector.gd` calcula normales a partir del gradiente de altura; árboles, farolas, mobiliario y landmarks se apoyan ahora en la elevación local. Se eliminó duplicación de métricas del sector.
