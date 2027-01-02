@@ -478,3 +478,13 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Commits fde807e2, c40b9b76, 628e7cd4. Leer docs/REVISION_TECNICA_RONDA41.md.
 - Runs Godot 53298878699 y 53298887820; GDExtension 53298878696 y 53298887858; capturas 53298878685 y 53298887843, aún en curso en el último chequeo.
 - Esto solo valida continuidad local de sectores; no completa los ocho corredores interurbanos. Biblia intacta, sin APK, sin Android físico.
+
+
+## Reanudación actual — cierre R41 (2 de enero de 2027)
+
+- Godot validation run 53298949301 SUCCESS (job 165060164536): streaming y continuidad local de juntas aprobados.
+- Captura visual R41: runs 53298878685 y 53298887843 SUCCESS; artefacto 18465389058 inspeccionado. Sigue siendo blockout low-poly nocturno; no arte final.
+- GDExtension runs 53298878696 y 53298887858 estaban IN_PROGRESS al último chequeo. Consultar sus estados antes de declarar resultado.
+- Auditoría del build: core/godot_extension/SConstruct y gdextension-validation.yml solo construyen Linux x86_64. Android ARM64 no está implementado/validado en CI.
+- Prioridades siguientes: diseñar y probar un target GDExtension Android ARM64 con NDK y godot-cpp pinned; ampliar geometría real de los ocho corredores; mejorar calidad visual con variedad arquitectónica/materiales/iluminación y capturas comparables; luego pruebas físicas en Xiaomi Mi 10T Pro.
+- No inferir Android listo desde Linux. No declarar construidos los ocho corredores. Biblia intacta; solo main; no generar APK sin autorización.
