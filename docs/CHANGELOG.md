@@ -749,3 +749,12 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Se añadieron seis envolventes de relieve (cuenca urbana, costa/acantilados, llanura industrial, cordón montañoso, meseta/cañones y valle histórico) con bandas de elevación de diseño.
 - Los seis planos urbanos ahora contienen redes esquemáticas de calles con superficie/tipo y POI documentados; no se consideran mallas 3D ni calles jugables hasta implementarlas y probarlas.
 - Los perfiles regionales principales se registran en el marco global y comparten cotas de ciudad. Las alineaciones alternativas siguen solo como trazas documentadas.
+
+
+## R50 — consolidación cartográfica y auditoría de continuidad (2 de enero de 2027)
+- Se añadió un corte consolidado de continuidad con enlaces e inserciones visuales a los mapas global y urbano R50 y al Atlas Maestro original.
+- Se documentaron los seis nodos, ocho corredores con sus extremos, 6 envolventes de relieve, 35 POI y 31 trazas urbanas.
+- Se aclaró la diferencia entre layout geográfico, perfil registrado, constructor físico y mundo realmente recorrible.
+- Se registró el HEAD auditado `e02c04e40b559aacda61535ae6514af19163ede6` y se corrigió la interpretación del estado de CI: Pages SUCCESS no valida Godot; workflows Godot/GDExtension/captura estaban queued en el HEAD anterior.
+- Se incorporó una lista explícita de pendientes y un protocolo de arranque para evitar pérdida de mapas, decisiones y trabajo entre chats.
+- La Biblia permanece intacta.
