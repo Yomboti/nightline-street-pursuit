@@ -49,3 +49,11 @@ Aumentar la lectura visual de las seis identidades urbanas sin introducir coorde
 - Run 53300134943 ejecutó correctamente importación, inicio de escena y el script `world_stream_smoke.gd`. El log confirma que el mensaje nuevo de cobertura de fachadas se imprimió y que las aserciones de perfiles pasaron.
 - El job terminó FAILURE solo porque `godot-validation.yml` todavía buscaba el mensaje anterior de R41. No fue fallo de GDScript ni de los nuevos MultiMesh.
 - Actualizada la aserción en commit 0407ad69bd374455adf7f2ce49c2af1417f69ec1. El siguiente run debe confirmar la corrección.
+
+
+## Validación Godot R43 — resultado confirmado
+
+- Run 53300209360 (run_number 111): SUCCESS. Job validate-project 165064142601 completó importación, arranque de escena, comprobaciones de errores y `world_stream_smoke.gd`.
+- La aserción actualizada del workflow reconoció el mensaje nuevo; por tanto queda cerrada la incidencia de grep obsoleto.
+- El test de perfiles de fachada está aprobado en CI Linux. La captura visual 53300134883 seguía IN_PROGRESS al último chequeo; aún no se evalúa el cambio visual en imagen.
+- GDExtension Android sigue pendiente: run 53299753909 estaba en SCons Android debug/release al último chequeo; no se ha confirmado ELF ni artefacto.
