@@ -669,3 +669,10 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Commits: 7f6013f4 (workflow), 345b30a7 (descriptor). Revisión: docs/REVISION_TECNICA_RONDA42.md.
 - Run 53299363359: jobs android-arm64-gdextension 165061461014 y linux-gdextension 165061461189 IN_PROGRESS al último chequeo. No declarar Android compilado hasta SUCCESS y revisión del artefacto.
 - Un build ELF correcto no prueba carga ni rendimiento en Godot Android; falta exportación de prueba y validación física en Xiaomi. Sin APK de distribución; Biblia intacta.
+
+
+### Corrección inicial del job Android R42
+
+- Run 53299363359 falló antes de compilar: setup-android intentó instalar el paquete obsoleto `tools` y sdkmanager respondió `Failed to find package 'tools'`.
+- Corrección en fca444229b8b81b369adf88a0d5f0d366aef18a1: setup-android usa `packages: ''`; el paso siguiente instala el NDK 28.1.13356709 de forma explícita.
+- Pendiente verificar el siguiente run. No declarar compilación Android validada.
