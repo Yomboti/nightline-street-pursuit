@@ -539,3 +539,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 - Run 53299753831: todos los módulos C++ compilaron y pasaron pruebas en Debug y Release.
 - Run 53299753909: GDExtension Linux y Android seguían IN_PROGRESS; job Android 165062708718 instalando NDK/SCons. Verificar estado final antes de declarar Android ARM64 válido.
+
+
+## Reanudación Ronda 43 — detalles arquitectónicos
+
+- Cambios en `game/scripts/world/city_sector.gd`: bandas horizontales, balcones/barandillas para LOC-COS y LOC-ANT, tuberías para LOC-IND. MultiMesh; sin nuevas luces dinámicas.
+- Tests añadidos para verificar perfiles de fachada en cuatro ciudades. Commits 14a9918a, c9e9b67d, 83cf98f4.
+- Leer `docs/REVISION_TECNICA_RONDA43.md`.
+- CI: Godot run 53300134943 queued; captura visual 53300134883 in_progress; GDExtension run 53300134896 queued. Verificar resultados y revisar captura antes de afirmar mejora visual.
+- GDExtension Android anterior 53299753909 ya pasó CMake core ARM64 y estaba en compilación SCons debug/release; resultado final pendiente.
