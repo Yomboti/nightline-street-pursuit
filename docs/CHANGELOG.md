@@ -585,3 +585,8 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ### Corrección CI Android R42
 
 - Evitada la instalación automática del paquete SDK obsoleto `tools` configurando `packages: ''` en setup-android (commit fca444229b8b81b369adf88a0d5f0d366aef18a1). La instalación explícita del NDK queda separada.
+
+
+### Corrección adicional CI Android R42
+
+- Eliminada la acción setup-android que intentaba instalar el paquete `tools`; ahora el job localiza el SDK preinstalado y usa sdkmanager directamente. Commit 901b9e420324fa588429eb68d2e2d64fe2e99379.
