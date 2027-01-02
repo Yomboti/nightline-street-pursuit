@@ -593,3 +593,6 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - R45 Godot CI `53300823765` SUCCESS. GDExtension `53300742386` seguía en SCons Android/Linux al último chequeo.
 - Todavía no está terminado el mapa regional: ocho corredores tienen topología lógica, pero faltan sus trazados 3D completos, ubicaciones y distancias globales aprobadas. No inventar coordenadas/longitudes. Próximo: verificar CI R46, inspeccionar captura, reforzar continuidad de cotas en juntas y construir los corredores con datos espaciales aprobados.
 - Biblia intacta; no ramas; no APK de distribución.
+
+- R46 añadió `regional_corridor.gd`, constructor de carretera regional curva con colisión y elementos viales. QA crea una curva sintética, no uno de los ocho trazados canónicos.
+- Terreno: normales calculadas por gradiente; props y landmarks ajustados a la altura local. CI R46 actualizado por último commit `c5a9600f`; comprobar run asociado antes de afirmar éxito.
