@@ -2,10 +2,15 @@
   "schema_version": 1,
   "project": "NIGHTLINE: STREET PURSUIT",
   "source": "docs/Biblia del juego.txt — Volumen 6, secciones 1–5",
-  "map_type": "topological_world_graph",
+  "map_type": "topological_graph_with_geographic_layout_reference",
   "not_to_scale": true,
-  "global_coordinates": null,
-  "world_scale_km": null,
+  "global_coordinates": "game/data/world/world_geography_layout.json",
+  "world_scale_km": {
+    "width": 13.5,
+    "height": 11.5,
+    "area": 155.25,
+    "status": "provisional_geographic_design_envelope_inside_approved_120_180_km2_target"
+  },
   "unresolved_decisions": [],
   "cities": [
     {
@@ -94,7 +99,8 @@
       "alternate_route": "Carretera vieja de los hoteles",
       "streaming_transition": "Túnel costero Este",
       "story_events": [],
-      "editorial_status": "proposal_from_master_bible"
+      "editorial_status": "proposal_from_master_bible",
+      "global_alignment_ref": "game/data/world/world_geography_layout.json"
     },
     {
       "id": "RTE-02",
@@ -109,7 +115,8 @@
         "EV-12",
         "EV-14"
       ],
-      "editorial_status": "proposal_from_master_bible"
+      "editorial_status": "proposal_from_master_bible",
+      "global_alignment_ref": "game/data/world/world_geography_layout.json"
     },
     {
       "id": "RTE-03",
@@ -124,7 +131,8 @@
         "EV-27",
         "EV-30"
       ],
-      "editorial_status": "proposal_from_master_bible"
+      "editorial_status": "proposal_from_master_bible",
+      "global_alignment_ref": "game/data/world/world_geography_layout.json"
     },
     {
       "id": "RTE-04",
@@ -137,7 +145,8 @@
       "story_events": [
         "EV-16"
       ],
-      "editorial_status": "proposal_from_master_bible"
+      "editorial_status": "proposal_from_master_bible",
+      "global_alignment_ref": "game/data/world/world_geography_layout.json"
     },
     {
       "id": "RTE-05",
@@ -148,7 +157,8 @@
       "alternate_route": "Muelle pesquero exterior",
       "streaming_transition": "Puente atirantado largo",
       "story_events": [],
-      "editorial_status": "proposal_from_master_bible"
+      "editorial_status": "proposal_from_master_bible",
+      "global_alignment_ref": "game/data/world/world_geography_layout.json"
     },
     {
       "id": "RTE-06",
@@ -161,7 +171,8 @@
       "story_events": [
         "EV-16"
       ],
-      "editorial_status": "proposal_from_master_bible"
+      "editorial_status": "proposal_from_master_bible",
+      "global_alignment_ref": "game/data/world/world_geography_layout.json"
     },
     {
       "id": "RTE-07",
@@ -174,7 +185,8 @@
       "story_events": [
         "EV-21"
       ],
-      "editorial_status": "proposal_from_master_bible"
+      "editorial_status": "proposal_from_master_bible",
+      "global_alignment_ref": "game/data/world/world_geography_layout.json"
     },
     {
       "id": "RTE-08",
@@ -187,10 +199,11 @@
       "story_events": [
         "EV-25"
       ],
-      "editorial_status": "proposal_from_master_bible"
+      "editorial_status": "proposal_from_master_bible",
+      "global_alignment_ref": "game/data/world/world_geography_layout.json"
     }
   ],
-  "implementation_status": "runtime_topology_loaded_validated_and_used_for_city_and_corridor_route_lookup; physical_corridor_geometry_not_authored_for_regional_routes",
+  "implementation_status": "runtime_topology_loaded_and_validated; primary regional corridor profiles are registered onto the shared geographic layout with continuous city elevation anchors; alternate alignments are mapped but not yet built as drivable geometry",
   "world_design_constraints": {
     "location_model": "fictional_territory_inspired_by_real_places",
     "visual_direction": "creative_freedom_with_visual_realism",
