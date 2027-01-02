@@ -526,3 +526,10 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 ### Estado de CI R42 más reciente
 
 - Run 53299623752 (commit ad9aed17): jobs Android 165062294956 y Linux 165062294593 IN_PROGRESS. Android superó localización del SDK y estaba instalando NDK/SCons; compilación pendiente.
+
+
+### R42 — último diagnóstico de Android ARM64
+
+- Run 53299623752 ya instala SDK/NDK y clona godot-cpp, pero CMake Android falló en `NightlineInterop.cpp`: Clang no acepta helpers con retorno C++ bajo linkage C (`-Wreturn-type-c-linkage`, `-Werror`).
+- Corregido en commit 4992ec711a93b81f75a536a8011de29bf7b737ad moviendo helpers fuera de `extern "C"`; ABI pública sin cambios.
+- Consultar la siguiente ejecución de GDExtension y verificar CMake, SCons debug/release y ELF AArch64. Android sigue no validado.
