@@ -35,7 +35,8 @@ func _run_smoke_test() -> void:
 		var route_length := float(route_stats.get("road_length_local", 0.0))
 		var structure_ok := expected_type == "none" or (bool(route_stats.get("structure_ready", false)) and float(route_stats.get("structure_subpath_length_m", 0.0)) > 0.0)
 		var tunnel_clearance_ok := expected_type != "tunnel" or (float(route_stats.get("structure_subpath_length_m", 0.0)) > 0.0 and int(route_stats.get("structure_collision_shapes", 0)) >= 3 and float(route_node.get("structure_clearance_height")) >= 4.5)
-		if not bool(route_stats.get("ready", false)) or route_length < 1000.0 or grade > 0.12 or not structure_ok or not tunnel_clearance_ok:
+		var banking_angle := float(route_stats.get("max_bank_angle_degrees", 99.0))
+		if not bool(route_stats.get("ready", false)) or route_length < 1000.0 or grade > 0.12 or banking_angle > 20.0 or not structure_ok or not tunnel_clearance_ok:
 			printerr("[NIGHTLINE][TEST] Spatial corridor/grade/structure/vehicle-clearance QA failed for %s: %s" % [route_id, str(route_stats)])
 			quit(1)
 			return
