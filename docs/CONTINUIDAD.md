@@ -556,3 +556,12 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 3. Integrar sectores con identidad ciudad/índice estable y preparar transiciones de streaming por corredor.
 4. Desarrollar piezas de fachada, topografía y siluetas específicas de cada ciudad; comparar capturas antes/después.
 5. Esperar GDExtension CI y después validar rendimiento en el Xiaomi Mi 10T Pro físico.
+
+## Ronda 36 — corrección de registro de GDExtension
+
+- Revisado el run GDExtension `53236317323` (commit de la ronda anterior). La compilación C ABI, la compilación Linux GDExtension y la comprobación de símbolos terminaron correctamente.
+- El fallo real ocurrió al ejecutar `res://tests/gdextension_smoke.gd`: Godot no reconocía el tipo global `NightlineNativeBridge` porque el workflow había importado el proyecto mientras `game/nightline.gdextension` estaba temporalmente retirado y no volvía a registrar la extensión después de restaurarlo.
+- Corregido `.github/workflows/gdextension-validation.yml`: tras restaurar el descriptor, ahora ejecuta una segunda importación del editor con la extensión presente, comprueba errores de registro y solo después lanza el smoke test de 64 instancias.
+- Commit de la corrección: `d7a4c06706283d45b3b8de74c331e8d92eab65b9`.
+- La nueva ejecución CI queda pendiente. La corrección del workflow no equivale todavía a GDExtension aprobada; verificar el resultado nuevo antes de cerrar.
+- No se modificó `docs/Biblia del juego.txt`; no se generó APK; rama única `main`.
