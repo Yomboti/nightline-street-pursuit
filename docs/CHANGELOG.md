@@ -665,3 +665,6 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Integración en `city_sector.gd`: nueve muestras de elevación para la carretera ribbon, aceras/cordones y bases de edificios ajustadas a la topografía.
 - Smoke test ampliado a terreno/colisión en las seis identidades y relieve de Sierra Norte; CI Godot actualizado.
 - Validación R46 pendiente. No se declara mapa regional ni red de ocho carreteras finalizada.
+
+- Constructor reutilizable `regional_corridor.gd` para carreteras interurbanas curvas con colisión y elementos de seguridad; QA sintético incorporado.
+- Normales del terreno derivadas de la pendiente y props/landmarks ajustados a elevación.
