@@ -42,3 +42,11 @@ Objetivo: preparar compilación cruzada Android ARM64 de la extensión nativa, s
 - Confirmar nombres de salida debug/release y claves del descriptor.
 - Después del build: integrar la extensión en una exportación de prueba Godot Android, instalarla y ejecutar smoke test en dispositivo físico. No crear APK de distribución sin autorización.
 - No modificar Biblia del juego.txt.
+
+## Primer intento y corrección del entorno SDK
+
+- Run 53299363359: el job Android falló en el paso Set up Android SDK, antes de instalar el NDK o compilar código.
+- Logs muestran que la acción intentó instalar el paquete antiguo "tools", que el sdkmanager actual ya no encuentra. No fue un error de código C++ ni de SCons.
+- Corrección publicada en fca444229b8b81b369adf88a0d5f0d366aef18a1: la acción setup-android recibe packages: '' para omitir el paquete obsoleto; la instalación explícita del NDK fijado permanece en el siguiente paso.
+- La ejecución posterior que valide esta corrección todavía no se ha confirmado. El build Android continúa PENDIENTE.
+- El run de GDExtension del commit descriptor 345b30a7 aún tenía los jobs Linux en curso; consultar las ejecuciones más recientes.
