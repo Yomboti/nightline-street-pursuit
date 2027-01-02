@@ -622,3 +622,9 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 - Runs 53298878696 y 53298887858 terminaron SUCCESS en todos los pasos, incluido registro con Godot 4.8 y smoke test de 64 instancias del puente nativo.
 - Validado Linux x86_64; Android ARM64 sigue sin validar.
+
+
+### R42 — corrección de aceptación de licencias
+
+- Run 53299523379 llegó a sdkmanager y aceptó licencias, pero el paso devolvió error por `pipefail`/SIGPIPE de `yes`.
+- Corregido en ad9aed17fb8684be285fd3cabca049fa0263b13a; nueva CI pendiente. Android ARM64 continúa NO VALIDADO.
