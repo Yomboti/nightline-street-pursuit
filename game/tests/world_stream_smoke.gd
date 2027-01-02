@@ -697,8 +697,8 @@ func _test_world_route_graph() -> bool:
 	if int(scale.get("minimum", 0)) != 120 or int(scale.get("maximum", 0)) != 180 or str(scale.get("status", "")) != "approved_design_target":
 		printerr("[NIGHTLINE][TEST] Approved 120–180 km² design target is missing from world graph metadata")
 		return false
-	if graph.get("global_coordinates", null) != null:
-		printerr("[NIGHTLINE][TEST] Global coordinates must remain unresolved under §21")
+	if str(graph.get("global_coordinates", "")) != "game/data/world/world_geography_layout.json":
+		printerr("[NIGHTLINE][TEST] Approved global geography layout reference is missing or invalid")
 		return false
 	var design_file := FileAccess.open("res://data/world/corridor_design_targets.json", FileAccess.READ)
 	if design_file == null:
@@ -747,7 +747,7 @@ func _test_world_route_graph() -> bool:
 			printerr("[NIGHTLINE][TEST] Corridor target, biome transition, structure metadata or formula is invalid: %s" % design_id)
 			return false
 	print("[NIGHTLINE][TEST] Provisional corridor length/time targets passed for all eight graph edges")
-	print("[NIGHTLINE][TEST] Regional route graph passed: 6 cities, 8 bidirectional corridors, connected topology, no invented global coordinates")
+	print("[NIGHTLINE][TEST] Regional route graph passed: 6 cities, 8 bidirectional corridors, connected topology and approved global geography reference")
 	return true
 
 
