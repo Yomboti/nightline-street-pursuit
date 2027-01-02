@@ -330,11 +330,28 @@ func _run_smoke_test() -> void:
 	corridor.points = PackedVector3Array([Vector3.ZERO, Vector3(0,0,20), Vector3(8,0,38)])
 	scene.add_child(corridor)
 	await process_frame
-	if corridor.get_child_count() < 4:
-		printerr("[NIGHTLINE][TEST] Physical corridor did not create road mesh and collision")
+	var corridor_stats: Dictionary = corridor.call("get_build_stats")
+	var collision_node := corridor.get_node_or_null("RoadCollision/RoadTrimeshCollision") as CollisionShape3D
+	if corridor_stats.is_empty() or int(corridor_stats.get("mesh_count", 0)) < 4 or not bool(corridor_stats.get("collision_created", false)) or collision_node == null or collision_node.shape == null:
+		printerr("[NIGHTLINE][TEST] Curved ribbon road, edge markings or trimesh collision was not created")
 		quit(1)
 		return
-	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip and physical road collision passed")
+	var curved := NightlinePhysicalCorridor.new()
+	curved.corridor_id = "QA-CURVE"
+	var curve := Curve3D.new()
+	curve.add_point(Vector3.ZERO)
+	curve.add_point(Vector3(0, 0, 12), Vector3.ZERO, Vector3(3, 0, 0))
+	curve.add_point(Vector3(9, 0, 24))
+	scene.add_child(curved)
+	if not bool(curved.call("build_from_curve", curve)):
+		printerr("[NIGHTLINE][TEST] Curve3D road generation failed")
+		quit(1)
+		return
+	if float(curved.call("get_build_stats").get("road_length_local", 0.0)) <= 20.0:
+		printerr("[NIGHTLINE][TEST] Curved corridor length was not measured correctly")
+		quit(1)
+		return
+	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip and curved road mesh/collision passed")
 	quit(0)
 
 func _make_test_sector(index: int) -> Node3D:
