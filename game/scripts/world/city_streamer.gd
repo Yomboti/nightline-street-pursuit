@@ -124,7 +124,7 @@ func get_sector_road_stats() -> Dictionary:
 func get_road_continuity_stats() -> Dictionary:
 	var indices: Array = _active_sectors.keys()
 	indices.sort()
-	var stats := {"adjacent_pairs": 0, "misaligned_pairs": 0, "max_gap_m": 0.0, "road_width_mismatches": 0, "sectors_checked": 0}
+	var stats := {"adjacent_pairs": 0, "misaligned_pairs": 0, "max_gap_m": 0.0, "road_width_mismatches": 0, "elevation_mismatches": 0, "max_elevation_gap_m": 0.0, "sectors_checked": 0}
 	for index_value in indices:
 		var sector := _active_sectors[index_value] as Node3D
 		if sector == null or not sector.has_method("get_visual_stats"):
@@ -155,6 +155,15 @@ func get_road_continuity_stats() -> Dictionary:
 			stats["misaligned_pairs"] = int(stats["misaligned_pairs"]) + 1
 		if absf(float(current_stats.get("road_width", 0.0)) - float(next_stats.get("road_width", 0.0))) > 0.001:
 			stats["road_width_mismatches"] = int(stats["road_width_mismatches"]) + 1
+		var current_terrain := current_sector.get_node_or_null("Terrain")
+		var next_terrain := next_sector.get_node_or_null("Terrain")
+		if current_terrain != null and next_terrain != null:
+			var current_height := float(current_terrain.call("get_height_at", 0.0, sector_length))
+			var next_height := float(next_terrain.call("get_height_at", 0.0, 0.0))
+			var elevation_gap := absf(current_height - next_height)
+			stats["max_elevation_gap_m"] = maxf(float(stats["max_elevation_gap_m"]), elevation_gap)
+			if elevation_gap > 0.01:
+				stats["elevation_mismatches"] = int(stats["elevation_mismatches"]) + 1
 	return stats
 
 func get_active_city_id() -> String:
