@@ -202,10 +202,10 @@
     }
   ],
   "transition_fraction_status": "provisional_layout_guides_only_not_world_coordinates_or_final_structure_positions",
-  "structure_status": "primary and secondary structure spans are authored where required; remaining runtime integration and vehicle-envelope QA are pending",
-  "spatial_subtrace_status": "authored_corridor_local_provisional_not_world_registered",
+  "structure_status": "primary and secondary structure spans are authored where required; world registration is implemented; vehicle-envelope and Android runtime QA remain pending",
+  "spatial_subtrace_status": "local_profiles_authored_locally_and_registered_at_runtime_to_provisional_global_layout",
   "spatial_subtrace_source": "game/scripts/world/corridor_spatial_profiles.gd",
-  "spatial_subtrace_warning": "All eight paths are explicit 3D control-point subtraces in independent corridor-local frames. RTE-04 includes a primary viaduct and a sequential rock-tunnel subspan. The paths are not yet registered in the global world frame or validated against final vehicle physics.",
+  "spatial_subtrace_warning": "The eight source profiles remain corridor-local; runtime maps their horizontal samples onto the shared world geography and reconciles endpoint elevations to the six city anchors. The geographic layout is a design proposal, not surveyed real-world geography or locked narrative canon.",
   "vehicle_clearance_qa": {
     "test_envelope_height_m": 4.5,
     "minimum_tunnel_clearance_m": 6,
