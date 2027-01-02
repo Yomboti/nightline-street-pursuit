@@ -574,3 +574,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - GDExtension R42 run `53299753909` y R43 run `53300134896`: al último chequeo, sus jobs Android/Linux seguían en curso; no declarar éxito.
 - Mantener separados: topología de ocho corredores validada, generador físico local probado, ocho carreteras regionales 3D todavía no construidas ni integradas.
 - Biblia canónica intacta; rama `main`; sin APK de distribución.
+
+
+## Ronda 45 — última continuidad
+
+- R44 fue aprobada por Godot 4.8 (run `53300591126`).
+- R45 amplía QA: barandillas y losas de balcón emparejadas, altura máxima dentro del perfil urbano, y landmark característico para cada una de las seis ciudades. Verificar run posterior al commit `b1c0d753` antes de marcar R45 aprobada.
+- Captura real de run `53300591130` inspeccionada: blockout low-poly, no arte final.
+- GDExtension Android ARM64 pendiente de terminar SCons debug/release y verificar ELF AArch64; sin APK de distribución.
+- Mantener Biblia canónica intacta, rama `main`, Godot 4.8 y no inventar coordenadas globales/distancias.
