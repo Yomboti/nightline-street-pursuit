@@ -25,6 +25,7 @@ func _run_smoke_test() -> void:
 	regional_probe.set("corridor_id", "QA-CURVED-REGIONAL")
 	regional_probe.set("from_city", "LOC-MET")
 	regional_probe.set("to_city", "LOC-SIE")
+	regional_probe.set("structure_type", "bridge")
 	regional_probe.set("points", PackedVector3Array([Vector3(0,0,0),Vector3(0,0,18),Vector3(4,1,34),Vector3(12,4,50),Vector3(18,7,64)]))
 	root.add_child(regional_probe)
 	if not bool(regional_probe.call("build_corridor")):
@@ -44,10 +45,44 @@ func _run_smoke_test() -> void:
 		return
 	invalid_regional_probe.free()
 	var regional_stats: Dictionary = regional_probe.call("get_corridor_stats")
-	if not bool(regional_stats.get("collision_created", false)) or int(regional_stats.get("mesh_count", 0)) < 4 or float(regional_stats.get("road_length_local", 0.0)) < 64.0 or int(regional_stats.get("spatial_points_authored", 0)) != 5:
-		printerr("[NIGHTLINE][TEST] Regional corridor geometry is incomplete: %s" % str(regional_stats))
+	if not bool(regional_stats.get("collision_created", false)) or int(regional_stats.get("mesh_count", 0)) < 4 or float(regional_stats.get("road_length_local", 0.0)) < 64.0 or int(regional_stats.get("spatial_points_authored", 0)) != 5 or not bool(regional_stats.get("structure_ready", false)) or str(regional_stats.get("structure_type", "")) != "bridge" or int(regional_stats.get("structure_support_count", 0)) < 1:
+		printerr("[NIGHTLINE][TEST] Regional road/bridge integration is incomplete: %s" % str(regional_stats))
 		quit(1)
 		return
+	var tunnel_probe := Node3D.new()
+	tunnel_probe.set_script(load("res://scripts/world/regional_corridor.gd"))
+	tunnel_probe.set("corridor_id", "QA-TUNNEL-REGIONAL")
+	tunnel_probe.set("from_city", "LOC-MET")
+	tunnel_probe.set("to_city", "LOC-COS")
+	tunnel_probe.set("structure_type", "tunnel")
+	tunnel_probe.set("points", PackedVector3Array([Vector3(0,0,0),Vector3(0,0,16),Vector3(3,0,32),Vector3(6,1,48)]))
+	root.add_child(tunnel_probe)
+	if not bool(tunnel_probe.call("build_corridor")):
+		printerr("[NIGHTLINE][TEST] Regional tunnel integration failed")
+		quit(1)
+		return
+	var tunnel_stats: Dictionary = tunnel_probe.call("get_corridor_stats")
+	if not bool(tunnel_stats.get("structure_ready", false)) or str(tunnel_stats.get("structure_type", "")) != "tunnel" or int(tunnel_stats.get("structure_mesh_count", 0)) < 4:
+		printerr("[NIGHTLINE][TEST] Tunnel shell/portal geometry is incomplete: %s" % str(tunnel_stats))
+		quit(1)
+		return
+	var terrain_transition := Node3D.new()
+	terrain_transition.set_script(load("res://scripts/world/terrain_sector.gd"))
+	terrain_transition.set("sector_index", 0)
+	terrain_transition.set("sector_length", 64.0)
+	terrain_transition.set("world_seed", 9137)
+	root.add_child(terrain_transition)
+	var met_height := float(terrain_transition.call("_height_for_profile", "LOC-MET", 12.0, 32.0))
+	var coast_height := float(terrain_transition.call("_height_for_profile", "LOC-COS", 12.0, 32.0))
+	var transition_start := float(terrain_transition.call("get_transition_height_at", 12.0, 0.0, "LOC-MET", "LOC-COS", 0.0, 64.0))
+	var transition_end := float(terrain_transition.call("get_transition_height_at", 12.0, 64.0, "LOC-MET", "LOC-COS", 0.0, 64.0))
+	var transition_mid := float(terrain_transition.call("get_transition_blend", 32.0, 0.0, 64.0))
+	if absf(transition_start - float(terrain_transition.call("_height_for_profile", "LOC-MET", 12.0, 0.0))) > 0.001 or absf(transition_end - float(terrain_transition.call("_height_for_profile", "LOC-COS", 12.0, 64.0))) > 0.001 or absf(transition_mid - 0.5) > 0.001 or not is_finite(met_height + coast_height):
+		printerr("[NIGHTLINE][TEST] Regional biome/height transition endpoints or midpoint are invalid")
+		quit(1)
+		return
+	terrain_transition.queue_free()
+	tunnel_probe.queue_free()
 	regional_probe.queue_free()
 	await process_frame
 	var streamer := scene.get_node_or_null("CityStream")
@@ -529,7 +564,7 @@ func _run_smoke_test() -> void:
 			return
 		identity_sector.queue_free()
 		await process_frame
-	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved city and regional road collision, streamed road, full-width terrain-edge seam continuity and six-city facade, balcony-rail, height-profile, terrain-relief/collision and landmark inventory passed")
+	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved city and regional road collision, bridge/tunnel structure integration, blended biome transition profiles, streamed road, full-width terrain-edge seam continuity and six-city facade, balcony-rail, height-profile, terrain-relief/collision and landmark inventory passed")
 	quit(0)
 
 func _make_test_sector(index: int) -> Node3D:
