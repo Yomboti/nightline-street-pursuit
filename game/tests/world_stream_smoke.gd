@@ -803,6 +803,14 @@ func _test_world_geography_layout() -> bool:
 			printerr("[NIGHTLINE][TEST] Global corridor endpoints/path are invalid: %s" % route_id)
 			return false
 		route_ids[route_id] = true
+		var valid_path_points := true
+		for point_value in path:
+			if not point_value is Array or point_value.size() != 2:
+				valid_path_points = false
+				break
+		if not valid_path_points:
+			printerr("[NIGHTLINE][TEST] Global corridor has malformed coordinate points: %s" % route_id)
+			return false
 		var start_point := Vector2(float(path[0][0]), float(path[0][1]))
 		var end_point := Vector2(float(path[path.size() - 1][0]), float(path[path.size() - 1][1]))
 		if start_point.distance_to(city_by_id[from_id]) > 0.01 or end_point.distance_to(city_by_id[to_id]) > 0.01:
@@ -824,8 +832,35 @@ func _test_world_geography_layout() -> bool:
 			printerr("[NIGHTLINE][TEST] Global corridor does not match the master route graph: %s" % route_id)
 			return false
 		var alternate: Array = route.get("alternate_path_km", [])
-		if alternate.size() < 2:
-			printerr("[NIGHTLINE][TEST] Alternate route alignment is missing: %s" % route_id)
+		if alternate.size() < 2 or Vector2(float(alternate[0][0]), float(alternate[0][1])).distance_to(city_by_id[from_id]) > 0.01 or Vector2(float(alternate[alternate.size() - 1][0]), float(alternate[alternate.size() - 1][1])).distance_to(city_by_id[to_id]) > 0.01:
+			printerr("[NIGHTLINE][TEST] Alternate route alignment is missing or does not meet its city anchors: %s" % route_id)
 			return false
-	print("[NIGHTLINE][TEST] Global geography passed: 155.25 km2 envelope, six city anchors, eight main/alternate corridor alignments")
+	var city_layout_file := FileAccess.open("res://data/world/city_district_layouts.json", FileAccess.READ)
+	if city_layout_file == null:
+		printerr("[NIGHTLINE][TEST] City district layout JSON is missing")
+		return false
+	var city_layout_value: Variant = JSON.parse_string(city_layout_file.get_as_text())
+	city_layout_file.close()
+	if not city_layout_value is Dictionary:
+		return false
+	var city_layouts: Array = city_layout_value.get("cities", [])
+	if city_layouts.size() != 6:
+		printerr("[NIGHTLINE][TEST] Six city district maps are required")
+		return false
+	var layout_ids := {}
+	for layout_value in city_layouts:
+		if not layout_value is Dictionary:
+			return false
+		var layout: Dictionary = layout_value
+		var layout_id := str(layout.get("id", ""))
+		var poi_values: Array = layout.get("points", [])
+		if not city_by_id.has(layout_id) or layout_ids.has(layout_id) or poi_values.is_empty():
+			printerr("[NIGHTLINE][TEST] City district map is missing, duplicated or empty: %s" % layout_id)
+			return false
+		layout_ids[layout_id] = true
+		for poi_value in poi_values:
+			if not poi_value is Array or poi_value.size() != 3 or float(poi_value[1]) < 0.0 or float(poi_value[1]) > 100.0 or float(poi_value[2]) < 0.0 or float(poi_value[2]) > 100.0:
+				printerr("[NIGHTLINE][TEST] City POI lies outside its normalized map canvas: %s" % layout_id)
+				return false
+	print("[NIGHTLINE][TEST] Global geography passed: 155.25 km2 envelope, six city anchors, eight main/alternate alignments and six POI maps")
 	return true
