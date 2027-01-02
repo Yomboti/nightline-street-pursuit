@@ -469,3 +469,10 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Decisiones §21 aprobadas: protagonista hombre/mujer seleccionable; 30 años; territorio ficticio realista; objetivo 120–180 km²; 80–120 vehículos ampliables; objetivo PEGI 12 / ESRB Teen.
 - QA R34: smoke test actualizado para rutas por corredor, reversibilidad y metadatos del mundo. Ejecución CI pendiente de confirmación.
 - Biblia intacta (SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368); solo main; sin APK de distribución.
+
+
+### QA confirmado — Ronda 34
+
+- Godot validation run 53235602729, commit d204cdaaf2ba10dfa7aa07a99917d309158a1184: SUCCESS. Importación, escena principal, ausencia de errores de script y smoke test de streaming/rutas/clima/corredor aprobados.
+- La ejecución previa 53235428538 falló por una expectativa incorrecta de simetría exacta de rutas mínimas; el test fue corregido para validar cada dirección contra el grafo bidireccional y la nueva ejecución pasó.
+- Visual capture run 53235602732 y GDExtension run 53235602749 aún estaban en proceso al actualizar este registro.
