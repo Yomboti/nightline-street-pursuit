@@ -31,6 +31,18 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Reusable regional corridor builder failed to create curved road/collision")
 		quit(1)
 		return
+	var invalid_regional_probe := Node3D.new()
+	invalid_regional_probe.set_script(load("res://scripts/world/regional_corridor.gd"))
+	invalid_regional_probe.set("corridor_id", "QA-INVALID-REGIONAL")
+	invalid_regional_probe.set("from_city", "LOC-MET")
+	invalid_regional_probe.set("to_city", "LOC-COS")
+	invalid_regional_probe.set("points", PackedVector3Array([Vector3.ZERO, Vector3.ZERO, Vector3(0,0,20)]))
+	root.add_child(invalid_regional_probe)
+	if bool(invalid_regional_probe.call("build_corridor")):
+		printerr("[NIGHTLINE][TEST] Regional corridor builder accepted duplicate consecutive control points")
+		quit(1)
+		return
+	invalid_regional_probe.free()
 	var regional_stats: Dictionary = regional_probe.call("get_corridor_stats")
 	if not bool(regional_stats.get("collision_created", false)) or int(regional_stats.get("mesh_count", 0)) < 4 or float(regional_stats.get("road_length_local", 0.0)) < 64.0 or int(regional_stats.get("spatial_points_authored", 0)) != 5:
 		printerr("[NIGHTLINE][TEST] Regional corridor geometry is incomplete: %s" % str(regional_stats))
