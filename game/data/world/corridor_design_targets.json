@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "source": "docs/Biblia del juego.txt — Volumen 6, sección 1; tiempos orientativos de conducción y velocidad arcade propuesta",
+  "status": "derived_design_targets_not_measured_or_final_route_lengths",
+  "time_format": "minutes:seconds",
+  "assumed_average_speed_kmh": {
+    "minimum": 140,
+    "maximum": 170,
+    "status": "proposal_from_master_bible"
+  },
+  "calculation": "minimum_length_km = minimum_time_seconds * 140 / 3600; maximum_length_km = maximum_time_seconds * 170 / 3600",
+  "warning": "These are provisional design ranges derived from proposed drive times and average arcade speed. They do not define world coordinates, exact route geometry, elevation, or final distances.",
+  "corridors": [
+    {
+      "id": "RTE-01",
+      "from": "LOC-MET",
+      "to": "LOC-COS",
+      "primary_route": "Autopista Costera (túnel marítimo Este)",
+      "alternate_route": "Carretera vieja de los hoteles",
+      "time_min_seconds": 105,
+      "time_max_seconds": 140,
+      "length_min_km": 4.08,
+      "length_max_km": 6.61,
+      "transition": "Túnel costero Este (~350 m)",
+      "terrain": "coastal cliffs, sea-side tunnel, fast coastal curves"
+    },
+    {
+      "id": "RTE-02",
+      "from": "LOC-MET",
+      "to": "LOC-IND",
+      "primary_route": "Viaducto de Carga Sur / Puerto Interior",
+      "alternate_route": "Calle de servicio ferroviaria",
+      "time_min_seconds": 75,
+      "time_max_seconds": 100,
+      "length_min_km": 2.92,
+      "length_max_km": 4.72,
+      "transition": "Paso bajo puente metálico",
+      "terrain": "urban freight viaduct, rail service road, port approaches"
+    },
+    {
+      "id": "RTE-03",
+      "from": "LOC-MET",
+      "to": "LOC-ANT",
+      "primary_route": "Corredor Sur / Avenida de la Muralla",
+      "alternate_route": "Camino secundario del río seco",
+      "time_min_seconds": 110,
+      "time_max_seconds": 150,
+      "length_min_km": 4.28,
+      "length_max_km": 7.08,
+      "transition": "Túnel periférico de piedra",
+      "terrain": "dry river valley, stone tunnel, old-city approach"
+    },
+    {
+      "id": "RTE-04",
+      "from": "LOC-MET",
+      "to": "LOC-SIE",
+      "primary_route": "Carretera de Ascenso Norte",
+      "alternate_route": "Antigua pista del bosque",
+      "time_min_seconds": 130,
+      "time_max_seconds": 170,
+      "length_min_km": 5.06,
+      "length_max_km": 8.03,
+      "transition": "Viaducto y primer túnel de roca",
+      "terrain": "ascending mountain road, forest track, rock tunnel and viaduct"
+    },
+    {
+      "id": "RTE-05",
+      "from": "LOC-COS",
+      "to": "LOC-IND",
+      "primary_route": "Puente de la Bahía Industrial",
+      "alternate_route": "Muelle pesquero exterior",
+      "time_min_seconds": 90,
+      "time_max_seconds": 120,
+      "length_min_km": 3.5,
+      "length_max_km": 5.67,
+      "transition": "Puente atirantado largo",
+      "terrain": "industrial bay, long cable-stayed bridge, outer fishing pier"
+    },
+    {
+      "id": "RTE-06",
+      "from": "LOC-IND",
+      "to": "LOC-SIE",
+      "primary_route": "Corredor de Montaña Oeste",
+      "alternate_route": "Acceso de la cantera trasera",
+      "time_min_seconds": 120,
+      "time_max_seconds": 160,
+      "length_min_km": 4.67,
+      "length_max_km": 7.56,
+      "transition": "Paso entre bosques densos",
+      "terrain": "industrial outskirts, quarry access, dense forest pass"
+    },
+    {
+      "id": "RTE-07",
+      "from": "LOC-SIE",
+      "to": "LOC-VAL",
+      "primary_route": "Descenso de la Meseta",
+      "alternate_route": "Pista de grava del cañón",
+      "time_min_seconds": 140,
+      "time_max_seconds": 180,
+      "length_min_km": 5.44,
+      "length_max_km": 8.5,
+      "transition": "Garganta rocosa curva",
+      "terrain": "mountain plateau descent, curved rocky gorge, gravel canyon track"
+    },
+    {
+      "id": "RTE-08",
+      "from": "LOC-VAL",
+      "to": "LOC-ANT",
+      "primary_route": "Autopista del Cañón Sur",
+      "alternate_route": "Cauce seco hacia la vega",
+      "time_min_seconds": 135,
+      "time_max_seconds": 175,
+      "length_min_km": 5.25,
+      "length_max_km": 8.26,
+      "transition": "Túnel fronterizo del cañón",
+      "terrain": "southern canyon highway, dry riverbed alternative, border tunnel"
+    }
+  ]
+}
