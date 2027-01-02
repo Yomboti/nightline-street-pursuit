@@ -79,7 +79,7 @@ func _run_smoke_test() -> void:
 	regional_probe.set("from_city", "LOC-MET")
 	regional_probe.set("to_city", "LOC-SIE")
 	regional_probe.set("structure_type", "bridge")
-	regional_probe.set("points", PackedVector3Array([Vector3(0,0,0),Vector3(0,0,18),Vector3(4,1,34),Vector3(12,4,50),Vector3(18,7,64)]))
+	regional_probe.set("points", PackedVector3Array([Vector3(0,0,0),Vector3(0,0,18),Vector3(4,0.4,34),Vector3(12,0.9,50),Vector3(18,1.2,64)]))
 	root.add_child(regional_probe)
 	if not bool(regional_probe.call("build_corridor")):
 		printerr("[NIGHTLINE][TEST] Reusable regional corridor builder failed to create curved road/collision")
