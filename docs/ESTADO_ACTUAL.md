@@ -696,3 +696,13 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Captura real `53300591130` inspeccionada (artefacto `18466871466`): el prototipo actual sigue siendo blockout low-poly; no es arte final. Próximo trabajo visual debe cambiar siluetas, fachadas, materiales y entorno de manera visible y medible, no solo añadir contadores.
 - La GDExtension Android ARM64 aún no tiene confirmación de compilación SCons debug/release y ELF AArch64; la compilación del core C++ no basta.
 - Ocho corredores siguen representados como topología lógica; no se han construido ocho carreteras regionales 3D completas. Mantener pendiente el diseño espacial global no resuelto.
+
+
+## Ronda 46 — relieve y carreteras sectoriales (2 de enero de 2027)
+
+- Implementado `terrain_sector.gd`: superficie procedural con relieve por identidad urbana, muestreo repetible entre sectores contiguos y colisión trimesh. Perfiles diferenciados: Sierra Norte más abrupta, Valle del Desierto ondulado y las cuatro ciudades restantes con relieve más suave.
+- La carretera sectorial ahora sigue la cota central del terreno con nueve muestras por sector; aceras y cordones se ajustan a la cota local. Las bases de edificios y sus fachadas se elevan desde el terreno.
+- QA ampliado para verificar malla/colisión de terreno en los seis perfiles y relieve mínimo de Sierra Norte. Resultado pendiente de la nueva ejecución Godot CI.
+- Alcance real: terreno procedural por sector urbano y carretera sectorial adaptada. No equivale al mapa regional completo ni a ocho corredores interurbanos 3D terminados; faltan definición espacial aprobada, geometría completa, transiciones y pruebas de recorrido extremo a extremo.
+- R45 run `53300823765` SUCCESS. GDExtension Android ARM64 y Linux run `53300742386` seguía en compilación al último chequeo.
+- Mantener `docs/Biblia del juego.txt` intacta, trabajar solo en `main`, sin APK de distribución.
