@@ -460,3 +460,13 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Commit f6a8f3120706496727b74c68319812689287bdef añade GDB y captura de backtrace para identificar la causa. La nueva ejecución aún debe verificarse.
 - Leer docs/REVISION_TECNICA_RONDA40.md y la última sección de CONTINUIDAD/ESTADO_ACTUAL.
 - No declarar GDExtension validada; no tocar la Biblia; no generar APK; continuar en main.
+
+## Cierre R40 — GDExtension Linux validada (2 de enero de 2027)
+
+- Run 53244347032 SUCCESS, job linux-gdextension 164886720829 SUCCESS.
+- Compilación C ABI y GDExtension Linux, registro con Godot 4.8 y smoke test pasaron.
+- Smoke test: 64 instancias NightlineNativeBridge creadas/liberadas; C ABI version=1.
+- Logs artifact 18443024975.
+- GDExtension validada solo en Linux para registro/ciclo de vida básico; Android ARM64 y conexión con gameplay siguen pendientes.
+- El aborto anterior no tiene causa raíz confirmada; no atribuir la solución a GDB.
+- Continuar con pruebas Android ARM64, integración de corredores regionales y calidad visual. Biblia intacta, sin APK, solo main.
