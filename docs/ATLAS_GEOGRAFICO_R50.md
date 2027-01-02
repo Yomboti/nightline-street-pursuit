@@ -26,12 +26,12 @@ Las coordenadas globales están en kilómetros, origen suroeste, X hacia el este
 
 | Ciudad | Ancla global (km) | Región |
 |---|---:|---|
-| Metrópolis | (6,7; 6,0) | Centro |
-| Costa Azul | (2,8; 5,0) | Oeste / costa |
-| Distrito Industrial | (4,2; 8,2) | Suroeste |
-| Sierra Norte | (5,4; 3,4) | Norte |
-| Valle del Desierto | (11,0; 4,7) | Este |
-| Ciudad Antigua | (9,8; 8,8) | Sureste |
+| Metrópolis | (6,7; 5,5) | Centro |
+| Costa Azul | (2,8; 6,5) | Oeste / costa |
+| Distrito Industrial | (4,2; 3,3) | Suroeste |
+| Sierra Norte | (5,4; 8,1) | Norte |
+| Valle del Desierto | (11,0; 6,8) | Este |
+| Ciudad Antigua | (9,8; 2,7) | Sureste |
 
 ## Red de carreteras
 
