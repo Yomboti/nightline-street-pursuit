@@ -193,7 +193,7 @@ static func _add_wheels(vehicle: Node3D, spec: Dictionary) -> void:
 			_add_cylinder(wheel_root,"Tire_%s_%s" % [str(side),str(axle)],tire,Vector3(x,wheel_y,z),tire_material)
 			_add_cylinder(wheel_root,"Rim_%s_%s" % [str(side),str(axle)],rim,Vector3(x + side*0.012,wheel_y,z),rim_material)
 			_add_cylinder(wheel_root,"Hub_%s_%s" % [str(side),str(axle)],hub,Vector3(x + side*0.022,wheel_y,z),hub_material)
-			var spoke_label := "Spokes_%s_%s" % [str(side),str(axle)]
+			var spoke_label := "Spokes_%s_%s" % ["R" if side > 0.0 else "L", "F" if axle > 0.0 else "R"]
 			var spoke_root := Node3D.new()
 			spoke_root.name = spoke_label
 			spoke_root.position = Vector3(x + side * 0.035, wheel_y, z)
