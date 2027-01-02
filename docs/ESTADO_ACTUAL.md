@@ -782,3 +782,10 @@ El generador regional rechaza coordenadas no finitas y puntos consecutivos repet
 ### Addendum R50 — registro geográfico de perfiles
 
 Los perfiles principales RTE-01..08 se remapean ahora al marco mundial desde `world_geography_layout.json`; se ajustan sus elevaciones a cotas compartidas de ciudad (120/8/25/500/180/70 m para MET/COS/IND/SIE/VAL/ANT). Pendiente máxima estimada tras registro: 10,37% (RTE-06), inferior al límite de diseño 12%. Las alternativas aún no tienen carretera/colisión runtime; falta la geometría interna de ciudad y la validación CI/Android.
+
+### Addendum R50 — relieve y redes urbanas
+
+- El marco global se corrigió a orientación norte-arriba para respetar el atlas: Sierra Norte norte, Costa Azul oeste, Distrito Industrial suroeste, Metrópolis central, Valle del Desierto este y Ciudad Antigua sureste.
+- Se añadieron seis envolventes de relieve (cuenca urbana, costa/acantilados, llanura industrial, cordón montañoso, meseta/cañones y valle histórico) con bandas de elevación de diseño.
+- Los seis planos urbanos ahora contienen redes esquemáticas de calles con superficie/tipo y POI documentados; no se consideran mallas 3D ni calles jugables hasta implementarlas y probarlas.
+- Los perfiles regionales principales se registran en el marco global y comparten cotas de ciudad. Las alineaciones alternativas siguen solo como trazas documentadas.
