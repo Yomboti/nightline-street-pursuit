@@ -603,3 +603,9 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - CI run 53299363359 estaba IN_PROGRESS (job Android 165061461014; Linux 165061461189). El resultado no está confirmado todavía.
 - Pendiente: comprobar ELF AArch64 y artefactos, cargar extensión desde Godot Android y ejecutar en Xiaomi Mi 10T Pro. No confundir compilación con prueba física.
 - Sin APK de distribución; Biblia intacta; rama main.
+
+
+### R42 — incidencia del entorno Android
+
+- Primer job Android run 53299363359 falló en setup-android porque la acción intentó instalar el paquete SDK obsoleto `tools`; aún no comenzó la compilación.
+- Corregido con `packages: ''` en commit fca444229b8b81b369adf88a0d5f0d366aef18a1. Pendiente confirmar nueva ejecución; Android ARM64 sigue sin validar.
