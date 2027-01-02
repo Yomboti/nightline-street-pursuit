@@ -1,0 +1,92 @@
+extends Node3D
+class_name NightlineTerrainSector
+
+@export var city_id := "LOC-MET"
+@export var sector_index := 0
+@export var sector_length := 64.0
+@export var world_seed := 9137
+@export var half_width := 72.0
+@export var grid_step := 8.0
+
+var _min_height := 0.0
+var _max_height := 0.0
+var _sample_count := 0
+
+func _ready() -> void:
+	_build_surface()
+
+func get_height_at(x: float, local_z: float) -> float:
+	var global_z := float(sector_index) * sector_length + local_z
+	var profile := _relief_profile()
+	var amplitude := float(profile.get("amplitude", 1.0))
+	var frequency := float(profile.get("frequency", 0.035))
+	var phase := float(posmod(world_seed + absi(city_id.hash()), 997)) * 0.013
+	var broad := sin(global_z * frequency + phase) * amplitude
+	var secondary := sin(global_z * frequency * 2.17 + phase * 0.7) * amplitude * 0.28
+	var cross := cos(x * 0.045 + phase) * amplitude * 0.16
+	var raw := float(profile.get("base", 0.0)) + broad + secondary + cross
+	# Keep the road platform smooth; terrain rises naturally away from its shoulder.
+	var blend := smoothstep(5.5, 19.0, absf(x))
+	var center_raw := float(profile.get("base", 0.0)) + broad + secondary + cos(phase) * amplitude * 0.16
+	return lerpf(center_raw, raw, blend)
+
+func get_terrain_stats() -> Dictionary:
+	return {"city_id":city_id,"min_height":_min_height,"max_height":_max_height,"height_range":_max_height-_min_height,"samples":_sample_count,"collision_created":get_node_or_null("TerrainCollision/TerrainShape") != null}
+
+func _relief_profile() -> Dictionary:
+	match city_id:
+		"LOC-SIE": return {"base":18.0,"amplitude":10.0,"frequency":0.026}
+		"LOC-VAL": return {"base":4.0,"amplitude":2.8,"frequency":0.019}
+		"LOC-COS": return {"base":1.2,"amplitude":1.5,"frequency":0.031}
+		"LOC-IND": return {"base":0.5,"amplitude":1.8,"frequency":0.038}
+		"LOC-ANT": return {"base":1.0,"amplitude":1.2,"frequency":0.029}
+		_: return {"base":0.8,"amplitude":2.0,"frequency":0.034}
+
+func _build_surface() -> void:
+	var profile := _relief_profile()
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("#31483c") if city_id != "LOC-VAL" else Color("#8a6949")
+	material.roughness = 0.98
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	var x_steps := int(ceil(half_width * 2.0 / grid_step))
+	var z_steps := int(ceil(sector_length / grid_step))
+	var width_count := x_steps + 1
+	for zi in range(z_steps + 1):
+		var z := minf(float(zi) * grid_step, sector_length)
+		for xi in range(width_count):
+			var x := -half_width + float(xi) * grid_step
+			var y := get_height_at(x, z)
+			_min_height = minf(_min_height, y) if _sample_count > 0 else y
+			_max_height = maxf(_max_height, y) if _sample_count > 0 else y
+			_sample_count += 1
+			vertices.append(Vector3(x, y - 0.12, z))
+			normals.append(Vector3.UP)
+	for zi in range(z_steps):
+		for xi in range(x_steps):
+			var a := zi * width_count + xi
+			var b := a + 1
+			var c := a + width_count
+			var d := c + 1
+			indices.append_array(PackedInt32Array([a,c,b,b,c,d]))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var surface := MeshInstance3D.new()
+	surface.name = "TerrainSurface"
+	surface.mesh = mesh
+	surface.material_override = material
+	add_child(surface)
+	var body := StaticBody3D.new()
+	body.name = "TerrainCollision"
+	var shape := CollisionShape3D.new()
+	shape.name = "TerrainShape"
+	shape.shape = mesh.create_trimesh_shape()
+	body.add_child(shape)
+	add_child(body)
