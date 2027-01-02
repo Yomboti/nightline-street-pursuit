@@ -1,5 +1,7 @@
 extends SceneTree
 
+# R46 QA: terrain relief, slope-aware regional road geometry, and provisional route-length targets.
+
 const NightlineCampaignRegistry = preload("res://scripts/content/campaign_registry.gd")
 const Chapter03Story = preload("res://scripts/content/chapter_03_story.gd")
 const CityIdentity = preload("res://scripts/world/city_identity.gd")
