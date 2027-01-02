@@ -548,3 +548,9 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Leer `docs/REVISION_TECNICA_RONDA43.md`.
 - CI: Godot run 53300134943 queued; captura visual 53300134883 in_progress; GDExtension run 53300134896 queued. Verificar resultados y revisar captura antes de afirmar mejora visual.
 - GDExtension Android anterior 53299753909 ya pasó CMake core ARM64 y estaba en compilación SCons debug/release; resultado final pendiente.
+
+
+### R43 — incidencia y corrección del workflow
+
+- Run 53300134943: importación/arranque correctos; test de streaming y perfiles de fachada ejecutó y pasó. Fallo final por grep con mensaje antiguo.
+- Corregido en 0407ad69bd374455adf7f2ce49c2af1417f69ec1. Consultar nuevo run para confirmar CI.
