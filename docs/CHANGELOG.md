@@ -616,3 +616,10 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ### CI R42
 
 - Las pruebas de todos los módulos C++ pasaron en Debug y Release (run 53299753831). El pipeline GDExtension Linux/Android (run 53299753909) seguía ejecutándose al último chequeo.
+
+
+## Ronda 43 — 2027-01-02
+
+- Añadidas bandas de fachada, balcones/barandillas para perfiles costero e histórico y tuberías de fachada para perfil industrial mediante MultiMesh.
+- Añadidos tests que verifican la presencia de detalles arquitectónicos por ciudad.
+- CI R43 pendiente de ejecución/resultado; no se afirma todavía una mejora visual comprobada.
