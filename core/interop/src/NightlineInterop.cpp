@@ -42,6 +42,22 @@ bool validUtf8(const char* data, uint32_t size) noexcept {
     }
     return true;
 }
+namespace {
+bool validTrafficInputs(const NLTrafficPlayerFrameV1* player,
+                        const NLTrafficSpawnCandidateV1* candidate) noexcept {
+    return player != nullptr && candidate != nullptr &&
+        player->struct_size >= sizeof(NLTrafficPlayerFrameV1) &&
+        candidate->struct_size >= sizeof(NLTrafficSpawnCandidateV1) &&
+        player->road_kind <= 1U;
+}
+nightline::traffic::PlayerFrame toPlayerFrame(const NLTrafficPlayerFrameV1& p) noexcept {
+    return {{p.position_x, p.position_y}, {p.forward_x, p.forward_y},
+        static_cast<nightline::traffic::RoadKind>(p.road_kind)};
+}
+nightline::traffic::SpawnCandidate toSpawnCandidate(const NLTrafficSpawnCandidateV1& c) noexcept {
+    return {{c.position_x, c.position_y}, c.lane_id};
+}
+}
 }
 
 extern "C" {
@@ -130,22 +146,7 @@ NLInteropStatus nl_traffic_create(uint32_t capacity, NLTrafficHandle** out_handl
 
 void nl_traffic_destroy(NLTrafficHandle* handle) { delete handle; }
 
-namespace {
-bool validTrafficInputs(const NLTrafficPlayerFrameV1* player,
-                        const NLTrafficSpawnCandidateV1* candidate) noexcept {
-    return player != nullptr && candidate != nullptr &&
-        player->struct_size >= sizeof(NLTrafficPlayerFrameV1) &&
-        candidate->struct_size >= sizeof(NLTrafficSpawnCandidateV1) &&
-        player->road_kind <= 1U;
-}
-nightline::traffic::PlayerFrame toPlayerFrame(const NLTrafficPlayerFrameV1& p) noexcept {
-    return {{p.position_x, p.position_y}, {p.forward_x, p.forward_y},
-        static_cast<nightline::traffic::RoadKind>(p.road_kind)};
-}
-nightline::traffic::SpawnCandidate toSpawnCandidate(const NLTrafficSpawnCandidateV1& c) noexcept {
-    return {{c.position_x, c.position_y}, c.lane_id};
-}
-}
+
 
 NLInteropStatus nl_traffic_can_spawn(
     NLTrafficHandle* handle, const NLTrafficPlayerFrameV1* player,
