@@ -11,6 +11,7 @@ var _mesh_count := 0
 var _support_count := 0
 var _length := 0.0
 var _ready_geometry := false
+var _collision_shapes := 0
 
 func _ready() -> void:
 	if points.size() >= 2:
@@ -22,6 +23,7 @@ func build_structure() -> bool:
 	_support_count = 0
 	_length = 0.0
 	_ready_geometry = false
+	_collision_shapes = 0
 	if points.size() < 2:
 		return false
 	for i in range(points.size()):
@@ -42,9 +44,12 @@ func build_structure() -> bool:
 	return _ready_geometry
 
 func get_structure_stats() -> Dictionary:
-	return {"type":structure_type,"length_local":_length,"mesh_count":_mesh_count,"support_count":_support_count,"ready":_ready_geometry}
+	return {"type":structure_type,"length_local":_length,"mesh_count":_mesh_count,"support_count":_support_count,"collision_shapes":_collision_shapes,"ready":_ready_geometry}
 
 func _build_bridge() -> void:
+	var collision_body := StaticBody3D.new()
+	collision_body.name = "BridgeSupportCollision"
+	add_child(collision_body)
 	var deck := MeshInstance3D.new()
 	deck.name = "BridgeDeck"
 	deck.mesh = _make_ribbon(road_width + 3.0, 0.0, -0.35)
@@ -74,12 +79,24 @@ func _build_bridge() -> void:
 			pier.position = Vector3(center.x, center.y - box.size.y * 0.5 - 0.35, center.z)
 			pier.material_override = _material(Color("#666b6d"))
 			add_child(pier)
+			var pier_collision := CollisionShape3D.new()
+			var pier_shape := BoxShape3D.new()
+			pier_shape.size = box.size
+			pier_collision.shape = pier_shape
+			pier_collision.position = pier.position
+			collision_body.add_child(pier_collision)
+			_collision_shapes += 1
 			_mesh_count += 1
 			_support_count += 1
 			next_support += support_spacing
 		travelled += segment_length
 
 func _build_tunnel() -> void:
+	var collision_body := StaticBody3D.new()
+	collision_body.name = "TunnelStructureCollision"
+	collision_body.collision_layer = 1
+	collision_body.collision_mask = 1
+	add_child(collision_body)
 	var travelled := 0.0
 	for i in range(points.size() - 1):
 		var a := points[i]
@@ -99,6 +116,13 @@ func _build_tunnel() -> void:
 			wall.transform = Transform3D(basis, midpoint + basis.x * side * (road_width * 0.5 + 0.65) + Vector3.UP * clearance_height * 0.5)
 			wall.material_override = _material(Color("#69645b"))
 			add_child(wall)
+			var wall_collision := CollisionShape3D.new()
+			var wall_shape := BoxShape3D.new()
+			wall_shape.size = wall_mesh.size
+			wall_collision.shape = wall_shape
+			wall_collision.transform = wall.transform
+			collision_body.add_child(wall_collision)
+			_collision_shapes += 1
 			_mesh_count += 1
 		var roof := MeshInstance3D.new()
 		roof.name = "TunnelRoof_%d" % i
@@ -108,6 +132,13 @@ func _build_tunnel() -> void:
 		roof.transform = Transform3D(basis, midpoint + Vector3.UP * clearance_height)
 		roof.material_override = _material(Color("#4d4a45"))
 		add_child(roof)
+		var roof_collision := CollisionShape3D.new()
+		var roof_shape := BoxShape3D.new()
+		roof_shape.size = roof_mesh.size
+		roof_collision.shape = roof_shape
+		roof_collision.transform = roof.transform
+		collision_body.add_child(roof_collision)
+		_collision_shapes += 1
 		_mesh_count += 1
 		travelled += length
 	for endpoint_index in [0, points.size() - 1]:
