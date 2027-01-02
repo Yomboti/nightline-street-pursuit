@@ -1006,3 +1006,11 @@ Los mapas R50 detallan y amplían el Atlas Maestro; no lo reemplazan. Mantener e
 7. Mantener main, Biblia intacta, sin APK de distribución sin autorización.
 
 Informe: docs/REVISION_TECNICA_RONDA51.md.
+
+
+### Addendum R51 — cierre de smoke test Godot
+- Godot #209 `53311775191` terminó SUCCESS sobre el código de `76ac27950f6658ed09cf590efab72d4e09da5f47`. Importación, arranque, script checks y smoke test completo pasan.
+- La secuencia de fallos fue: parseo/indentación en #205; aserción antigua de coordenadas en #206; pendiente del perfil sintético de QA y texto desactualizado del workflow en #208. Se corrigió cada problema con commits separados; #209 confirma el workflow actualizado.
+- Captura visual #160 `53311707200` SUCCESS, artefacto `18471521723`. PNG inspeccionado: blockout urbano nocturno, carretera y HUD; no demuestra calidad artística final ni muestra el coche en el frame. Render llvmpipe de CI, no benchmark Android.
+- GDExtension #177 `53311707229` seguía en progreso al último chequeo; Linux está compilando GDExtension y Android ARM64 está construyendo bibliotecas. No declarar integrada hasta carga/runtime y arquitectura.
+- Inspección de arquitectura: `world_director.gd` mantiene grafo y transición de perfiles, no instancia los ocho corredores en la escena principal; `city_streamer.gd` crea carreteras locales rectas por sector. Próximo bloque de trabajo: diseñar integración regional con streaming y coordenadas globales, sin cargar toda la red indiscriminadamente en Android; luego convertir las trazas urbanas documentadas en geometría/colisión sin inventar escala interna.
