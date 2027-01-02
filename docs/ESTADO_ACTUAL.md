@@ -456,3 +456,16 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - La escala es un objetivo de planificación, no una medición del prototipo ni un mapa terminado. Depende de validación de streaming, densidad, tiempos de viaje y rendimiento en Godot 4.8/Android.
 - Pendiente: número final de vehículos y clasificación por edades.
 - La Biblia del juego permanece intacta. El registro externo está en `docs/DECISIONES_APROBADAS_SECCION_21.md`.
+
+
+## Ronda 34 — estado vigente del mundo (2 de enero de 2027)
+
+- Navegación lógica: el grafo de seis ciudades/ocho corredores se carga y valida en Godot. Ahora resuelve secuencias de corredores con orientación y metadatos de carretera principal, alternativa y transición.
+- Director regional: NightlineWorldDirector.get_corridor_route() expone el plan de corredores al runtime. El cambio de ciudad sigue siendo cambio de perfil/streaming, no un viaje físico continuo.
+- Streaming: conserva sectores procedurales locales; la red de sectores todavía no representa un territorio global de 120–180 km².
+- Carreteras: existe un generador local de segmentos y colisión a partir de puntos; no están trazadas las ocho rutas físicas regionales.
+- Clima: existen perfiles regionales, ciclo horario, lluvia/polvo/niebla y grip conectado al controlador de conducción; requiere QA adicional y prueba Android física.
+- Arte: el mundo continúa siendo prototipo/blockout en partes; no declarar seis ciudades completas ni calidad final.
+- Decisiones §21 aprobadas: protagonista hombre/mujer seleccionable; 30 años; territorio ficticio realista; objetivo 120–180 km²; 80–120 vehículos ampliables; objetivo PEGI 12 / ESRB Teen.
+- QA R34: smoke test actualizado para rutas por corredor, reversibilidad y metadatos del mundo. Ejecución CI pendiente de confirmación.
+- Biblia intacta (SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368); solo main; sin APK de distribución.
