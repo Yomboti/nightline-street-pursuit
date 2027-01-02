@@ -3,6 +3,7 @@ class_name NightlineCitySector
 
 const CityIdentity = preload("res://scripts/world/city_identity.gd")
 const PhysicalCorridor = preload("res://scripts/world/physical_corridor.gd")
+const TerrainSector = preload("res://scripts/world/terrain_sector.gd")
 
 @export var sector_index: int = 0
 @export var sector_length: float = 64.0
@@ -13,12 +14,21 @@ const PhysicalCorridor = preload("res://scripts/world/physical_corridor.gd")
 var _visual_stats: Dictionary = {}
 var _layout_seed: int = 0
 
+var _terrain: Node
+
 func _ready() -> void:
+	_terrain = TerrainSector.new()
+	_terrain.name = "Terrain"
+	_terrain.set("city_id", city_id)
+	_terrain.set("sector_index", sector_index)
+	_terrain.set("sector_length", sector_length)
+	_terrain.set("world_seed", world_seed)
+	add_child(_terrain)
 	_build_road()
 	_build_architecture()
 	_build_street_life()
 	_build_city_landmark()
-	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "landmark_elements": _landmark_total, "facade_band_instances": _facade_band_total, "balcony_instances": _balcony_total, "balcony_rail_instances": _balcony_rail_total, "industrial_pipe_instances": _industrial_pipe_total, "city_id": city_id, "building_height_max": _building_height_max, "road_meshes": _road_mesh_count, "road_length_local": _road_length_local, "road_collision": _road_collision_created, "road_corridor_id": _road_corridor_id, "road_width": road_width, "road_start_local_z": 0.0, "road_end_local_z": sector_length}
+	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "landmark_elements": _landmark_total, "facade_band_instances": _facade_band_total, "balcony_instances": _balcony_total, "balcony_rail_instances": _balcony_rail_total, "industrial_pipe_instances": _industrial_pipe_total, "city_id": city_id, "building_height_max": _building_height_max, "terrain_height_range": float(_terrain.call("get_terrain_stats").get("height_range", 0.0)), "terrain_collision": _terrain.get_node_or_null("TerrainCollision/TerrainShape") != null, "road_meshes": _road_mesh_count, "road_length_local": _road_length_local, "road_collision": _road_collision_created, "road_corridor_id": _road_corridor_id, "road_width": road_width, "road_start_local_z": 0.0, "road_end_local_z": sector_length, "terrain_height_range": float(_terrain.call("get_terrain_stats").get("height_range", 0.0)), "terrain_collision": _terrain.get_node_or_null("TerrainCollision/TerrainShape") != null}
 	NightlineLog.info("CITY_ART sector=%d buildings=18 windows=%d trees=8 lamps=8 props=%d" % [sector_index, _window_total, _prop_total])
 
 var _road_mesh_count := 0
@@ -88,7 +98,11 @@ func _build_road() -> void:
 	corridor.banking_per_meter = 0.045 if city_id in ["LOC-SIE", "LOC-VAL"] else 0.02
 	corridor.chevrons_enabled = city_id in ["LOC-SIE", "LOC-VAL", "LOC-IND"]
 	corridor.build_collision = true
-	corridor.points = PackedVector3Array([Vector3(0, 0.02, 0), Vector3(0, 0.02, sector_length)])
+	var road_points := PackedVector3Array()
+	for sample in range(9):
+		var z := sector_length * float(sample) / 8.0
+		road_points.append(Vector3(0.0, float(_terrain.call("get_height_at", 0.0, z)) + 0.06, z))
+	corridor.points = road_points
 	add_child(corridor)
 	var road_stats: Dictionary = corridor.call("get_build_stats")
 	_road_mesh_count = int(road_stats.get("mesh_count", 0))
@@ -100,14 +114,16 @@ func _build_road() -> void:
 		walk_mesh.size = Vector3(3.4,0.28,sector_length)
 		walk.mesh = walk_mesh
 		walk.material_override = _mat(sidewalk_color,0.92)
-		walk.position = Vector3(side*(road_width*0.5+1.7),-0.015,sector_length*0.5)
+		var walk_x := side*(road_width*0.5+1.7)
+		walk.position = Vector3(walk_x,float(_terrain.call("get_height_at",walk_x,sector_length*0.5))+0.10,sector_length*0.5)
 		add_child(walk)
 		var curb := MeshInstance3D.new()
 		var curb_mesh := BoxMesh.new()
 		curb_mesh.size = Vector3(0.22,0.34,sector_length)
 		curb.mesh = curb_mesh
 		curb.material_override = _mat(Color(0.34,0.36,0.39),0.88)
-		curb.position = Vector3(side*(road_width*0.5+0.08),0.02,sector_length*0.5)
+		var curb_x := side*(road_width*0.5+0.08)
+		curb.position = Vector3(curb_x,float(_terrain.call("get_height_at",curb_x,sector_length*0.5))+0.17,sector_length*0.5)
 		add_child(curb)
 
 func _build_architecture() -> void:
@@ -147,12 +163,13 @@ func _build_architecture() -> void:
 		var gap := rng.randf_range(3.2,5.0)
 		var z := 3.0+float(row)*7.0+rng.randf_range(-0.7,0.7)
 		var x := side*(road_width*0.5+gap+w*0.5)
-		masses.append(_xf(Vector3(x,h*0.5-0.02,z),Vector3(w,h,d),rng.randf_range(-0.025,0.025)))
+		var ground_y := float(_terrain.call("get_height_at",x,z))
+		masses.append(_xf(Vector3(x,ground_y+h*0.5-0.02,z),Vector3(w,h,d),rng.randf_range(-0.025,0.025)))
 		colors.append(palette[rng.randi_range(0,palette.size()-1)])
 		var floors := maxi(2,int((h-2.0)/2.7))
 		var face := side*(road_width*0.5+gap+0.06)
 		for f in range(floors):
-			var floor_y := 1.65+float(f)*2.55
+			var floor_y := ground_y+1.65+float(f)*2.55
 			for c in range(2):
 				var p := Vector3(face,floor_y,z+(float(c)-0.5)*d*0.42)
 				if rng.randf()<0.58: lit.append(_xf(p))
@@ -170,7 +187,7 @@ func _build_architecture() -> void:
 			industrial_pipes.append(_xf(Vector3(face+side*0.18, h*0.5, z-d*0.38),Vector3(1.0,h,1.0)))
 		if rng.randf()<0.68:
 			signs.append(_xf(Vector3(face+side*0.12,minf(h-1.0,4.4),z)))
-		roof.append(_xf(Vector3(x,h+0.38,z),Vector3.ONE,rng.randf_range(-0.12,0.12)))
+		roof.append(_xf(Vector3(x,ground_y+h+0.38,z),Vector3.ONE,rng.randf_range(-0.12,0.12)))
 	var building_node := MultiMeshInstance3D.new()
 	var building_mm := MultiMesh.new()
 	building_mm.transform_format = MultiMesh.TRANSFORM_3D
