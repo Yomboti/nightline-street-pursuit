@@ -515,3 +515,11 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Vehiculos CAR-01..CAR-04: spokes de rueda, escapes dobles, placa ficticia, marcadores laterales; correa de remolque en CAR-03.
 - Diagnostico GDExtension: marcadores GDEXTENSION-DIAG y exit status explicito (el editor aborta con 134 al registrar la extension restaurada).
 - QA de mundo ampliada (QA-BANKED / QA-FLAT). CI de la ronda pendiente de verificacion.
+
+## Cierre verificado R39 (1 de enero de 2027)
+
+- Godot validation inicial 53240739692 y 53240828469: FAILURE por asercion de WheelSet en el smoke test (12 hijos exactos, luego nombre de spokes derivado de str(float)); corregido con Spokes_R_F estable y conteo >=12 en commits 47a2d9af, 66aec114, 7606b845 y bc7967f2.
+- Godot validation run 53241198573 (commit bc7967f2): SUCCESS.
+- Visual capture run 53241198503 (bc7967f2): SUCCESS; PNG inspeccionado (artefacto 18443135977): la calzada integrada se sigue renderizando entre aceras. El peralte y los chevrones aplican a corredores curvos QA y sectores con curva; en la recta urbana de Metropolis de la captura no se espera cambio visual apreciable. Sigue siendo blockout low-poly.
+- GDExtension run 53241198576 (bc7967f2): FAILURE en el paso 9; el marcador GDEXTENSION-DIAG de inicio si llego al log y el editor aborto con exit 134 (core dumped) al registrar la extension restaurada. El marcador de status no se imprimio porque el runner ejecuta el paso con -e y la terminacion anomala corta el script; el exit 134 del ##[error] confirma el aborto. No esta validada: compilan C ABI y Linux, nunca llega al smoke test de runtime.
+- HEAD de cierre funcional R39: bc7967f25f429b5f75f640b8f784b51ba838e65d (este cierre documental va encima). Pendiente: causa raiz del aborto al registrar (hipotesis: binario template_debug en editor headless), corredores regionales continuos y prueba fisica en Xiaomi.
