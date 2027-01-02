@@ -854,3 +854,11 @@ El constructor `NightlineRegionalCorridor` valida ahora que todos los puntos esp
 - Inspección de CI R49 detectó fallo de parseo en `corridor_structure.gd` dentro de `_make_bridge_rails()`; los cinco vectores se tiparon explícitamente. Commit: `9779db3bfc804b115832f29fa219d437852f011d`.
 - Smoke test ampliado para comprobar mapa global, coherencia con el grafo, endpoints de rutas y estructura secundaria. CI posterior a estas modificaciones todavía debe finalizar e inspeccionarse.
 - No se ha registrado aún la geometría local 3D en el marco global; no se han completado calles de ciudad ni probado vehículos finales/Android físico. Biblia intacta y sin APK.
+
+### Addendum R50 — perfiles registrados en el marco geográfico
+
+- Se integró el layout geográfico con los perfiles 3D: `get_world_registered_points()` remapea los puntos de cada corredor sobre la alineación mundial primaria, respetando su progresión de distancia.
+- Se añadieron cotas compartidas de ciudad (MET 120 m, COS 8 m, IND 25 m, SIE 500 m, VAL 180 m, ANT 70 m) y corrección vertical suave para que todos los corredores conecten con el mismo nivel en cada ciudad.
+- Los ocho perfiles registrados presentan pendientes máximas estimadas de 0,87%–10,37%, dentro del límite provisional de 12%; longitudes 3,345–5,785 km. La validación definitiva depende del CI Godot 4.8.
+- RTE-04 ya contiene viaducto y túnel secundario de roca; sus ventanas no se solapan y el túnel comienza después de la transición de bioma.
+- La red principal se consume en el runtime; las alineaciones alternativas siguen siendo datos/mapa, todavía sin mallas de carretera y colisión. Las calles internas de las seis ciudades también siguen pendientes.
