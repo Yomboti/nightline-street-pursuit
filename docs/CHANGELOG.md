@@ -457,3 +457,10 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Ampliado el smoke test para validar ruta MET→VAL, reversibilidad y rango de escala aprobado.
 - Sin geometría regional 3D nueva: las carreteras completas continúan pendientes de trazado local.
 - Sin coordenadas ni distancias globales inventadas; Biblia intacta. QA CI pendiente.
+
+
+### Ronda 34 — verificación CI
+
+- Godot validation run 53235602729 SUCCESS sobre commit d204cdaaf2ba10dfa7aa07a99917d309158a1184.
+- Corregida una aserción de QA que confundía bidireccionalidad con obligación de elegir el mismo camino mínimo en ambos sentidos.
+- Captura visual y validación GDExtension pendientes al cierre de esta actualización.
