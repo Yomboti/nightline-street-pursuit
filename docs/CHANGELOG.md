@@ -590,3 +590,9 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ### Corrección adicional CI Android R42
 
 - Eliminada la acción setup-android que intentaba instalar el paquete `tools`; ahora el job localiza el SDK preinstalado y usa sdkmanager directamente. Commit 901b9e420324fa588429eb68d2e2d64fe2e99379.
+
+
+### Cierre de GDExtension Linux R41
+
+- Runs 53298878696 y 53298887858 SUCCESS: compilación, registro con Godot 4.8 y ciclo de vida básico del puente nativo.
+- La validación se limita a Linux x86_64; Android ARM64 sigue pendiente.
