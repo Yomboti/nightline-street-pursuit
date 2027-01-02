@@ -21,7 +21,7 @@ jobs:
       - name: Install native build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake pkg-config scons
+          sudo apt-get install -y build-essential cmake pkg-config scons gdb
 
       - name: Fetch pinned godot-cpp
         run: |
@@ -73,18 +73,26 @@ jobs:
             exit "$import_status"
           fi
 
-      - name: Register restored native extension with Godot
+      - name: Register restored native extension with Godot (capture native backtrace)
         run: |
           set -uo pipefail
-          echo "[NIGHTLINE][GDEXTENSION-DIAG] step9 start: registering restored extension" | tee -a build/gdextension-validation/import-with-extension.log
-          Godot_v4.8-stable_linux.x86_64 --headless --editor --path game --quit 2>&1 | tee -a build/gdextension-validation/import-with-extension.log
-          reg_status=${PIPESTATUS[0]}
-          echo "[NIGHTLINE][GDEXTENSION-DIAG] editor exit status=$reg_status" | tee -a build/gdextension-validation/import-with-extension.log
-          if [ "$reg_status" -ne 0 ]; then
-            echo "Godot editor aborted/crashed while registering restored extension (status $reg_status); see import-with-extension.log" >&2
-            exit "$reg_status"
+          echo "[NIGHTLINE][GDEXTENSION-DIAG] step9 start: registering restored extension under gdb" | tee -a build/gdextension-validation/import-with-extension.log
+          gdb --batch \
+            -ex "set pagination off" \
+            -ex run \
+            -ex "thread apply all bt full" \
+            --args Godot_v4.8-stable_linux.x86_64 --headless --editor --path game --quit 2>&1 | tee -a build/gdextension-validation/import-with-extension.log
+          gdb_status=${PIPESTATUS[0]}
+          echo "[NIGHTLINE][GDEXTENSION-DIAG] gdb exit status=$gdb_status" | tee -a build/gdextension-validation/import-with-extension.log
+          if grep -E "Program received signal SIGABRT|Program terminated with signal SIGABRT" build/gdextension-validation/import-with-extension.log; then
+            echo "Godot aborted while registering the native extension; native backtrace captured above" >&2
+            exit 134
           fi
-          if grep -E "SCRIPT ERROR:|ERROR: .*\.gd:" build/gdextension-validation/import-with-extension.log; then
+          if [ "$gdb_status" -ne 0 ]; then
+            echo "GDB/Godot registration diagnostic failed (status $gdb_status)" >&2
+            exit "$gdb_status"
+          fi
+          if grep -E "SCRIPT ERROR:|ERROR: .*\\.gd:" build/gdextension-validation/import-with-extension.log; then
             echo "Godot reported script or extension registration errors" >&2
             exit 1
           fi
