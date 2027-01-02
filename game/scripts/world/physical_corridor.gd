@@ -2,60 +2,162 @@ extends Node3D
 class_name NightlinePhysicalCorridor
 
 @export var corridor_id := "RTE-01"
-@export var road_width := 9.0
-@export var road_thickness := 0.35
+@export_range(5.0, 18.0, 0.5) var road_width := 9.0
+@export_range(0.5, 3.0, 0.1) var shoulder_width := 1.2
 @export var build_collision := true
 @export var points := PackedVector3Array()
+@export var road_curve: Curve3D
+@export var asphalt_color := Color("#34383d")
+@export var shoulder_color := Color("#55585a")
+@export var edge_line_color := Color("#d5c99d")
+
 var _segment_count := 0
 var _road_length := 0.0
+var _built_mesh_count := 0
+var _collision_created := false
 
 func _ready() -> void:
-	if points.size() >= 2:
+	if road_curve != null and road_curve.get_point_count() >= 2:
+		build_from_curve(road_curve)
+	elif points.size() >= 2:
 		build_from_points(points)
 
 func build_from_points(path_points: PackedVector3Array) -> bool:
 	if path_points.size() < 2:
 		push_warning("[NIGHTLINE][ROAD] Corridor %s needs two authored local points" % corridor_id)
 		return false
+	var curve := Curve3D.new()
+	curve.bake_interval = 2.0
+	for point in path_points:
+		curve.add_point(point)
+	return build_from_curve(curve)
+
+func build_from_curve(curve: Curve3D) -> bool:
+	if curve == null or curve.get_point_count() < 2:
+		push_warning("[NIGHTLINE][ROAD] Corridor %s needs a Curve3D with two points" % corridor_id)
+		return false
+	var path := curve.get_baked_points()
+	if path.size() < 2:
+		push_warning("[NIGHTLINE][ROAD] Corridor %s produced no baked path samples" % corridor_id)
+		return false
+	return _build_from_path(path)
+
+func _build_from_path(path: PackedVector3Array) -> bool:
 	for child in get_children():
+		remove_child(child)
 		child.queue_free()
 	_segment_count = 0
 	_road_length = 0.0
-	for i in range(path_points.size() - 1):
-		var a := path_points[i]
-		var b := path_points[i + 1]
-		var delta := b - a
-		var length := delta.length()
-		if length < 0.25:
+	_built_mesh_count = 0
+	_collision_created = false
+	for i in range(path.size() - 1):
+		var segment_length := path[i].distance_to(path[i + 1])
+		if segment_length >= 0.05:
+			_segment_count += 1
+			_road_length += segment_length
+	if _segment_count == 0:
+		return false
+
+	var shoulder_mesh := _make_ribbon_mesh(path, road_width + shoulder_width * 2.0, 0.0, -0.025)
+	var shoulder_node := MeshInstance3D.new()
+	shoulder_node.name = "RoadShoulders"
+	shoulder_node.mesh = shoulder_mesh
+	shoulder_node.material_override = _make_material(shoulder_color, 0.92)
+	add_child(shoulder_node)
+	_built_mesh_count += 1
+
+	var road_mesh := _make_ribbon_mesh(path, road_width, 0.0, 0.0)
+	var road_node := MeshInstance3D.new()
+	road_node.name = "RoadSurface"
+	road_node.mesh = road_mesh
+	road_node.material_override = _make_material(asphalt_color, 0.78)
+	add_child(road_node)
+	_built_mesh_count += 1
+
+	for side_sign in [-1.0, 1.0]:
+		var line_mesh := _make_ribbon_mesh(path, 0.11, side_sign * (road_width * 0.5 - 0.28), 0.018)
+		var line_node := MeshInstance3D.new()
+		line_node.name = "RoadEdgeLine_%s" % ("L" if side_sign < 0.0 else "R")
+		line_node.mesh = line_mesh
+		line_node.material_override = _make_material(edge_line_color, 0.58)
+		add_child(line_node)
+		_built_mesh_count += 1
+
+	if build_collision:
+		var body := StaticBody3D.new()
+		body.name = "RoadCollision"
+		body.collision_layer = 1
+		body.collision_mask = 1
+		var collision := CollisionShape3D.new()
+		collision.name = "RoadTrimeshCollision"
+		collision.shape = road_mesh.create_trimesh_shape()
+		body.add_child(collision)
+		add_child(body)
+		_collision_created = collision.shape != null
+
+	print("[NIGHTLINE][ROAD] built id=%s samples=%d length_local=%.1f meshes=%d collision=%s" % [corridor_id, path.size(), _road_length, _built_mesh_count, str(_collision_created)])
+	return road_mesh != null and _built_mesh_count >= 4 and (not build_collision or _collision_created)
+
+func _make_ribbon_mesh(path: PackedVector3Array, width: float, lateral_offset: float, height_offset: float) -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(path.size() - 1):
+		var a := path[i]
+		var b := path[i + 1]
+		if a.distance_to(b) < 0.05:
 			continue
-		var forward := delta.normalized()
-		var side := forward.cross(Vector3.UP).normalized()
-		if side.length_squared() < 0.01:
-			side = Vector3.RIGHT
-		var up := side.cross(forward).normalized()
-		var transform := Transform3D(Basis(side,up,forward).orthonormalized(), (a+b)*0.5)
-		var road := MeshInstance3D.new()
-		road.name = "RoadSurface_%03d" % i
-		var mesh := BoxMesh.new()
-		mesh.size = Vector3(road_width,road_thickness,length)
-		road.mesh = mesh
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = Color("#34383d")
-		mat.roughness = 0.74
-		road.material_override = mat
-		road.transform = transform
-		add_child(road)
-		if build_collision:
-			var body := StaticBody3D.new()
-			body.name = "RoadCollision_%03d" % i
-			body.transform = transform
-			var collision := CollisionShape3D.new()
-			var shape := BoxShape3D.new()
-			shape.size = Vector3(road_width,road_thickness,length)
-			collision.shape = shape
-			body.add_child(collision)
-			add_child(body)
-		_segment_count += 1
-		_road_length += length
-	print("[NIGHTLINE][ROAD] built id=%s segments=%d length_local=%.1f collision=%s" % [corridor_id,_segment_count,_road_length,str(build_collision)])
-	return _segment_count > 0
+		var side_a := _sample_side(path, i)
+		var side_b := _sample_side(path, i + 1)
+		var left_a := a + side_a * (lateral_offset - width * 0.5) + Vector3.UP * height_offset
+		var right_a := a + side_a * (lateral_offset + width * 0.5) + Vector3.UP * height_offset
+		var left_b := b + side_b * (lateral_offset - width * 0.5) + Vector3.UP * height_offset
+		var right_b := b + side_b * (lateral_offset + width * 0.5) + Vector3.UP * height_offset
+		var uv_length := _road_length if _road_length > 0.0 else float(i + 1)
+		surface.set_normal(Vector3.UP)
+		surface.set_uv(Vector2(0.0, uv_length))
+		surface.add_vertex(left_a)
+		surface.set_normal(Vector3.UP)
+		surface.set_uv(Vector2(0.0, uv_length + a.distance_to(b)))
+		surface.add_vertex(left_b)
+		surface.set_normal(Vector3.UP)
+		surface.set_uv(Vector2(1.0, uv_length))
+		surface.add_vertex(right_a)
+		surface.set_normal(Vector3.UP)
+		surface.set_uv(Vector2(1.0, uv_length))
+		surface.add_vertex(right_a)
+		surface.set_normal(Vector3.UP)
+		surface.set_uv(Vector2(0.0, uv_length + a.distance_to(b)))
+		surface.add_vertex(left_b)
+		surface.set_normal(Vector3.UP)
+		surface.set_uv(Vector2(1.0, uv_length + a.distance_to(b)))
+		surface.add_vertex(right_b)
+	return surface.commit()
+
+func _sample_side(path: PackedVector3Array, index: int) -> Vector3:
+	var tangent: Vector3
+	if index <= 0:
+		tangent = path[1] - path[0]
+	elif index >= path.size() - 1:
+		tangent = path[index] - path[index - 1]
+	else:
+		tangent = path[index + 1] - path[index - 1]
+	tangent.y = 0.0
+	if tangent.length_squared() < 0.0001:
+		return Vector3.RIGHT
+	return Vector3.UP.cross(tangent.normalized()).normalized()
+
+func _make_material(color: Color, roughness: float) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = roughness
+	return material
+
+func get_build_stats() -> Dictionary:
+	return {
+		"corridor_id": corridor_id,
+		"sample_segments": _segment_count,
+		"road_length_local": _road_length,
+		"mesh_count": _built_mesh_count,
+		"collision_created": _collision_created,
+		"road_width": road_width
+	}
