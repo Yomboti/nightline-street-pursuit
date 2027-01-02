@@ -574,3 +574,12 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Captura visual run `53237644821` y GDExtension run `53237644896` siguen pendientes al cierre. No afirmar mejora visual ni extensión aprobada sin inspeccionar sus resultados.
 - Límite: las nuevas piezas se prueban en corredores QA locales. No están instanciadas todavía en la escena principal ni representan los ocho corredores regionales terminados.
 - No se modificó la Biblia, no se fijaron coordenadas/distancias globales y no se generó APK.
+
+## Ronda 38 — integración vial por sector y siluetas de vehículos (1 de enero de 2027)
+
+- Cierre de pendientes R37: Godot validation run 53237674093 SUCCESS; visual capture 53237644821 SUCCESS (blockout, sin mejora visual demostrada); GDExtension run 53237644896 FAILURE en el paso 9 de registro de la extensión restaurada (compiló C ABI y Linux; no llegó al smoke test). No se declara validada.
+- Mapa (Frente A/D): `city_sector.gd` integra `NightlinePhysicalCorridor` en cada sector urbano streameado como `PhysicalRoad_SECTOR-<ciudad>-<índice>`, con perfil local recto de `sector_length`, color de asfalto derivado del perfil de ciudad, línea central discontinua, guardarraíles desactivados en ciudad (mandan acera/curb) y colisión trimesh activa. Es una integración por sector; no conecta aún los ocho corredores regionales ni fija coordenadas/distancias globales.
+- `city_streamer.gd` añade `get_sector_road_stats()` (sectores con vía, mallas, longitud local y colisiones) y `city_sector` expone `road_meshes`, `road_length_local`, `road_collision` y `road_corridor_id` en sus visual stats.
+- Vehículos (Frente C): `vehicle_visual_factory.gd` añade para CAR-01..CAR-04 espejos L/R, manillas, inserciones oscuras de paso de rueda y fender flares por eje; CAR-01 suma raíles de techo y CAR-02 aleta de antena. Cada modelo conserva su radio de rueda propio (`wheel_radius`) aplicado a neumático/llanta/buque. Nombres ficticios intactos; sin marcas ni logotipos reales.
+- QA: `world_stream_smoke.gd` exige detalles >=24 y Mirror_L/R por vehículo, y verifica la vía física integrada en un sector de prueba y el agregado del streamer. Resultado CI pendiente de verificación; no declarar aprobado hasta ver el run.
+- Límites: sin APK, sin tocar la Biblia (SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368), solo `main`, sin validación física en Xiaomi todavía.

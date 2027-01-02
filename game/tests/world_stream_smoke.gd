@@ -120,7 +120,7 @@ func _run_smoke_test() -> void:
 			printerr("[NIGHTLINE][TEST] Vehicle body shell is not a generated tapered mesh: %s" % vehicle_id)
 			quit(1)
 			return
-		if details == null or details.get_child_count() < 12 or vehicle_preview.get_node_or_null("Cabin_Glazing_And_Trim") == null or wheel_set == null or wheel_set.get_child_count() != 12 or str(vehicle_preview.get_meta("nightline_vehicle_id")) != vehicle_id:
+		if details == null or details.get_child_count() < 24 or details.get_node_or_null("Mirror_L") == null or details.get_node_or_null("Mirror_R") == null or vehicle_preview.get_node_or_null("Cabin_Glazing_And_Trim") == null or wheel_set == null or wheel_set.get_child_count() != 12 or str(vehicle_preview.get_meta("nightline_vehicle_id")) != vehicle_id:
 			printerr("[NIGHTLINE][TEST] Canonical vehicle details are incomplete: %s" % vehicle_id)
 			quit(1)
 			return
@@ -374,6 +374,27 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Curved corridor length was not measured correctly")
 		quit(1)
 		return
+	# R38: streamed city sectors must carry the integrated physical road (local profile).
+	var road_sector := _make_test_sector(77)
+	scene.add_child(road_sector)
+	await process_frame
+	var physical_road := road_sector.get_node_or_null("PhysicalRoad_SECTOR-LOC-MET-77")
+	var road_sector_stats: Dictionary = road_sector.call("get_visual_stats")
+	if physical_road == null or physical_road.get_node_or_null("RoadSurface") == null or physical_road.get_node_or_null("RoadCenter_Dashed") == null or physical_road.get_node_or_null("RoadCollision/RoadTrimeshCollision") == null:
+		printerr("[NIGHTLINE][TEST] Streamed sector is missing its integrated physical road nodes")
+		quit(1)
+		return
+	if int(road_sector_stats.get("road_meshes", 0)) < 5 or absf(float(road_sector_stats.get("road_length_local", 0.0)) - 64.0) > 2.0 or not bool(road_sector_stats.get("road_collision", false)):
+		printerr("[NIGHTLINE][TEST] Integrated sector road stats are invalid: %s" % str(road_sector_stats))
+		quit(1)
+		return
+	var streamer_road_stats: Dictionary = streamer.call("get_sector_road_stats")
+	if int(streamer_road_stats.get("sectors_with_road", 0)) < 1 or int(streamer_road_stats.get("road_collisions", 0)) < 1 or float(streamer_road_stats.get("road_length_local", 0.0)) <= 0.0:
+		printerr("[NIGHTLINE][TEST] Streamer road aggregate is incomplete: %s" % str(streamer_road_stats))
+		quit(1)
+		return
+	road_sector.queue_free()
+	await process_frame
 	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails and curved road collision passed")
 	quit(0)
 

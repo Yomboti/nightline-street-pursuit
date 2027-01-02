@@ -445,3 +445,7 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Visual capture run `53237644821` y GDExtension run `53237644896` aún pendientes al último chequeo.
 - No integrar todavía como ocho rutas regionales: el generador solo se probó en corredores QA locales. No afirmar mejora visual hasta inspeccionar captura.
 - Rama `main`; Godot 4.8; Biblia intacta; no APK; sin coordenadas/distancias globales inventadas.
+
+## Actualización Ronda 38 (2027-01-01)
+
+- HEAD tras R38: ver commits recientes de main (esta ronda integra la vía física por sector urbano y mejoras de silueta CAR-01..CAR-04). La vía regional continua de los 8 corredores sigue pendiente; GDExtension sigue sin validar (fallo de registro 53237644896). Leer docs/REVISION_TECNICA_RONDA38.md, CONTINUIDAD y ESTADO_ACTUAL antes de seguir. Biblia intacta.

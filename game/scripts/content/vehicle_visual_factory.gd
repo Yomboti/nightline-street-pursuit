@@ -4,10 +4,10 @@ class_name NightlineVehicleVisualFactory
 # Procedural blockout models follow the canonical silhouette notes in Bible Vol. 7.
 # They are original low-poly production proxies, not final art assets.
 const SPECS := {
-	"CAR-01": {"name":"Kovak M4 Usado","shape":"hatchback_3door","body":Vector3(1.72,0.52,3.65),"cabin":Vector3(1.42,0.50,1.75),"cabin_z":-0.22,"color":Color("#d7d2c4"),"roughness":0.28,"metallic":0.12,"spoiler":0.0,"vents":0,"wheelbase":2.56},
-	"CAR-02": {"name":"Vanta R6","shape":"precision_coupe","body":Vector3(1.92,0.42,4.35),"cabin":Vector3(1.52,0.43,1.82),"cabin_z":-0.12,"color":Color("#25272b"),"roughness":0.19,"metallic":0.62,"spoiler":0.12,"vents":0,"wheelbase":2.72},
-	"CAR-03": {"name":"Kairo S","shape":"street_drift_coupe","body":Vector3(1.84,0.48,3.92),"cabin":Vector3(1.48,0.46,1.72),"cabin_z":-0.18,"color":Color("#8e3e33"),"roughness":0.14,"metallic":0.28,"spoiler":0.42,"vents":2,"wheelbase":2.58},
-	"CAR-04": {"name":"Bastion XR","shape":"industrial_muscle_coupe","body":Vector3(2.02,0.58,4.55),"cabin":Vector3(1.62,0.46,1.88),"cabin_z":-0.18,"color":Color("#45484a"),"roughness":0.18,"metallic":0.58,"spoiler":0.0,"vents":1,"wheelbase":2.88}
+	"CAR-01": {"name":"Kovak M4 Usado","shape":"hatchback_3door","body":Vector3(1.72,0.52,3.65),"cabin":Vector3(1.42,0.50,1.75),"cabin_z":-0.22,"color":Color("#d7d2c4"),"roughness":0.28,"metallic":0.12,"spoiler":0.0,"vents":0,"wheelbase":2.56,"wheel_radius":0.33},
+	"CAR-02": {"name":"Vanta R6","shape":"precision_coupe","body":Vector3(1.92,0.42,4.35),"cabin":Vector3(1.52,0.43,1.82),"cabin_z":-0.12,"color":Color("#25272b"),"roughness":0.19,"metallic":0.62,"spoiler":0.12,"vents":0,"wheelbase":2.72,"wheel_radius":0.36},
+	"CAR-03": {"name":"Kairo S","shape":"street_drift_coupe","body":Vector3(1.84,0.48,3.92),"cabin":Vector3(1.48,0.46,1.72),"cabin_z":-0.18,"color":Color("#8e3e33"),"roughness":0.14,"metallic":0.28,"spoiler":0.42,"vents":2,"wheelbase":2.58,"wheel_radius":0.35},
+	"CAR-04": {"name":"Bastion XR","shape":"industrial_muscle_coupe","body":Vector3(2.02,0.58,4.55),"cabin":Vector3(1.62,0.46,1.88),"cabin_z":-0.18,"color":Color("#45484a"),"roughness":0.18,"metallic":0.58,"spoiler":0.0,"vents":1,"wheelbase":2.88,"wheel_radius":0.37}
 }
 
 static func get_spec(vehicle_id: String) -> Dictionary:
@@ -113,14 +113,28 @@ static func _add_details(vehicle: Node3D, vehicle_id: String, spec: Dictionary) 
 	_add_box(details,"Front_Splitter",Vector3(float(spec.body.x)*0.94,0.07,0.24),Vector3(0,0.08,float(spec.body.z)*0.5),trim)
 	for side in [-1.0,1.0]:
 		_add_box(details,"Side_Sill",Vector3(0.09,0.13,float(spec.body.z)*0.68),Vector3(side*(float(spec.body.x)*0.5+0.015),-0.18,0),accent)
+	# R38 silhouette cues shared by all four: mirrors and dark wheel-arch inlays.
+	var arch_dark := _material(Color("#0b0e11"),0.85,0.08)
+	var wheel_r := float(spec.get("wheel_radius", 0.34))
+	for side in [-1.0,1.0]:
+		var side_label := "L" if side < 0.0 else "R"
+		_add_box(details,"Mirror_%s" % side_label,Vector3(0.07,0.11,0.20),Vector3(side*(float(spec.cabin.x)*0.5+0.10),float(spec.cabin.y)*0.5+0.30,float(spec.cabin_z)+float(spec.cabin.z)*0.42),accent)
+		_add_box(details,"Door_Handle_%s" % side_label,Vector3(0.035,0.045,0.22),Vector3(side*(float(spec.body.x)*0.5+0.012),0.10,float(spec.cabin_z)+float(spec.cabin.z)*0.10),chrome)
+		for axle_sign in [-1.0,1.0]:
+			var arch_z := axle_sign * float(spec.wheelbase) * 0.5
+			_add_box(details,"WheelArch_Inlay_%s_%s" % [side_label, "F" if axle_sign > 0.0 else "R"],Vector3(0.055,wheel_r*1.85,wheel_r*2.25),Vector3(side*(float(spec.body.x)*0.5-0.015),-0.19,arch_z),arch_dark)
+			_add_box(details,"Fender_Flare_%s_%s" % [side_label, "F" if axle_sign > 0.0 else "R"],Vector3(0.10,0.10,wheel_r*2.30),Vector3(side*(float(spec.body.x)*0.5+0.02),-0.19+wheel_r*0.98,arch_z),accent)
 	# Model-specific design cues from the canon.
 	match vehicle_id:
 		"CAR-01":
 			_add_box(details,"Narrow_Grille",Vector3(0.72,0.12,0.035),Vector3(0,0.03,float(spec.body.z)*0.5+0.02),trim)
+			_add_box(details,"Roofhint_Rail_L",Vector3(0.06,0.05,float(spec.cabin.z)*0.55),Vector3(-0.45,float(spec.cabin.y)*0.5+float(spec.body.y)*0.5+0.06,float(spec.cabin_z)),accent)
+			_add_box(details,"Roofhint_Rail_R",Vector3(0.06,0.05,float(spec.cabin.z)*0.55),Vector3(0.45,float(spec.cabin.y)*0.5+float(spec.body.y)*0.5+0.06,float(spec.cabin_z)),accent)
 			_add_box(details,"Rear_Hatch_Lip",Vector3(1.18,0.07,0.12),Vector3(0,0.34,-float(spec.body.z)*0.47),accent)
 			_add_box(details,"Single_Exhaust",Vector3(0.09,0.08,0.22),Vector3(-0.48,-0.17,-float(spec.body.z)*0.5),chrome)
 		"CAR-02":
 			_add_box(details,"Wide_Low_Intake",Vector3(1.02,0.12,0.04),Vector3(0,-0.03,float(spec.body.z)*0.5+0.02),trim)
+			_add_box(details,"SharkFin_Antenna",Vector3(0.05,0.16,0.34),Vector3(0,float(spec.cabin.y)*0.5+float(spec.body.y)*0.5+0.09,float(spec.cabin_z)-float(spec.cabin.z)*0.30),accent)
 			_add_box(details,"Ducktail",Vector3(1.22,0.09,0.24),Vector3(0,0.31,-float(spec.body.z)*0.46),accent)
 			_add_box(details,"Rear_Diffuser",Vector3(1.32,0.12,0.22),Vector3(0,-0.19,-float(spec.body.z)*0.47),trim)
 		"CAR-03":
@@ -148,13 +162,14 @@ static func _add_wheels(vehicle: Node3D, spec: Dictionary) -> void:
 	var rim_material := _material(Color("#737b82"),0.24,0.82)
 	var hub_material := _material(Color("#252b31"),0.22,0.74)
 	var tire := CylinderMesh.new()
-	tire.top_radius = 0.34
-	tire.bottom_radius = 0.34
+	var tire_radius := float(spec.get("wheel_radius", 0.34))
+	tire.top_radius = tire_radius
+	tire.bottom_radius = tire_radius
 	tire.height = 0.22
 	tire.radial_segments = 16
 	var rim := CylinderMesh.new()
-	rim.top_radius = 0.235
-	rim.bottom_radius = 0.235
+	rim.top_radius = tire_radius * 0.68
+	rim.bottom_radius = tire_radius * 0.68
 	rim.height = 0.235
 	rim.radial_segments = 12
 	var hub := CylinderMesh.new()
@@ -163,13 +178,14 @@ static func _add_wheels(vehicle: Node3D, spec: Dictionary) -> void:
 	hub.height = 0.25
 	hub.radial_segments = 12
 	var half_wheelbase := float(spec.wheelbase) * 0.5
+	var wheel_y := -0.19 - (tire_radius - 0.34)
 	for side in [-1.0, 1.0]:
 		for axle in [-1.0, 1.0]:
 			var z: float = axle * half_wheelbase
 			var x: float = side * (float(spec.body.x) * 0.5 + 0.015)
-			_add_cylinder(wheel_root,"Tire_%s_%s" % [str(side),str(axle)],tire,Vector3(x,-0.19,z),tire_material)
-			_add_cylinder(wheel_root,"Rim_%s_%s" % [str(side),str(axle)],rim,Vector3(x + side*0.012,-0.19,z),rim_material)
-			_add_cylinder(wheel_root,"Hub_%s_%s" % [str(side),str(axle)],hub,Vector3(x + side*0.022,-0.19,z),hub_material)
+			_add_cylinder(wheel_root,"Tire_%s_%s" % [str(side),str(axle)],tire,Vector3(x,wheel_y,z),tire_material)
+			_add_cylinder(wheel_root,"Rim_%s_%s" % [str(side),str(axle)],rim,Vector3(x + side*0.012,wheel_y,z),rim_material)
+			_add_cylinder(wheel_root,"Hub_%s_%s" % [str(side),str(axle)],hub,Vector3(x + side*0.022,wheel_y,z),hub_material)
 
 static func _add_cylinder(parent: Node3D, label: String, mesh: CylinderMesh, position: Vector3, material: Material) -> void:
 	var node := MeshInstance3D.new()

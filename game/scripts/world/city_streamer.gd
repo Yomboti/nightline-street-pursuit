@@ -105,6 +105,21 @@ func get_world_visual_stats() -> Dictionary:
 			totals[key] = int(totals[key]) + int(stats.get(key, 0))
 	return totals
 
+func get_sector_road_stats() -> Dictionary:
+	var totals := {"sectors_with_road": 0, "road_meshes": 0, "road_length_local": 0.0, "road_collisions": 0}
+	for sector_value in _active_sectors.values():
+		var sector := sector_value as Node
+		if sector == null or not sector.has_method("get_visual_stats"):
+			continue
+		var stats: Dictionary = sector.call("get_visual_stats")
+		if int(stats.get("road_meshes", 0)) > 0:
+			totals["sectors_with_road"] = int(totals["sectors_with_road"]) + 1
+		totals["road_meshes"] = int(totals["road_meshes"]) + int(stats.get("road_meshes", 0))
+		totals["road_length_local"] = float(totals["road_length_local"]) + float(stats.get("road_length_local", 0.0))
+		if bool(stats.get("road_collision", false)):
+			totals["road_collisions"] = int(totals["road_collisions"]) + 1
+	return totals
+
 func get_active_city_id() -> String:
 	return city_id
 

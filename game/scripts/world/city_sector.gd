@@ -2,6 +2,7 @@ extends Node3D
 class_name NightlineCitySector
 
 const CityIdentity = preload("res://scripts/world/city_identity.gd")
+const PhysicalCorridor = preload("res://scripts/world/physical_corridor.gd")
 
 @export var sector_index: int = 0
 @export var sector_length: float = 64.0
@@ -17,9 +18,13 @@ func _ready() -> void:
 	_build_architecture()
 	_build_street_life()
 	_build_city_landmark()
-	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "landmark_elements": _landmark_total, "city_id": city_id, "building_height_max": _building_height_max}
+	_visual_stats = {"buildings": 18, "windows": _window_total, "trees": 8, "street_lamps": 8, "street_props": _prop_total, "landmark_elements": _landmark_total, "city_id": city_id, "building_height_max": _building_height_max, "road_meshes": _road_mesh_count, "road_length_local": _road_length_local, "road_collision": _road_collision_created, "road_corridor_id": _road_corridor_id}
 	NightlineLog.info("CITY_ART sector=%d buildings=18 windows=%d trees=8 lamps=8 props=%d" % [sector_index, _window_total, _prop_total])
 
+var _road_mesh_count := 0
+var _road_length_local := 0.0
+var _road_collision_created := false
+var _road_corridor_id := ""
 var _window_total := 0
 var _prop_total := 0
 var _building_height_max := 0.0
@@ -61,13 +66,28 @@ func _build_road() -> void:
 	var profile := CityIdentity.get_profile(city_id)
 	var road_color: Color = profile.get("road", Color("#111821"))
 	var sidewalk_color: Color = profile.get("sidewalk", Color("#30313a"))
-	var road := MeshInstance3D.new()
-	var asphalt := BoxMesh.new()
-	asphalt.size = Vector3(road_width, 0.22, sector_length)
-	road.mesh = asphalt
-	road.material_override = _mat(road_color,0.32,0.18)
-	road.position = Vector3(0,-0.12,sector_length*0.5)
-	add_child(road)
+	var accent: Color = profile.get("accent", Color("#36a9c4"))
+	# R38: physical corridor integrated per streamed sector (local straight profile only;
+	# no global coordinates/distances invented). Guardrails stay off inside city sectors
+	# (sidewalks/curbs instead); centerline + trimesh collision come from the generator.
+	_road_corridor_id = "SECTOR-%s-%d" % [city_id, sector_index]
+	var corridor := PhysicalCorridor.new()
+	corridor.name = "PhysicalRoad_%s" % _road_corridor_id
+	corridor.corridor_id = _road_corridor_id
+	corridor.road_width = road_width
+	corridor.shoulder_width = 1.2
+	corridor.asphalt_color = road_color.lightened(0.22)
+	corridor.shoulder_color = sidewalk_color
+	corridor.edge_line_color = accent.lightened(0.35)
+	corridor.centerline_enabled = true
+	corridor.guardrails_enabled = false
+	corridor.build_collision = true
+	corridor.points = PackedVector3Array([Vector3(0, 0.02, 0), Vector3(0, 0.02, sector_length)])
+	add_child(corridor)
+	var road_stats: Dictionary = corridor.call("get_build_stats")
+	_road_mesh_count = int(road_stats.get("mesh_count", 0))
+	_road_length_local = float(road_stats.get("road_length_local", 0.0))
+	_road_collision_created = bool(road_stats.get("collision_created", false))
 	for side in [-1.0,1.0]:
 		var walk := MeshInstance3D.new()
 		var walk_mesh := BoxMesh.new()
@@ -83,20 +103,6 @@ func _build_road() -> void:
 		curb.material_override = _mat(Color(0.34,0.36,0.39),0.88)
 		curb.position = Vector3(side*(road_width*0.5+0.08),0.02,sector_length*0.5)
 		add_child(curb)
-	var dash_mesh := BoxMesh.new()
-	dash_mesh.size = Vector3(0.10,0.026,2.3)
-	var dashes: Array[Transform3D] = []
-	for z in range(2,int(sector_length),7):
-		dashes.append(_xf(Vector3(0,0.012,float(z))))
-	_batch("Lane_Dashes",dash_mesh,_mat(Color(0.78,0.82,0.84),0.72,0,Color(0.18,0.2,0.22),0.22),dashes)
-	var edge_mesh := BoxMesh.new()
-	edge_mesh.size = Vector3(0.075,0.024,sector_length)
-	for side in [-1.0,1.0]:
-		var edge := MeshInstance3D.new()
-		edge.mesh = edge_mesh
-		edge.material_override = _mat(Color(0.95,0.62,0.12),0.62,0,Color(0.42,0.18,0.015),0.32)
-		edge.position = Vector3(side*(road_width*0.5-0.32),0.014,sector_length*0.5)
-		add_child(edge)
 
 func _build_architecture() -> void:
 	var rng := RandomNumberGenerator.new()

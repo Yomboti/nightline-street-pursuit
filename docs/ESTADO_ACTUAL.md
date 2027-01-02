@@ -512,3 +512,11 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - La prueba de mundo verificó carretera curva, siete mallas geométricas (calzada, arcenes, líneas laterales, línea central y dos guardarraíles), postes y colisión trimesh. También verificó el modo sin línea central/guardarraíles/colisión.
 - El proceso de test llegó al mensaje final de éxito, pero run `53237644863` falló por una aserción de workflow desactualizada. Actualizada en commit `5d544b1f6867a93eea8c7bda2ea129705ca9fc54`; run `53237674093` pendiente.
 - La geometría sigue siendo una herramienta local QA: aún no se integra a la escena principal ni a los ocho corredores regionales. Sin evidencia de captura visual nueva hasta que finalice run `53237644821`.
+
+## Ronda 38 — vía física en sectores y vehículos (1 de enero de 2027)
+
+- Implementado: corredor físico (`PhysicalCorridor`) instanciado por cada `NightlineCitySector` streameado; línea central, arcenes, líneas de borde y colisión trimesh por sector. Guardarraíles fuera en contexto urbano.
+- Implementado: espejos, manillas, pasos de rueda oscuros, fender flares y `wheel_radius` por modelo en CAR-01..CAR-04; raíles en CAR-01 y aleta en CAR-02.
+- Compilado/probado: pendiente de Godot validation y visual capture de esta ronda. No afirmar SUCCESS hasta inspeccionar Actions.
+- Pendiente: conectar los ocho corredores regionales como geometría continua, identidad 3D completa de las seis ciudades, GDExtension (fallo de registro en 53237644896) y prueba física en Xiaomi Mi 10T Pro.
+- Biblia intacta; solo main; sin APK de distribución.

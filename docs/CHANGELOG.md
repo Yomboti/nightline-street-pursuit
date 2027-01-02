@@ -493,3 +493,10 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadidos guardarraíles laterales con postes espaciados mediante MultiMesh y altura/separación configurables.
 - QA ampliado para verificar marcas, barandas, postes, colisión y desactivación de componentes opcionales.
 - El smoke test llegó a SUCCESS funcional, pero el workflow falló por buscar el mensaje anterior; aserción actualizada en commit `5d544b1f6867a93eea8c7bda2ea129705ca9fc54`. Nueva ejecución pendiente.
+
+## Ronda 38 — 2027-01-01
+
+- Integración del generador vial físico en los sectores urbanos streameados (una vía local por sector, con colisión trimesh); agregado `get_sector_road_stats()` en el streamer.
+- Siluetas vehiculares CAR-01..CAR-04: espejos, manillas, pasos de rueda, fender flares y radio de rueda por modelo; raíles de techo en CAR-01 y aleta de antena en CAR-02.
+- Cierre documental de runs R37: validation 53237674093 SUCCESS, visual 53237644821 SUCCESS, GDExtension 53237644896 FAILURE (registro).
+- QA de mundo ampliada para vía integrada y detalles vehiculares. CI de la ronda pendiente de verificación.
