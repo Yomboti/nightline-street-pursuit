@@ -580,3 +580,8 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - El job compila el core C++ con CMake para arm64-v8a, enlaza con SCons y verifica arquitectura ELF AArch64.
 - Registradas las dos bibliotecas Android ARM64 en game/nightline.gdextension.
 - CI run 53299363359 pendiente de resultado; la compilación y el runtime Android no se declaran validados.
+
+
+### Corrección CI Android R42
+
+- Evitada la instalación automática del paquete SDK obsoleto `tools` configurando `packages: ''` en setup-android (commit fca444229b8b81b369adf88a0d5f0d366aef18a1). La instalación explícita del NDK queda separada.
