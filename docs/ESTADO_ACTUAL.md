@@ -628,3 +628,8 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 - Run 53299523379 llegó a sdkmanager y aceptó licencias, pero el paso devolvió error por `pipefail`/SIGPIPE de `yes`.
 - Corregido en ad9aed17fb8684be285fd3cabca049fa0263b13a; nueva CI pendiente. Android ARM64 continúa NO VALIDADO.
+
+
+### R42 — ejecución CI actual
+
+- Run 53299623752: jobs Android ARM64 y Linux IN_PROGRESS; el Android está instalando NDK/SCons. Aún no se ha confirmado compilación de la extensión.
