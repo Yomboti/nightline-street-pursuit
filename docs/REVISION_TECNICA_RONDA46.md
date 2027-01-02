@@ -11,6 +11,9 @@ Avanzar simultáneamente la base física del mapa, el relieve de las seis ciudad
 - Nuevo `game/scripts/world/terrain_sector.gd`: genera una malla de terreno por sector con perfil de relieve dependiente de la identidad urbana, muestras longitudinales basadas en el índice de sector y colisión trimesh.
 - `game/scripts/world/city_sector.gd`: crea terreno antes de carretera; la carretera ribbon usa nueve muestras de altura; aceras/cordones y bases de edificios se ajustan a la cota local.
 - `game/tests/world_stream_smoke.gd`: comprueba presencia de terreno, colisión y relieve no plano en los seis perfiles, con umbral mayor para Sierra Norte.
+- `game/scripts/world/regional_corridor.gd`: constructor reutilizable de geometría regional curva, con puntos espaciales explícitos, guardarraíles, marcas, peralte y colisión.
+- QA construye una curva sintética para verificar el constructor regional; no asigna ni inventa el trazado de los ocho corredores canónicos.
+- Normales del terreno calculadas desde su gradiente; mobiliario, árboles, farolas y landmarks apoyados en la cota local.
 - `.github/workflows/godot-validation.yml`: aserción de salida alineada con el nuevo QA.
 
 ## Límites de alcance
@@ -28,5 +31,5 @@ Avanzar simultáneamente la base física del mapa, el relieve de las seis ciudad
 1. Confirmar CI R46 y corregir errores reales.
 2. Inspeccionar una captura de terreno con comparación visual antes/después.
 3. Confirmar el nuevo QA de continuidad de elevación en juntas de sectores adyacentes.
-4. Definir y construir trazados 3D de los ocho corredores solo con anclajes espaciales aprobados.
+4. Definir y construir trazados 3D de los ocho corredores solo con anclajes espaciales aprobados; el constructor reutilizable ya está preparado.
 5. Mantener Biblia intacta, main-only y sin APK de distribución.
