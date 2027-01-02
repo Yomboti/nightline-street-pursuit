@@ -589,5 +589,129 @@
     "Measure actual road lengths, grade, vertical curves, curvature and banking after world transforms",
     "Verify bridges, tunnels and vehicle clearance against final vehicle collision envelopes",
     "Validate streaming, memory, frame time and thermal performance on target Android hardware"
-  ]
+  ],
+  "terrain_regions": [
+    {
+      "id": "REG-METRO-BASIN",
+      "name": "Cuenca urbana central",
+      "biome": "urban_neon",
+      "bounds_km": [
+        5.3,
+        4.8,
+        8.1,
+        7.3
+      ],
+      "elevation_range_m": [
+        90,
+        160
+      ],
+      "relief": "urban basin with rolling outer approaches",
+      "anchor_city": "LOC-MET"
+    },
+    {
+      "id": "REG-COSTA",
+      "name": "Franja litoral y acantilados",
+      "biome": "coastal_cliff",
+      "bounds_km": [
+        0.4,
+        3,
+        4.2,
+        7.2
+      ],
+      "elevation_range_m": [
+        0,
+        90
+      ],
+      "relief": "shoreline, low coastal terraces and cliff roads",
+      "anchor_city": "LOC-COS"
+    },
+    {
+      "id": "REG-IND",
+      "name": "Llanura logística industrial",
+      "biome": "industrial_port",
+      "bounds_km": [
+        2.2,
+        7.2,
+        5.5,
+        10.5
+      ],
+      "elevation_range_m": [
+        0,
+        70
+      ],
+      "relief": "port plain, rail yards and low industrial embankments",
+      "anchor_city": "LOC-IND"
+    },
+    {
+      "id": "REG-SIE",
+      "name": "Cordón de Sierra Norte",
+      "biome": "mountain_forest",
+      "bounds_km": [
+        3.5,
+        0.4,
+        8.2,
+        4.5
+      ],
+      "elevation_range_m": [
+        300,
+        650
+      ],
+      "relief": "mountain ridge, forested slopes, quarry cuts and high passes",
+      "anchor_city": "LOC-SIE"
+    },
+    {
+      "id": "REG-VAL",
+      "name": "Meseta y cañones orientales",
+      "biome": "desert_plateau",
+      "bounds_km": [
+        9.1,
+        2.4,
+        13.1,
+        7.2
+      ],
+      "elevation_range_m": [
+        120,
+        260
+      ],
+      "relief": "arid plateau, dry channels, wind farm and eroded canyon",
+      "anchor_city": "LOC-VAL"
+    },
+    {
+      "id": "REG-ANT",
+      "name": "Valle histórico del sureste",
+      "biome": "historic_stone_valley",
+      "bounds_km": [
+        8.2,
+        7.1,
+        12.3,
+        10.8
+      ],
+      "elevation_range_m": [
+        40,
+        120
+      ],
+      "relief": "historic valley, dry river approach and low stone terraces",
+      "anchor_city": "LOC-ANT"
+    }
+  ],
+  "relief_design_targets": {
+    "mountain_high_point_m": 650,
+    "desert_plateau_range_m": [
+      120,
+      260
+    ],
+    "coastal_lowland_range_m": [
+      0,
+      90
+    ],
+    "urban_central_range_m": [
+      90,
+      160
+    ],
+    "historic_valley_range_m": [
+      40,
+      120
+    ],
+    "status": "provisional regional relief envelopes; terrain meshes and sampled heights require Godot validation"
+  }
 }
