@@ -648,3 +648,12 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ### R44 — corrección de contadores
 
 - La primera validación `53300543529` detectó referencias fuera de alcance a arrays locales; corregido en `6c9c85a2fd09096cd03b6fb6bdfc6980d1d83510` con contadores persistentes del sector. CI posterior pendiente.
+
+
+## Ronda 45 — perfiles y landmarks
+
+- Se añadió el contador de barandillas y QA para comprobar su correspondencia exacta con las losas de balcón.
+- Se añadió comprobación de altura máxima de edificios dentro de los rangos del perfil de cada ciudad.
+- Se añadieron pruebas de los landmarks urbanos canónicos de las seis ciudades.
+- R44 Godot CI `53300591126`: SUCCESS. R45 CI posterior al último commit: pendiente.
+- Captura `53300591130` inspeccionada: prototipo low-poly; no representa el acabado final.
