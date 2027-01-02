@@ -433,3 +433,11 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Director regional y navegación topológica; generador de carreteras con colisiones; controlador climático regional y ciclo horario.
 - Grip meteorológico integrado en conducción y QA ampliado. Geometría de los ocho corredores aún pendiente de trazado local.
 - §21 abierto; Biblia intacta.
+
+
+## Seguimiento R32 — QA y continuidad (§21)
+
+- Corregida la aserción de GitHub Actions para que busque el mensaje real del smoke test actualizado.
+- Añadida cobertura de prueba para la transición coordinada de perfiles de ciudad por `WorldDirector` (Metrópolis→Sierra Norte→Metrópolis).
+- Documentada la lectura exacta de §21: seis cuestiones pendientes; ninguna opción recomendada queda aprobada automáticamente.
+- Commits: `9cdf7da8ed602dc537128b0495cf26d3ef35e237`, `5781e307f1ba31b3c3004fdf3359b821e1969298`. CI posterior pendiente.
