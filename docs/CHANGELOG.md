@@ -601,3 +601,8 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ### R42 — corrección de licencias NDK
 
 - Corregida la tubería `yes | sdkmanager --licenses` para evitar fallo falso por SIGPIPE bajo pipefail; commit ad9aed17fb8684be285fd3cabca049fa0263b13a.
+
+
+### R42 — CI actual
+
+- Run 53299623752 iniciado con la corrección de licencias; jobs Linux y Android ARM64 en curso al último chequeo. Sin resultado de compilación confirmado.
