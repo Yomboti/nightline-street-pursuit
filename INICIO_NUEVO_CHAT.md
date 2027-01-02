@@ -415,3 +415,16 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 - La captura 53235602732 generó artefactos, pero capture.log reveló parse errors por una referencia a NightlineWorldRouteGraph no resuelta en el proyecto aislado. No considerar esa captura como evidencia limpia.
 - WorldDirector ahora precarga explícitamente world_route_graph.gd en commit 912234cba46a4b774571162dda2b3e6fbfcce658. Revisar Godot validation 53235774360, visual capture 53235774367 y GDExtension 53235774343 antes de marcar esta corrección como verificada.
+
+
+## Reanudación más reciente — Ronda 35 (2 de enero de 2027)
+
+- Repositorio Yomboti/nightline-street-pursuit, rama main; Godot 4.8 Mobile/Vulkan, Android objetivo.
+- physical_corridor.gd genera carretera ribbon curva a partir de puntos locales o Curve3D, arcenes, líneas laterales y colisión trimesh. get_build_stats() devuelve métricas.
+- world_stream_smoke.gd valida carretera por puntos y curva, colisión y medición de longitud. También verifica semillas procedurales estables por ciudad.
+- city_sector.gd usa semilla = world_seed + sector_index*7919 + abs(hash(city_id)); repetible dentro de la misma ciudad y distinta entre ciudades.
+- Godot validation run 53236419950 SUCCESS en commit eddf622365e613dedbf3d8f4930b56448c0bbde2. Visual capture run 53236317347 SUCCESS, log limpio, pero la escena visible continúa siendo blockout; los corredores físicos no están integrados en la escena principal.
+- Captura Linux llvmpipe reportó 187.52 ms/frame GPU; no es una medición Android.
+- GDExtension run 53236317323 aún en curso; build C ABI pasó, build de GDExtension Linux pendiente.
+- Mantener los ocho corredores físicos como trabajo pendiente, no afirmar continuidad 3D entre ciudades. No fijar coordenadas ni distancias no aprobadas.
+- Biblia del juego.txt intacta; no generar APK de distribución; seguir solo en main.
