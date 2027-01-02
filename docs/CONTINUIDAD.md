@@ -528,3 +528,10 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Godot 4.8 import/validate, arranque headless, revisión de errores y smoke test de mundo completados correctamente.
 - La primera ejecución R34, run 53235428538, detectó que el test exigía indebidamente que la ruta de vuelta usara exactamente los mismos corredores que la ruta de ida. La red admite varios caminos mínimos; se corrigió el test para validar continuidad, extremos y orientación real de cada corredor. El run posterior pasó.
 - Visual capture y GDExtension siguen en ejecución al momento de este registro; no declarar esos resultados todavía.
+
+
+### Corrección adicional R34 — importación aislada
+
+- La captura Linux run 53235602732 produjo PNG/OGV, pero capture.log mostró errores de parseo en WorldDirector porque el proyecto aislado no tenía resuelto el nombre global NightlineWorldRouteGraph. No usar esa captura como evidencia de scripts limpios.
+- Añadido preload explícito de world_route_graph.gd en world_director.gd, commit 912234cba46a4b774571162dda2b3e6fbfcce658.
+- Revalidaciones pendientes: Godot run 53235774360, visual capture 53235774367 y GDExtension 53235774343.
