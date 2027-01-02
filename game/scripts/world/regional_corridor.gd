@@ -117,7 +117,11 @@ func build_corridor() -> bool:
 	_build_stats["max_banking_design"] = float(path_stats.get("banking_design", 0.0))
 	_build_stats["grade_limit_pass"] = float(path_stats.get("max_grade", 1.0)) <= max_design_grade
 	_build_stats["structure_collision_shapes"] = int(structure_stats.get("collision_shapes", 0))
-	_build_stats["ready"] = bool(_build_stats.get("collision_created", false)) and int(_build_stats.get("mesh_count", 0)) >= 4 and (structure_type == "none" or (bool(_build_stats.get("structure_ready", false)) and int(_build_stats.get("structure_collision_shapes", 0)) > 0 if structure_type == "tunnel" else bool(_build_stats.get("structure_ready", false))))
+	_build_stats["max_bank_angle_degrees"] = float(_build_stats.get("max_bank_angle_degrees", 0.0))
+	var structure_pass := structure_type == "none" or bool(_build_stats.get("structure_ready", false))
+	if structure_type == "tunnel":
+		structure_pass = structure_pass and int(_build_stats.get("structure_collision_shapes", 0)) >= 3
+	_build_stats["ready"] = bool(_build_stats.get("collision_created", false)) and int(_build_stats.get("mesh_count", 0)) >= 4 and structure_pass
 	return bool(_build_stats.ready)
 
 func get_corridor_stats() -> Dictionary:
