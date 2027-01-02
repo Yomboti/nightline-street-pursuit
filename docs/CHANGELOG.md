@@ -758,3 +758,11 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Se registró el HEAD auditado `e02c04e40b559aacda61535ae6514af19163ede6` y se corrigió la interpretación del estado de CI: Pages SUCCESS no valida Godot; workflows Godot/GDExtension/captura estaban queued en el HEAD anterior.
 - Se incorporó una lista explícita de pendientes y un protocolo de arranque para evitar pérdida de mapas, decisiones y trabajo entre chats.
 - La Biblia permanece intacta.
+
+
+## 2027-01-02 — Ronda 51
+
+- Corregida la indentación de la validación de puntos de calles urbanas en world_stream_smoke.gd (commit ed6fccc6e54955b97e962dc2f41d756b88f6e031).
+- Actualizada la aserción de QA del grafo para comprobar la referencia geográfica aprobada game/data/world/world_geography_layout.json, en lugar de exigir que no exista, coherente con el layout R50 (commit 0d666a55b0718485476223a922d782e5d4cdfc31).
+- docs/DECISIONES.md refleja las aprobaciones expresas de §21.4, §21.5 y §21.6; la Biblia maestra permanece intacta (commit dedef351a5f03b7e88e837a71d29a59442b172f1).
+- Godot #207 y GDExtension #176 están pendientes; no se marca la ronda como validada.
