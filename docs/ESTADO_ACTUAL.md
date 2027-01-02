@@ -718,3 +718,7 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 - Corregida la elevación de tuberías y carteles del Distrito Industrial para que partan de la cota real de cada edificio.
 - Nueva validación Godot R46 en cola: run `53301736968` sobre commit `4cf25cf7`; comprobar también los cambios posteriores de tipado/relieve antes de cerrar la ronda.
+
+
+### Actualización R46 — robustez de carreteras regionales
+El generador regional rechaza coordenadas no finitas y puntos consecutivos repetidos/casi repetidos; QA incorpora el caso inválido. Cambios en `main`, commits `406e62897aa796c2169852e36a055e4a90fdb386` y `8e7eefc0d523e9e5275f094e995f045d9f588326`. Validación CI pendiente. No confundir constructor validado con ocho carreteras interurbanas terminadas: faltan trazados espaciales aprobados.
