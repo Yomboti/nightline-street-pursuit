@@ -47,3 +47,10 @@ Hacer medible la presencia de detalles arquitectónicos por identidad urbana y e
 - Godot 4.8 sigue siendo el motor principal.
 - No generar APK de distribución sin autorización expresa.
 - No confundir implementado, probado, integrado y validado físicamente.
+
+
+## Incidencia detectada y corregida
+
+- El primer run R44, `53300543529`, falló en arranque: los contadores intentaban leer arrays locales de `_build_architecture()` desde `_ready()`, fuera de alcance. La importación pasó, pero runtime detectó tres errores de parseo; por ello el test de streaming quedó omitido.
+- Corregido en `6c9c85a2fd09096cd03b6fb6bdfc6980d1d83510`: los totales ahora se guardan en variables miembro, asignadas al final de `_build_architecture()`, y se leen desde `get_visual_stats()`.
+- La ejecución de validación posterior a esta corrección aún no aparece en la consulta de runs; R44 permanece pendiente de nueva CI. No declarar aprobado el nuevo test hasta que Godot lo ejecute correctamente.
