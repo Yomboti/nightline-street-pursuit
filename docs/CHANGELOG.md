@@ -692,3 +692,6 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - El smoke test exige 45 muestras (9 × 5 juntas), cero desajustes y tolerancia máxima de 0,01 m. Esto verifica continuidad matemática del perfil procedural en los bordes de sector; no acredita todavía continuidad entre regiones/ciudades distintas.
 - Cambios de código: `1e72332f8c1f23e3f9db9d42db0fd029d140a033` y `969c0067e8e0c2778dbdf4373278190f5ecaad76`.
 - CI de esta ampliación pendiente de resultado. No se declara mapa completo ni se asignan coordenadas globales a las seis ciudades.
+
+- Refuerzo adicional de trazabilidad en `world_stream_smoke.gd`: para los ocho corredores, compara también los nombres de ruta principal/alternativa con el grafo y recalcula los rangos de longitud con la fórmula declarada (tiempo × velocidad arcade asumida / 3600). Tolerancia numérica: 0,02 km. No transforma estos rangos provisionales en distancias reales.
+- Commit de QA adicional: `ce656128b0f7c637122abe2906b90de98b97d247`.
