@@ -19,6 +19,54 @@ static func get_profile(corridor_id: String) -> Dictionary:
 		return {}
 	return PROFILES[corridor_id].duplicate(true)
 
+
+static func get_world_registered_points(corridor_id: String) -> PackedVector3Array:
+	var local_profile := get_profile(corridor_id)
+	var local_points: PackedVector3Array = local_profile.get("points", PackedVector3Array())
+	if local_points.size() < 2:
+		return local_points
+	var geography_file := FileAccess.open("res://data/world/world_geography_layout.json", FileAccess.READ)
+	if geography_file == null:
+		return local_points
+	var geography_value: Variant = JSON.parse_string(geography_file.get_as_text())
+	geography_file.close()
+	if not geography_value is Dictionary:
+		return local_points
+	var routes: Array = geography_value.get("corridors", [])
+	for route_value in routes:
+		if not route_value is Dictionary or str(route_value.get("id", "")) != corridor_id:
+			continue
+		var path_values: Array = route_value.get("primary_path_km", [])
+		if path_values.size() < 2:
+			return local_points
+		var world_path := PackedVector3Array()
+		for value in path_values:
+			if not value is Array or value.size() != 2:
+				return local_points
+			# Map X=east and Z=north; JSON stores both axes in kilometres.
+			world_path.append(Vector3(float(value[0]) * 1000.0, 0.0, float(value[1]) * 1000.0))
+		var cumulative := PackedFloat32Array([0.0])
+		var world_length := 0.0
+		for index in range(world_path.size() - 1):
+			world_length += world_path[index].distance_to(world_path[index + 1])
+			cumulative.append(world_length)
+		if world_length <= 1.0:
+			return local_points
+		var registered := PackedVector3Array()
+		for index in range(local_points.size()):
+			var fraction := float(index) / float(local_points.size() - 1)
+			var world_point := _world_point_at_distance(world_path, cumulative, world_length * fraction)
+			registered.append(Vector3(world_point.x, local_points[index].y, world_point.z))
+		return registered
+	return local_points
+
+static func _world_point_at_distance(path: PackedVector3Array, cumulative: PackedFloat32Array, distance_value: float) -> Vector3:
+	for index in range(path.size() - 1):
+		if distance_value <= cumulative[index + 1]:
+			var segment_length := maxf(0.001, cumulative[index + 1] - cumulative[index])
+			return path[index].lerp(path[index + 1], clampf((distance_value - cumulative[index]) / segment_length, 0.0, 1.0))
+	return path[path.size() - 1]
+
 static func get_corridor_ids() -> PackedStringArray:
 	var ids := PackedStringArray()
 	for key in PROFILES.keys():
