@@ -583,3 +583,13 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Captura real de run `53300591130` inspeccionada: blockout low-poly, no arte final.
 - GDExtension Android ARM64 pendiente de terminar SCons debug/release y verificar ELF AArch64; sin APK de distribución.
 - Mantener Biblia canónica intacta, rama `main`, Godot 4.8 y no inventar coordenadas globales/distancias.
+
+
+## Continuidad Ronda 46 — mapa, carreteras y relieve
+
+- Repositorio `Yomboti/nightline-street-pursuit`, rama `main`; Godot 4.8, Mobile/Vulkan objetivo.
+- Nuevo `game/scripts/world/terrain_sector.gd`: terreno procedural por sector, perfiles de relieve de seis ciudades, malla y colisión trimesh. `city_sector.gd` adapta carretera, aceras/cordones y bases de edificios a la elevación.
+- QA R46 comprueba terreno/colisión en seis perfiles y relieve de Sierra Norte. Consultar run Godot disparado por el commit `93c92ea4` o posterior; no declarar éxito sin resultado.
+- R45 Godot CI `53300823765` SUCCESS. GDExtension `53300742386` seguía en SCons Android/Linux al último chequeo.
+- Todavía no está terminado el mapa regional: ocho corredores tienen topología lógica, pero faltan sus trazados 3D completos, ubicaciones y distancias globales aprobadas. No inventar coordenadas/longitudes. Próximo: verificar CI R46, inspeccionar captura, reforzar continuidad de cotas en juntas y construir los corredores con datos espaciales aprobados.
+- Biblia intacta; no ramas; no APK de distribución.
