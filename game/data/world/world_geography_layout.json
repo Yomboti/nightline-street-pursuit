@@ -37,7 +37,8 @@
       "y_km": 6,
       "region": "central_urban",
       "role": "central urban hub",
-      "map_anchor": "center"
+      "map_anchor": "center",
+      "elevation_m": 120
     },
     {
       "id": "LOC-COS",
@@ -46,7 +47,8 @@
       "y_km": 5,
       "region": "western_coast",
       "role": "tourism and port city",
-      "map_anchor": "west"
+      "map_anchor": "west",
+      "elevation_m": 8
     },
     {
       "id": "LOC-IND",
@@ -55,7 +57,8 @@
       "y_km": 8.2,
       "region": "southwest_industrial",
       "role": "industrial, logistics and port hub",
-      "map_anchor": "southwest"
+      "map_anchor": "southwest",
+      "elevation_m": 25
     },
     {
       "id": "LOC-SIE",
@@ -64,7 +67,8 @@
       "y_km": 3.4,
       "region": "northern_mountain",
       "role": "mountain and forest region",
-      "map_anchor": "north"
+      "map_anchor": "north",
+      "elevation_m": 500
     },
     {
       "id": "LOC-VAL",
@@ -73,7 +77,8 @@
       "y_km": 4.7,
       "region": "eastern_desert",
       "role": "arid plateau and canyon region",
-      "map_anchor": "east"
+      "map_anchor": "east",
+      "elevation_m": 180
     },
     {
       "id": "LOC-ANT",
@@ -82,7 +87,8 @@
       "y_km": 8.8,
       "region": "southeast_historic",
       "role": "historic city and modern periphery",
-      "map_anchor": "southeast"
+      "map_anchor": "southeast",
+      "elevation_m": 70
     }
   ],
   "corridors": [
