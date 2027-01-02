@@ -697,19 +697,19 @@ El constructor de corredores regionales valida puntos finitos y rechaza puntos c
 
 **Mapa geográfico global R50 (seis ciudades y ocho corredores):**
 
-![Mapa geográfico global NIGHTLINE R50](ATLAS_GEOGRAFICO_R50.svg)
+![Mapa geográfico global NIGHTLINE R50](docs/ATLAS_GEOGRAFICO_R50.svg)
 
-Archivo: [docs/ATLAS_GEOGRAFICO_R50.svg](ATLAS_GEOGRAFICO_R50.svg)
+Archivo: [docs/ATLAS_GEOGRAFICO_R50.svg](docs/ATLAS_GEOGRAFICO_R50.svg)
 
 **Atlas urbano R50 (seis planos, calles esquemáticas y POI):**
 
-![Atlas urbano de las seis ciudades R50](ATLAS_CIUDADES_R50.svg)
+![Atlas urbano de las seis ciudades R50](docs/ATLAS_CIUDADES_R50.svg)
 
-Archivo: [docs/ATLAS_CIUDADES_R50.svg](ATLAS_CIUDADES_R50.svg)
+Archivo: [docs/ATLAS_CIUDADES_R50.svg](docs/ATLAS_CIUDADES_R50.svg)
 
 **Atlas Maestro original que gobierna la distribución:**
-- [docs/ATLAS_MAESTRO_NIGHTLINE.md](ATLAS_MAESTRO_NIGHTLINE.md)
-- [docs/ATLAS_MAESTRO_NIGHTLINE.svg](ATLAS_MAESTRO_NIGHTLINE.svg)
+- [docs/ATLAS_MAESTRO_NIGHTLINE.md](docs/ATLAS_MAESTRO_NIGHTLINE.md)
+- [docs/ATLAS_MAESTRO_NIGHTLINE.svg](docs/ATLAS_MAESTRO_NIGHTLINE.svg)
 
 Los mapas R50 detallan y amplían el Atlas Maestro; no lo reemplazan. Mantener exactamente esta distribución: Metrópolis central, Costa Azul al oeste, Distrito Industrial al suroeste, Sierra Norte al norte, Valle del Desierto al este y Ciudad Antigua al sureste. No girar, reflejar ni reorganizar el mundo.
 
@@ -772,3 +772,8 @@ Los mapas R50 detallan y amplían el Atlas Maestro; no lo reemplazan. Mantener e
 5. Continuar en varias líneas de trabajo compatibles, priorizando cerrar mapas, relieve, carreteras y sus pruebas; mantener el registro de cada cambio.
 6. En cada ronda, actualizar los cinco documentos de continuidad/revisión con SHA, commit, pruebas, artefactos, mapas, decisiones y pendientes.
 7. Separar siempre DOCUMENTADO / IMPLEMENTADO / INTEGRADO / PROBADO EN CI / VALIDADO EN ANDROID.
+
+
+### Registro de publicación de continuidad
+- Consolidación de los cinco documentos completada en `main`; commits documentales: `aff035512eb60d176150211b69ae851539c0528e`, `29f935c2170ce05d5db782fddde2fe622afb4c48`, `7e10732cc70e0bce023ee5630b52e84b84465264`, `c7bc3d6bef3deeeee6fc5b8e913c3394a9b62631` y `c48b056b8c1427c61721e8591005457dc3107ced`.
+- El corte técnico del código se auditó en HEAD `e02c04e40b559aacda61535ae6514af19163ede6`; los commits posteriores de esta secuencia consolidan documentación y referencias, no sustituyen el estado técnico ni acreditan CI adicional.
