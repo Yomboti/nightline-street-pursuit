@@ -742,3 +742,6 @@ El generador regional rechaza coordenadas no finitas y puntos consecutivos repet
 - Targets RTE-01..RTE-08 ampliados con transiciones de bioma y requisitos de estructura. Las fracciones de transición son provisionales. RTE-04 tiene viaducto como estructura principal y conserva el primer túnel de roca como segundo segmento pendiente de subtrazado.
 - QA añadido para blending, puente, túnel y metadatos de los ocho corredores. Estado: implementado, pendiente de CI y captura; no validado aún en runtime Android.
 - No hay coordenadas globales ni geometría 3D definitiva para los ocho corredores; el mapa regional no se declara terminado.
+
+- Ajuste final R48: la función de altura usa exactamente la misma dirección de mezcla que la interpolación de color; se retiró una variable de perfil que quedó sin uso. Commit: `23c99d219ccbc0beaa41287b65c82db38c4abc2e`.
+- Últimos runs visibles de R48: Godot `53302561593`, GDExtension `53302561610`, captura `53302561700`; los tres seguían `queued` en la última consulta. No hay validación CI final disponible todavía.
