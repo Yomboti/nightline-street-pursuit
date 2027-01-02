@@ -497,3 +497,9 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - game/nightline.gdextension ahora incluye android.debug.arm64 y android.release.arm64.
 - Commits 7f6013f4 y 345b30a7. Run 53299363359 pendiente; consultar jobs 165061461014 (Android) y 165061461189 (Linux) antes de declarar éxito.
 - Leer docs/REVISION_TECNICA_RONDA42.md. Aun con CI SUCCESS, falta validar carga de extensión en Godot Android y en Xiaomi Mi 10T Pro. No generar APK de distribución; Biblia intacta; solo main.
+
+
+### Incidencia y corrección CI Android R42
+
+- Run 53299363359 falló en setup-android por paquete antiguo `tools` no disponible; no llegó a compilar.
+- Corregido en fca444229b8b81b369adf88a0d5f0d366aef18a1 con `packages: ''`. Consultar el próximo run antes de considerar Android ARM64 compilado.
