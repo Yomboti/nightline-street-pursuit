@@ -869,3 +869,99 @@ El constructor `NightlineRegionalCorridor` valida ahora que todos los puntos esp
 - Se añadieron seis envolventes de relieve (cuenca urbana, costa/acantilados, llanura industrial, cordón montañoso, meseta/cañones y valle histórico) con bandas de elevación de diseño.
 - Los seis planos urbanos ahora contienen redes esquemáticas de calles con superficie/tipo y POI documentados; no se consideran mallas 3D ni calles jugables hasta implementarlas y probarlas.
 - Los perfiles regionales principales se registran en el marco global y comparten cotas de ciudad. Las alineaciones alternativas siguen solo como trazas documentadas.
+
+
+---
+
+## CORTE CONSOLIDADO DE CONTINUIDAD — R50 / 2 DE ENERO DE 2027
+
+**Este bloque prevalece sobre estados antiguos de rondas anteriores cuando exista contradicción.** Los apartados anteriores se conservan como historial, no como estado actual.
+
+### Punto exacto de reanudación
+- Repositorio: `Yomboti/nightline-street-pursuit`.
+- Rama única de trabajo: `main`.
+- HEAD auditado: `e02c04e40b559aacda61535ae6514af19163ede6`.
+- Motor de producción: Godot 4.8; renderer objetivo Mobile/Vulkan, pendiente de validación física en Android.
+- Biblia maestra: `docs/Biblia del juego.txt`; SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`. Verificada intacta. No editarla sin autorización explícita.
+- No crear ramas. No generar APK ni iniciar el workflow manual de distribución sin autorización.
+- Dispositivo objetivo de prueba física: Xiaomi Mi 10T Pro M2007J3SG, Android 12 / MIUI 14, Snapdragon 865, Adreno 650, 8 GB RAM.
+
+### Mapas que deben abrirse antes de modificar geografía
+
+**Mapa geográfico global R50 (seis ciudades y ocho corredores):**
+
+![Mapa geográfico global NIGHTLINE R50](ATLAS_GEOGRAFICO_R50.svg)
+
+Archivo: [docs/ATLAS_GEOGRAFICO_R50.svg](ATLAS_GEOGRAFICO_R50.svg)
+
+**Atlas urbano R50 (seis planos, calles esquemáticas y POI):**
+
+![Atlas urbano de las seis ciudades R50](ATLAS_CIUDADES_R50.svg)
+
+Archivo: [docs/ATLAS_CIUDADES_R50.svg](ATLAS_CIUDADES_R50.svg)
+
+**Atlas Maestro original que gobierna la distribución:**
+- [docs/ATLAS_MAESTRO_NIGHTLINE.md](ATLAS_MAESTRO_NIGHTLINE.md)
+- [docs/ATLAS_MAESTRO_NIGHTLINE.svg](ATLAS_MAESTRO_NIGHTLINE.svg)
+
+Los mapas R50 detallan y amplían el Atlas Maestro; no lo reemplazan. Mantener exactamente esta distribución: Metrópolis central, Costa Azul al oeste, Distrito Industrial al suroeste, Sierra Norte al norte, Valle del Desierto al este y Ciudad Antigua al sureste. No girar, reflejar ni reorganizar el mundo.
+
+### Geografía aprobada y alcance real
+- Objetivo de superficie aprobado en §21: 120–180 km², provisional y sujeto a rendimiento/streaming/tiempos de viaje.
+- Envolvente R50 de diseño: 13,5 × 11,5 km = 155,25 km². Es un marco de layout; no demuestra que esa superficie esté completamente construida ni sea recorrible.
+- Anclas verticales de diseño, no topografía real: Metrópolis 120 m; Costa Azul 8 m; Distrito Industrial 25 m; Sierra Norte 500 m; Valle del Desierto 180 m; Ciudad Antigua 70 m.
+- Seis envolventes regionales: cuenca urbana; costa/acantilados; llanura industrial; cordón montañoso/bosque; meseta y cañones desérticos; valle histórico.
+- Ocho corredores bidireccionales: RTE-01 Metrópolis–Costa Azul; RTE-02 Metrópolis–Distrito Industrial; RTE-03 Metrópolis–Ciudad Antigua; RTE-04 Metrópolis–Sierra Norte; RTE-05 Costa Azul–Distrito Industrial; RTE-06 Distrito Industrial–Sierra Norte; RTE-07 Sierra Norte–Valle del Desierto; RTE-08 Valle del Desierto–Ciudad Antigua.
+- Datos urbanos verificados en R50: seis planos, 35 POI y 31 trazas de calles esquemáticas.
+- Las redes de calles urbanas todavía son datos/cartografía, no mallas 3D con colisión ni calles jugables.
+- Los perfiles principales de los ocho corredores se registran mediante `get_world_registered_points()` sobre alineaciones globales y ajustan sus cotas a anclas compartidas. Esto no equivale a demostrar que los ocho corredores estén instanciados, conectados y recorribles de extremo a extremo en la escena jugable.
+- Las rutas alternativas aparecen en el layout y datos, pero todavía no tienen geometría vial 3D y colisión.
+- El terreno procedural por sectores y la continuidad entre sectores de una misma ciudad no equivalen a un heightmap regional final ni a continuidad completa entre las seis regiones.
+- RTE-04: viaducto principal en 0,48–0,61 y túnel de roca secundario en 0,84–0,95; el túnel secundario ya está descrito en el perfil de código. Confirmar CI/colisiones antes de declarar validación.
+- Medidas estimadas de perfiles registrados: longitudes 3,345–5,785 km y pendientes máximas 0,87%–10,37%. Son resultados de cálculo independiente, no aprobación de CI ni validación de conducción.
+
+### Índice de archivos de mapa, datos y runtime
+- `docs/ATLAS_MAESTRO_NIGHTLINE.md` / `.svg`: referencia original de topología y distribución.
+- `docs/ATLAS_GEOGRAFICO_R50.svg`: mapa global R50.
+- `docs/ATLAS_CIUDADES_R50.svg`: seis planos urbanos R50.
+- `game/data/world/world_geography_layout.json`: envolvente global, anclas, alineaciones primarias/alternativas y regiones de relieve.
+- `game/data/world/city_district_layouts.json`: POI y redes esquemáticas locales de calles.
+- `game/data/world/world_route_graph.json`: seis nodos y ocho conexiones bidireccionales.
+- `game/data/world/corridor_design_targets.json`: objetivos y transiciones de corredor; no convertir rangos provisionales en distancias canonizadas.
+- `game/scripts/world/corridor_spatial_profiles.gd`: ocho perfiles espaciales locales y registro en el marco global.
+- `game/scripts/world/regional_corridor.gd`: constructor de carretera regional, colisión y estructuras primaria/secundaria.
+- `game/scripts/world/physical_corridor.gd`: malla vial ribbon, arcenes, líneas, peralte, guardarraíles y colisión.
+- `game/scripts/world/corridor_structure.gd`: puentes/túneles y elementos estructurales.
+- `game/scripts/world/terrain_sector.gd`: relieve procedural sectorial y transición entre perfiles.
+- `game/scripts/world/city_sector.gd` / `city_streamer.gd`: sectores urbanos, carretera sectorial, streaming y estadísticas.
+- `game/tests/world_stream_smoke.gd`: pruebas automatizadas de streaming, mapas, perfiles, corredores y geometría.
+
+### Estado de CI al corte
+- HEAD actual auditado: `e02c04e40b559aacda61535ae6514af19163ede6`.
+- La ejecución Pages `53308813487` sobre ese HEAD terminó SUCCESS; solo acredita Pages, no Godot, GDExtension ni juego Android.
+- Las ejecuciones Godot `53308729454`, GDExtension `53308729473` y captura visual `53308729443` están asociadas al HEAD anterior `fc0a43a617b3d22e8baf79fa81b615cc04d044f1` y seguían QUEUED en la última consulta.
+- Por tanto, R50 no tiene todavía validación final de Godot, GDExtension ni captura visual. Consultar workflows nuevos y sus logs/artifacts; no afirmar éxito por el mero hecho de que estén en cola.
+- Una compilación cruzada Android ARM64 tampoco acredita instalación, arranque, rendimiento ni estabilidad en el Xiaomi físico.
+
+### Pendientes que no deben perderse
+1. Consultar CI de Godot, GDExtension y captura visual correspondiente al HEAD más reciente; revisar logs y artefactos, corregir fallos y repetir.
+2. Inspeccionar la captura visual real antes de afirmar mejoras de calidad artística.
+3. Integrar y probar en escena el mundo regional completo: instanciar los ocho corredores primarios con sus transformaciones globales, extremos, colisiones y transiciones; demostrar recorrido extremo a extremo.
+4. Construir las ocho rutas alternativas como geometría 3D con colisión, streaming y conexiones verificadas.
+5. Convertir las 31 trazas urbanas esquemáticas en calles físicas: intersecciones, cruces, aceras/cordones, materiales, colisiones, señalización y conexión con los POI, respetando el atlas.
+6. Integrar las seis envolventes de relieve con terreno regional continuo; validar uniones entre ciudades y corredores, no solo entre sectores de una misma ciudad.
+7. Verificar espacialmente puentes y túneles, incluidos los dos subtramos RTE-04; comprobar gálibo con vehículos finales, no solo con una envolvente genérica.
+8. Validar streaming, memoria, FPS, temperatura, controles y recorrido real en Android físico.
+9. Continuar GDExtension Android ARM64 y la integración de SYS-02/SYS-03/SYS-07; la fachada C ABI experimental y la validación Linux no equivalen a integración Android.
+10. Mantener los sistemas narrativos, vehículos, economía, IA, misiones, audio/UI y entregables de Biblia trazados a sus IDs y requisitos; no declarar completos los sistemas parciales.
+11. Recuperar fuentes originales SYS-01/08 ausentes antes de reconstruirlos; no inventar su contenido a partir de resúmenes.
+12. Mantener §21 pendiente solo donde corresponda: nombre del protagonista, edades exactas y país/ubicación ficticia siguen pendientes; escala objetivo 120–180 km² aprobada; catálogo 80–120 vehículos ampliable aprobado; objetivo PEGI 12 / ESRB Teen aprobado. No reabrir decisiones aprobadas ni convertir objetivos provisionales en validación final.
+
+### Protocolo obligatorio para el siguiente chat
+1. Leer primero `docs/Biblia del juego.txt` y respetar su autoridad.
+2. Leer este documento, `docs/CONTINUIDAD.md`, `docs/ESTADO_ACTUAL.md`, `docs/CHANGELOG.md` y `docs/REVISION_TECNICA_RONDA50.md`.
+3. Abrir los cuatro mapas enlazados arriba (Atlas Maestro global/MD y SVG, Atlas geográfico R50 y Atlas urbano R50) antes de tocar la geografía.
+4. Verificar el HEAD real de `main`, los workflows recientes y los archivos existentes; no fiarse de estados históricos ni duplicar trabajos.
+5. Continuar en varias líneas de trabajo compatibles, priorizando cerrar mapas, relieve, carreteras y sus pruebas; mantener el registro de cada cambio.
+6. En cada ronda, actualizar los cinco documentos de continuidad/revisión con SHA, commit, pruebas, artefactos, mapas, decisiones y pendientes.
+7. Separar siempre DOCUMENTADO / IMPLEMENTADO / INTEGRADO / PROBADO EN CI / VALIDADO EN ANDROID.
