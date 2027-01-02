@@ -509,3 +509,9 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 - El run 53299365983 falló en el setup SDK por paquete obsoleto `tools`; no llegó a compilar.
 - Commit 901b9e420324fa588429eb68d2e2d64fe2e99379 elimina setup-android y localiza el SDK/sdmanager preinstalado. Esperar un nuevo run y revisar antes de afirmar éxito.
+
+
+### Actualización GDExtension Linux R41
+
+- Runs 53298878696 y 53298887858 SUCCESS en todos los pasos: C ABI, build Linux, registro bajo GDB y smoke test de ciclo de vida del puente nativo.
+- Linux x86_64 queda validado en esa revisión; Android ARM64 sigue pendiente de un job nuevo con SDK corregido.
