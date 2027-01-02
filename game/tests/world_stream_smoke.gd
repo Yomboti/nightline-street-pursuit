@@ -312,6 +312,11 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] World director cannot resolve regional route")
 		quit(1)
 		return
+	var director_corridors: Array = world_director.call("get_corridor_route", "LOC-MET", "LOC-VAL")
+	if director_corridors.size() != 2 or str(director_corridors[0].get("from", "")) != "LOC-MET" or str(director_corridors[-1].get("to", "")) != "LOC-VAL":
+		printerr("[NIGHTLINE][TEST] World director did not expose a continuous corridor-level route")
+		quit(1)
+		return
 	if not bool(world_director.call("travel_to_city", "LOC-SIE")) or str(streamer.call("get_active_city_id")) != "LOC-SIE" or str(world_director.call("get_active_city_id")) != "LOC-SIE":
 		printerr("[NIGHTLINE][TEST] World director failed to coordinate a city profile transition")
 		quit(1)
