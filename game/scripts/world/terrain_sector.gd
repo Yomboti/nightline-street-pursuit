@@ -25,6 +25,18 @@ func get_height_at(x: float, local_z: float) -> float:
 	var secondary := sin(global_z * frequency * 2.17 + phase * 0.7) * amplitude * 0.28
 	var cross := cos(x * 0.045 + phase) * amplitude * 0.16
 	var raw := float(profile.get("base", 0.0)) + broad + secondary + cross
+	match city_id:
+		"LOC-SIE":
+			var ridge := pow(1.0 - absf(sin(global_z * frequency * 0.72 + phase * 1.4)), 2.0)
+			raw += ridge * amplitude * 0.72
+		"LOC-VAL":
+			var dune_wave := sin(global_z * frequency * 0.62 + x * 0.072 + phase)
+			var cross_dune := sin(x * 0.095 + phase * 1.7)
+			raw += (dune_wave * 0.58 + cross_dune * 0.42) * amplitude * 0.7
+		"LOC-COS":
+			var cliff_t := clampf((x - 18.0) / 34.0, 0.0, 1.0)
+			var cliff_blend := cliff_t * cliff_t * (3.0 - 2.0 * cliff_t)
+			raw -= cliff_blend * amplitude * 1.25
 	# Keep the road platform smooth; terrain rises naturally away from its shoulder.
 	var blend_t := clampf((absf(x) - 5.5) / (19.0 - 5.5), 0.0, 1.0)
 	var blend := blend_t * blend_t * (3.0 - 2.0 * blend_t)
