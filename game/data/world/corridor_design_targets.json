@@ -89,7 +89,10 @@
       "to_biome": "mountain_forest",
       "transition_profile": "smoothstep",
       "transition_start_fraction": 0.2,
-      "transition_end_fraction": 0.82
+      "transition_end_fraction": 0.82,
+      "secondary_structure_type": "tunnel",
+      "secondary_structure_name": "Primer túnel de roca",
+      "secondary_structure_status": "pending_spatial_subpath_authorship"
     },
     {
       "id": "RTE-05",
