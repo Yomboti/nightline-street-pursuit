@@ -12,9 +12,13 @@ const PhysicalCorridor = preload("res://scripts/world/physical_corridor.gd")
 @export var alternate_route_id := ""
 @export var transition_type := "road"
 @export var transition_label := ""
+@export_enum("none", "bridge", "tunnel") var structure_type := "none"
+@export_range(4.0, 12.0, 0.5) var structure_clearance_height := 6.0
+@export_range(12.0, 40.0, 2.0) var structure_support_spacing := 24.0
 
 var _build_stats: Dictionary = {}
 var _physical_road: Node3D
+var _structure: Node3D
 
 func _ready() -> void:
 	if points.size() >= 2:
@@ -52,13 +56,30 @@ func build_corridor() -> bool:
 	add_child(road)
 	_physical_road = road
 	_build_stats = road.call("get_build_stats")
+	if structure_type != "none":
+		var structure_script = load("res://scripts/world/corridor_structure.gd")
+		var structure := Node3D.new()
+		structure.set_script(structure_script)
+		structure.name = "CorridorStructure_%s" % structure_type
+		structure.set("structure_type", structure_type)
+		structure.set("points", points)
+		structure.set("road_width", road_width)
+		structure.set("clearance_height", structure_clearance_height)
+		structure.set("support_spacing", structure_support_spacing)
+		add_child(structure)
+		_structure = structure
+		var structure_stats: Dictionary = structure.call("get_structure_stats")
+		_build_stats["structure_type"] = structure_type
+		_build_stats["structure_ready"] = bool(structure_stats.get("ready", false))
+		_build_stats["structure_mesh_count"] = int(structure_stats.get("mesh_count", 0))
+		_build_stats["structure_support_count"] = int(structure_stats.get("support_count", 0))
 	_build_stats["from_city"] = from_city
 	_build_stats["to_city"] = to_city
 	_build_stats["alternate_route_id"] = alternate_route_id
 	_build_stats["transition_type"] = transition_type
 	_build_stats["transition_label"] = transition_label
 	_build_stats["spatial_points_authored"] = points.size()
-	_build_stats["ready"] = bool(_build_stats.get("collision_created", false)) and int(_build_stats.get("mesh_count", 0)) >= 4
+	_build_stats["ready"] = bool(_build_stats.get("collision_created", false)) and int(_build_stats.get("mesh_count", 0)) >= 4 and (structure_type == "none" or bool(_build_stats.get("structure_ready", false)))
 	return bool(_build_stats.ready)
 
 func get_corridor_stats() -> Dictionary:
