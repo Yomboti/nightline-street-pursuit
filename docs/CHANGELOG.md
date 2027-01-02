@@ -545,3 +545,14 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Resultado: GDExtension Linux queda VALIDADA para compilación, registro y ciclo de vida básico en Godot 4.8. No demuestra todavía exportación Android ARM64 ni integración de sistemas de juego más allá del puente nativo y ABI.
 - No se ha identificado la causa raíz histórica del aborto anterior; el nuevo run completó bajo GDB. No afirmar que GDB por sí mismo sea la causa de la corrección.
 - Biblia intacta; sin APK; sin prueba física Android.
+
+## Ronda 41 — continuidad de juntas viales (2 de enero de 2027)
+
+- city_sector.gd expone ancho y límites longitudinales locales de la calzada.
+- city_streamer.gd incorpora get_road_continuity_stats(): mide pares consecutivos, separación entre extremos y discrepancias de ancho.
+- world_stream_smoke.gd exige 6 sectores con vía, 5 juntas, separación máxima <= 0.01 m y cero diferencias de ancho.
+- Commits: fde807e2 (metadatos), c40b9b76 (métrica), 628e7cd4 (QA).
+- Revisión: docs/REVISION_TECNICA_RONDA41.md.
+- CI de R41 aún en curso al cierre documental; no declarar validación hasta revisar los runs.
+- Alcance limitado a continuidad entre sectores consecutivos del streamer local; no son los ocho corredores interurbanos.
+- Biblia intacta; main; sin APK ni validación física Android.
