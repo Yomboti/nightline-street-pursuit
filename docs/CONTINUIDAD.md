@@ -807,3 +807,14 @@ El constructor `NightlineRegionalCorridor` valida ahora que todos los puntos esp
 
 - Refuerzo adicional de trazabilidad en `world_stream_smoke.gd`: para los ocho corredores, compara también los nombres de ruta principal/alternativa con el grafo y recalcula los rangos de longitud con la fórmula declarada (tiempo × velocidad arcade asumida / 3600). Tolerancia numérica: 0,02 km. No transforma estos rangos provisionales en distancias reales.
 - Commit de QA adicional: `ce656128b0f7c637122abe2906b90de98b97d247`.
+
+
+## Ronda 48 — perfiles regionales, biomas y estructuras de corredor
+
+- `terrain_sector.gd`: se separó el cálculo de altura por perfil de ciudad y se añadió mezcla suave `smoothstep` entre dos perfiles, con transición de color por vértice y colisión generada desde la misma malla. Las fracciones de transición de los ocho corredores son guías provisionales, no posiciones globales.
+- Nuevo `corridor_structure.gd`: geometría reutilizable de puente (tablero, parapetos y apoyos) y túnel (paredes, cubierta y portales alineados con la tangente). La superficie de carretera y su colisión continúan en `physical_corridor.gd`.
+- `regional_corridor.gd`: integración opcional de una estructura por trazado espacial autorizado; al reconstruir elimina el elemento anterior. Un corredor no se construye sin puntos espaciales válidos.
+- `corridor_design_targets.json` versión 2: los ocho corredores tienen perfiles de bioma de origen/destino, mezcla smoothstep, ventana fraccional provisional y tipo de estructura principal. RTE-04 conserva un segundo túnel de roca como requisito pendiente de subtrazado espacial; no se ha fingido que el puente y túnel estén ubicados.
+- `world_stream_smoke.gd`: QA para endpoints y punto medio de mezcla, carretera regional con puente, carretera regional con túnel y consistencia de metadatos de los ocho corredores.
+- CI de R48 está pendiente; los commits recientes han generado runs queued. No declarar aprobado hasta que Godot 4.8 complete.
+- No se han asignado coordenadas globales ni se ha afirmado que los ocho corredores físicos estén terminados. No modificar Biblia ni generar APK.
