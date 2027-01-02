@@ -482,3 +482,18 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 - La captura 53235602732 se generó, pero su capture.log contenía errores de parseo por dependencia del caché global de clases. No se considera una captura limpia de validación.
 - WorldDirector ahora precarga explícitamente world_route_graph.gd (commit 912234cba46a4b774571162dda2b3e6fbfcce658). La revalidación Godot/visual está pendiente; no afirmar todavía que el error quedó resuelto en ejecución.
+
+
+## Ronda 35 — estado vigente del mundo (2 de enero de 2027)
+
+- **Carreteras físicas — generador:** ahora admite puntos locales y Curve3D, malla continua ribbon, arcenes, líneas laterales y StaticBody3D con colisión trimesh. Está probado en rutas QA, no en los ocho corredores regionales completos.
+- **Longitud y geometría:** se calculan segmentos y longitud local. No se han definido coordenadas, distancias ni perfiles globales entre ciudades.
+- **Ciudades:** el generador de sectores usa una semilla reproducible que incorpora identidad de ciudad, sector y semilla del mundo. La prueba confirma repetibilidad dentro de una ciudad y semilla distinta para otra ciudad.
+- **Grafo:** seis ciudades/ocho corredores bidireccionales, búsqueda por corredor y director regional disponibles; siguen siendo topología lógica.
+- **Clima/física:** perfiles climáticos y grip siguen conectados al controlador; smoke test pasa.
+- **Godot validation:** SUCCESS run 53236419950, commit eddf622365e613dedbf3d8f4930b56448c0bbde2.
+- **Captura visual:** SUCCESS run 53236317347; log limpio. La imagen todavía corresponde al blockout y no muestra las nuevas carreteras regionales porque el generador aún no se instancia desde la escena principal.
+- **GDExtension:** run 53236317323 en progreso; C ABI ya compiló, build Linux GDExtension pendiente.
+- **Rendimiento:** captura Linux llvmpipe ≠ Android; GPU 187.52 ms/frame en esa máquina de CI. No usarlo como benchmark del Xiaomi.
+- **Decisiones §21:** seis puntos aprobados y documentados en docs/DECISIONES_APROBADAS_SECCION_21.md.
+- **Biblia intacta**, SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368. Rama main; sin APK de distribución.
