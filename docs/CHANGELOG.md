@@ -441,3 +441,10 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadida cobertura de prueba para la transición coordinada de perfiles de ciudad por `WorldDirector` (Metrópolis→Sierra Norte→Metrópolis).
 - Documentada la lectura exacta de §21: seis cuestiones pendientes; ninguna opción recomendada queda aprobada automáticamente.
 - Commits: `9cdf7da8ed602dc537128b0495cf26d3ef35e237`, `5781e307f1ba31b3c3004fdf3359b821e1969298`. CI posterior pendiente.
+
+
+## Ronda 33 — decisiones de mundo abierto
+
+- Registrada la aprobación de §21.3: territorio ficticio inspirado en lugares reales, con libertad creativa y realismo visual.
+- Registrada la aprobación de §21.4: objetivo de escala regional **120–180 km²**, condicionado a validación técnica en Godot 4.8/Android.
+- Actualizado el registro complementario de decisiones y la continuidad. No se modificó la Biblia canónica ni se declaró construido el mapa completo.
