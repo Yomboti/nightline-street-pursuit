@@ -373,3 +373,12 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - API lógica: game/scripts/world/world_route_graph.gd; QA: game/tests/world_stream_smoke.gd.
 - La API carga/valida el grafo y calcula rutas topológicas, pero el grafo no está aún integrado al mundo 3D ni genera carreteras.
 - Revisar el resultado de GitHub Actions Godot antes de seguir. Mantener main, Biblia intacta, Godot 4.8 y sin APK.
+
+
+## Seguimiento más reciente — R32 QA y §21
+
+- §21 de `docs/Biblia del juego.txt` es «Cuestiones pendientes de decisión»: nombre del protagonista, edades exactas, país/ubicación ficticia, escala en kilómetros, número final de vehículos y clasificación por edades. Las recomendaciones de la tabla son propuestas; no fijarlas sin aprobación. Biblia SHA `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`, intacta.
+- Godot run `53232427160` falló por aserción de texto desactualizada en el workflow, aunque el smoke test llegó a validar grafo regional, clima, grip y colisión del corredor. Se corrigió el texto esperado y se añadió test de transición MET↔SIE del WorldDirector.
+- Commits de corrección: `9cdf7da8ed602dc537128b0495cf26d3ef35e237` (test) y `5781e307f1ba31b3c3004fdf3359b821e1969298` (workflow). Verificar nueva CI antes de marcarlo aprobado.
+- GDExtension run `53232427165` seguía ejecutándose al último chequeo; no asumir resultado.
+- `WorldDirector` apunta correctamente a `../CityStream`; el cambio de perfil no significa que ya exista viaje continuo por una red vial 3D completa.
