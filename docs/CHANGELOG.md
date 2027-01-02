@@ -532,3 +532,16 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Revisión técnica: docs/REVISION_TECNICA_RONDA40.md.
 - Estado: cambio diagnóstico publicado; resultado de nueva ejecución pendiente. GDExtension sigue NO VALIDADA.
 - Biblia intacta; rama main; sin APK; sin prueba física Android.
+
+## Cierre verificado R40 — GDExtension Linux (2 de enero de 2027)
+
+- El commit f6a8f3120706496727b74c68319812689287bdef activó el registro de la extensión bajo GDB.
+- Workflow run 53244347032: SUCCESS; job linux-gdextension 164886720829: SUCCESS.
+- Pasos 5–6: C ABI y GDExtension Linux compiladas correctamente.
+- Paso 8: importación inicial y carga de extensión completadas.
+- Paso 9: registro del descriptor restaurado completado bajo GDB; gdb exit status=0, sin marcador SIGABRT.
+- Paso 10: smoke test de runtime SUCCESS: se crearon y liberaron 64 instancias de NightlineNativeBridge; C ABI version=1.
+- Artefacto de logs: nightline-gdextension-validation-logs, ID 18443024975.
+- Resultado: GDExtension Linux queda VALIDADA para compilación, registro y ciclo de vida básico en Godot 4.8. No demuestra todavía exportación Android ARM64 ni integración de sistemas de juego más allá del puente nativo y ABI.
+- No se ha identificado la causa raíz histórica del aborto anterior; el nuevo run completó bajo GDB. No afirmar que GDB por sí mismo sea la causa de la corrección.
+- Biblia intacta; sin APK; sin prueba física Android.
