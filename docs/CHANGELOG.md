@@ -508,3 +508,10 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Visual capture run 53239430879 (dc2dc4f5): SUCCESS pero la captura evidencio la calzada ribbon invisible por winding/culling desde la camara chase.
 - Visual capture run 53239599241 (6828dae9): SUCCESS; PNG inspeccionado (artefacto 18442315651): la calzada integrada ya se renderiza entre aceras en todos los sectores visibles. Sigue siendo blockout low-poly; sin arte final.
 - HEAD de cierre R38: 6828dae910e61d0ab8a66437a2cd627ff72f6dee. Pendiente: GDExtension, corredores regionales continuos y prueba fisica en Xiaomi.
+
+## Ronda 39 — 2027-01-01
+
+- Peralte vial configurable por curvatura y chevrones de curva en el generador fisico; perfiles por ciudad en sectores.
+- Vehiculos CAR-01..CAR-04: spokes de rueda, escapes dobles, placa ficticia, marcadores laterales; correa de remolque en CAR-03.
+- Diagnostico GDExtension: marcadores GDEXTENSION-DIAG y exit status explicito (el editor aborta con 134 al registrar la extension restaurada).
+- QA de mundo ampliada (QA-BANKED / QA-FLAT). CI de la ronda pendiente de verificacion.

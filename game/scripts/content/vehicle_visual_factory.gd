@@ -124,6 +124,12 @@ static func _add_details(vehicle: Node3D, vehicle_id: String, spec: Dictionary) 
 			var arch_z: float = axle_sign * float(spec.wheelbase) * 0.5
 			_add_box(details,"WheelArch_Inlay_%s_%s" % [side_label, "F" if axle_sign > 0.0 else "R"],Vector3(0.055,wheel_r*1.85,wheel_r*2.25),Vector3(side*(float(spec.body.x)*0.5-0.015),-0.19,arch_z),arch_dark)
 			_add_box(details,"Fender_Flare_%s_%s" % [side_label, "F" if axle_sign > 0.0 else "R"],Vector3(0.10,0.10,wheel_r*2.30),Vector3(side*(float(spec.body.x)*0.5+0.02),-0.19+wheel_r*0.98,arch_z),accent)
+	# R39 shared cues: twin exhaust tips, fictional plate (no branding), side markers.
+	for ex in [-0.42, 0.42]:
+		_add_box(details,"ExhaustTip_%s" % str(ex),Vector3(0.10,0.08,0.26),Vector3(ex,-0.16,-float(spec.body.z)*0.5-0.04),chrome)
+	_add_box(details,"Plate_Rear_Fictional",Vector3(0.52,0.13,0.03),Vector3(0,0.02,-float(spec.body.z)*0.5-0.02),_material(Color("#d8dde2"),0.45,0.25))
+	for side in [-1.0,1.0]:
+		_add_box(details,"SideMarker_%s" % ("L" if side < 0.0 else "R"),Vector3(0.04,0.07,0.16),Vector3(side*(float(spec.body.x)*0.5+0.02),-0.05,float(spec.body.z)*0.42),_material(Color("#f2a71b"),0.4,0.1,Color("#f2a71b"),1.1))
 	# Model-specific design cues from the canon.
 	match vehicle_id:
 		"CAR-01":
@@ -142,6 +148,7 @@ static func _add_details(vehicle: Node3D, vehicle_id: String, spec: Dictionary) 
 				_add_box(details,"Hood_Vent",Vector3(0.22,0.025,0.38),Vector3(x,0.285,float(spec.body.z)*0.18),trim)
 			_add_box(details,"Drift_Wing",Vector3(1.34,0.08,0.12),Vector3(0,0.57,-float(spec.body.z)*0.40),accent)
 			_add_box(details,"Tow_Hook",Vector3(0.08,0.12,0.16),Vector3(0,-0.16,-float(spec.body.z)*0.54),chrome)
+			_add_box(details,"Tow_Strap",Vector3(0.10,0.05,0.55),Vector3(0,-0.20,-float(spec.body.z)*0.42),_material(Color("#e02a20"),0.75,0.05))
 		"CAR-04":
 			_add_box(details,"Wide_Grille",Vector3(1.18,0.22,0.05),Vector3(0,0.02,float(spec.body.z)*0.5+0.025),trim)
 			_add_box(details,"Raised_Hood",Vector3(0.72,0.10,1.1),Vector3(0,0.32,float(spec.body.z)*0.16),accent)
@@ -186,6 +193,20 @@ static func _add_wheels(vehicle: Node3D, spec: Dictionary) -> void:
 			_add_cylinder(wheel_root,"Tire_%s_%s" % [str(side),str(axle)],tire,Vector3(x,wheel_y,z),tire_material)
 			_add_cylinder(wheel_root,"Rim_%s_%s" % [str(side),str(axle)],rim,Vector3(x + side*0.012,wheel_y,z),rim_material)
 			_add_cylinder(wheel_root,"Hub_%s_%s" % [str(side),str(axle)],hub,Vector3(x + side*0.022,wheel_y,z),hub_material)
+			var spoke_label := "Spokes_%s_%s" % [str(side),str(axle)]
+			var spoke_root := Node3D.new()
+			spoke_root.name = spoke_label
+			spoke_root.position = Vector3(x + side * 0.035, wheel_y, z)
+			wheel_root.add_child(spoke_root)
+			for k in range(5):
+				var ang := TAU * float(k) / 5.0
+				var spoke := MeshInstance3D.new()
+				var spoke_mesh := BoxMesh.new()
+				spoke_mesh.size = Vector3(0.035, tire_radius * 1.15, 0.07)
+				spoke.mesh = spoke_mesh
+				spoke.material_override = rim_material
+				spoke.rotation.x = ang
+				spoke_root.add_child(spoke)
 
 static func _add_cylinder(parent: Node3D, label: String, mesh: CylinderMesh, position: Vector3, material: Material) -> void:
 	var node := MeshInstance3D.new()

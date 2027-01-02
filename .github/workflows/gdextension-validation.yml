@@ -75,8 +75,15 @@ jobs:
 
       - name: Register restored native extension with Godot
         run: |
-          set -euo pipefail
-          Godot_v4.8-stable_linux.x86_64 --headless --editor --path game --quit 2>&1 | tee build/gdextension-validation/import-with-extension.log
+          set -uo pipefail
+          echo "[NIGHTLINE][GDEXTENSION-DIAG] step9 start: registering restored extension" | tee -a build/gdextension-validation/import-with-extension.log
+          Godot_v4.8-stable_linux.x86_64 --headless --editor --path game --quit 2>&1 | tee -a build/gdextension-validation/import-with-extension.log
+          reg_status=${PIPESTATUS[0]}
+          echo "[NIGHTLINE][GDEXTENSION-DIAG] editor exit status=$reg_status" | tee -a build/gdextension-validation/import-with-extension.log
+          if [ "$reg_status" -ne 0 ]; then
+            echo "Godot editor aborted/crashed while registering restored extension (status $reg_status); see import-with-extension.log" >&2
+            exit "$reg_status"
+          fi
           if grep -E "SCRIPT ERROR:|ERROR: .*\.gd:" build/gdextension-validation/import-with-extension.log; then
             echo "Godot reported script or extension registration errors" >&2
             exit 1

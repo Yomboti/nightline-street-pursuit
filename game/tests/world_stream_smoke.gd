@@ -120,7 +120,7 @@ func _run_smoke_test() -> void:
 			printerr("[NIGHTLINE][TEST] Vehicle body shell is not a generated tapered mesh: %s" % vehicle_id)
 			quit(1)
 			return
-		if details == null or details.get_child_count() < 24 or details.get_node_or_null("Mirror_L") == null or details.get_node_or_null("Mirror_R") == null or vehicle_preview.get_node_or_null("Cabin_Glazing_And_Trim") == null or wheel_set == null or wheel_set.get_child_count() != 12 or str(vehicle_preview.get_meta("nightline_vehicle_id")) != vehicle_id:
+		if details == null or details.get_child_count() < 32 or details.get_node_or_null("Mirror_L") == null or details.get_node_or_null("Mirror_R") == null or vehicle_preview.get_node_or_null("Cabin_Glazing_And_Trim") == null or wheel_set == null or wheel_set.get_child_count() != 12 or str(vehicle_preview.get_meta("nightline_vehicle_id")) != vehicle_id:
 			printerr("[NIGHTLINE][TEST] Canonical vehicle details are incomplete: %s" % vehicle_id)
 			quit(1)
 			return
@@ -372,6 +372,36 @@ func _run_smoke_test() -> void:
 		return
 	if float(curved.call("get_build_stats").get("road_length_local", 0.0)) <= 20.0:
 		printerr("[NIGHTLINE][TEST] Curved corridor length was not measured correctly")
+		quit(1)
+		return
+	var banked := NightlinePhysicalCorridor.new()
+	banked.corridor_id = "QA-BANKED"
+	banked.banking_per_meter = 0.08
+	banked.chevrons_enabled = true
+	banked.chevron_spacing = 8.0
+	var bank_curve := Curve3D.new()
+	bank_curve.add_point(Vector3.ZERO)
+	bank_curve.add_point(Vector3(0, 0, 14), Vector3.ZERO, Vector3(5, 0, 0))
+	bank_curve.add_point(Vector3(12, 0, 26))
+	scene.add_child(banked)
+	if not bool(banked.call("build_from_curve", bank_curve)):
+		printerr("[NIGHTLINE][TEST] Banked corridor generation failed")
+		quit(1)
+		return
+	var bank_stats: Dictionary = banked.call("get_build_stats")
+	if banked.get_node_or_null("RoadChevrons_CurveWarning") == null or float(bank_stats.get("max_abs_curvature", 0.0)) <= 0.001 or absf(float(bank_stats.get("banking_per_meter", 0.0)) - 0.08) > 0.001:
+		printerr("[NIGHTLINE][TEST] Banking/chevron road features are missing: %s" % str(bank_stats))
+		quit(1)
+		return
+	var flat := NightlinePhysicalCorridor.new()
+	flat.corridor_id = "QA-FLAT"
+	flat.banking_per_meter = 0.0
+	flat.chevrons_enabled = false
+	flat.points = PackedVector3Array([Vector3.ZERO, Vector3(0, 0, 18)])
+	scene.add_child(flat)
+	await process_frame
+	if flat.get_node_or_null("RoadChevrons_CurveWarning") != null or float(flat.call("get_build_stats").get("max_abs_curvature", 1.0)) > 0.001:
+		printerr("[NIGHTLINE][TEST] Flat straight corridor should have no chevrons/curvature")
 		quit(1)
 		return
 	# R38: streamed city sectors must carry the integrated physical road (local profile).

@@ -81,6 +81,8 @@ func _build_road() -> void:
 	corridor.edge_line_color = accent.lightened(0.35)
 	corridor.centerline_enabled = true
 	corridor.guardrails_enabled = false
+	corridor.banking_per_meter = 0.045 if city_id in ["LOC-SIE", "LOC-VAL"] else 0.02
+	corridor.chevrons_enabled = city_id in ["LOC-SIE", "LOC-VAL", "LOC-IND"]
 	corridor.build_collision = true
 	corridor.points = PackedVector3Array([Vector3(0, 0.02, 0), Vector3(0, 0.02, sector_length)])
 	add_child(corridor)

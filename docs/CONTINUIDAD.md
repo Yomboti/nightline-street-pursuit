@@ -591,3 +591,12 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Visual capture run 53239430879 (dc2dc4f5): SUCCESS pero la captura evidencio la calzada ribbon invisible por winding/culling desde la camara chase.
 - Visual capture run 53239599241 (6828dae9): SUCCESS; PNG inspeccionado (artefacto 18442315651): la calzada integrada ya se renderiza entre aceras en todos los sectores visibles. Sigue siendo blockout low-poly; sin arte final.
 - HEAD de cierre R38: 6828dae910e61d0ab8a66437a2cd627ff72f6dee. Pendiente: GDExtension, corredores regionales continuos y prueba fisica en Xiaomi.
+
+## Ronda 39 — banqueo vial, chevrones y detalle vehicular (1 de enero de 2027)
+
+- Mapa (Frentes A/D): el generador vial admite ahora peralte configurable (banking_per_meter, -0.12..0.12) derivado de la curvatura local de la trayectoria, con pendiente limitada a +/-0.35, y chevrones de curva (RoadChevrons_CurveWarning, color y espaciado configurables). get_build_stats() expone banking_per_meter, max_abs_curvature, banked_max_curvature y chevrons_enabled.
+- Sectores: Sierra Norte y Valle del Desierto usan peralte 0.045 y chevrones; Distrito Industrial solo chevrones; resto peralte 0.02 sin chevrones (perfiles locales, sin coordenadas globales nuevas). La continuidad fisica de los ocho corredores regionales sigue pendiente.
+- GDExtension: los runs 53239356011, 53239430833 y 53239599091 terminan en FAILURE en el paso 9 porque el editor Godot aborta (exit 134, core dumped) al registrar la extension restaurada, antes del smoke test. Compilan C ABI y Linux. Se anade diagnostico GDEXTENSION-DIAG con exit status explicito en el workflow; no se declara validada.
+- Vehiculos (Frente C): radios con 5 spokes por rueda en los cuatro modelos (Spokes_*), escapes dobles (ExhaustTip_*), placa trasera ficticia sin marcas, marcadores laterales ambar y correa de remolque roja en CAR-03. Detalle minimo exigido en QA: >=32 piezas.
+- QA: smoke test anade corredor banqueado QA-BANKED (chevrones + curvatura > 0.001) y corredor plano QA-FLAT (sin chevrones ni curvatura). Resultado CI pendiente de verificacion al publicar.
+- Limites: sin APK, Biblia intacta (SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368), solo main, sin prueba fisica en Xiaomi todavia. Linux no es Android.

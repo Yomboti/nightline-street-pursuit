@@ -449,3 +449,6 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 ## Actualización Ronda 38 (2027-01-01)
 
 - HEAD tras R38: ver commits recientes de main (esta ronda integra la vía física por sector urbano y mejoras de silueta CAR-01..CAR-04). La vía regional continua de los 8 corredores sigue pendiente; GDExtension sigue sin validar (fallo de registro 53237644896). Leer docs/REVISION_TECNICA_RONDA38.md, CONTINUIDAD y ESTADO_ACTUAL antes de seguir. Biblia intacta.
+## Actualización Ronda 39 (2027-01-01)
+
+- HEAD tras R39: ver commits recientes de main. Novedad: peralte vial por curvatura + chevrones en el generador y por ciudad, spokes/escapes/placa ficticia en CAR-01..CAR-04, y diagnostico GDEXTENSION-DIAG (el editor aborta con 134 al registrar). Siguen pendientes los 8 corredores continuos y la prueba fisica. Leer REVISION_TECNICA_RONDA39, CONTINUIDAD y ESTADO_ACTUAL. Biblia intacta.

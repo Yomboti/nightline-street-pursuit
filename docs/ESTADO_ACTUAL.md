@@ -528,3 +528,12 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Visual capture run 53239430879 (dc2dc4f5): SUCCESS pero la captura evidencio la calzada ribbon invisible por winding/culling desde la camara chase.
 - Visual capture run 53239599241 (6828dae9): SUCCESS; PNG inspeccionado (artefacto 18442315651): la calzada integrada ya se renderiza entre aceras en todos los sectores visibles. Sigue siendo blockout low-poly; sin arte final.
 - HEAD de cierre R38: 6828dae910e61d0ab8a66437a2cd627ff72f6dee. Pendiente: GDExtension, corredores regionales continuos y prueba fisica en Xiaomi.
+
+## Ronda 39 — banqueo, chevrones, vehiculos y diagnostico GDExtension (1 de enero de 2027)
+
+- Implementado: peralte por curvatura en physical_corridor.gd + chevrones opcionales; aplicado por ciudad en city_sector.gd (SIE/VAL peralte+chevrones, IND solo chevrones).
+- Implementado: spokes de rueda, escapes dobles, placa ficticia, marcadores laterales y correa en CAR-03 en vehicle_visual_factory.gd.
+- Diagnostico: workflow GDExtension marca inicio/exit del paso 9; el fallo conocido es aborto del editor (134) al registrar, no error de script GDScript.
+- Compilado/probado: pendiente de Godot validation, visual capture y GDExtension de esta ronda. No afirmar SUCCESS hasta inspeccionar Actions.
+- Pendiente: corredores regionales continuos, GDExtension funcional, identidad 3D completa de las seis ciudades y prueba fisica en Xiaomi Mi 10T Pro.
+- Biblia intacta; solo main; sin APK de distribucion.

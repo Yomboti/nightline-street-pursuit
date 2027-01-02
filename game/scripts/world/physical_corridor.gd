@@ -14,6 +14,10 @@ class_name NightlinePhysicalCorridor
 @export_range(1.0, 8.0, 0.25) var centerline_dash_length := 3.0
 @export_range(1.0, 10.0, 0.25) var centerline_gap_length := 4.0
 @export var guardrails_enabled := true
+@export_range(-0.12, 0.12, 0.005) var banking_per_meter := 0.0
+@export var chevrons_enabled := true
+@export var chevron_color := Color("#f2a71b")
+@export_range(6.0, 24.0, 1.0) var chevron_spacing := 12.0
 @export_range(0.4, 1.4, 0.05) var guardrail_height := 0.78
 @export_range(2.0, 8.0, 0.5) var guardrail_post_spacing := 4.0
 
@@ -21,6 +25,9 @@ var _segment_count := 0
 var _road_length := 0.0
 var _built_mesh_count := 0
 var _collision_created := false
+var _max_abs_curvature := 0.0
+var _banking_applied := 0.0
+var _banked_max_curvature := 0.0
 
 func _ready() -> void:
 	if road_curve != null and road_curve.get_point_count() >= 2:
@@ -123,6 +130,16 @@ func _build_from_path(path: PackedVector3Array) -> bool:
 		add_child(body)
 		_collision_created = collision.shape != null
 
+	_banked_max_curvature = _max_abs_curvature
+	if chevrons_enabled:
+		var chevron_mesh := _make_chevron_mesh(path)
+		if chevron_mesh != null:
+			var chevron_node := MeshInstance3D.new()
+			chevron_node.name = "RoadChevrons_CurveWarning"
+			chevron_node.mesh = chevron_mesh
+			chevron_node.material_override = _make_material(chevron_color, 0.5)
+			add_child(chevron_node)
+			_built_mesh_count += 1
 	print("[NIGHTLINE][ROAD] built id=%s samples=%d length_local=%.1f meshes=%d collision=%s" % [corridor_id, path.size(), _road_length, _built_mesh_count, str(_collision_created)])
 	return road_mesh != null and _built_mesh_count >= 4 and (not build_collision or _collision_created)
 
@@ -213,6 +230,7 @@ func _make_ribbon_mesh(path: PackedVector3Array, width: float, lateral_offset: f
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var distance_along := 0.0
+	_update_banking_stats(path)
 	for i in range(path.size() - 1):
 		var a := path[i]
 		var b := path[i + 1]
@@ -220,10 +238,14 @@ func _make_ribbon_mesh(path: PackedVector3Array, width: float, lateral_offset: f
 			continue
 		var side_a := _sample_side(path, i)
 		var side_b := _sample_side(path, i + 1)
-		var left_a := a + side_a * (lateral_offset - width * 0.5) + Vector3.UP * height_offset
-		var right_a := a + side_a * (lateral_offset + width * 0.5) + Vector3.UP * height_offset
-		var left_b := b + side_b * (lateral_offset - width * 0.5) + Vector3.UP * height_offset
-		var right_b := b + side_b * (lateral_offset + width * 0.5) + Vector3.UP * height_offset
+		var bank_a := _bank_lift(path, i, lateral_offset - width * 0.5)
+		var bank_b := _bank_lift(path, i + 1, lateral_offset - width * 0.5)
+		var bank_a2 := _bank_lift(path, i, lateral_offset + width * 0.5)
+		var bank_b2 := _bank_lift(path, i + 1, lateral_offset + width * 0.5)
+		var left_a := a + side_a * (lateral_offset - width * 0.5) + Vector3.UP * (height_offset + bank_a)
+		var right_a := a + side_a * (lateral_offset + width * 0.5) + Vector3.UP * (height_offset + bank_a2)
+		var left_b := b + side_b * (lateral_offset - width * 0.5) + Vector3.UP * (height_offset + bank_b)
+		var right_b := b + side_b * (lateral_offset + width * 0.5) + Vector3.UP * (height_offset + bank_b2)
 		var uv_length := distance_along
 		surface.set_normal(Vector3.UP)
 		surface.set_uv(Vector2(0.0, uv_length))
@@ -259,6 +281,68 @@ func _sample_side(path: PackedVector3Array, index: int) -> Vector3:
 		return Vector3.RIGHT
 	return Vector3.UP.cross(tangent.normalized()).normalized()
 
+func _curvature_at(path: PackedVector3Array, index: int) -> float:
+	if path.size() < 3:
+		return 0.0
+	var i0 := clampi(index - 1, 0, path.size() - 1)
+	var i1 := clampi(index, 0, path.size() - 1)
+	var i2 := clampi(index + 1, 0, path.size() - 1)
+	var a := path[i0]
+	var b := path[i1]
+	var c := path[i2]
+	var t1 := (b - a)
+	t1.y = 0.0
+	var t2 := (c - b)
+	t2.y = 0.0
+	var l1 := t1.length()
+	var l2 := t2.length()
+	if l1 < 0.001 or l2 < 0.001:
+		return 0.0
+	t1 = t1 / l1
+	t2 = t2 / l2
+	var signed := t1.cross(t2).y
+	return signed / maxf((l1 + l2) * 0.5, 0.001)
+
+func _update_banking_stats(path: PackedVector3Array) -> void:
+	_max_abs_curvature = 0.0
+	for k in range(path.size()):
+		_max_abs_curvature = maxf(_max_abs_curvature, absf(_curvature_at(path, k)))
+
+func _bank_lift(path: PackedVector3Array, index: int, lateral: float) -> float:
+	if absf(banking_per_meter) < 0.0001:
+		return 0.0
+	var curv := _curvature_at(path, index)
+	var slope := clampf(banking_per_meter * curv * 6.0, -0.35, 0.35)
+	return slope * lateral
+
+func _make_chevron_mesh(path: PackedVector3Array) -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var total := 0.0
+	for i in range(path.size() - 1):
+		total += path[i].distance_to(path[i + 1])
+	var cursor := chevron_spacing * 0.5
+	while cursor < total:
+		var center := _point_along_path(path, cursor)
+		var idx := 0
+		var acc := 0.0
+		for i in range(path.size() - 1):
+			var seg := path[i].distance_to(path[i + 1])
+			if acc + seg >= cursor:
+				idx = i + 1
+				break
+			acc += seg
+		var sidev := _sample_side(path, clampi(idx, 0, path.size() - 1))
+		var lift := Vector3.UP * 0.06
+		var apex := center + lift
+		var left := center - sidev * (road_width * 0.5 - 0.45) + lift
+		var right := center + sidev * (road_width * 0.5 - 0.45) + lift
+		for vertex in [left, apex, right, right, apex, left]:
+			surface.set_normal(Vector3.UP)
+			surface.add_vertex(vertex)
+		cursor += chevron_spacing
+	return surface.commit()
+
 func _make_material(color: Color, roughness: float) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
@@ -277,5 +361,9 @@ func get_build_stats() -> Dictionary:
 		"collision_created": _collision_created,
 		"road_width": road_width,
 		"centerline_enabled": centerline_enabled,
-		"guardrails_enabled": guardrails_enabled
+		"guardrails_enabled": guardrails_enabled,
+		"banking_per_meter": banking_per_meter,
+		"max_abs_curvature": _max_abs_curvature,
+		"banked_max_curvature": _banked_max_curvature,
+		"chevrons_enabled": chevrons_enabled
 	}
