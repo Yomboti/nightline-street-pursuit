@@ -439,3 +439,12 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - La escena principal incorpora director y clima; el controlador de conducción consulta la adherencia meteorológica.
 - QA ampliado para comprobar ruta MET→VAL, niebla/grip de Sierra Norte y generación de malla/colisión de carretera. Verificar resultado de CI antes de declarar aprobado.
 - Límite: todavía no están trazados los ocho corredores en geometría 3D ni existen seis ciudades completas recorribles. El constructor espera puntos locales de diseño; §21 sigue abierto y no se inventan coordenadas ni kilómetros. Biblia intacta; no APK.
+
+
+## Seguimiento de R32 — QA
+
+- Aclaración canónica: §21 de la Biblia es la tabla de seis cuestiones pendientes (protagonista, edades, país/ubicación ficticia, escala km, número de vehículos y clasificación por edades). No es una decisión de coordenadas/conexiones. Las opciones recomendadas son `[PROPUESTA]`, no aprobadas.
+- Run Godot `53232427160` falló por una cadena `grep` obsoleta en el workflow, no por la prueba de clima/corredor: el log confirma grafo de seis ciudades/ocho corredores, perfil Sierra Norte, grip `0.88` y colisión de carretera. La prueba final completó, pero el workflow no pasó porque esperaba el mensaje antiguo.
+- Corregida la cadena de aceptación y añadido test de `WorldDirector.travel_to_city()` ida/vuelta MET↔SIE. Commits `9cdf7da8ed602dc537128b0495cf26d3ef35e237` y `5781e307f1ba31b3c3004fdf3359b821e1969298`. Nueva ejecución pendiente de verificación.
+- GDExtension run `53232427165` estaba en compilación al último chequeo. No está validada aún.
+- Límite: cambio de perfil/streaming local no representa todavía carreteras 3D continuas ni mundo global transitable.
