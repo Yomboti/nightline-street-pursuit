@@ -609,3 +609,10 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 
 - Primer job Android run 53299363359 falló en setup-android porque la acción intentó instalar el paquete SDK obsoleto `tools`; aún no comenzó la compilación.
 - Corregido con `packages: ''` en commit fca444229b8b81b369adf88a0d5f0d366aef18a1. Pendiente confirmar nueva ejecución; Android ARM64 sigue sin validar.
+
+
+### R42 — segunda corrección del runner
+
+- La ejecución 53299365983 también falló antes de compilar por setup-android/paquete `tools`.
+- Sustituida esa acción por detección del SDK preinstalado y sdkmanager en commit 901b9e420324fa588429eb68d2e2d64fe2e99379.
+- No había una nueva ejecución de GDExtension visible al último chequeo; Android ARM64 sigue NO VALIDADO.
