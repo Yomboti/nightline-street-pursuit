@@ -598,5 +598,34 @@ func _test_world_route_graph() -> bool:
 	if graph.get("global_coordinates", null) != null:
 		printerr("[NIGHTLINE][TEST] Global coordinates must remain unresolved under §21")
 		return false
+	var design_file := FileAccess.open("res://data/world/corridor_design_targets.json", FileAccess.READ)
+	if design_file == null:
+		printerr("[NIGHTLINE][TEST] Provisional corridor design targets are missing")
+		return false
+	var design_value: Variant = JSON.parse_string(design_file.get_as_text())
+	design_file.close()
+	if not design_value is Dictionary:
+		printerr("[NIGHTLINE][TEST] Corridor design target data is not a JSON object")
+		return false
+	var design_data: Dictionary = design_value
+	var design_routes: Array = design_data.get("corridors", [])
+	if design_routes.size() != 8:
+		printerr("[NIGHTLINE][TEST] Expected eight provisional corridor design targets")
+		return false
+	for design_route_value in design_routes:
+		if not design_route_value is Dictionary:
+			printerr("[NIGHTLINE][TEST] Corridor design target entry is invalid")
+			return false
+		var design_route: Dictionary = design_route_value
+		var design_id := str(design_route.get("id", ""))
+		var graph_match := false
+		for graph_route_value in corridors:
+			if str(graph_route_value.get("id", "")) == design_id and str(graph_route_value.get("from", "")) == str(design_route.get("from", "")) and str(graph_route_value.get("to", "")) == str(design_route.get("to", "")):
+				graph_match = true
+				break
+		if not graph_match or float(design_route.get("length_min_km", 0.0)) <= 0.0 or float(design_route.get("length_max_km", 0.0)) <= float(design_route.get("length_min_km", 0.0)) or int(design_route.get("time_min_seconds", 0)) <= 0 or int(design_route.get("time_max_seconds", 0)) <= int(design_route.get("time_min_seconds", 0)):
+			printerr("[NIGHTLINE][TEST] Corridor design target does not match graph or has invalid range: %s" % design_id)
+			return false
+	print("[NIGHTLINE][TEST] Provisional corridor length/time targets passed for all eight graph edges")
 	print("[NIGHTLINE][TEST] Regional route graph passed: 6 cities, 8 bidirectional corridors, connected topology, no invented global coordinates")
 	return true
