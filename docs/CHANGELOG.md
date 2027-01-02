@@ -523,3 +523,12 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Visual capture run 53241198503 (bc7967f2): SUCCESS; PNG inspeccionado (artefacto 18443135977): la calzada integrada se sigue renderizando entre aceras. El peralte y los chevrones aplican a corredores curvos QA y sectores con curva; en la recta urbana de Metropolis de la captura no se espera cambio visual apreciable. Sigue siendo blockout low-poly.
 - GDExtension run 53241198576 (bc7967f2): FAILURE en el paso 9; el marcador GDEXTENSION-DIAG de inicio si llego al log y el editor aborto con exit 134 (core dumped) al registrar la extension restaurada. El marcador de status no se imprimio porque el runner ejecuta el paso con -e y la terminacion anomala corta el script; el exit 134 del ##[error] confirma el aborto. No esta validada: compilan C ABI y Linux, nunca llega al smoke test de runtime.
 - HEAD de cierre funcional R39: bc7967f25f429b5f75f640b8f784b51ba838e65d (este cierre documental va encima). Pendiente: causa raiz del aborto al registrar (hipotesis: binario template_debug en editor headless), corredores regionales continuos y prueba fisica en Xiaomi.
+
+## Ronda 40 — diagnóstico GDExtension (2 de enero de 2027)
+
+- Auditoría del run 53237644896: compilación C ABI, compilación GDExtension Linux, comprobación de símbolos e importación sin extensión pasaron. Godot abortó (código 134) después de cargar el layout del editor con la extensión restaurada; no llegó al smoke test.
+- No se atribuye causa raíz sin backtrace.
+- Commit f6a8f3120706496727b74c68319812689287bdef modifica el workflow para ejecutar el registro bajo GDB, capturar backtrace de todos los hilos y conservar el diagnóstico.
+- Revisión técnica: docs/REVISION_TECNICA_RONDA40.md.
+- Estado: cambio diagnóstico publicado; resultado de nueva ejecución pendiente. GDExtension sigue NO VALIDADA.
+- Biblia intacta; rama main; sin APK; sin prueba física Android.
