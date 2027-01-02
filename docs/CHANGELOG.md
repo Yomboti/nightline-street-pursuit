@@ -657,3 +657,11 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Se añadieron pruebas de los landmarks urbanos canónicos de las seis ciudades.
 - R44 Godot CI `53300591126`: SUCCESS. R45 CI posterior al último commit: pendiente.
 - Captura `53300591130` inspeccionada: prototipo low-poly; no representa el acabado final.
+
+
+## Ronda 46 — terreno procedural y ajuste de carretera
+
+- Nuevo `game/scripts/world/terrain_sector.gd` con malla de relieve y colisión trimesh, perfilada por ciudad y continua a través de los límites longitudinales de sector.
+- Integración en `city_sector.gd`: nueve muestras de elevación para la carretera ribbon, aceras/cordones y bases de edificios ajustadas a la topografía.
+- Smoke test ampliado a terreno/colisión en las seis identidades y relieve de Sierra Norte; CI Godot actualizado.
+- Validación R46 pendiente. No se declara mapa regional ni red de ocho carreteras finalizada.
