@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "status": "schematic district maps; relative POI placement only, not surveyed street geometry",
+  "coordinate_system": "local normalized city canvas, x east 0..100, y north 0..100",
+  "cities": [
+    {
+      "id": "LOC-MET",
+      "name": "Metrópolis",
+      "identity": "urban_neon",
+      "points": [
+        [
+          "Vértice",
+          25,
+          58
+        ],
+        [
+          "Taller Cruz",
+          18,
+          72
+        ],
+        [
+          "Plaza Financiera / Centro Vertical",
+          58,
+          27
+        ],
+        [
+          "Avenida del Neón / Zona Comercial",
+          43,
+          48
+        ],
+        [
+          "Puerto Interior",
+          78,
+          68
+        ],
+        [
+          "Muelle Norte",
+          88,
+          53
+        ],
+        [
+          "Comisaría Central del Distrito",
+          64,
+          42
+        ],
+        [
+          "Base portuaria",
+          84,
+          82
+        ]
+      ]
+    },
+    {
+      "id": "LOC-COS",
+      "name": "Costa Azul",
+      "identity": "coastal_cliff",
+      "points": [
+        [
+          "Paseo Marítimo Sur",
+          28,
+          58
+        ],
+        [
+          "Puerto Deportivo / Espigón VIP",
+          76,
+          45
+        ],
+        [
+          "Almacén portuario trasero",
+          62,
+          76
+        ],
+        [
+          "Cornisa de Cabo Alto / Faro",
+          17,
+          22
+        ],
+        [
+          "Comisaría Marítima",
+          54,
+          59
+        ]
+      ]
+    },
+    {
+      "id": "LOC-IND",
+      "name": "Distrito Industrial",
+      "identity": "industrial_port",
+      "points": [
+        [
+          "Complejo Siderúrgico Norte / Patio Norte",
+          25,
+          22
+        ],
+        [
+          "Patio de Contenedores Este / Almacén 44",
+          77,
+          30
+        ],
+        [
+          "Rampa de la Refinería Sur",
+          48,
+          76
+        ],
+        [
+          "Explanada Salvatierra Logística",
+          61,
+          55
+        ],
+        [
+          "Puente Metálico Oeste",
+          12,
+          61
+        ],
+        [
+          "Puesto de vigilancia del puente",
+          13,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "LOC-SIE",
+      "name": "Sierra Norte",
+      "identity": "mountain_forest",
+      "points": [
+        [
+          "Mirador de Ceniza",
+          20,
+          23
+        ],
+        [
+          "Cantera Escalonada",
+          73,
+          28
+        ],
+        [
+          "Paso Alto de los Pinos / Refugio",
+          47,
+          53
+        ],
+        [
+          "Cresta de las Antenas / Túnel Sur / Mirador Oeste",
+          75,
+          77
+        ],
+        [
+          "Destacamento rural",
+          43,
+          75
+        ]
+      ]
+    },
+    {
+      "id": "LOC-VAL",
+      "name": "Valle del Desierto",
+      "identity": "desert_plateau",
+      "points": [
+        [
+          "Río Seco",
+          27,
+          61
+        ],
+        [
+          "Estación 9",
+          70,
+          73
+        ],
+        [
+          "Apartadero de carretera vieja / Complejo abandonado Oeste",
+          20,
+          26
+        ],
+        [
+          "Mirador de las Turbinas / Mesa de las Turbinas",
+          81,
+          27
+        ],
+        [
+          "Cañón Seco",
+          51,
+          49
+        ],
+        [
+          "Estación de carretera",
+          48,
+          83
+        ]
+      ]
+    },
+    {
+      "id": "LOC-ANT",
+      "name": "Ciudad Antigua",
+      "identity": "historic_stone_valley",
+      "points": [
+        [
+          "Cochera Plaza de los Arcos",
+          24,
+          72
+        ],
+        [
+          "Plaza de la Fuente Baja",
+          50,
+          42
+        ],
+        [
+          "Mercado Viejo",
+          73,
+          57
+        ],
+        [
+          "Arco Monumental / Vía Periférica Moderna",
+          80,
+          20
+        ],
+        [
+          "Comisaría histórica periférica",
+          16,
+          30
+        ]
+      ]
+    }
+  ]
+}
