@@ -376,12 +376,30 @@ func _test_world_route_graph() -> bool:
 	if forward_corridors.size() != 2 or reverse_corridors.size() != forward_corridors.size():
 		printerr("[NIGHTLINE][TEST] Corridor-level path lookup did not return the expected two-edge regional route")
 		return false
-	for edge_index in range(forward_corridors.size()):
-		var forward_edge: Dictionary = forward_corridors[edge_index]
-		var reverse_edge: Dictionary = reverse_corridors[reverse_corridors.size() - 1 - edge_index]
-		if str(forward_edge.get("corridor_id", "")) != str(reverse_edge.get("corridor_id", "")) or str(forward_edge.get("from", "")) != str(reverse_edge.get("to", "")) or str(forward_edge.get("to", "")) != str(reverse_edge.get("from", "")):
-			printerr("[NIGHTLINE][TEST] Bidirectional corridor lookup is not reversible at edge %d" % edge_index)
+	for route_path in [forward_corridors, reverse_corridors]:
+		var expected_city := str(route_path[0].get("from", ""))
+		for edge in route_path:
+			if str(edge.get("from", "")) != expected_city:
+				printerr("[NIGHTLINE][TEST] Corridor route has a discontinuous sequence")
+				return false
+			var matched_route: Dictionary = {}
+			for route_value in corridors:
+				if str(route_value.get("id", "")) == str(edge.get("corridor_id", "")):
+					matched_route = route_value
+					break
+			var route_forward := bool(edge.get("forward", false))
+			var expected_from := str(matched_route.get("from", "")) if route_forward else str(matched_route.get("to", ""))
+			var expected_to := str(matched_route.get("to", "")) if route_forward else str(matched_route.get("from", ""))
+			if matched_route.is_empty() or not bool(matched_route.get("bidirectional", false)) or str(edge.get("from", "")) != expected_from or str(edge.get("to", "")) != expected_to:
+				printerr("[NIGHTLINE][TEST] Corridor direction does not match its bidirectional graph definition")
+				return false
+			expected_city = str(edge.get("to", ""))
+		if expected_city != str(route_path[-1].get("to", "")):
+			printerr("[NIGHTLINE][TEST] Corridor route has an invalid destination")
 			return false
+	if str(forward_corridors[0].get("from", "")) != "LOC-MET" or str(forward_corridors[-1].get("to", "")) != "LOC-VAL" or str(reverse_corridors[0].get("from", "")) != "LOC-VAL" or str(reverse_corridors[-1].get("to", "")) != "LOC-MET":
+		printerr("[NIGHTLINE][TEST] Forward/reverse corridor paths have incorrect endpoints")
+		return false
 	var current_city := "LOC-MET"
 	for edge in forward_corridors:
 		if str(edge.get("from", "")) != current_city or str(edge.get("corridor_id", "")).is_empty() or str(edge.get("primary_route", "")).is_empty():
