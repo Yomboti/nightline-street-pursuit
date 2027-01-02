@@ -786,3 +786,5 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Añadido `game/data/world/corridor_design_targets.json`: ocho fichas de corredor con tiempos y rangos de longitud provisionales derivados de los tiempos orientativos mm:ss y velocidad arcade media propuesta (140–170 km/h) del Volumen 6 de la Biblia. No son distancias medidas ni coordenadas finales. El smoke test comprueba que las ocho fichas coinciden con los extremos del grafo.
 
 - Ajustados los normales de la malla ribbon de carretera a la pendiente local para evitar iluminación plana en subidas, bajadas y peraltes.
+
+- Afinados los perfiles topográficos: Sierra Norte incorpora crestas y valles más marcados; Valle del Desierto añade ondulación de dunas; Costa Azul incorpora una caída costera gradual en el flanco exterior. Las seis ciudades conservan continuidad determinista entre sectores.
