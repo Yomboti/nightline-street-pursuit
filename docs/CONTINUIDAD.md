@@ -965,3 +965,44 @@ Los mapas R50 detallan y amplían el Atlas Maestro; no lo reemplazan. Mantener e
 5. Continuar en varias líneas de trabajo compatibles, priorizando cerrar mapas, relieve, carreteras y sus pruebas; mantener el registro de cada cambio.
 6. En cada ronda, actualizar los cinco documentos de continuidad/revisión con SHA, commit, pruebas, artefactos, mapas, decisiones y pendientes.
 7. Separar siempre DOCUMENTADO / IMPLEMENTADO / INTEGRADO / PROBADO EN CI / VALIDADO EN ANDROID.
+
+
+---
+
+## Continuidad — Ronda 51 (2 de enero de 2027)
+
+### Punto exacto de reanudación
+- Repositorio Yomboti/nightline-street-pursuit, rama única main.
+- HEAD de código tras corrección QA: 0d666a55b0718485476223a922d782e5d4cdfc31.
+- Registro §21 actualizado en commit documental dedef351a5f03b7e88e837a71d29a59442b172f1.
+- Biblia maestra intacta: docs/Biblia del juego.txt, SHA 6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368.
+
+### Hallazgos y correcciones
+- Run Godot #205 53308729454 detectó parse error por indentación en game/tests/world_stream_smoke.gd:923; corregido en ed6fccc6e54955b97e962dc2f41d756b88f6e031.
+- Run Godot #206 53311508573: importación y arranque headless SUCCESS; smoke test falló en la aserción antigua que exigía que world_route_graph.json no tuviera global_coordinates.
+- El JSON sí referencia correctamente game/data/world/world_geography_layout.json, acorde con R50 y con §21.4 ya aprobado como objetivo de escala. El test ahora valida esa referencia exacta en 0d666a55b0718485476223a922d782e5d4cdfc31.
+- Próxima comprobación: ejecutar y revisar Godot #207 53311585774; GDExtension #176 53311585763 está en cola. Captura visual #158 53311508523 pendiente de finalización e inspección. No declarar éxito antes de los resultados.
+
+### Decisiones §21 vigentes
+- §21.4: objetivo de mundo 120–180 km², aprobado; sujeto a validación de streaming, tiempos y Android.
+- §21.5: catálogo objetivo 80–120 vehículos, aprobado; ampliable posteriormente.
+- §21.6: objetivo PEGI 12 / ESRB Teen, aprobado; clasificación oficial depende del contenido final.
+- Los otros 13 puntos permanecen pendientes. La Biblia no se edita ni se reescribe para reflejar estas aprobaciones posteriores.
+
+### Mapas y geografía que permanecen obligatorios
+- Abrir docs/ATLAS_MAESTRO_NIGHTLINE.md y .svg antes de cambios geográficos.
+- Mantener docs/ATLAS_GEOGRAFICO_R50.svg (marco 13,5 × 11,5 km) y docs/ATLAS_CIUDADES_R50.svg (seis planos urbanos) como desarrollos del Atlas Maestro, no sustitutos.
+- Mantener norte-arriba y distribución fija: Sierra Norte norte; Costa Azul oeste; Distrito Industrial suroeste; Metrópolis centro; Valle del Desierto este; Ciudad Antigua sureste.
+- Mantener ocho conexiones RTE-01..RTE-08. No declarar rutas alternativas físicas ni red urbana 3D hasta implementar y probar mallas/colisiones.
+- R50 documenta 35 POI y 31 trazas de calles; estas trazas aún no son calles jugables.
+
+### Siguiente trabajo técnico
+1. Revisar CI #207 y corregir el siguiente fallo real, si aparece.
+2. Inspeccionar artefacto de captura #158; separar calidad visual de éxito técnico.
+3. Confirmar GDExtension Linux/Android ARM64 #176 y sus logs; no equiparar compilación cruzada con prueba en teléfono.
+4. Integrar físicamente los ocho corredores principales y construir rutas alternativas con geometría/colisión.
+5. Convertir las 31 trazas urbanas en calles 3D y enlazarlas con POI y corredores.
+6. Validar uniones regionales, gálibos de vehículos, streaming, memoria, FPS y temperatura.
+7. Mantener main, Biblia intacta, sin APK de distribución sin autorización.
+
+Informe: docs/REVISION_TECNICA_RONDA51.md.
