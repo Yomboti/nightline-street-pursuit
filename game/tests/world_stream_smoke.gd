@@ -787,6 +787,15 @@ func _test_world_geography_layout() -> bool:
 			return false
 		city_by_id[city_id] = Vector2(x, y)
 		elevation_by_id[city_id] = float(city.get("elevation_m", 0.0))
+	var metro_anchor: Vector2 = city_by_id.get("LOC-MET", Vector2.ZERO)
+	var coast_anchor: Vector2 = city_by_id.get("LOC-COS", Vector2.ZERO)
+	var industry_anchor: Vector2 = city_by_id.get("LOC-IND", Vector2.ZERO)
+	var sierra_anchor: Vector2 = city_by_id.get("LOC-SIE", Vector2.ZERO)
+	var desert_anchor: Vector2 = city_by_id.get("LOC-VAL", Vector2.ZERO)
+	var ancient_anchor: Vector2 = city_by_id.get("LOC-ANT", Vector2.ZERO)
+	if not (coast_anchor.x < metro_anchor.x and industry_anchor.x < metro_anchor.x and industry_anchor.y < metro_anchor.y and sierra_anchor.y > metro_anchor.y and desert_anchor.x > metro_anchor.x and ancient_anchor.x > metro_anchor.x and ancient_anchor.y < metro_anchor.y):
+		printerr("[NIGHTLINE][TEST] Six-city global placement does not preserve the approved master atlas orientation")
+		return false
 	var terrain_regions: Array = geography.get("terrain_regions", [])
 	if terrain_regions.size() != 6:
 		printerr("[NIGHTLINE][TEST] Six regional relief envelopes are required")
