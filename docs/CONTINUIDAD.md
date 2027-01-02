@@ -818,3 +818,6 @@ El constructor `NightlineRegionalCorridor` valida ahora que todos los puntos esp
 - `world_stream_smoke.gd`: QA para endpoints y punto medio de mezcla, carretera regional con puente, carretera regional con túnel y consistencia de metadatos de los ocho corredores.
 - CI de R48 está pendiente; los commits recientes han generado runs queued. No declarar aprobado hasta que Godot 4.8 complete.
 - No se han asignado coordenadas globales ni se ha afirmado que los ocho corredores físicos estén terminados. No modificar Biblia ni generar APK.
+
+- Ajuste final R48: la función de altura usa exactamente la misma dirección de mezcla que la interpolación de color; se retiró una variable de perfil que quedó sin uso. Commit: `23c99d219ccbc0beaa41287b65c82db38c4abc2e`.
+- Últimos runs visibles de R48: Godot `53302561593`, GDExtension `53302561610`, captura `53302561700`; los tres seguían `queued` en la última consulta. No hay validación CI final disponible todavía.
