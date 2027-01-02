@@ -74,7 +74,7 @@ jobs:
           }
           trap restore_extension EXIT
           "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --headless --path game --script res://tests/world_stream_smoke.gd 2>&1 | tee build/validation/world-stream.log
-          grep -F "[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision and streamed road seam continuity passed" build/validation/world-stream.log
+          grep -F "[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road seam continuity and city-specific facade detailing passed" build/validation/world-stream.log
           restore_extension
 
       - name: Upload validation logs
