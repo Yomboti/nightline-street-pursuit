@@ -520,3 +520,11 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 3. Seguir construyendo módulos visuales específicos de las seis ciudades sin presentar blockouts como arte final.
 4. Revisar clima, adherencia y transición de perfiles con pruebas de límites y perfiles gráficos.
 5. Verificar CI y, posteriormente, compatibilidad real en Android; no confundir headless con prueba física.
+
+
+### Verificación R34 — Godot validation
+
+- GitHub Actions run 53235602729, commit d204cdaaf2ba10dfa7aa07a99917d309158a1184: SUCCESS.
+- Godot 4.8 import/validate, arranque headless, revisión de errores y smoke test de mundo completados correctamente.
+- La primera ejecución R34, run 53235428538, detectó que el test exigía indebidamente que la ruta de vuelta usara exactamente los mismos corredores que la ruta de ida. La red admite varios caminos mínimos; se corrigió el test para validar continuidad, extremos y orientación real de cada corredor. El run posterior pasó.
+- Visual capture y GDExtension siguen en ejecución al momento de este registro; no declarar esos resultados todavía.
