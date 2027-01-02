@@ -733,3 +733,12 @@ El generador regional rechaza coordenadas no finitas y puntos consecutivos repet
 - Alcance: continuidad de sectores dentro de una misma identidad de ciudad. La disposición geográfica global, los ocho corredores 3D completos y las transiciones de relieve entre regiones siguen pendientes de anclajes espaciales aprobados.
 
 - QA adicional R47: los ocho corredores se cotejan contra el grafo en IDs, extremos y nombres de ruta principal/alternativa; los rangos provisionales se recalculan con sus tiempos y velocidades declarados (tolerancia 0,02 km). Commit: `ce656128b0f7c637122abe2906b90de98b97d247`.
+
+
+## Actualización Ronda 48 — 2 de enero de 2027
+
+- Implementados perfiles de altura interpolables entre dos identidades de ciudad con curva smoothstep y mezcla de color por vértice; la malla de colisión sigue la misma superficie.
+- Nuevo constructor genérico de estructuras de corredor: puente con tablero/parapetos/apoyos y túnel con paredes/cubierta/portales orientados. Integración opcional en `regional_corridor.gd`; requiere puntos espaciales de la estructura.
+- Targets RTE-01..RTE-08 ampliados con transiciones de bioma y requisitos de estructura. Las fracciones de transición son provisionales. RTE-04 tiene viaducto como estructura principal y conserva el primer túnel de roca como segundo segmento pendiente de subtrazado.
+- QA añadido para blending, puente, túnel y metadatos de los ocho corredores. Estado: implementado, pendiente de CI y captura; no validado aún en runtime Android.
+- No hay coordenadas globales ni geometría 3D definitiva para los ocho corredores; el mapa regional no se declara terminado.
