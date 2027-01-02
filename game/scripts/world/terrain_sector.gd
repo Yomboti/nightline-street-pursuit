@@ -26,11 +26,7 @@ func get_height_at(x: float, local_z: float) -> float:
 	return _height_for_profile(city_id, x, local_z)
 
 func get_transition_height_at(x: float, local_z: float, from_city: String, to_city: String, blend_start_z: float, blend_end_z: float) -> float:
-	var start := minf(blend_start_z, blend_end_z)
-	var finish := maxf(blend_start_z, blend_end_z)
-	var span := maxf(0.001, finish - start)
-	var blend_t := clampf((local_z - start) / span, 0.0, 1.0)
-	var smooth_blend := blend_t * blend_t * (3.0 - 2.0 * blend_t)
+	var smooth_blend := get_transition_blend(local_z, blend_start_z, blend_end_z)
 	var from_height := _height_for_profile(from_city, x, local_z)
 	var to_height := _height_for_profile(to_city, x, local_z)
 	return lerpf(from_height, to_height, smooth_blend)
@@ -86,7 +82,6 @@ func _relief_profile_for(profile_city_id: String) -> Dictionary:
 		_: return {"base":0.8,"amplitude":2.0,"frequency":0.034}
 
 func _build_surface() -> void:
-	var profile := _relief_profile()
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color("#31483c") if city_id != "LOC-VAL" else Color("#8a6949")
 	material.vertex_color_use_as_albedo = true
