@@ -14,7 +14,7 @@ Avanzar simultáneamente la base física del mapa, el relieve de las seis ciudad
 - `game/scripts/world/regional_corridor.gd`: constructor reutilizable de geometría regional curva, con puntos espaciales explícitos, guardarraíles, marcas, peralte y colisión.
 - QA construye una curva sintética para verificar el constructor regional; no asigna ni inventa el trazado de los ocho corredores canónicos.
 - `game/data/world/corridor_design_targets.json` fija rangos provisionales de longitud derivados de los tiempos orientativos y velocidad arcade propuestos en el Volumen 6 de la Biblia; QA comprueba las ocho conexiones contra el grafo. Los rangos no son mediciones finales.
-- Normales del terreno calculadas desde su gradiente; mobiliario, árboles, farolas y landmarks apoyados en la cota local.
+- Normales del terreno calculadas desde su gradiente y normales de la carretera adaptadas a la pendiente; mobiliario, árboles, farolas y landmarks apoyados en la cota local.
 - `.github/workflows/godot-validation.yml`: aserción de salida alineada con el nuevo QA.
 
 ## Límites de alcance
