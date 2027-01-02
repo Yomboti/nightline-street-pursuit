@@ -25,6 +25,7 @@ Avanzar simultáneamente la base física del mapa, el relieve de las seis ciudad
 
 ## Estado de CI
 - R45 Godot validation `53300823765`: SUCCESS.
+- Una ejecución intermedia R46 (`53301263515`) detectó duplicación de claves y tipado inferido en `city_sector.gd`; se corrigieron ambos problemas. La validación más reciente disponible (`53301736968`) estaba en cola al actualizar esta revisión.
 - R46: pendiente de ejecutar/confirmar la nueva validación tras el commit del workflow.
 - GDExtension run `53300742386`: en curso al último chequeo, SCons Android ARM64 y build Linux; sin resultado final.
 
