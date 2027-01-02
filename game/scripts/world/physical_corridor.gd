@@ -23,6 +23,7 @@ class_name NightlinePhysicalCorridor
 
 var _segment_count := 0
 var _road_length := 0.0
+var _max_grade := 0.0
 var _built_mesh_count := 0
 var _collision_created := false
 var _max_abs_curvature := 0.0
@@ -62,6 +63,7 @@ func _build_from_path(path: PackedVector3Array) -> bool:
 		child.queue_free()
 	_segment_count = 0
 	_road_length = 0.0
+	_max_grade = 0.0
 	_built_mesh_count = 0
 	_collision_created = false
 	for i in range(path.size() - 1):
@@ -69,6 +71,8 @@ func _build_from_path(path: PackedVector3Array) -> bool:
 		if segment_length >= 0.05:
 			_segment_count += 1
 			_road_length += segment_length
+			var horizontal_length := Vector2(path[i + 1].x - path[i].x, path[i + 1].z - path[i].z).length()
+			_max_grade = maxf(_max_grade, absf(path[i + 1].y - path[i].y) / maxf(horizontal_length, 0.01))
 	if _segment_count == 0:
 		return false
 
@@ -366,6 +370,7 @@ func get_build_stats() -> Dictionary:
 		"corridor_id": corridor_id,
 		"sample_segments": _segment_count,
 		"road_length_local": _road_length,
+		"max_grade": _max_grade,
 		"mesh_count": _built_mesh_count,
 		"collision_created": _collision_created,
 		"road_width": road_width,
