@@ -27,3 +27,11 @@ Estado: registro complementario vigente. No modifica ni sustituye `docs/Biblia d
 ## Protección de la fuente canónica
 
 `docs/Biblia del juego.txt` permanece intacta. SHA conocido: `6fb2845be8a4db648c48ff0fc9c78dcb6dbcb368`. Este documento registra decisiones aprobadas externamente y no reescribe el contenido original de la Biblia.
+
+
+4. **Escala objetivo del mundo abierto:** mundo regional grande de **120–180 km²** como objetivo de diseño, con las seis ciudades y sus regiones conectadas. La cifra es un rango de planificación, no una superficie ya construida ni un compromiso de rendimiento. Se validará mediante prototipos, streaming, densidad de contenido, tiempos de viaje y pruebas en Godot 4.8/Android. La arquitectura debe permitir ajustar el tamaño dentro del rango sin alterar la continuidad del mundo ni la identidad de las seis regiones.
+
+## Pendiente de decisión
+
+5. Número final de vehículos.
+6. Clasificación por edades.
