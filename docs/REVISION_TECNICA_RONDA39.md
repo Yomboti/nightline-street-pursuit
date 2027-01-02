@@ -22,7 +22,7 @@ Hipótesis de trabajo (sin confirmar): la extensión se carga en un proceso edit
 
 ### QA
 - game/tests/world_stream_smoke.gd: exige ≥32 detalles por vehículo e incluye QA-BANKED (curva con peralte 0.08: chevrones presentes y curvatura > 0.001) y QA-FLAT (recta sin peralte ni chevrones ni curvatura).
-- Resultado de CI: pendiente de verificación al publicar. No declarar aprobado sin runs en verde.
+- Godot validation 53241198573: SUCCESS tras corregir el nombre de spokes (Spokes_R_F) y la asercion de WheelSet. Visual capture 53241198503: SUCCESS con PNG inspeccionado (artefacto 18443135977). GDExtension 53241198576: FAILURE paso 9, aborto exit 134 con marcador DIAG de inicio presente; no validada.
 
 ## Límites
 - Los ocho corredores regionales como geometría continua siguen pendientes; el peralte/chevrones se prueban en corredores locales QA y en sectores urbanos.
