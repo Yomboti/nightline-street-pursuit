@@ -49,7 +49,10 @@ func _run_smoke_test() -> void:
 		var structure_ok := expected_type == "none" or (bool(route_stats.get("structure_ready", false)) and float(route_stats.get("structure_subpath_length_m", 0.0)) > 0.0)
 		var tunnel_clearance_ok := expected_type != "tunnel" or (float(route_stats.get("structure_subpath_length_m", 0.0)) > 0.0 and int(route_stats.get("structure_collision_shapes", 0)) >= 3 and float(route_node.get("structure_clearance_height")) >= 4.5)
 		var banking_angle := float(route_stats.get("max_bank_angle_degrees", 99.0))
-		if not bool(route_stats.get("ready", false)) or not length_in_target_band or grade > 0.12 or banking_angle > 20.0 or not structure_ok or not tunnel_clearance_ok:
+		var transition_start := float(route_stats.get("biome_transition_start_fraction", -1.0))
+		var transition_end := float(route_stats.get("biome_transition_end_fraction", -1.0))
+		var transition_ok := transition_start >= 0.0 and transition_end <= 1.0 and transition_end > transition_start and float(route_stats.get("biome_transition_end_distance_m", 0.0)) > float(route_stats.get("biome_transition_start_distance_m", 0.0))
+		if not bool(route_stats.get("ready", false)) or not length_in_target_band or grade > 0.12 or banking_angle > 20.0 or not transition_ok or not structure_ok or not tunnel_clearance_ok:
 			printerr("[NIGHTLINE][TEST] Spatial corridor/grade/structure/vehicle-clearance QA failed for %s: %s" % [route_id, str(route_stats)])
 			quit(1)
 			return
