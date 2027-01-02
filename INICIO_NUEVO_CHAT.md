@@ -619,3 +619,11 @@ El constructor de corredores regionales valida puntos finitos y rechaza puntos c
 - Mantener Biblia intacta, no crear ramas, no generar APK sin autorización.
 
 - QA R47 también coteja los nombres de ruta principal/alternativa de los ocho corredores y recalcula sus longitudes provisionales desde los tiempos/velocidades declarados; commit `ce656128b0f7c637122abe2906b90de98b97d247`.
+
+
+## Ronda 48 — 2 de enero de 2027
+
+- Revisar `docs/REVISION_TECNICA_RONDA48.md` y validar los runs CI asociados al commit más reciente.
+- Sistemas añadidos: perfiles de altura/bioma con smoothstep, constructor de puente/túnel y QA de ambos tipos.
+- Los ocho corredores siguen sin trazados globales: no inventar coordenadas. Las fracciones de transición en `corridor_design_targets.json` son guías provisionales. RTE-04 requiere subtrazado espacial separado para el túnel de roca.
+- Mantener Biblia intacta, rama `main`, sin APK de distribución no autorizado.
