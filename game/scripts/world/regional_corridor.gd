@@ -81,6 +81,10 @@ func build_corridor() -> bool:
 	add_child(road)
 	_physical_road = road
 	_build_stats = road.call("get_build_stats")
+	var measured_grade := float(_build_stats.get("max_grade", path_stats.get("max_grade", 0.0)))
+	if measured_grade > max_design_grade:
+		push_warning("[NIGHTLINE][REGIONAL_ROAD] %s baked road exceeds grade limit: %.3f > %.3f" % [corridor_id, measured_grade, max_design_grade])
+		return false
 	var structure_stats: Dictionary = {}
 	if structure_type != "none":
 		var subpath := SpatialProfiles.sample_subpath(points, structure_start_fraction, structure_end_fraction)
@@ -111,9 +115,9 @@ func build_corridor() -> bool:
 	_build_stats["structure_start_fraction"] = structure_start_fraction
 	_build_stats["structure_end_fraction"] = structure_end_fraction
 	_build_stats["structure_subpath_length_m"] = float(structure_stats.get("length_local", 0.0))
-	_build_stats["max_grade"] = float(path_stats.get("max_grade", 0.0))
-	_build_stats["max_grade_percent"] = float(path_stats.get("max_grade", 0.0)) * 100.0
-	_build_stats["road_length_local"] = float(path_stats.get("length", 0.0))
+	_build_stats["max_grade"] = measured_grade
+	_build_stats["max_grade_percent"] = measured_grade * 100.0
+	_build_stats["road_length_local"] = float(_build_stats.get("road_length_local", path_stats.get("length", 0.0)))
 	_build_stats["max_banking_design"] = float(path_stats.get("banking_design", 0.0))
 	_build_stats["grade_limit_pass"] = float(path_stats.get("max_grade", 1.0)) <= max_design_grade
 	_build_stats["structure_collision_shapes"] = int(structure_stats.get("collision_shapes", 0))
