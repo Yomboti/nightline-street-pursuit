@@ -791,3 +791,7 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 
 - Corregida la elevación de tuberías y carteles del Distrito Industrial para que partan de la cota real de cada edificio.
 - Nueva validación Godot R46 en cola: run `53301736968` sobre commit `4cf25cf7`; comprobar también los cambios posteriores de tipado/relieve antes de cerrar la ronda.
+
+
+### R46 — validación adicional de geometría regional
+El constructor `NightlineRegionalCorridor` valida ahora que todos los puntos espaciales sean finitos y que no existan puntos consecutivos duplicados o casi duplicados (<1 cm). El smoke test añade un caso negativo para verificar el rechazo, además del caso curvo válido con colisión. Commits: `406e62897aa796c2169852e36a055e4a90fdb386`, `8e7eefc0d523e9e5275f094e995f045d9f588326`. CI de estos cambios pendiente. Los ocho trazados 3D siguen sin geometría canónica hasta aprobar anclajes globales.
