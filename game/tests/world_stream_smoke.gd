@@ -420,6 +420,19 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Integrated sector road stats are invalid: %s" % str(road_sector_stats))
 		quit(1)
 		return
+	var terrain_node := road_sector.get_node_or_null("Terrain")
+	var terrain_shape := road_sector.get_node_or_null("Terrain/TerrainCollision/TerrainShape") as CollisionShape3D
+	if terrain_node == null or terrain_shape == null or terrain_shape.shape == null or float(road_sector_stats.get("terrain_height_range", 0.0)) <= 0.5 or not bool(road_sector_stats.get("terrain_collision", false)):
+		printerr("[NIGHTLINE][TEST] Streamed terrain relief/collision is missing: %s" % str(road_sector_stats))
+		quit(1)
+		return
+	var road_height_start := float(terrain_node.call("get_height_at", 0.0, 0.0))
+	var road_height_end := float(terrain_node.call("get_height_at", 0.0, 64.0))
+	var road_start_point: Vector3 = (physical_road.get_node("RoadSurface") as MeshInstance3D).mesh.get_aabb().position
+	if absf(road_height_start - road_height_end) < 0.001 and str(road_sector_stats.get("city_id", "")) == "LOC-SIE":
+		printerr("[NIGHTLINE][TEST] Mountain relief profile is unexpectedly flat")
+		quit(1)
+		return
 	var streamer_road_stats: Dictionary = streamer.call("get_sector_road_stats")
 	if int(streamer_road_stats.get("sectors_with_road", 0)) < 1 or int(streamer_road_stats.get("road_collisions", 0)) < 1 or float(streamer_road_stats.get("road_length_local", 0.0)) <= 0.0:
 		printerr("[NIGHTLINE][TEST] Streamer road aggregate is incomplete: %s" % str(streamer_road_stats))
