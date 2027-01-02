@@ -491,3 +491,13 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Reejecutar y comprobar Godot CI. GDExtension run `53232427165` seguía compilando al cierre; no declarar integración nativa aprobada.
 - `WorldDirector` usa `../CityStream`, ruta que coincide con el nodo real de `main.tscn`. El streamer cambia el perfil/sectores de una ciudad; esto todavía no equivale a viajar físicamente por carreteras 3D continuas entre ciudades.
 - Siguiente: comprobar nueva CI; ampliar QA de transiciones; diseñar corredores físicos locales sin inventar escala global; mantener main, Godot 4.8, Biblia intacta y sin APK de distribución.
+
+
+## Ronda 33 — decisiones §21: territorio y escala (1 de enero de 2027)
+
+- El usuario aprobó §21.3: territorio ficticio inspirado en lugares reales, libertad creativa conservando realismo visual. No se atribuye el mundo a un país real.
+- El usuario aprobó §21.4: **120–180 km²** como objetivo de diseño para el mundo regional grande. Es un rango provisional sujeto a validación de rendimiento, streaming, densidad de contenido y tiempos de viaje en Godot 4.8/Android; no significa que el mapa esté construido ni que las distancias internas estén fijadas.
+- §21.1 y §21.2 ya aprobados: protagonista seleccionable hombre/mujer y edad de 30 años.
+- §21.5 (número final de vehículos) y §21.6 (clasificación por edades) siguen pendientes.
+- Se actualiza el registro complementario `docs/DECISIONES_APROBADAS_SECCION_21.md`. La Biblia canónica permanece intacta; no modificar `docs/Biblia del juego.txt` sin autorización expresa.
+- Mantener seis ciudades canónicas, continuidad vial percibida y streaming por sectores. No convertir el rango de superficie en coordenadas o distancias inventadas.
