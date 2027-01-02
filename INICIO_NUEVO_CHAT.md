@@ -521,3 +521,8 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 - Run 53299523379 aceptó licencias, pero falló al devolver la tubería `yes | sdkmanager --licenses` por pipefail/SIGPIPE.
 - Corregido en ad9aed17fb8684be285fd3cabca049fa0263b13a. Esperar nueva ejecución y confirmar NDK/build/ELF antes de marcar Android ARM64.
+
+
+### Estado de CI R42 más reciente
+
+- Run 53299623752 (commit ad9aed17): jobs Android 165062294956 y Linux 165062294593 IN_PROGRESS. Android superó localización del SDK y estaba instalando NDK/SCons; compilación pendiente.
