@@ -27,6 +27,6 @@ Avanzar simultáneamente la base física del mapa, el relieve de las seis ciudad
 ## Siguientes pasos
 1. Confirmar CI R46 y corregir errores reales.
 2. Inspeccionar una captura de terreno con comparación visual antes/después.
-3. Añadir QA de continuidad de elevación en juntas de sectores adyacentes.
+3. Confirmar el nuevo QA de continuidad de elevación en juntas de sectores adyacentes.
 4. Definir y construir trazados 3D de los ocho corredores solo con anclajes espaciales aprobados.
 5. Mantener Biblia intacta, main-only y sin APK de distribución.
