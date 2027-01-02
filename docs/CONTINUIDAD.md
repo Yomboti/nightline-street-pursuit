@@ -842,3 +842,15 @@ El constructor `NightlineRegionalCorridor` valida ahora que todos los puntos esp
 - Los ocho perfiles incorporan fracciones de transición de bioma; `regional_corridor.gd` las expone también como distancias acumuladas locales para enlazarlas con el streaming de terreno. La aplicación final a sectores del mundo sigue pendiente de la transformación al marco global.
 - El generador expone el ángulo máximo de peralte calculado por curvatura; el QA exige <=20°. La pendiente máxima permitida por el smoke test es 12%.
 - Últimos runs R49 sobre commit `2afc2df321e8d7445e0227d197e257f7206555f5`: Godot `53303066262`, GDExtension `53303066280`, captura visual `53303066261`. En la consulta, los tres estaban `queued`; no declarar validación hasta revisar los resultados.
+
+
+## Ronda 50 — atlas geográfico global y mapas urbanos (2 de enero de 2027)
+
+- Se desarrolló el Atlas Maestro aprobado, sin cambiar la distribución: Metrópolis central, Costa Azul oeste, Distrito Industrial suroeste, Sierra Norte norte, Valle del Desierto este y Ciudad Antigua sureste.
+- Marco global de diseño 13,5 × 11,5 km = 155,25 km², dentro del objetivo aprobado de 120–180 km². Las anclas y trazas son layout de implementación, no topografía real ni canon narrativo irreversible.
+- Nuevos mapas: `docs/ATLAS_GEOGRAFICO_R50.svg` (seis ciudades/ocho rutas) y `docs/ATLAS_CIUDADES_R50.svg` (seis mapas urbanos con POI ya documentados).
+- Nuevos datos: `game/data/world/world_geography_layout.json` y `game/data/world/city_district_layouts.json`.
+- RTE-04 ahora tiene viaducto principal y subtramo de túnel de roca secundario, con fracciones 0,48–0,61 y 0,72–0,88. Se amplió `regional_corridor.gd` para construir y medir ambas estructuras de forma secuencial.
+- Inspección de CI R49 detectó fallo de parseo en `corridor_structure.gd` dentro de `_make_bridge_rails()`; los cinco vectores se tiparon explícitamente. Commit: `9779db3bfc804b115832f29fa219d437852f011d`.
+- Smoke test ampliado para comprobar mapa global, coherencia con el grafo, endpoints de rutas y estructura secundaria. CI posterior a estas modificaciones todavía debe finalizar e inspeccionarse.
+- No se ha registrado aún la geometría local 3D en el marco global; no se han completado calles de ciudad ni probado vehículos finales/Android físico. Biblia intacta y sin APK.
