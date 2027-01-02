@@ -430,25 +430,33 @@ func _run_smoke_test() -> void:
 		quit(1)
 		return
 	road_sector.queue_free()
-	# R43: verify that established city profiles produce distinct, non-empty facade details.
+	# R44: audit the facade-detail inventory for all six canonical city identities.
 	for city_case in [
-		{"id":"LOC-COS","node":"Coastal_Historic_Balconies"},
-		{"id":"LOC-ANT","node":"Coastal_Historic_Balconies"},
-		{"id":"LOC-IND","node":"Industrial_Facade_Pipes"},
-		{"id":"LOC-MET","node":"Facade_Horizontal_Bands"}
+		{"id":"LOC-MET","node":"Facade_Horizontal_Bands","metric":"facade_band_instances"},
+		{"id":"LOC-COS","node":"Coastal_Historic_Balconies","metric":"balcony_instances"},
+		{"id":"LOC-IND","node":"Industrial_Facade_Pipes","metric":"industrial_pipe_instances"},
+		{"id":"LOC-SIE","node":"Facade_Horizontal_Bands","metric":"facade_band_instances"},
+		{"id":"LOC-VAL","node":"Facade_Horizontal_Bands","metric":"facade_band_instances"},
+		{"id":"LOC-ANT","node":"Coastal_Historic_Balconies","metric":"balcony_instances"}
 	]:
 		var identity_sector := _make_test_sector(80)
 		identity_sector.set("city_id", str(city_case.get("id", "")))
 		scene.add_child(identity_sector)
 		await process_frame
 		var detail_node := identity_sector.get_node_or_null(str(city_case.get("node", ""))) as MultiMeshInstance3D
-		if detail_node == null or detail_node.multimesh == null or detail_node.multimesh.instance_count < 1:
-			printerr("[NIGHTLINE][TEST] City-specific facade detail missing for %s: %s" % [str(city_case.get("id", "")), str(city_case.get("node", ""))])
+		var identity_stats: Dictionary = identity_sector.call("get_visual_stats")
+		var detail_count := int(identity_stats.get(str(city_case.get("metric", "")), 0))
+		if detail_node == null or detail_node.multimesh == null or detail_node.multimesh.instance_count < 1 or detail_count != detail_node.multimesh.instance_count:
+			printerr("[NIGHTLINE][TEST] City-specific facade inventory mismatch for %s: node=%s stats=%s" % [str(city_case.get("id", "")), str(city_case.get("node", "")), str(identity_stats)])
+			quit(1)
+			return
+		if str(identity_stats.get("city_id", "")) != str(city_case.get("id", "")):
+			printerr("[NIGHTLINE][TEST] Facade inventory reported the wrong city identity")
 			quit(1)
 			return
 		identity_sector.queue_free()
 		await process_frame
-	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road seam continuity and city-specific facade detailing passed")
+	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road seam continuity and six-city facade inventory passed")
 	quit(0)
 
 func _make_test_sector(index: int) -> Node3D:
