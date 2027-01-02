@@ -72,6 +72,18 @@ jobs:
             echo "Godot editor import failed even with GDExtension disabled" >&2
             exit "$import_status"
           fi
+
+      - name: Register restored native extension with Godot
+        run: |
+          set -euo pipefail
+          Godot_v4.8-stable_linux.x86_64 --headless --editor --path game --quit 2>&1 | tee build/gdextension-validation/import-with-extension.log
+          if grep -E "SCRIPT ERROR:|ERROR: .*\.gd:" build/gdextension-validation/import-with-extension.log; then
+            echo "Godot reported script or extension registration errors" >&2
+            exit 1
+          fi
+
+      - name: Run native bridge lifecycle smoke test
+        run: |
           set -o pipefail
           Godot_v4.8-stable_linux.x86_64 --headless --path game --script res://tests/gdextension_smoke.gd 2>&1 | tee build/gdextension-validation/extension-runtime.log
           grep -F "[NIGHTLINE][GDEXTENSION] Native bridge lifecycle passed: 64 instances created/released; C ABI version=1" build/gdextension-validation/extension-runtime.log
