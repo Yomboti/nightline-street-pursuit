@@ -42,6 +42,9 @@ func build_corridor() -> bool:
 	if _physical_road != null and is_instance_valid(_physical_road):
 		_physical_road.queue_free()
 	_physical_road = null
+	if _structure != null and is_instance_valid(_structure):
+		_structure.queue_free()
+	_structure = null
 	var road := PhysicalCorridor.new()
 	road.name = "PhysicalCorridor_%s" % corridor_id
 	road.corridor_id = corridor_id
