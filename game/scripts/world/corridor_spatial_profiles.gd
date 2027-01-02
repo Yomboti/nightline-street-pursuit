@@ -32,19 +32,26 @@ static func get_world_registered_points(corridor_id: String) -> PackedVector3Arr
 	geography_file.close()
 	if not geography_value is Dictionary:
 		return local_points
-	var routes: Array = geography_value.get("corridors", [])
+	var geography: Dictionary = geography_value
+	var routes: Array = geography.get("corridors", [])
 	for route_value in routes:
-		if not route_value is Dictionary or str(route_value.get("id", "")) != corridor_id:
+		if not route_value is Dictionary:
 			continue
-		var path_values: Array = route_value.get("primary_path_km", [])
+		var route: Dictionary = route_value
+		if str(route.get("id", "")) != corridor_id:
+			continue
+		var path_values: Array = route.get("primary_path_km", [])
 		if path_values.size() < 2:
 			return local_points
 		var world_path := PackedVector3Array()
 		for value in path_values:
-			if not value is Array or value.size() != 2:
+			if not value is Array:
+				return local_points
+			var coordinate: Array = value
+			if coordinate.size() != 2:
 				return local_points
 			# Map X=east and Z=north; JSON stores both axes in kilometres.
-			world_path.append(Vector3(float(value[0]) * 1000.0, 0.0, float(value[1]) * 1000.0))
+			world_path.append(Vector3(float(coordinate[0]) * 1000.0, 0.0, float(coordinate[1]) * 1000.0))
 		var cumulative := PackedFloat32Array([0.0])
 		var world_length := 0.0
 		for index in range(world_path.size() - 1):
@@ -58,10 +65,10 @@ static func get_world_registered_points(corridor_id: String) -> PackedVector3Arr
 			var local_delta := Vector2(local_points[index + 1].x - local_points[index].x, local_points[index + 1].z - local_points[index].z)
 			local_horizontal_length += local_delta.length()
 			local_cumulative.append(local_horizontal_length)
-		var from_city := str(route_value.get("from", ""))
-		var to_city := str(route_value.get("to", ""))
-		var start_elevation := _get_city_elevation(geography_value, from_city, local_points[0].y)
-		var end_elevation := _get_city_elevation(geography_value, to_city, local_points[local_points.size() - 1].y)
+		var from_city := str(route.get("from", ""))
+		var to_city := str(route.get("to", ""))
+		var start_elevation := _get_city_elevation(geography, from_city, local_points[0].y)
+		var end_elevation := _get_city_elevation(geography, to_city, local_points[local_points.size() - 1].y)
 		var start_elevation_adjustment := start_elevation - local_points[0].y
 		var end_elevation_adjustment := end_elevation - local_points[local_points.size() - 1].y
 		var registered := PackedVector3Array()
@@ -76,8 +83,11 @@ static func get_world_registered_points(corridor_id: String) -> PackedVector3Arr
 static func _get_city_elevation(geography: Dictionary, city_id: String, fallback: float) -> float:
 	var cities: Array = geography.get("cities", [])
 	for city_value in cities:
-		if city_value is Dictionary and str(city_value.get("id", "")) == city_id:
-			return float(city_value.get("elevation_m", fallback))
+		if not city_value is Dictionary:
+			continue
+		var city: Dictionary = city_value
+		if str(city.get("id", "")) == city_id:
+			return float(city.get("elevation_m", fallback))
 	return fallback
 
 static func _world_point_at_distance(path: PackedVector3Array, cumulative: PackedFloat32Array, distance_value: float) -> Vector3:
