@@ -732,3 +732,10 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 
 - Run 53300134943: el script de streaming y los nuevos tests de fachadas pasaron y emitieron el mensaje esperado; job falló después por grep obsoleto en `godot-validation.yml`.
 - Aserción actualizada en commit 0407ad69bd374455adf7f2ce49c2af1417f69ec1. Pendiente confirmar run posterior.
+
+
+### Resultado CI R43
+
+- Run 53300209360 SUCCESS; job 165064142601 pasó importación, inicio, chequeo de errores y test de streaming/fachadas. La aserción textual quedó corregida.
+- Captura visual run 53300134883 seguía renderizando al último chequeo; inspeccionar PNG cuando esté disponible.
+- Android GDExtension run 53299753909 seguía compilando SCons debug/release; aún sin resultado final ni verificación ELF.
