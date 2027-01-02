@@ -8,7 +8,7 @@ Motor: Godot 4.8 / Mobile-Vulkan objetivo
 Avanzar simultáneamente la base física del mapa, el relieve de las seis ciudades y la carretera sectorial, manteniendo separadas las decisiones espaciales canónicas de los parámetros provisionales de generación.
 
 ## Cambios
-- Nuevo `game/scripts/world/terrain_sector.gd`: genera una malla de terreno por sector con perfil de relieve dependiente de la identidad urbana, muestras longitudinales basadas en el índice de sector y colisión trimesh.
+- Nuevo `game/scripts/world/terrain_sector.gd`: genera una malla de terreno por sector con perfil de relieve dependiente de la identidad urbana, muestras longitudinales basadas en el índice de sector y colisión trimesh. Se reforzaron crestas de Sierra Norte, dunas del Valle y caída costera de Costa Azul.
 - `game/scripts/world/city_sector.gd`: crea terreno antes de carretera; la carretera ribbon usa nueve muestras de altura; aceras/cordones y bases de edificios se ajustan a la cota local.
 - `game/tests/world_stream_smoke.gd`: comprueba presencia de terreno, colisión y relieve no plano en los seis perfiles, con umbral mayor para Sierra Norte.
 - `game/scripts/world/regional_corridor.gd`: constructor reutilizable de geometría regional curva, con puntos espaciales explícitos, guardarraíles, marcas, peralte y colisión.
