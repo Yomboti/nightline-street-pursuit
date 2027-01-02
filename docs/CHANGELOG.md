@@ -623,3 +623,8 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadidas bandas de fachada, balcones/barandillas para perfiles costero e histórico y tuberías de fachada para perfil industrial mediante MultiMesh.
 - Añadidos tests que verifican la presencia de detalles arquitectónicos por ciudad.
 - CI R43 pendiente de ejecución/resultado; no se afirma todavía una mejora visual comprobada.
+
+
+### Corrección CI R43
+
+- Actualizada la aserción del workflow Godot para reconocer el nuevo mensaje de éxito del test de detalles de fachada (commit 0407ad69bd374455adf7f2ce49c2af1417f69ec1).
