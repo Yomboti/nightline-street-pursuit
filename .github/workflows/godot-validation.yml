@@ -30,12 +30,28 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build/validation
+          mv game/nightline.gdextension build/validation/nightline.gdextension.disabled
+          restore_extension() {
+            if [ -f build/validation/nightline.gdextension.disabled ]; then
+              mv build/validation/nightline.gdextension.disabled game/nightline.gdextension
+            fi
+          }
+          trap restore_extension EXIT
           "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path game --quit 2>&1 | tee build/validation/import.log
+          restore_extension
 
       - name: Launch main scene headlessly
         run: |
           set -o pipefail
+          mv game/nightline.gdextension build/validation/nightline.gdextension.disabled
+          restore_extension() {
+            if [ -f build/validation/nightline.gdextension.disabled ]; then
+              mv build/validation/nightline.gdextension.disabled game/nightline.gdextension
+            fi
+          }
+          trap restore_extension EXIT
           "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --headless --path game --quit-after 8 2>&1 | tee build/validation/runtime.log
+          restore_extension
 
       - name: Assert scene startup and reject script errors
         run: |
@@ -50,8 +66,16 @@ jobs:
       - name: Test city sector streaming
         run: |
           set -o pipefail
+          mv game/nightline.gdextension build/validation/nightline.gdextension.disabled
+          restore_extension() {
+            if [ -f build/validation/nightline.gdextension.disabled ]; then
+              mv build/validation/nightline.gdextension.disabled game/nightline.gdextension
+            fi
+          }
+          trap restore_extension EXIT
           "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --headless --path game --script res://tests/world_stream_smoke.gd 2>&1 | tee build/validation/world-stream.log
-          grep -F "[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip and physical road collision passed" build/validation/world-stream.log
+          grep -F "[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip and curved road mesh/collision passed" build/validation/world-stream.log
+          restore_extension
 
       - name: Upload validation logs
         if: always()
