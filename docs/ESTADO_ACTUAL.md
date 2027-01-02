@@ -640,3 +640,9 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - SDK/NDK 28.1.13356709 y godot-cpp se instalaron correctamente en run 53299623752.
 - CMake Android falló por warning Clang `-Wreturn-type-c-linkage` elevado a error: helpers C++ estaban definidos dentro de `extern "C"`.
 - Corregido en 4992ec711a93b81f75a536a8011de29bf7b737ad; helpers movidos fuera del bloque C sin cambiar la ABI pública. Falta confirmar CI posterior.
+
+
+### CI R42 posterior a la corrección
+
+- Núcleo C++: run 53299753831 SUCCESS, Debug y Release.
+- GDExtension Android/Linux: run 53299753909 IN_PROGRESS al último chequeo; sin resultado final todavía.
