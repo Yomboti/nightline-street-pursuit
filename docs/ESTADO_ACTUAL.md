@@ -584,3 +584,13 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Run 53298887820: el smoke test ejecutó todos los chequeos y emitió el nuevo mensaje de éxito, incluida la continuidad de juntas. El job terminó FAILURE únicamente porque godot-validation.yml aún buscaba el mensaje anterior.
 - Workflow corregido en commit a0f5bf8121e45a1aa3935ccb10ca0aafa3c93db8 para exigir el nuevo mensaje.
 - La validación corregida debe confirmarse en un run posterior; no marcar R41 aprobada todavía.
+
+
+## Estado verificado R41 (2 de enero de 2027)
+
+- Godot 4.8 / mundo: validación SUCCESS, run 53298949301 (job 165060164536). Prueba de streaming y juntas viales aprobada.
+- Captura visual: runs 53298878685 y 53298887843 SUCCESS; artefacto 18465389058 inspeccionado. Resultado visible: blockout low-poly nocturno, no arte final. Se necesitan fachadas más variadas, materiales, iluminación y detalle urbano.
+- GDExtension: runs 53298878696 y 53298887858 todavía IN_PROGRESS al último chequeo. No atribuirles éxito.
+- Android ARM64: no existe todavía una prueba de compilación en el workflow actual; este construye Linux x86_64. Compatibilidad Android no validada.
+- Carreteras: juntas locales de seis sectores validadas; los ocho corredores regionales completos siguen pendientes.
+- Biblia intacta; solo main; sin APK de distribución; sin prueba física en Xiaomi Mi 10T Pro.
