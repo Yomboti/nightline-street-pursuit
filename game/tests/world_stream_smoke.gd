@@ -787,6 +787,22 @@ func _test_world_geography_layout() -> bool:
 			return false
 		city_by_id[city_id] = Vector2(x, y)
 		elevation_by_id[city_id] = float(city.get("elevation_m", 0.0))
+	var terrain_regions: Array = geography.get("terrain_regions", [])
+	if terrain_regions.size() != 6:
+		printerr("[NIGHTLINE][TEST] Six regional relief envelopes are required")
+		return false
+	for region_value in terrain_regions:
+		if not region_value is Dictionary:
+			return false
+		var region: Dictionary = region_value
+		var bounds: Array = region.get("bounds_km", [])
+		var elevation_range: Array = region.get("elevation_range_m", [])
+		if bounds.size() != 4 or elevation_range.size() != 2 or not city_by_id.has(str(region.get("anchor_city", ""))):
+			printerr("[NIGHTLINE][TEST] Regional relief envelope metadata is invalid: %s" % str(region.get("id", "")))
+			return false
+		if float(bounds[0]) < 0.0 or float(bounds[1]) < 0.0 or float(bounds[2]) > width or float(bounds[3]) > height or float(bounds[2]) <= float(bounds[0]) or float(bounds[3]) <= float(bounds[1]) or float(elevation_range[1]) <= float(elevation_range[0]):
+			printerr("[NIGHTLINE][TEST] Regional relief envelope is outside world bounds or has invalid elevations: %s" % str(region.get("id", "")))
+			return false
 	var routes: Array = geography.get("corridors", [])
 	var graph_routes: Array = graph.get("corridors", [])
 	if routes.size() != 8 or graph_routes.size() != 8:
