@@ -768,3 +768,14 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Commits de código R45: `63e41c27`, `7653e95d`, `8d4d0004`; workflows alineados en `7f20f2e1` y `b1c0d753`. Validación posterior al último cambio pendiente.
 - Captura de run `53300591130`, artefacto `18466871466`, inspeccionada: confirma blockout jugable con vehículos/escena de carretera, pero todavía low-poly y sin calidad visual final. No declarar acabado artístico.
 - GDExtension Android ARM64: run `53300591173` y nuevo run `53300742386` todavía en curso al último chequeo; SCons/ELF/artefacto pendientes.
+
+
+## Ronda 46 — relieve procedural y carreteras adaptadas al terreno (2 de enero de 2027)
+
+- Añadido `game/scripts/world/terrain_sector.gd`: terreno procedural por sector con perfiles diferenciados para las seis ciudades, muestreo determinista por posición longitudinal global derivada del índice/longitud de sector, malla de superficie y colisión trimesh.
+- `city_sector.gd` instancia el terreno antes de la carretera; la carretera física ahora recibe nueve muestras de altura del terreno, y aceras/cordones se ajustan a la cota local. Las bases de edificios y niveles de fachada se apoyan en la elevación del terreno.
+- `world_stream_smoke.gd` comprueba terreno y colisión en los seis perfiles, y exige relieve significativo en Sierra Norte. Workflow Godot actualizado para la aserción exacta.
+- Esto es una primera capa de relieve procedural sectorial, no un heightmap/terreno regional final. No están definidos todavía los emplazamientos globales ni longitudes de los ocho corredores, por lo que no se han inventado coordenadas ni distancias.
+- R45 Godot validation run `53300823765` SUCCESS: QA de seis ciudades, barandillas, alturas y landmarks pasó.
+- GDExtension run `53300742386` seguía compilando SCons Android ARM64 y Linux al último chequeo; no declarar terminado.
+- R46 debe validarse en CI antes de considerar aprobado el terreno. Biblia intacta; rama `main`; no APK de distribución.
