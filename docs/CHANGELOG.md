@@ -470,3 +470,13 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 
 - Añadido preload explícito de world_route_graph.gd en WorldDirector para que el script cargue también en el proyecto aislado de captura, sin depender del caché global de clases.
 - Motivo: capture.log de run 53235602732 reveló parse errors pese a que el artefacto visual se había generado. Nueva captura y validación pendientes.
+
+
+## Ronda 35 — carreteras curvas y semilla regional
+
+- Reemplazado el constructor de carreteras por malla ribbon curva con arcenes, líneas laterales y colisión trimesh.
+- Añadidas métricas de construcción para longitud local, segmentos, mallas y colisión.
+- Las ciudades ahora usan semillas procedurales diferenciadas y reproducibles por identidad regional.
+- Ampliadas las pruebas para carretera recta/curva y semillas por ciudad.
+- Corregido el workflow Godot para comprobar el nuevo resultado y omitir la GDExtension durante validación general; la validación nativa tiene workflow independiente.
+- Godot validation R35 SUCCESS; visual capture SUCCESS, sin afirmar mejoras de arte final. GDExtension aún en curso.
