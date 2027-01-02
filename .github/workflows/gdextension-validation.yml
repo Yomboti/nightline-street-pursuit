@@ -111,3 +111,61 @@ jobs:
           path: build/gdextension-validation/
           if-no-files-found: warn
           retention-days: 30
+
+  android-arm64-gdextension:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install pinned Android NDK and SCons
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y scons cmake
+          yes | sdkmanager --licenses
+          sdkmanager "ndk;28.1.13356709"
+          test -d "$ANDROID_HOME/ndk/28.1.13356709"
+
+      - name: Fetch pinned godot-cpp
+        run: |
+          git clone https://github.com/godotengine/godot-cpp.git core/godot_extension/godot-cpp
+          git -C core/godot_extension/godot-cpp checkout 7d69bf214ce5f4bd2a75ce9047f606bdd536e679
+          test "$(git -C core/godot_extension/godot-cpp rev-parse HEAD)" = "7d69bf214ce5f4bd2a75ce9047f606bdd536e679"
+
+      - name: Build portable core for Android ARM64
+        run: |
+          cmake -S core -B build/core \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/28.1.13356709/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-24 \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/core --parallel 2 --target nightline_interop
+
+      - name: Build Android ARM64 GDExtension debug and release
+        run: |
+          set -euo pipefail
+          scons -j2 -C core/godot_extension platform=android target=template_debug arch=arm64 android_api_level=24 ndk_version=28.1.13356709
+          scons -j2 -C core/godot_extension platform=android target=template_release arch=arm64 android_api_level=24 ndk_version=28.1.13356709
+          test -s game/bin/android/libnightline_godot.android.template_debug.arm64.so
+          test -s game/bin/android/libnightline_godot.android.template_release.arm64.so
+
+      - name: Verify Android shared-library architecture
+        run: |
+          set -euo pipefail
+          READELF="$ANDROID_HOME/ndk/28.1.13356709/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          "$READELF" -h game/bin/android/libnightline_godot.android.template_debug.arm64.so | tee build/android-arm64-debug-elf-header.txt
+          "$READELF" -h game/bin/android/libnightline_godot.android.template_release.arm64.so | tee build/android-arm64-release-elf-header.txt
+          grep -q "AArch64" build/android-arm64-debug-elf-header.txt
+          grep -q "AArch64" build/android-arm64-release-elf-header.txt
+
+      - name: Upload Android ARM64 GDExtension libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightline-gdextension-android-arm64
+          path: |
+            game/bin/android/*.so
+            build/android-arm64-*-elf-header.txt
+          if-no-files-found: error
+          retention-days: 30
