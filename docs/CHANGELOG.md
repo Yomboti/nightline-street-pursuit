@@ -670,3 +670,5 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Normales del terreno derivadas de la pendiente y props/landmarks ajustados a elevación.
 
 - Incorporados objetivos provisionales de tiempo/longitud para los ocho corredores, derivados de la Biblia maestra y comprobados contra el grafo topológico.
+
+- Ajustados los normales de la malla ribbon de carretera a la pendiente local para evitar iluminación plana en subidas, bajadas y peraltes.
