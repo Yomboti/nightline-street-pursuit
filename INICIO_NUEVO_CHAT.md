@@ -402,3 +402,10 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - §21 completo: protagonista seleccionable hombre/mujer, edad 30, territorio ficticio inspirado en lugares reales, 120–180 km², catálogo 80–120 vehículos ampliable, objetivo PEGI 12 / ESRB Teen.
 - Persisten los límites: ocho corredores no son todavía carreteras 3D transitables; el cambio de ciudad cambia perfiles, no transporta físicamente al jugador por una red continua; las seis ciudades no están completas.
 - Próximo: revisar CI; preparar geometría local trazada y probada por corredor, mejorar streaming regional y continuar módulos visuales de ciudad. No modificar docs/Biblia del juego.txt; no generar APK de distribución; trabajar solo en main.
+
+
+## Evidencia de QA más reciente
+
+- NIGHTLINE Godot validation run 53235602729: SUCCESS, commit d204cdaaf2ba10dfa7aa07a99917d309158a1184. El proyecto importa, inicia y pasa el smoke test de mundo actualizado.
+- El test de corredores ahora valida la continuidad y la dirección de cada trayecto. Dos sentidos pueden elegir rutas mínimas distintas si hay más de una alternativa válida.
+- Visual capture run 53235602732 y GDExtension run 53235602749 estaban pendientes al último chequeo.
