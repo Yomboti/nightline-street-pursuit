@@ -35,3 +35,13 @@ La ejecución Godot R49 run 53303066262 terminó en failure en el smoke test de 
 - Validación de streaming/rendimiento en Android físico.
 
 Sin APK de distribución.
+
+ 
+## Addendum R50 — registro mundial y continuidad de cotas
+
+- Los ocho perfiles locales ahora se registran sobre las alineaciones primarias del marco global. El muestreo conserva la progresión de distancia del perfil y usa sus cotas locales como forma base.
+- Se añadieron cotas de diseño compartidas: Metrópolis 120 m, Costa Azul 8 m, Distrito Industrial 25 m, Sierra Norte 500 m, Valle del Desierto 180 m y Ciudad Antigua 70 m. El registro corrige suavemente la altura entre anclas para que los corredores que confluyen en una ciudad compartan elevación.
+- Medición independiente de los perfiles transformados: pendientes máximas estimadas entre 0,87% y 10,37%; todas por debajo del límite de diseño del 12%. Longitudes resultantes estimadas: RTE-01 4,692 km; RTE-02 3,345 km; RTE-03 4,267 km; RTE-04 5,087 km; RTE-05 3,881 km; RTE-06 5,096 km; RTE-07 5,785 km; RTE-08 5,315 km. Estas son mediciones de geometría generada, pendientes de CI Godot 4.8.
+- QA ahora comprueba longitud de alineación vs perfil, extremos X/Z y cotas de ciudad, seis mapas urbanos con POI y los ocho pares de rutas.
+- RTE-04 conserva viaducto (0,48–0,61) y túnel de roca secundario (0,84–0,95), después de completar la transición de bioma (0,20–0,82).
+- Último workflow Godot visible en este corte: run 53308304344 (commit 07508b8a997d255174d4413bccb1f881caaf84a5) queued; el workflow más reciente debe consultarse antes de declarar validación.
