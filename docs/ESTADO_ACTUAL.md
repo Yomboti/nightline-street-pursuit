@@ -706,3 +706,6 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Alcance real: terreno procedural por sector urbano y carretera sectorial adaptada. No equivale al mapa regional completo ni a ocho corredores interurbanos 3D terminados; faltan definición espacial aprobada, geometría completa, transiciones y pruebas de recorrido extremo a extremo.
 - R45 run `53300823765` SUCCESS. GDExtension Android ARM64 y Linux run `53300742386` seguía en compilación al último chequeo.
 - Mantener `docs/Biblia del juego.txt` intacta, trabajar solo en `main`, sin APK de distribución.
+
+- Añadido `regional_corridor.gd`, constructor reutilizable para geometría curva regional con colisión, guardarraíles, hombros, marcas y peralte. Smoke test construye un trazado curvo sintético para verificar el pipeline; los ocho corredores canónicos todavía necesitan sus puntos espaciales aprobados.
+- Normales de terreno calculadas desde el gradiente; mobiliario, árboles, farolas y landmarks adaptados a cotas locales.
