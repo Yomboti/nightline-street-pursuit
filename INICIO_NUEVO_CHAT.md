@@ -605,3 +605,7 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 - Corregida la elevación de tuberías y carteles del Distrito Industrial para que partan de la cota real de cada edificio.
 - Nueva validación Godot R46 en cola: run `53301736968` sobre commit `4cf25cf7`; comprobar también los cambios posteriores de tipado/relieve antes de cerrar la ronda.
+
+
+## R46 — último refuerzo de carreteras regionales
+El constructor de corredores regionales valida puntos finitos y rechaza puntos consecutivos duplicados/casi duplicados. QA incorpora una prueba negativa. Commits: `406e62897aa796c2169852e36a055e4a90fdb386` y `8e7eefc0d523e9e5275f094e995f045d9f588326`. CI pendiente; no afirmar validación hasta consultar los runs nuevos. Los ocho corredores interurbanos no están terminados porque la geometría global de ciudades sigue sin aprobación.
