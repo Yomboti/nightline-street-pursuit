@@ -611,3 +611,8 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 ### Corrección C++ para Android ARM64 — R42
 
 - Movidos helpers C++ de conversión/validación de tráfico fuera de `extern "C"` tras detectar Clang `-Wreturn-type-c-linkage` en compilación Android NDK. La API C pública permanece igual. Commit 4992ec711a93b81f75a536a8011de29bf7b737ad.
+
+
+### CI R42
+
+- Las pruebas de todos los módulos C++ pasaron en Debug y Release (run 53299753831). El pipeline GDExtension Linux/Android (run 53299753909) seguía ejecutándose al último chequeo.
