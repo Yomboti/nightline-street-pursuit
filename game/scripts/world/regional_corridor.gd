@@ -27,6 +27,14 @@ func build_corridor() -> bool:
 	if points.size() < 2:
 		push_warning("[NIGHTLINE][REGIONAL_ROAD] %s has no authored spatial control points; route graph metadata alone is not geometry" % corridor_id)
 		return false
+	for point_index in range(points.size()):
+		var point: Vector3 = points[point_index]
+		if not point.is_finite():
+			push_warning("[NIGHTLINE][REGIONAL_ROAD] %s contains a non-finite control point at index %d" % [corridor_id, point_index])
+			return false
+		if point_index > 0 and point.distance_to(points[point_index - 1]) < 0.01:
+			push_warning("[NIGHTLINE][REGIONAL_ROAD] %s contains duplicate/near-duplicate consecutive control points at index %d" % [corridor_id, point_index])
+			return false
 	if _physical_road != null and is_instance_valid(_physical_road):
 		_physical_road.queue_free()
 	_physical_road = null
