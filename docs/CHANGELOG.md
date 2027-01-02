@@ -562,3 +562,13 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Run 53298887820: el smoke test ejecutó todos los chequeos y emitió el nuevo mensaje de éxito, incluida la continuidad de juntas. El job terminó FAILURE únicamente porque godot-validation.yml aún buscaba el mensaje anterior.
 - Workflow corregido en commit a0f5bf8121e45a1aa3935ccb10ca0aafa3c93db8 para exigir el nuevo mensaje.
 - La validación corregida debe confirmarse en un run posterior; no marcar R41 aprobada todavía.
+
+
+## Cierre verificado R41 — 2027-01-02
+
+- Godot validation run 53298949301 SUCCESS: importación, arranque de escena y smoke test de streaming/juntas viales.
+- Corregida la aserción obsoleta del workflow en commit a0f5bf8121e45a1aa3935ccb10ca0aafa3c93db8; el run posterior confirmó el mensaje actualizado.
+- Visual capture runs 53298878685 y 53298887843 SUCCESS; artefacto 18465389058 inspeccionado. La escena sigue siendo blockout low-poly, sin acabado final.
+- GDExtension runs 53298878696 y 53298887858 aún IN_PROGRESS al último chequeo.
+- Auditoría de SConstruct/workflow confirma que el target automatizado actual es Linux x86_64; Android ARM64 requiere un target y validación independientes.
+- La prueba cubre juntas locales de sectores, no los ocho corredores regionales.
