@@ -42,3 +42,10 @@ Aumentar la lectura visual de las seis identidades urbanas sin introducir coorde
 - Inspeccionar captura R43; medir draw calls, memoria y FPS en dispositivo cuando exista exportación autorizada.
 - Continuar con validación real de GDExtension Android ARM64 y luego carga/runtime en Godot Android.
 - Biblia intacta; no APK de distribución; no prueba física todavía.
+
+
+## Corrección CI del smoke test R43
+
+- Run 53300134943 ejecutó correctamente importación, inicio de escena y el script `world_stream_smoke.gd`. El log confirma que el mensaje nuevo de cobertura de fachadas se imprimió y que las aserciones de perfiles pasaron.
+- El job terminó FAILURE solo porque `godot-validation.yml` todavía buscaba el mensaje anterior de R41. No fue fallo de GDScript ni de los nuevos MultiMesh.
+- Actualizada la aserción en commit 0407ad69bd374455adf7f2ce49c2af1417f69ec1. El siguiente run debe confirmar la corrección.
