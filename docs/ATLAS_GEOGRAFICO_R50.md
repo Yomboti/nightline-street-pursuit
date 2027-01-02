@@ -76,3 +76,18 @@ No se declara todavía que el mundo abierto esté construido ni que todas las ca
 6. Realizar prueba física Android antes de llamar al mapa jugable o validado.
 
 **Biblia intacta.** No se ha iniciado build de APK.
+
+## Anclas de relieve compartidas
+
+Se han definido cotas de trabajo para que los extremos de corredores que llegan a una misma ciudad no queden con alturas incompatibles:
+
+| Ciudad | Cota de diseño |
+|---|---:|
+| Metrópolis | 120 m |
+| Costa Azul | 8 m |
+| Distrito Industrial | 25 m |
+| Sierra Norte | 500 m |
+| Valle del Desierto | 180 m |
+| Ciudad Antigua | 70 m |
+
+Estas cotas son parámetros de relieve propuestos para el layout; no son elevaciones geográficas reales. El registro runtime de los perfiles conserva la forma local y corrige suavemente la elevación para alcanzar las cotas compartidas.
