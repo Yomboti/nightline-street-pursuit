@@ -668,3 +668,5 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 
 - Constructor reutilizable `regional_corridor.gd` para carreteras interurbanas curvas con colisión y elementos de seguridad; QA sintético incorporado.
 - Normales del terreno derivadas de la pendiente y props/landmarks ajustados a elevación.
+
+- Incorporados objetivos provisionales de tiempo/longitud para los ocho corredores, derivados de la Biblia maestra y comprobados contra el grafo topológico.
