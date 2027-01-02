@@ -13,6 +13,9 @@ func _run_smoke_test() -> void:
 	if not _test_world_route_graph():
 		quit(1)
 		return
+	if not _test_world_geography_layout():
+		quit(1)
+		return
 	var spatial_profiles := load("res://scripts/world/corridor_spatial_profiles.gd")
 	var target_file := FileAccess.open("res://data/world/corridor_design_targets.json", FileAccess.READ)
 	if target_file == null:
@@ -47,18 +50,22 @@ func _run_smoke_test() -> void:
 		var route_length_km := route_length / 1000.0
 		var length_in_target_band := route_length_km >= float(route_target.get("length_min_km", 0.0)) - 0.05 and route_length_km <= float(route_target.get("length_max_km", 999.0)) + 0.05
 		var structure_ok := expected_type == "none" or (bool(route_stats.get("structure_ready", false)) and float(route_stats.get("structure_subpath_length_m", 0.0)) > 0.0)
+		var expected_secondary_type := str(spatial_profiles.get_profile(route_id).get("secondary_structure_type", "none"))
+		var secondary_ok := expected_secondary_type == "none" or (str(route_stats.get("secondary_structure_type", "none")) == expected_secondary_type and bool(route_stats.get("secondary_structure_ready", false)) and float(route_stats.get("secondary_structure_subpath_length_m", 0.0)) > 0.0)
+		if expected_secondary_type == "tunnel":
+			secondary_ok = secondary_ok and int(route_stats.get("secondary_structure_collision_shapes", 0)) >= 3
 		var tunnel_clearance_ok := expected_type != "tunnel" or (float(route_stats.get("structure_subpath_length_m", 0.0)) > 0.0 and int(route_stats.get("structure_collision_shapes", 0)) >= 3 and float(route_node.get("structure_clearance_height")) >= 4.5)
 		var banking_angle := float(route_stats.get("max_bank_angle_degrees", 99.0))
 		var transition_start := float(route_stats.get("biome_transition_start_fraction", -1.0))
 		var transition_end := float(route_stats.get("biome_transition_end_fraction", -1.0))
 		var transition_ok := transition_start >= 0.0 and transition_end <= 1.0 and transition_end > transition_start and float(route_stats.get("biome_transition_end_distance_m", 0.0)) > float(route_stats.get("biome_transition_start_distance_m", 0.0))
-		if not bool(route_stats.get("ready", false)) or not length_in_target_band or grade > 0.12 or banking_angle > 20.0 or not transition_ok or not structure_ok or not tunnel_clearance_ok:
+		if not bool(route_stats.get("ready", false)) or not length_in_target_band or grade > 0.12 or banking_angle > 20.0 or not transition_ok or not structure_ok or not secondary_ok or not tunnel_clearance_ok:
 			printerr("[NIGHTLINE][TEST] Spatial corridor/grade/structure/vehicle-clearance QA failed for %s: %s" % [route_id, str(route_stats)])
 			quit(1)
 			return
 		route_node.queue_free()
 		await process_frame
-	print("[NIGHTLINE][TEST] Eight authored corridor-local subtraces passed grade, road collision, structure subspan and tunnel clearance-envelope checks")
+	print("[NIGHTLINE][TEST] Eight corridor subtraces passed grade, banking, road collision, primary/secondary structures and tunnel clearance-envelope checks")
 	var packed := load("res://scenes/main.tscn") as PackedScene
 	if packed == null:
 		printerr("[NIGHTLINE][TEST] Could not load main scene")
@@ -739,4 +746,84 @@ func _test_world_route_graph() -> bool:
 			return false
 	print("[NIGHTLINE][TEST] Provisional corridor length/time targets passed for all eight graph edges")
 	print("[NIGHTLINE][TEST] Regional route graph passed: 6 cities, 8 bidirectional corridors, connected topology, no invented global coordinates")
+	return true
+
+
+func _test_world_geography_layout() -> bool:
+	var geography_file := FileAccess.open("res://data/world/world_geography_layout.json", FileAccess.READ)
+	var graph_file := FileAccess.open("res://data/world/world_route_graph.json", FileAccess.READ)
+	if geography_file == null or graph_file == null:
+		printerr("[NIGHTLINE][TEST] Global geography or route graph JSON is missing")
+		return false
+	var geography: Dictionary = JSON.parse_string(geography_file.get_as_text())
+	var graph: Dictionary = JSON.parse_string(graph_file.get_as_text())
+	geography_file.close()
+	graph_file.close()
+	var world_area: Dictionary = geography.get("world_area", {})
+	var width := float(world_area.get("width_km", 0.0))
+	var height := float(world_area.get("height_km", 0.0))
+	var area := float(world_area.get("area_km2", 0.0))
+	if width <= 0.0 or height <= 0.0 or absf(width * height - area) > 0.01 or area < 120.0 or area > 180.0:
+		printerr("[NIGHTLINE][TEST] Global map dimensions are outside the approved 120–180 km2 target")
+		return false
+	var cities: Array = geography.get("cities", [])
+	var graph_cities: Array = graph.get("cities", [])
+	if cities.size() != 6 or graph_cities.size() != 6:
+		printerr("[NIGHTLINE][TEST] Global map must contain exactly six city anchors")
+		return false
+	var city_by_id := {}
+	for city_value in cities:
+		if not city_value is Dictionary:
+			return false
+		var city: Dictionary = city_value
+		var city_id := str(city.get("id", ""))
+		var x := float(city.get("x_km", -1.0))
+		var y := float(city.get("y_km", -1.0))
+		if city_id.is_empty() or city_by_id.has(city_id) or x < 0.0 or x > width or y < 0.0 or y > height:
+			printerr("[NIGHTLINE][TEST] Global city anchor is invalid or duplicated: %s" % city_id)
+			return false
+		city_by_id[city_id] = Vector2(x, y)
+	var routes: Array = geography.get("corridors", [])
+	var graph_routes: Array = graph.get("corridors", [])
+	if routes.size() != 8 or graph_routes.size() != 8:
+		printerr("[NIGHTLINE][TEST] Global map must contain eight corridor alignments")
+		return false
+	var route_ids := {}
+	for route_value in routes:
+		if not route_value is Dictionary:
+			return false
+		var route: Dictionary = route_value
+		var route_id := str(route.get("id", ""))
+		var from_id := str(route.get("from", ""))
+		var to_id := str(route.get("to", ""))
+		var path: Array = route.get("primary_path_km", [])
+		if route_id.is_empty() or route_ids.has(route_id) or not city_by_id.has(from_id) or not city_by_id.has(to_id) or path.size() < 2:
+			printerr("[NIGHTLINE][TEST] Global corridor endpoints/path are invalid: %s" % route_id)
+			return false
+		route_ids[route_id] = true
+		var start_point := Vector2(float(path[0][0]), float(path[0][1]))
+		var end_point := Vector2(float(path[path.size() - 1][0]), float(path[path.size() - 1][1]))
+		if start_point.distance_to(city_by_id[from_id]) > 0.01 or end_point.distance_to(city_by_id[to_id]) > 0.01:
+			printerr("[NIGHTLINE][TEST] Global corridor does not meet its city anchors: %s" % route_id)
+			return false
+		for point_value in path:
+			if not point_value is Array or point_value.size() != 2:
+				return false
+			var point := Vector2(float(point_value[0]), float(point_value[1]))
+			if point.x < 0.0 or point.x > width or point.y < 0.0 or point.y > height:
+				printerr("[NIGHTLINE][TEST] Global corridor point lies outside the map envelope: %s" % route_id)
+				return false
+		var graph_match := false
+		for graph_route_value in graph_routes:
+			if str(graph_route_value.get("id", "")) == route_id and str(graph_route_value.get("from", "")) == from_id and str(graph_route_value.get("to", "")) == to_id:
+				graph_match = true
+				break
+		if not graph_match:
+			printerr("[NIGHTLINE][TEST] Global corridor does not match the master route graph: %s" % route_id)
+			return false
+		var alternate: Array = route.get("alternate_path_km", [])
+		if alternate.size() < 2:
+			printerr("[NIGHTLINE][TEST] Alternate route alignment is missing: %s" % route_id)
+			return false
+	print("[NIGHTLINE][TEST] Global geography passed: 155.25 km2 envelope, six city anchors, eight main/alternate corridor alignments")
 	return true
