@@ -114,7 +114,7 @@ func _build_road() -> void:
 		walk_mesh.size = Vector3(3.4,0.28,sector_length)
 		walk.mesh = walk_mesh
 		walk.material_override = _mat(sidewalk_color,0.92)
-		var walk_x := side*(road_width*0.5+1.7)
+		var walk_x: float = float(side)*(road_width*0.5+1.7)
 		walk.position = Vector3(walk_x,float(_terrain.call("get_height_at",walk_x,sector_length*0.5))+0.10,sector_length*0.5)
 		add_child(walk)
 		var curb := MeshInstance3D.new()
@@ -122,7 +122,7 @@ func _build_road() -> void:
 		curb_mesh.size = Vector3(0.22,0.34,sector_length)
 		curb.mesh = curb_mesh
 		curb.material_override = _mat(Color(0.34,0.36,0.39),0.88)
-		var curb_x := side*(road_width*0.5+0.08)
+		var curb_x: float = float(side)*(road_width*0.5+0.08)
 		curb.position = Vector3(curb_x,float(_terrain.call("get_height_at",curb_x,sector_length*0.5))+0.17,sector_length*0.5)
 		add_child(curb)
 
