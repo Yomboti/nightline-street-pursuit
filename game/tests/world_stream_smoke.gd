@@ -371,11 +371,17 @@ func _test_world_route_graph() -> bool:
 		if path.is_empty() or path[0] != city_id or path[path.size() - 1] != "LOC-MET":
 			printerr("[NIGHTLINE][TEST] City is not connected bidirectionally to Metrópolis: %s" % city_id)
 			return false
-\tvar forward_corridors := NightlineWorldRouteGraph.find_corridor_path(graph, "LOC-MET", "LOC-VAL")
+	var forward_corridors := NightlineWorldRouteGraph.find_corridor_path(graph, "LOC-MET", "LOC-VAL")
 	var reverse_corridors := NightlineWorldRouteGraph.find_corridor_path(graph, "LOC-VAL", "LOC-MET")
 	if forward_corridors.size() != 2 or reverse_corridors.size() != forward_corridors.size():
 		printerr("[NIGHTLINE][TEST] Corridor-level path lookup did not return the expected two-edge regional route")
 		return false
+	for edge_index in range(forward_corridors.size()):
+		var forward_edge: Dictionary = forward_corridors[edge_index]
+		var reverse_edge: Dictionary = reverse_corridors[reverse_corridors.size() - 1 - edge_index]
+		if str(forward_edge.get("corridor_id", "")) != str(reverse_edge.get("corridor_id", "")) or str(forward_edge.get("from", "")) != str(reverse_edge.get("to", "")) or str(forward_edge.get("to", "")) != str(reverse_edge.get("from", "")):
+			printerr("[NIGHTLINE][TEST] Bidirectional corridor lookup is not reversible at edge %d" % edge_index)
+			return false
 	var current_city := "LOC-MET"
 	for edge in forward_corridors:
 		if str(edge.get("from", "")) != current_city or str(edge.get("corridor_id", "")).is_empty() or str(edge.get("primary_route", "")).is_empty():
