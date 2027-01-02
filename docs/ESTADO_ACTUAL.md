@@ -766,3 +766,15 @@ El generador regional rechaza coordenadas no finitas y puntos consecutivos repet
 - Los ocho perfiles incorporan fracciones de transición de bioma; `regional_corridor.gd` las expone también como distancias acumuladas locales para enlazarlas con el streaming de terreno. La aplicación final a sectores del mundo sigue pendiente de la transformación al marco global.
 - El generador expone el ángulo máximo de peralte calculado por curvatura; el QA exige <=20°. La pendiente máxima permitida por el smoke test es 12%.
 - Últimos runs R49 sobre commit `2afc2df321e8d7445e0227d197e257f7206555f5`: Godot `53303066262`, GDExtension `53303066280`, captura visual `53303066261`. En la consulta, los tres estaban `queued`; no declarar validación hasta revisar los resultados.
+
+
+## Actualización Ronda 50 — atlas geográfico y planos urbanos (2 de enero de 2027)
+
+- **Diseñado/documentado:** marco regional 13,5 × 11,5 km (155,25 km²); seis anclas de ciudad; ocho alineaciones principales y alternativas; seis mapas urbanos esquemáticos con POI documentados.
+- **Archivos:** `docs/ATLAS_GEOGRAFICO_R50.svg`, `docs/ATLAS_CIUDADES_R50.svg`, `game/data/world/world_geography_layout.json`, `game/data/world/city_district_layouts.json`, `docs/ATLAS_GEOGRAFICO_R50.md`.
+- La orientación del Atlas Maestro original se conserva. El marco está dentro del objetivo de escala aprobado de 120–180 km²; no significa que ya exista esa superficie jugable generada.
+- RTE-04: se añadió subtrazado secundario para el primer túnel de roca después del viaducto. El constructor regional ahora admite dos estructuras secuenciales y registra QA de la segunda.
+- Corregido parseo de `corridor_structure.gd` detectado en Godot run 53303066262 (R49). Commit: `9779db3bfc804b115832f29fa219d437852f011d`.
+- Smoke test incorpora validación de las seis anclas, ocho alineaciones, endpoints, alternativas y envolvente de 155,25 km². El resultado de CI de esta nueva revisión queda pendiente hasta que se complete el workflow.
+- **No afirmar:** carreteras globales continuas, seis ciudades terminadas, alternativas con colisión, gálibo real de todos los coches, rendimiento Android ni mapa jugable completo. Los perfiles 3D locales aún deben registrarse y conectarse a los extremos globales.
+- Biblia sin cambios; rama `main`; no se generó APK.
