@@ -463,3 +463,11 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Se preservan las propuestas de la Biblia como propuestas. La ubicación/país ficticio, escala global, distancias, coordenadas y límites exactos siguen pendientes de §21; no se asignan posiciones mundiales ni kilómetros nuevos.
 - Se documenta la diferencia entre el atlas narrativo ya descrito en la Biblia y el estado del juego: el prototipo Godot aún no implementa las carreteras, conectores ni las seis ciudades físicamente recorribles. El JSON es contrato de datos inicial, no integración runtime.
 - Motor activo: Godot 4.8 Mobile/Vulkan. No APK, no cambios a la Biblia y trabajo solo en `main`.
+
+
+## Ronda 31 — Atlas y grafo regional
+- Fuente verificada: Volumen 6 de la Biblia maestra, topología de seis ciudades y ocho corredores bidireccionales.
+- Revisar docs/ATLAS_MAESTRO_NIGHTLINE.md, docs/ATLAS_MAESTRO_NIGHTLINE.svg y game/data/world/world_route_graph.json.
+- Módulo game/scripts/world/world_route_graph.gd ofrece lectura, validación y búsqueda BFS. Smoke test añade QA de conectividad; consultar CI antes de declarar aprobado.
+- Pendiente: POI estructurados, subredes locales, director de mundo, geometría física y prueba visual de un corredor.
+- No confundir grafo lógico con mapa jugable. Biblia intacta; §21 abierto.

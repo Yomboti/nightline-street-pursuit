@@ -421,3 +421,11 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 - Se preservan las propuestas de la Biblia como propuestas. La ubicación/país ficticio, escala global, distancias, coordenadas y límites exactos siguen pendientes de §21; no se asignan posiciones mundiales ni kilómetros nuevos.
 - Se documenta la diferencia entre el atlas narrativo ya descrito en la Biblia y el estado del juego: el prototipo Godot aún no implementa las carreteras, conectores ni las seis ciudades físicamente recorribles. El JSON es contrato de datos inicial, no integración runtime.
 - Motor activo: Godot 4.8 Mobile/Vulkan. No APK, no cambios a la Biblia y trabajo solo en `main`.
+
+
+## Ronda 31 — Atlas y grafo regional
+- Atlas maestro Markdown/SVG y grafo JSON creados desde el Volumen 6.
+- Añadido módulo NightlineWorldRouteGraph: carga JSON, valida IDs/extremos/bidireccionalidad/conectividad y busca rutas topológicas BFS.
+- QA world_stream_smoke incorpora validación de las seis ciudades y ocho corredores. CI pendiente de resultado.
+- Esto no implementa aún carreteras 3D, navegación local, streaming interurbano ni un mundo físicamente recorrible.
+- §21 sigue abierto; no se inventan escala, coordenadas ni distancias. Biblia intacta.

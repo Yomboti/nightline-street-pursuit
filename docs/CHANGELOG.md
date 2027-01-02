@@ -421,3 +421,9 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Añadidos atlas maestro Markdown y SVG esquemático de las seis ciudades.
 - Añadido grafo JSON con ocho corredores bidireccionales del Volumen 6, rutas alternativas y transiciones de streaming.
 - Sin coordenadas, escala global ni distancias nuevas; §21 sigue abierto. Biblia intacta.
+
+
+## Ronda 31 — Atlas regional
+- Atlas maestro y SVG esquemático de seis ciudades; grafo JSON de ocho corredores bidireccionales.
+- Módulo Godot de lectura/validación/búsqueda BFS y QA de conectividad regional añadidos.
+- Sin coordenadas, escala global ni distancias nuevas. Biblia intacta; §21 abierto.

@@ -365,3 +365,11 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 - Grafo inicial: `game/data/world/world_route_graph.json` (6 ciudades y 8 corredores bidireccionales, datos del Volumen 6).
 - La Biblia maestra sigue intacta. §21 mantiene pendientes país/ubicación ficticia y escala mundial. El grafo todavía no está conectado al runtime Godot.
 - Revisar el informe `docs/REVISION_TECNICA_RONDA31.md` antes de continuar con integración de carreteras y streaming.
+
+
+### Continuación Ronda 31 — mapa regional
+- Leer docs/REVISION_TECNICA_RONDA31.md y docs/ATLAS_MAESTRO_NIGHTLINE.md.
+- Vista: docs/ATLAS_MAESTRO_NIGHTLINE.svg; datos: game/data/world/world_route_graph.json.
+- API lógica: game/scripts/world/world_route_graph.gd; QA: game/tests/world_stream_smoke.gd.
+- La API carga/valida el grafo y calcula rutas topológicas, pero el grafo no está aún integrado al mundo 3D ni genera carreteras.
+- Revisar el resultado de GitHub Actions Godot antes de seguir. Mantener main, Biblia intacta, Godot 4.8 y sin APK.

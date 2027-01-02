@@ -7,6 +7,9 @@ func _initialize() -> void:
 	call_deferred("_run_smoke_test")
 
 func _run_smoke_test() -> void:
+	if not _test_world_route_graph():
+		quit(1)
+		return
 	var packed := load("res://scenes/main.tscn") as PackedScene
 	if packed == null:
 		printerr("[NIGHTLINE][TEST] Could not load main scene")
@@ -308,3 +311,29 @@ func _find_building_multimesh(sector: Node) -> MultiMeshInstance3D:
 		if child is MultiMeshInstance3D and child.name == "Building_Massings":
 			return child as MultiMeshInstance3D
 	return null
+
+func _test_world_route_graph() -> bool:
+	var graph := NightlineWorldRouteGraph.load_graph()
+	if graph.is_empty():
+		printerr("[NIGHTLINE][TEST] Regional route graph could not be loaded")
+		return false
+	var errors := NightlineWorldRouteGraph.validate_graph(graph)
+	if not errors.is_empty():
+		printerr("[NIGHTLINE][TEST] Regional route graph is invalid: %s" % str(errors))
+		return false
+	var cities: Array = graph.get("cities", [])
+	var corridors: Array = graph.get("corridors", [])
+	if cities.size() != 6 or corridors.size() != 8:
+		printerr("[NIGHTLINE][TEST] Expected six cities and eight regional corridors")
+		return false
+	for city in cities:
+		var city_id := str(city.get("id", ""))
+		var path := NightlineWorldRouteGraph.find_city_path(graph, city_id, "LOC-MET")
+		if path.is_empty() or path[0] != city_id or path[path.size() - 1] != "LOC-MET":
+			printerr("[NIGHTLINE][TEST] City is not connected bidirectionally to Metrópolis: %s" % city_id)
+			return false
+	if graph.get("global_coordinates", null) != null:
+		printerr("[NIGHTLINE][TEST] Global coordinates must remain unresolved under §21")
+		return false
+	print("[NIGHTLINE][TEST] Regional route graph passed: 6 cities, 8 bidirectional corridors, connected topology, no invented global coordinates")
+	return true
