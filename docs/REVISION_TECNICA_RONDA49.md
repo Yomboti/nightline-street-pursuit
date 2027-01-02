@@ -52,3 +52,11 @@ Motor objetivo: Godot 4.8 / Mobile-Vulkan
 4. Añadir transición de relieve/bioma ligada a distancias acumuladas de cada perfil, no solo a fracciones metadata.
 5. Resolver el marco global tras aprobación de la disposición de las seis ciudades y luego transformar los ocho trazados locales a coordenadas mundiales.
 6. Revisar drenaje, radios mínimos, visibilidad y continuidad de rasante en curvas verticales.
+
+
+### Addendum R49 — mediciones sobre carretera horneada y ventanas de bioma
+
+- La pendiente máxima se mide ahora sobre las muestras horneadas de la carretera (no solo entre puntos de control). La prueba compara la longitud geométrica local con la banda provisional de cada corredor.
+- Los ocho perfiles incorporan fracciones de transición de bioma; `regional_corridor.gd` las expone también como distancias acumuladas locales para enlazarlas con el streaming de terreno. La aplicación final a sectores del mundo sigue pendiente de la transformación al marco global.
+- El generador expone el ángulo máximo de peralte calculado por curvatura; el QA exige <=20°. La pendiente máxima permitida por el smoke test es 12%.
+- Últimos runs R49 sobre commit `2afc2df321e8d7445e0227d197e257f7206555f5`: Godot `53303066262`, GDExtension `53303066280`, captura visual `53303066261`. En la consulta, los tres estaban `queued`; no declarar validación hasta revisar los resultados.
