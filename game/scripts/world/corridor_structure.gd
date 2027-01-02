@@ -142,16 +142,27 @@ func _build_tunnel() -> void:
 		_mesh_count += 1
 		travelled += length
 	for endpoint_index in [0, points.size() - 1]:
-		var portal := MeshInstance3D.new()
-		portal.name = "TunnelPortal_%d" % endpoint_index
-		var frame := BoxMesh.new()
-		frame.size = Vector3(road_width + 2.4, clearance_height + 1.0, 1.2)
-		portal.mesh = frame
 		var portal_tangent := points[1] - points[0] if endpoint_index == 0 else points[points.size() - 1] - points[points.size() - 2]
 		var portal_basis := Basis.looking_at(portal_tangent.normalized(), Vector3.UP)
-		portal.transform = Transform3D(portal_basis, points[endpoint_index] + Vector3.UP * clearance_height * 0.5)
-		portal.material_override = _material(Color("#393d40"))
-		add_child(portal)
+		var portal_origin := points[endpoint_index] + Vector3.UP * clearance_height * 0.5
+		for side in [-1.0, 1.0]:
+			var jamb := MeshInstance3D.new()
+			jamb.name = "TunnelPortalJamb_%d_%d" % [endpoint_index, int(side)]
+			var jamb_mesh := BoxMesh.new()
+			jamb_mesh.size = Vector3(0.7, clearance_height + 1.0, 1.2)
+			jamb.mesh = jamb_mesh
+			jamb.transform = Transform3D(portal_basis, portal_origin + portal_basis.x * side * (road_width * 0.5 + 0.85))
+			jamb.material_override = _material(Color("#393d40"))
+			add_child(jamb)
+			_mesh_count += 1
+		var lintel := MeshInstance3D.new()
+		lintel.name = "TunnelPortalLintel_%d" % endpoint_index
+		var lintel_mesh := BoxMesh.new()
+		lintel_mesh.size = Vector3(road_width + 2.4, 0.7, 1.2)
+		lintel.mesh = lintel_mesh
+		lintel.transform = Transform3D(portal_basis, portal_origin + Vector3.UP * (clearance_height * 0.5 + 0.5))
+		lintel.material_override = _material(Color("#393d40"))
+		add_child(lintel)
 		_mesh_count += 1
 
 func _make_ribbon(width: float, lateral: float, lift: float) -> ArrayMesh:
