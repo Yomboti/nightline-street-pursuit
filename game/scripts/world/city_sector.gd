@@ -121,6 +121,10 @@ func _build_architecture() -> void:
 	var trim: Array[Transform3D] = []
 	var roof: Array[Transform3D] = []
 	var signs: Array[Transform3D] = []
+	var facade_bands: Array[Transform3D] = []
+	var balcony_slabs: Array[Transform3D] = []
+	var balcony_rails: Array[Transform3D] = []
+	var industrial_pipes: Array[Transform3D] = []
 	var window_mesh := BoxMesh.new()
 	window_mesh.size = Vector3(0.11,0.78,0.82)
 	var trim_mesh := BoxMesh.new()
@@ -144,13 +148,22 @@ func _build_architecture() -> void:
 		var floors := maxi(2,int((h-2.0)/2.7))
 		var face := side*(road_width*0.5+gap+0.06)
 		for f in range(floors):
+			var floor_y := 1.65+float(f)*2.55
 			for c in range(2):
-				var p := Vector3(face,1.65+float(f)*2.55,z+(float(c)-0.5)*d*0.42)
+				var p := Vector3(face,floor_y,z+(float(c)-0.5)*d*0.42)
 				if rng.randf()<0.58: lit.append(_xf(p))
 				else: dark.append(_xf(p))
 				_window_total += 1
 			for c in [-1.0,1.0]:
-				trim.append(_xf(Vector3(face+side*0.07,1.65+float(f)*2.55,z+c*d*0.34)))
+				trim.append(_xf(Vector3(face+side*0.07,floor_y,z+c*d*0.34)))
+			# R43: low-cost facade articulation, selected by the established city identity.
+			if f > 0 and f % 2 == 0 and rng.randf() < 0.72:
+				facade_bands.append(_xf(Vector3(face+side*0.09,floor_y-1.18,z),Vector3(1.0,1.0,d*0.88)))
+			if city_id in ["LOC-COS","LOC-ANT"] and f > 0 and f % 2 == 0 and rng.randf() < 0.48:
+				balcony_slabs.append(_xf(Vector3(face+side*0.48,floor_y-0.48,z),Vector3.ONE))
+				balcony_rails.append(_xf(Vector3(face+side*0.92,floor_y+0.12,z),Vector3.ONE))
+		if city_id == "LOC-IND":
+			industrial_pipes.append(_xf(Vector3(face+side*0.18, h*0.5, z-d*0.38),Vector3(1.0,h,1.0)))
 		if rng.randf()<0.68:
 			signs.append(_xf(Vector3(face+side*0.12,minf(h-1.0,4.4),z)))
 		roof.append(_xf(Vector3(x,h+0.38,z),Vector3.ONE,rng.randf_range(-0.12,0.12)))
@@ -179,6 +192,18 @@ func _build_architecture() -> void:
 		for i in range(signs.size()):
 			if i%sign_colors.size()==k: group.append(signs[i])
 		_batch("Storefront_Sign_%d"%k,sign_mesh,_mat(sign_colors[k],0.3,0.15,sign_colors[k],2.4),group)
+	var band_mesh := BoxMesh.new()
+	band_mesh.size = Vector3(0.16,0.12,1.0)
+	_batch("Facade_Horizontal_Bands",band_mesh,_mat(Color(0.13,0.16,0.19),0.62,0.42),facade_bands)
+	var balcony_mesh := BoxMesh.new()
+	balcony_mesh.size = Vector3(0.72,0.16,2.65)
+	_batch("Coastal_Historic_Balconies",balcony_mesh,_mat(Color(0.30,0.32,0.33),0.58,0.52),balcony_slabs)
+	var rail_mesh := BoxMesh.new()
+	rail_mesh.size = Vector3(0.10,0.72,2.65)
+	_batch("Balcony_Rails",rail_mesh,_mat(Color(0.11,0.14,0.17),0.36,0.78),balcony_rails)
+	var pipe_mesh := BoxMesh.new()
+	pipe_mesh.size = Vector3(0.16,1.0,0.16)
+	_batch("Industrial_Facade_Pipes",pipe_mesh,_mat(Color(0.20,0.22,0.23),0.48,0.82),industrial_pipes)
 
 var _landmark_total := 0
 
