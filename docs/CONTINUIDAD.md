@@ -782,3 +782,5 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 
 - `game/scripts/world/regional_corridor.gd`: añadido constructor reutilizable para carreteras regionales curvas, con extremos de ciudad, puntos espaciales explícitos, hombros, líneas, guardarraíles, peralte, señalización de curva y colisión. El test usa una curva sintética de QA; no representa trazado canónico de ningún RTE.
 - `terrain_sector.gd` calcula normales a partir del gradiente de altura; árboles, farolas, mobiliario y landmarks se apoyan ahora en la elevación local. Se eliminó duplicación de métricas del sector.
+
+- Añadido `game/data/world/corridor_design_targets.json`: ocho fichas de corredor con tiempos y rangos de longitud provisionales derivados de los tiempos orientativos mm:ss y velocidad arcade media propuesta (140–170 km/h) del Volumen 6 de la Biblia. No son distancias medidas ni coordenadas finales. El smoke test comprueba que las ocho fichas coinciden con los extremos del grafo.
