@@ -862,3 +862,10 @@ El constructor `NightlineRegionalCorridor` valida ahora que todos los puntos esp
 - Los ocho perfiles registrados presentan pendientes máximas estimadas de 0,87%–10,37%, dentro del límite provisional de 12%; longitudes 3,345–5,785 km. La validación definitiva depende del CI Godot 4.8.
 - RTE-04 ya contiene viaducto y túnel secundario de roca; sus ventanas no se solapan y el túnel comienza después de la transición de bioma.
 - La red principal se consume en el runtime; las alineaciones alternativas siguen siendo datos/mapa, todavía sin mallas de carretera y colisión. Las calles internas de las seis ciudades también siguen pendientes.
+
+### Addendum R50 — relieve y redes urbanas
+
+- El marco global se corrigió a orientación norte-arriba para respetar el atlas: Sierra Norte norte, Costa Azul oeste, Distrito Industrial suroeste, Metrópolis central, Valle del Desierto este y Ciudad Antigua sureste.
+- Se añadieron seis envolventes de relieve (cuenca urbana, costa/acantilados, llanura industrial, cordón montañoso, meseta/cañones y valle histórico) con bandas de elevación de diseño.
+- Los seis planos urbanos ahora contienen redes esquemáticas de calles con superficie/tipo y POI documentados; no se consideran mallas 3D ni calles jugables hasta implementarlas y probarlas.
+- Los perfiles regionales principales se registran en el marco global y comparten cotas de ciudad. Las alineaciones alternativas siguen solo como trazas documentadas.
