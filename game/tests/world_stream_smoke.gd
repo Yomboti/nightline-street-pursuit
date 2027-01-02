@@ -339,8 +339,24 @@ func _run_smoke_test() -> void:
 	await process_frame
 	var corridor_stats: Dictionary = corridor.call("get_build_stats")
 	var collision_node := corridor.get_node_or_null("RoadCollision/RoadTrimeshCollision") as CollisionShape3D
-	if corridor_stats.is_empty() or int(corridor_stats.get("mesh_count", 0)) < 4 or not bool(corridor_stats.get("collision_created", false)) or collision_node == null or collision_node.shape == null:
-		printerr("[NIGHTLINE][TEST] Curved ribbon road, edge markings or trimesh collision was not created")
+	if corridor_stats.is_empty() or int(corridor_stats.get("mesh_count", 0)) < 7 or not bool(corridor_stats.get("collision_created", false)) or collision_node == null or collision_node.shape == null:
+		printerr("[NIGHTLINE][TEST] Curved ribbon road, centerline, guardrails or trimesh collision was not created")
+		quit(1)
+		return
+	if corridor.get_node_or_null("RoadCenter_Dashed") == null or corridor.get_node_or_null("Guardrail_L") == null or corridor.get_node_or_null("Guardrail_R") == null or corridor.get_node_or_null("GuardrailPosts_L") == null or corridor.get_node_or_null("GuardrailPosts_R") == null:
+		printerr("[NIGHTLINE][TEST] Road safety geometry is missing dashed centerline, rail faces or support posts")
+		quit(1)
+		return
+	var no_safety_road := NightlinePhysicalCorridor.new()
+	no_safety_road.corridor_id = "QA-ROAD-OPTIONS"
+	no_safety_road.centerline_enabled = false
+	no_safety_road.guardrails_enabled = false
+	no_safety_road.build_collision = false
+	no_safety_road.points = PackedVector3Array([Vector3.ZERO, Vector3(0,0,16)])
+	scene.add_child(no_safety_road)
+	await process_frame
+	if no_safety_road.get_node_or_null("RoadCenter_Dashed") != null or no_safety_road.get_node_or_null("Guardrail_L") != null or bool(no_safety_road.call("get_build_stats").get("collision_created", true)):
+		printerr("[NIGHTLINE][TEST] Optional road safety/collision features could not be disabled")
 		quit(1)
 		return
 	var curved := NightlinePhysicalCorridor.new()
@@ -358,7 +374,7 @@ func _run_smoke_test() -> void:
 		printerr("[NIGHTLINE][TEST] Curved corridor length was not measured correctly")
 		quit(1)
 		return
-	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip and curved road mesh/collision passed")
+	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails and curved road collision passed")
 	quit(0)
 
 func _make_test_sector(index: int) -> Node3D:
