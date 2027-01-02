@@ -716,3 +716,13 @@ Seis ciudades conectadas: Metrópolis, Costa Azul, Distrito Industrial, Sierra N
 - Core C++ tests run 53299753831: SUCCESS en Debug y Release; todos los módulos compilados y probados.
 - GDExtension run 53299753909 seguía IN_PROGRESS al último chequeo; Android job 165062708718 instalando NDK/SCons, Linux job 165062708404 construyendo core.
 - Mantener Android ARM64 como no validado hasta confirmar SCons, ELF AArch64 y artefacto.
+
+
+## Ronda 43 — detalles arquitectónicos por identidad de ciudad (2 de enero de 2027)
+
+- Añadidos detalles MultiMesh en `game/scripts/world/city_sector.gd`: bandas horizontales generales, balcones/barandillas para Costa Azul y Ciudad Antigua, tuberías para Distrito Industrial.
+- Mantiene paletas y semillas deterministas; no añade luces dinámicas, no altera rutas, coordenadas ni escala regional.
+- Test de streaming ampliado para exigir nodos de detalle en LOC-COS, LOC-ANT, LOC-IND y LOC-MET. Ajustadas aserciones con Dictionary.get.
+- Commits: 14a9918a, c9e9b67d, 83cf98f4. Revisión `docs/REVISION_TECNICA_RONDA43.md`.
+- CI de la última revisión: Godot 53300134943 queued; visual capture 53300134883 in_progress; GDExtension 53300134896 queued. No declarar validación todavía.
+- Run GDExtension anterior 53299753909 había superado CMake core Android ARM64 y estaba compilando la extensión nativa; resultado final pendiente.
