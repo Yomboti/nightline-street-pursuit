@@ -731,3 +731,5 @@ El generador regional rechaza coordenadas no finitas y puntos consecutivos repet
 - Implementación en `game/scripts/world/city_streamer.gd`; aserción en `game/tests/world_stream_smoke.gd`.
 - Estado: implementado y enviado a `main`; pendiente de CI. No etiquetar como probado hasta que el workflow finalice.
 - Alcance: continuidad de sectores dentro de una misma identidad de ciudad. La disposición geográfica global, los ocho corredores 3D completos y las transiciones de relieve entre regiones siguen pendientes de anclajes espaciales aprobados.
+
+- QA adicional R47: los ocho corredores se cotejan contra el grafo en IDs, extremos y nombres de ruta principal/alternativa; los rangos provisionales se recalculan con sus tiempos y velocidades declarados (tolerancia 0,02 km). Commit: `ce656128b0f7c637122abe2906b90de98b97d247`.
