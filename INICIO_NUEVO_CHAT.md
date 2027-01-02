@@ -452,3 +452,11 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 ## Actualización Ronda 39 (2027-01-01)
 
 - HEAD tras R39: ver commits recientes de main. Novedad: peralte vial por curvatura + chevrones en el generador y por ciudad, spokes/escapes/placa ficticia en CAR-01..CAR-04, y diagnostico GDEXTENSION-DIAG (el editor aborta con 134 al registrar). Siguen pendientes los 8 corredores continuos y la prueba fisica. Leer REVISION_TECNICA_RONDA39, CONTINUIDAD y ESTADO_ACTUAL. Biblia intacta.
+
+## Reanudación Ronda 40 — diagnóstico GDExtension (2 de enero de 2027)
+
+- Repo Yomboti/nightline-street-pursuit, rama main; motor Godot 4.8 Mobile/Vulkan.
+- El run GDExtension 53237644896 pasó compilación C ABI, build Linux, símbolos e importación sin descriptor, pero Godot abortó con código 134 al registrar la extensión restaurada; el smoke test fue omitido.
+- Commit f6a8f3120706496727b74c68319812689287bdef añade GDB y captura de backtrace para identificar la causa. La nueva ejecución aún debe verificarse.
+- Leer docs/REVISION_TECNICA_RONDA40.md y la última sección de CONTINUIDAD/ESTADO_ACTUAL.
+- No declarar GDExtension validada; no tocar la Biblia; no generar APK; continuar en main.
