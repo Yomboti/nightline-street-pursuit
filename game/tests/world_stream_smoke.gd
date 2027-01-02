@@ -14,6 +14,16 @@ func _run_smoke_test() -> void:
 		quit(1)
 		return
 	var spatial_profiles := load("res://scripts/world/corridor_spatial_profiles.gd")
+	var target_file := FileAccess.open("res://data/world/corridor_design_targets.json", FileAccess.READ)
+	if target_file == null:
+		printerr("[NIGHTLINE][TEST] Could not load corridor length envelopes")
+		quit(1)
+		return
+	var target_data: Dictionary = JSON.parse_string(target_file.get_as_text())
+	target_file.close()
+	var target_by_id := {}
+	for target in target_data.get("corridors", []):
+		target_by_id[str(target.get("id", ""))] = target
 	var route_pairs := {
 		"RTE-01":["LOC-MET","LOC-COS"],"RTE-02":["LOC-MET","LOC-IND"],
 		"RTE-03":["LOC-MET","LOC-ANT"],"RTE-04":["LOC-MET","LOC-SIE"],
@@ -33,10 +43,13 @@ func _run_smoke_test() -> void:
 		var expected_type := str(spatial_profiles.get_profile(route_id).get("structure_type", "none"))
 		var grade := float(route_stats.get("max_grade", 1.0))
 		var route_length := float(route_stats.get("road_length_local", 0.0))
+		var route_target: Dictionary = target_by_id.get(route_id, {})
+		var route_length_km := route_length / 1000.0
+		var length_in_target_band := route_length_km >= float(route_target.get("length_min_km", 0.0)) - 0.05 and route_length_km <= float(route_target.get("length_max_km", 999.0)) + 0.05
 		var structure_ok := expected_type == "none" or (bool(route_stats.get("structure_ready", false)) and float(route_stats.get("structure_subpath_length_m", 0.0)) > 0.0)
 		var tunnel_clearance_ok := expected_type != "tunnel" or (float(route_stats.get("structure_subpath_length_m", 0.0)) > 0.0 and int(route_stats.get("structure_collision_shapes", 0)) >= 3 and float(route_node.get("structure_clearance_height")) >= 4.5)
 		var banking_angle := float(route_stats.get("max_bank_angle_degrees", 99.0))
-		if not bool(route_stats.get("ready", false)) or route_length < 1000.0 or grade > 0.12 or banking_angle > 20.0 or not structure_ok or not tunnel_clearance_ok:
+		if not bool(route_stats.get("ready", false)) or not length_in_target_band or grade > 0.12 or banking_angle > 20.0 or not structure_ok or not tunnel_clearance_ok:
 			printerr("[NIGHTLINE][TEST] Spatial corridor/grade/structure/vehicle-clearance QA failed for %s: %s" % [route_id, str(route_stats)])
 			quit(1)
 			return
