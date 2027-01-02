@@ -503,3 +503,9 @@ Actualizar `docs/ESTADO_ACTUAL.md`, añadir una entrada a `docs/CONTINUIDAD.md` 
 
 - Run 53299363359 falló en setup-android por paquete antiguo `tools` no disponible; no llegó a compilar.
 - Corregido en fca444229b8b81b369adf88a0d5f0d366aef18a1 con `packages: ''`. Consultar el próximo run antes de considerar Android ARM64 compilado.
+
+
+### Segunda corrección del entorno Android R42
+
+- El run 53299365983 falló en el setup SDK por paquete obsoleto `tools`; no llegó a compilar.
+- Commit 901b9e420324fa588429eb68d2e2d64fe2e99379 elimina setup-android y localiza el SDK/sdmanager preinstalado. Esperar un nuevo run y revisar antes de afirmar éxito.
