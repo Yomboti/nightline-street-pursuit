@@ -486,3 +486,10 @@ Añadir una entrada por ronda con fecha, resumen, archivos, pruebas, commit y pe
 - Diagnosticado el fallo real del run `53236317323`: la compilación nativa pasó, pero el smoke test no reconoció `NightlineNativeBridge` porque el descriptor de GDExtension no se había registrado de nuevo en Godot tras restaurarlo.
 - Añadido paso explícito de importación del editor con la extensión restaurada y comprobación de errores antes del test de ciclo de vida nativo.
 - Commit: `d7a4c06706283d45b3b8de74c331e8d92eab65b9`. Resultado de la nueva ejecución pendiente.
+
+## Ronda 37 — componentes de seguridad vial procedural
+
+- Añadida línea central discontinua con longitud de trazo y separación configurables al generador de carreteras curvas.
+- Añadidos guardarraíles laterales con postes espaciados mediante MultiMesh y altura/separación configurables.
+- QA ampliado para verificar marcas, barandas, postes, colisión y desactivación de componentes opcionales.
+- El smoke test llegó a SUCCESS funcional, pero el workflow falló por buscar el mensaje anterior; aserción actualizada en commit `5d544b1f6867a93eea8c7bda2ea129705ca9fc54`. Nueva ejecución pendiente.
