@@ -633,3 +633,10 @@ Los paquetes de rondas anteriores se comunicaron, pero sus fuentes originales SY
 ### R42 — ejecución CI actual
 
 - Run 53299623752: jobs Android ARM64 y Linux IN_PROGRESS; el Android está instalando NDK/SCons. Aún no se ha confirmado compilación de la extensión.
+
+
+### R42 — corrección de compilación C++ Android
+
+- SDK/NDK 28.1.13356709 y godot-cpp se instalaron correctamente en run 53299623752.
+- CMake Android falló por warning Clang `-Wreturn-type-c-linkage` elevado a error: helpers C++ estaban definidos dentro de `extern "C"`.
+- Corregido en 4992ec711a93b81f75a536a8011de29bf7b737ad; helpers movidos fuera del bloque C sin cambiar la ABI pública. Falta confirmar CI posterior.
