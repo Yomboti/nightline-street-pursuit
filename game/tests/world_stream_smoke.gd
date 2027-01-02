@@ -428,7 +428,6 @@ func _run_smoke_test() -> void:
 		return
 	var road_height_start := float(terrain_node.call("get_height_at", 0.0, 0.0))
 	var road_height_end := float(terrain_node.call("get_height_at", 0.0, 64.0))
-	var road_start_point: Vector3 = (physical_road.get_node("RoadSurface") as MeshInstance3D).mesh.get_aabb().position
 	if absf(road_height_start - road_height_end) < 0.001 and str(road_sector_stats.get("city_id", "")) == "LOC-SIE":
 		printerr("[NIGHTLINE][TEST] Mountain relief profile is unexpectedly flat")
 		quit(1)
@@ -477,6 +476,17 @@ func _run_smoke_test() -> void:
 			printerr("[NIGHTLINE][TEST] Building height escaped the canonical city profile for %s: %.2f" % [str(city_case.get("id", "")), height_max])
 			quit(1)
 			return
+		var city_terrain := identity_sector.get_node_or_null("Terrain")
+		var city_terrain_shape := identity_sector.get_node_or_null("Terrain/TerrainCollision/TerrainShape") as CollisionShape3D
+		var terrain_range := float(identity_stats.get("terrain_height_range", 0.0))
+		if city_terrain == null or city_terrain_shape == null or city_terrain_shape.shape == null or not bool(identity_stats.get("terrain_collision", false)) or terrain_range <= 0.5:
+			printerr("[NIGHTLINE][TEST] Terrain relief/collision missing for %s: %s" % [str(city_case.get("id", "")), str(identity_stats)])
+			quit(1)
+			return
+		if str(city_case.get("id", "")) == "LOC-SIE" and terrain_range < 2.0:
+			printerr("[NIGHTLINE][TEST] Sierra Norte relief is too flat: %.2f" % terrain_range)
+			quit(1)
+			return
 		var landmark_root := identity_sector.get_node_or_null("CityIdentityLandmark")
 		if landmark_root == null or landmark_root.get_node_or_null(str(city_case.get("landmark", ""))) == null:
 			printerr("[NIGHTLINE][TEST] City-specific landmark missing for %s: %s" % [str(city_case.get("id", "")), str(city_case.get("landmark", ""))])
@@ -488,7 +498,7 @@ func _run_smoke_test() -> void:
 			return
 		identity_sector.queue_free()
 		await process_frame
-	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road seam continuity and six-city facade, balcony-rail, height-profile and landmark inventory passed")
+	print("[NIGHTLINE][TEST] City streaming, regional routes, climate, weather grip, dashed road markings, guardrails, curved road collision, streamed road seam continuity and six-city facade, balcony-rail, height-profile, terrain-relief/collision and landmark inventory passed")
 	quit(0)
 
 func _make_test_sector(index: int) -> Node3D:
