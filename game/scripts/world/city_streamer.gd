@@ -120,6 +120,43 @@ func get_sector_road_stats() -> Dictionary:
 			totals["road_collisions"] = int(totals["road_collisions"]) + 1
 	return totals
 
+
+func get_road_continuity_stats() -> Dictionary:
+	var indices: Array = _active_sectors.keys()
+	indices.sort()
+	var stats := {"adjacent_pairs": 0, "misaligned_pairs": 0, "max_gap_m": 0.0, "road_width_mismatches": 0, "sectors_checked": 0}
+	for index_value in indices:
+		var sector := _active_sectors[index_value] as Node3D
+		if sector == null or not sector.has_method("get_visual_stats"):
+			continue
+		var sector_stats: Dictionary = sector.call("get_visual_stats")
+		if int(sector_stats.get("road_meshes", 0)) <= 0:
+			continue
+		stats["sectors_checked"] = int(stats["sectors_checked"]) + 1
+	for pair_index in range(indices.size() - 1):
+		var current_index := int(indices[pair_index])
+		var next_index := int(indices[pair_index + 1])
+		if next_index != current_index + 1:
+			continue
+		var current_sector := _active_sectors[current_index] as Node3D
+		var next_sector := _active_sectors[next_index] as Node3D
+		if current_sector == null or next_sector == null:
+			continue
+		var current_stats: Dictionary = current_sector.call("get_visual_stats")
+		var next_stats: Dictionary = next_sector.call("get_visual_stats")
+		if int(current_stats.get("road_meshes", 0)) <= 0 or int(next_stats.get("road_meshes", 0)) <= 0:
+			continue
+		var current_end := current_sector.global_position.z + float(current_stats.get("road_end_local_z", sector_length))
+		var next_start := next_sector.global_position.z + float(next_stats.get("road_start_local_z", 0.0))
+		var gap := absf(next_start - current_end)
+		stats["adjacent_pairs"] = int(stats["adjacent_pairs"]) + 1
+		stats["max_gap_m"] = maxf(float(stats["max_gap_m"]), gap)
+		if gap > 0.01:
+			stats["misaligned_pairs"] = int(stats["misaligned_pairs"]) + 1
+		if absf(float(current_stats.get("road_width", 0.0)) - float(next_stats.get("road_width", 0.0))) > 0.001:
+			stats["road_width_mismatches"] = int(stats["road_width_mismatches"]) + 1
+	return stats
+
 func get_active_city_id() -> String:
 	return city_id
 
