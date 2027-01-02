@@ -49,3 +49,11 @@ Alcance: navegación topológica, contratos regionales y QA.
 3. Extender streaming a identidad regional/sector persistente, sin fijar distancias no aprobadas.
 4. Desarrollar módulos visuales diferenciados de las seis ciudades y verificar con capturas.
 5. Validar clima, física y rendimiento en el Xiaomi Mi 10T Pro real.
+
+
+## Resultado de CI — Godot validation
+
+- Run 53235602729, commit d204cdaaf2ba10dfa7aa07a99917d309158a1184: SUCCESS.
+- Importación/validación Godot 4.8, arranque de escena, revisión de errores de script y smoke test completo aprobados.
+- Run anterior 53235428538: FAILURE en una aserción de prueba que exigía que ida y vuelta escogieran exactamente los mismos corredores. No era un fallo del grafo: había dos rutas mínimas válidas. Se corrigió la aserción para validar continuidad, extremos y orientación de cada corredor; el siguiente run pasó.
+- Visual capture 53235602732 y GDExtension 53235602749 permanecen pendientes de resultado.
