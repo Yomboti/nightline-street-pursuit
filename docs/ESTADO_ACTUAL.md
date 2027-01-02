@@ -898,3 +898,12 @@ Los mapas R50 detallan y amplían el Atlas Maestro; no lo reemplazan. Mantener e
 - Estado geográfico honesto: layout R50, seis anclas, ocho alineaciones, seis planos urbanos, 35 POI y 31 trazas documentados. Calles internas, rutas alternativas físicas, recorrido completo, rendimiento y validación Android siguen pendientes.
 - Sin APK de distribución ni prueba física Android en esta ronda.
 - Informe completo: docs/REVISION_TECNICA_RONDA51.md.
+
+
+### Addendum R51 — actualización de CI
+- Commit `57f3c941d16ef4b2804214d1f4a1ed3c91fc04c6`: ajustado el perfil sintético QA-CURVED-REGIONAL para mantener la pendiente dentro del límite del constructor; la prueba no estaba diseñada para validar un ascenso del 19,7 %.
+- Run Godot #208 `53311707145`: las comprobaciones internas del smoke test terminaron correctamente; el job falló porque el workflow buscaba una línea de salida antigua. El workflow se sincronizó con el mensaje actual en commit `76ac27950f6658ed09cf590efab72d4e09da5f47`.
+- Run Godot #209 `53311775191`: SUCCESS completo, incluyendo importación, arranque, ausencia de errores de scripts, streaming y smoke test geográfico.
+- Captura visual #160 `53311707200`: SUCCESS; artefacto `18471521723` (1920×1080 PNG + OGV + log). Inspección: escena sigue siendo blockout de edificios/carretera, con HUD; no es arte final y el coche no aparece en el frame inspeccionado. Render de CI sobre llvmpipe/software, no válido para medir rendimiento del Xiaomi.
+- GDExtension #177 `53311707229`: Linux y Android ARM64 siguen en compilación; no declarar aprobado hasta runtime/load smoke y verificación de arquitectura.
+- Estado de integración: `world_director.gd` valida el grafo y cambia perfiles de ciudad, pero la escena principal todavía no instancia el conjunto de ocho corredores regionales. `city_streamer.gd` mantiene carreteras locales rectas por sector. La integración física de la red regional y la conversión de las 31 trazas urbanas en calles 3D siguen pendientes.
